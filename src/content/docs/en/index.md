@@ -1,0 +1,19 @@
+---
+title: War Thunder Replay Protocol Reference
+---
+Start at a file offset or look up a single message. Press **Ctrl + K** to find a hex identifier, event name or field.
+
+## Reading a replay
+
+1. [File format and framing](./wire/) — locate the compressed stream, recover timestamps and read packet types.
+2. [MPI messages](./mpi/) — read type 4 object references and field tables, then check the evidence for each interpretation.
+3. [ECS entities and messages](./entities/) — track full EIDs and dispatch replication blocks and independent messages.
+
+## Common questions
+
+- **How much ammunition remains?** [Stowage snapshots](./reference/ecs-event-0x68e53f5d/) distinguish empty, full and partial slots.
+- **Where did a nearby explosion occur?** [Proximity damage visuals](./reference/ecs-event-0xb99f9703/) use the receiving unit’s local coordinates.
+- **Where is a ship taking on water?** Compare the arrays in [flooding](./reference/ecs-event-0x93a6ec2c/) and [breach updates](./reference/ecs-event-0xba3383c0/).
+- **How reliable is a field interpretation?** [F117](./reference/mpi-0xf117/) illustrates independent layout and meaning assessments.
+
+[Contributing and evidence requirements](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/CONTRIBUTING.md)

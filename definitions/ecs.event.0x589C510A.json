@@ -1,0 +1,33 @@
+{
+  "id": "ecs.event.0x589C510A",
+  "name": "EventFireSystemNetSync",
+  "title": "Fire state / 起火状态",
+  "layout": "verified",
+  "semantics": "confirmed",
+  "scope": "Observed layout only / 仅适用于已验证布局",
+  "envelope": "Packet 6 → 0x20/0x21 → 0x82 → nested bitstream / 类型 6 → 0x20/0x21 → 0x82 → 嵌套位流",
+  "fields": [
+    [
+      "eventType",
+      "u32le",
+      "FNV-1a of event name / 事件名哈希"
+    ],
+    [
+      "isBurning",
+      "bool · 1 bit",
+      "Burning flag / 燃烧开关"
+    ],
+    [
+      "data",
+      "IntList",
+      "packedPartId, fireParamsId, attachedFxId"
+    ]
+  ],
+  "notes": [
+    "Read the compressed element count immediately after the flag without alignment. Each record contains three i32 values. / 标志位后紧接压缩元素计数。每三个 i32 组成一条记录。",
+    "The flag may be true with an empty list. The effect ID may be −1. / 列表为空时仍可能起火，效果编号允许为 −1。"
+  ],
+  "sources": [
+    "https://github.com/gszabi99/War-Thunder-Datamine/blob/6142de74d1e9a7125f0fd7e6517d4af7411db29e/game.vromfs.bin_u/gamecommon/dm/fire_system_events.das#L69"
+  ]
+}

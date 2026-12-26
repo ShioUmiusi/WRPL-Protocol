@@ -1,0 +1,32 @@
+{
+  "id": "ecs.event.0x41D8DEA8",
+  "name": "EventAmmoStowageNetSyncReplanishmentReset",
+  "title": "Replenishment timer / 补给结束时间重置",
+  "layout": "verified",
+  "semantics": "confirmed",
+  "scope": "Observed layout only / 仅适用于已验证布局",
+  "envelope": "Packet 6 → 0x20/0x21 → 0x82 → nested bitstream / 类型 6 → 0x20/0x21 → 0x82 → 嵌套位流",
+  "fields": [
+    [
+      "eventType",
+      "u32le",
+      "FNV-1a of event name / 事件名哈希"
+    ],
+    [
+      "stowageId",
+      "i32le @ +4",
+      "Stowage ID / 弹药架编号"
+    ],
+    [
+      "endTime",
+      "f32le @ +8",
+      "End time / 结束时刻"
+    ]
+  ],
+  "notes": [
+    "Preserve the spelling Replanishment in the event hash. / 计算事件哈希时沿用原始拼写 Replanishment。"
+  ],
+  "sources": [
+    "https://github.com/gszabi99/War-Thunder-Datamine/blob/6142de74d1e9a7125f0fd7e6517d4af7411db29e/game.vromfs.bin_u/gamecommon/unit/ammo_stowage_events.das#L123"
+  ]
+}

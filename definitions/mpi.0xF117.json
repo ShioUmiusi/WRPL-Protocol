@@ -5,12 +5,12 @@
   "layout": "verified",
   "semantics": "unknown",
   "scope": "Observed layout only / 仅适用于已验证布局",
-  "envelope": "Packet 4 → MPI → after opcode / 从编号后起算",
+  "envelope": "Packet 4 → MPI → after opcode / 类型 4 → MPI → 从消息编号后起算",
   "fields": [
     [
       "tableOffset",
       "u16le @ +0",
-      "14 bytes / 字段表偏移"
+      "14 bytes / 字段表偏移 14 字节"
     ],
     [
       "mask",
@@ -43,6 +43,6 @@
     "The final 32 bits of field1 do not consistently resolve to a live entity. Do not infer target lock. / 字段一末 32 位无法稳定对应存续实体，不能据此判定锁定。"
   ],
   "sources": [
-    "https://github.com/ShioUmiusi/WTACRP/wiki/WRPL-Unknown#0xf117"
+    "WTACRP · WRPL-Unknown · F117"
   ]
 }

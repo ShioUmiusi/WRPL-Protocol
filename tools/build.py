@@ -5,9 +5,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "docs"
+OUTPUT = ROOT / "src/content/docs"
 LEVELS = {"unknown", "hypothesis", "observed", "verified", "confirmed"}
-REPO = "https://github.com/ShioUmiusi/WRPL-Protocol"
 
 
 def validate(path):
@@ -29,41 +28,60 @@ def validate(path):
             raise ValueError(f"Event name mismatch in {key}")
     return d
 
+def render(entry, locale):
+    zh = locale == "zh-cn"
 
-def render(wiki=False):
-    pages = {}
-    index = ["# WRPL Protocol Reference / 回放协议参考", "",
-             f"[Repository / 主仓库]({REPO}) · [Contribute / 贡献]({REPO}/blob/main/CONTRIBUTING.md)", "",
-             "Layout and semantics are rated independently. / 结构与功能分别评级。", "",
-             "| ID | Definition / 定义 | Layout / 结构 | Meaning / 语义 |", "|---|---|---|---|"]
-    for path in sorted((ROOT / "definitions").glob("*.json")):
-        d = validate(path)
-        k = d["id"]
-        link = k if wiki else k + ".md"
-        index.append(f"| [{k}]({link}) | {d['title']} | {d['layout']} | {d['semantics']} |")
-        lines = [f"# {k} · {d['title']}", "", d["name"] or "Unknown / 未知", "",
-                 d["envelope"], "", d["scope"], "",
-                 f"Layout / 结构 **{d['layout']}** · Meaning / 语义 **{d['semantics']}**", "",
-                 "| Field / 字段 | Encoding / 编码 | Meaning / 含义 |", "|---|---|---|"]
-        for name, encoding, note in d["fields"]:
-            lines.append(f"| {name} | {encoding} | {note} |")
-        lines += ["", *d["notes"], "", "## Sources / 来源", ""]
-        lines += [f"- [{url.split('/')[-1]}]({url})" for url in d["sources"]]
-        pages[k] = lines
-    if not pages:
+    def translate(value):
+        parts = value.split(" / ", 1)
+        return parts[-1] if zh else parts[0]
+
+    code = entry["id"].split(".")[-1]
+    title = f"{code} · {translate(entry['title'])}"
+    lines = ["---", "title: " + json.dumps(title, ensure_ascii=False), "---", ""]
+    if entry["name"]:
+        lines += [f"`{entry['name']}`", ""]
+    lines += [translate(entry["envelope"]), "",
+              ("结构 / 语义" if zh else "Layout / semantics") +
+              f" · **{entry['layout']}** / **{entry['semantics']}**", "",
+              "## 字段" if zh else "## Fields", "",
+              "| 字段 | 编码 | 含义 |" if zh else "| Field | Encoding | Meaning |",
+              "|---|---|---|"]
+    for name, encoding, note in entry["fields"]:
+        lines.append(f"| `{name}` | `{encoding}` | {translate(note)} |")
+    lines += ["", "## 读取说明" if zh else "## Decoding notes", ""]
+    for note in entry["notes"]:
+        lines += [translate(note), ""]
+    lines += ["## 来源" if zh else "## Sources", ""]
+    for url in entry["sources"]:
+        if url.startswith("https://"):
+            lines.append(f"- [{url.split('/')[-1]}]({url})")
+        else:
+            lines.append(f"- {url}")
+    return "\n".join(lines) + "\n"
+
+
+def build():
+    entries = [validate(p) for p in sorted((ROOT / "definitions").glob("*.json"))]
+    if not entries:
         raise ValueError("Empty catalog")
-    pages["Home"] = index
-    return {k + ".md": "\n".join(v) + "\n" for k, v in pages.items()}
+    for locale in ("en", "zh-cn"):
+        folder = OUTPUT / locale / "reference"
+        pages = {d["id"].lower().replace(".", "-") + ".md": render(d, locale)
+                 for d in entries}
+        current = {p.name: p.read_text(encoding="utf8") for p in folder.glob("*.md")}
+        if "--check" in sys.argv:
+            if current != pages:
+                sys.exit(f"Stale pages in {locale}")
+            continue
+        folder.mkdir(exist_ok=True, parents=True)
+        for name in current.keys() - pages.keys():
+            if re.fullmatch(r"(ecs-event|mpi)-0x[a-f0-9]+[.]md", name):
+                (folder / name).unlink()
+        for name, content in pages.items():
+            if current.get(name) != content:
+                (folder / name).write_text(content, encoding="utf8")
+    print(f"{len(entries)} definitions validated")
 
 
 if __name__ == "__main__":
-    pages = render("--wiki" in sys.argv)
-    folder = ROOT / "wiki-out" if "--wiki" in sys.argv else OUTPUT
-    if "--check" in sys.argv:
-        if {p.name: p.read_text(encoding="utf8") for p in folder.glob("*.md")} != pages:
-            sys.exit("Stale pages")
-    else:
-        folder.mkdir(exist_ok=True)
-        for name, body in pages.items():
-            (folder / name).write_text(body, encoding="utf8")
-    print(f"{len(pages)} pages OK")
+    build()

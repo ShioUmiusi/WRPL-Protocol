@@ -1,0 +1,27 @@
+{
+  "id": "ecs.event.0x0BB08A3B",
+  "name": "CmdAmmoStowageForceReloadGun",
+  "title": "Forced reload / 强制装填命令",
+  "layout": "verified",
+  "semantics": "confirmed",
+  "scope": "Observed layout only / 仅适用于已验证布局",
+  "envelope": "Packet 6 → 0x20/0x21 → 0x82 → nested bitstream / 类型 6 → 0x20/0x21 → 0x82 → 嵌套位流",
+  "fields": [
+    [
+      "eventType",
+      "u32le",
+      "FNV-1a of event name / 事件名哈希"
+    ],
+    [
+      "stowageId",
+      "i32le @ +4",
+      "Stowage ID / 弹药架编号"
+    ]
+  ],
+  "notes": [
+    "Check the next slot snapshot to establish the outcome. / 通过后续弹药槽快照核实装填结果。"
+  ],
+  "sources": [
+    "https://github.com/gszabi99/War-Thunder-Datamine/blob/6142de74d1e9a7125f0fd7e6517d4af7411db29e/game.vromfs.bin_u/gamecommon/unit/ammo_stowage_events.das#L128"
+  ]
+}

@@ -10,7 +10,7 @@ Use a pull request for definitions and an issue for open questions. Include the 
 - Evaluate layout and meaning separately. Use unknown, hypothesis, observed, verified or confirmed. Reserve confirmed for an explicit declaration or implementation checked against wire data. 结构与语义分开评级，明确声明或实现与实际数据一致时才标为 confirmed。
 - Keep version differences explicit. A changed upstream declaration triggers review. Preserve older layouts until compatibility is established. 上游变动需要复核，不直接改写历史定义。
 - Keep run statistics private. Update the reference when a rule, exception or attribution changes. 仅在知识或出处变化时更新公开文档。
-- Run python tools/build.py and python tools/build.py --check before submitting. Include regenerated docs in the PR. 请同时提交生成页。
+- Run npm run build and python tools/build.py --check before submitting. 提交 JSON 和双语指南，构建系统负责生成字段页。
 
 ## Sources / 资料来源
 

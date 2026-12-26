@@ -1,0 +1,15 @@
+{
+  "name": "wrpl-protocol",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python tools/build.py && astro dev",
+    "build": "python tools/build.py && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.4",
+    "@astrojs/markdown-remark": "^7.3.0",
+    "astro": "^7.2.10"
+  }
+}

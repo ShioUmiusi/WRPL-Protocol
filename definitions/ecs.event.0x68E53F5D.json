@@ -1,0 +1,30 @@
+{
+  "id": "ecs.event.0x68E53F5D",
+  "name": "EventAmmoStowageNetSync",
+  "title": "Ammunition snapshot / 弹药架快照",
+  "layout": "verified",
+  "semantics": "confirmed",
+  "scope": "Observed layout only / 仅适用于已验证布局",
+  "envelope": "Packet 6 → 0x20/0x21 → 0x82 → nested bitstream / 类型 6 → 0x20/0x21 → 0x82 → 嵌套位流",
+  "fields": [
+    [
+      "eventType",
+      "u32le",
+      "FNV-1a of event name / 事件名哈希"
+    ],
+    [
+      "bs",
+      "BitStream @ +4",
+      "Stowages and slots / 弹药架和槽位"
+    ]
+  ],
+  "notes": [
+    "Read the unsigned compressed bit length. Inner counts use signed compressed integers. Continue bitwise after flags. / 外层位长使用无符号压缩整数，内部计数使用有符号压缩整数。布尔值后连续按位读取。",
+    "Read the stowage count. Each stowage begins with isReplenishing. If set, read remaining time as f32le. / 先读弹药架数量。每架先读 isReplenishing，为真时再读 f32le 补给剩余时间。",
+    "Read the slot count. For each slot, read isEmpty. Skip empty slots. Otherwise read the u8 ammunition index and isFull. Only partial slots carry a compressed round count. / 再读槽位数。每槽读取 isEmpty，空槽直接结束。非空槽读 u8 弹种索引和 isFull，只有部分装填的槽携带压缩弹数。",
+    "Resolve full capacity from the vehicle configuration. / 满槽容量由对应车型配置确定。"
+  ],
+  "sources": [
+    "https://github.com/gszabi99/War-Thunder-Datamine/blob/6142de74d1e9a7125f0fd7e6517d4af7411db29e/game.vromfs.bin_u/gamecommon/unit/ammo_stowage_events.das#L119"
+  ]
+}

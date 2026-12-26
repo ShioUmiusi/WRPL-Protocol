@@ -3,3 +3,8 @@ __pycache__/
 *.wrpl
 *.wdb
 .env
+node_modules/
+dist/
+.astro/
+src/content/docs/en/reference/
+src/content/docs/zh-cn/reference/
