@@ -1,0 +1,5 @@
+wiki-out/
+__pycache__/
+*.wrpl
+*.wdb
+.env
