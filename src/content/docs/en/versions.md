@@ -28,6 +28,16 @@ Check that C equals the remaining byte count, the frame starts with `28 B5 2F FD
 
 For F13B, only the first N bits are payload. The remaining bits in the final byte are padding and do not carry fields. In checked 101431 records, the same F13B payload occurs with different D137 decompressed lengths and contents, so the F13B payload alone does not determine the D137 length or content. The leading `u16` of D137 is not a monotonically increasing counter: checked records include decreases. The first MSB of D137 is bit 7 of that little-endian `u16`, not an independent flag.
 
+## D137 local periodicity and its limits
+
+The local 65-byte periodicity applies only to protocol version 101431 after a D137 envelope has passed the checks above and decompressed to exactly U bytes. It describes repetition inside a decompressed body. The checked evidence comes from one replay and covers neither compressed frames nor F13B payloads, other opcodes or other versions. It gives no evidence that a 65-byte record exists.
+
+**Reproducible check.** Within each decompressed body, compare byte values separated by a fixed distance `s`. Search only `s` from 16 through 128 bytes and choose `s` on one temporal half of the messages. Apply that distance unchanged to the other half, then reverse the halves and repeat. Both directions select 65 bytes. A local equality peak appears at the selected distance, while adjacent distances 64 and 66 bytes do not show it. This procedure reproduces the local repeat in the same replay. It does not establish cross-replay generalization or field semantics.
+
+**Whole-message cutting fails.** Checked decompressed lengths leave different trailing fragments modulo 65, and none is divisible by 65. Anchoring a 65-byte grid at each final byte also loses the shared phase. The trailing fragment therefore remains unclassified and cannot be padded into a complete block. The local repeat can coexist with this failure because it concerns matching positions inside a body, while cutting into complete records would require a body made of adjacent full blocks.
+
+**Synthetic counterexample.** A 128-byte buffer containing zero bytes, with four EID-shaped values written only at bits 16, 308, 600 and 892, is reported by an arbitrary-bit pattern scanner as a chain with start 16, gap 292 and length 4, although the buffer contains no records. A fixed-spacing bit pattern is therefore insufficient evidence of records or a record stride, and chain spacing does not decide the D137 layout. The whole-message 65-byte stride is rejected independently by the length residues.
+
 ## Compare headers by recipient
 
 Candidate matches use the live recipient template and decoded length including the header. Verify fields before assigning semantics.

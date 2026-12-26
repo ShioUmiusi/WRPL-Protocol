@@ -39,6 +39,19 @@ F073、F074、F09A、F0AB、F0DB、F122 均从 +0 读取 ULEB128 位长 N，余�
 
 候选记录长度为 `8k + 32 + 1` 位或 `8k + 32 + 16 + 1` 位。最后一条记录必须恰好结束于第 N 位。读取器的每次变长读取都必须受父包和 N 限制，遇到截断或越界应拒绝，不能继续读出边界。外层末字节可以含有 N 以上的未用位，这些未用位可能非零；它们不属于位长前缀所界定的位流，不得强制为零，也不得解释为记录数据。同样，已观测的零终止位和 `t` 取值区间不构成强制保留位规则，也不能据此断言其他值一律被拒绝。`A`、`W`、`x`、`y` 和 `z` 的业务含义仍未判明。
 
+**实验性** Python 读取器 `experimental_f0ab.py` 读取一条完整的候选消息正文，包含外层 ULEB128 位长前缀，不含 F0AB 编号。它只实现上文的拟合规则。下面的合成消息只有一条短记录，`A = 1`、`W = 0xA1B2C300`、`z = 0`；读取器仅把各字段保留为不透明数值：
+
+```python
+from experimental_f0ab import parse_message
+
+# 合成候选消息：一条短记录，A = 1，W = 0xA1B2C300，z = 0。
+message = bytes.fromhex("29 01 A1 B2 C3 00 00")
+parsed = parse_message(message)
+print(parsed["record_count"], parsed["short_records"], parsed["long_records"])  # 1 1 0
+record = parsed["records"][0]
+print(record["a"], hex(record["w"]), record["z"])  # 1 0xa1b2c300 0
+```
+
 ## F09A 的原文与 LZ4 分支
 
 外层 ULEB128 的 N 包含内层长度字。已核验的子流按整字节结束。在子流起点读小端有符号 i32，记为 S。剩余字节作为一整块处理。
@@ -50,6 +63,26 @@ F073、F074、F09A、F0AB、F0DB、F122 均从 +0 读取 ULEB128 位长 N，余�
 | S = 0 | 保留未解分支 | 等待验证 |
 
 检查 N 至少为 32 且不超过父流，限制解压输出大小。按已验证布局，S 的绝对值应为 8 的倍数。正文总长相同也可能选择不同分支。解压后各字段的含义仍待核对。
+
+公开仓库提供不依赖第三方库的 [Python 参考解码器](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/f09a.py)及[合成测试](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/test_f09a.py)。调用方注入受限的原始 LZ4 回调：
+
+```python
+import struct
+from f09a import parse_f09a
+
+# 合成 LZ4 分支：回调暂代真实的原始 LZ4 解码器。
+body = b"abcd" + struct.pack("<iII", 32, 10, 11)
+
+def lz4_decode(block, expected_size, max_output):
+    assert expected_size == len(body) <= max_output
+    return body
+
+payload = struct.pack("<i", 8 * len(body)) + b"\x00"
+result = parse_f09a(bytes([8 * len(payload)]) + payload, lz4_decode, max_output=1 << 20)
+print(result["branch"], result["body"][:4])  # lz4 b'abcd'
+```
+
+`lz4_decode(block, expected_size, max_output)` 必须遵守传入的上限。传入最近一次完整正文长度 `baseline_size` 可检查原文增量索引。在 `examples/python` 下运行 `python -m unittest discover` 可执行测试。`S = 0` 分支默认保留为未解，也可用 `allow_unresolved=False` 拒绝。
 
 复算得到尾部固定为 12 字节。令 `i` 为解码后正文长度减 12，`L` 为尾部起始的小端有符号 i32，`A`、`B` 为随后两个小端 u32。已验证以下约束：
 

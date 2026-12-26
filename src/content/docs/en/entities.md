@@ -22,6 +22,8 @@ Read `f` as a little-endian u16. Use the first matching row. For four bytes, rea
 | `f & 2` | 3 | `f >>> 2` | `thirdByte + 2` |
 | Otherwise | 4 | `(v >>> 2) & 0xFFFFF` | `v >>> 22` |
 
+For this encoding, versions `101404`, `101421` and `101431` share the same branches. Version differences documented elsewhere concern class headers, event dispatch and payload layouts. The two- and three-byte branches have replay-traffic validation. The four-byte branch is validated only by its source implementation and synthetic vectors, so it is not presented here as replay-observed. A four-byte wire EID carries a 20-bit index and a 10-bit generation in the upper bits. Dagor's in-memory `EntityId` and MPI extension values instead pack a 22-bit index and a 10-bit generation as `(index << 10) | generation`. Keep the wire and memory packings separate.
+
 ## Lifecycle
 
 Start each match with an empty active map keyed by `(index, generation)`. Process packets in recording order, including ties in timestamp.
@@ -43,3 +45,17 @@ Read the recipient EID at `+1`, then preserve the raw class byte, including pari
 For raw headers `0x12`, `0x18`, `0x22`, `0x5A`, `0x6A` and `0x82`, a nested bitstream starts at the decoded payload start. For `bomb` headers `0x14` and `0x30`, preserve five payload bytes first.
 
 Read the ULEB128 bit count `n`, align to a byte and advance the parent by `ceil(n / 8)` bytes. Limit the child to `n` bits. Read bits most significant first and fixed-width multibyte scalars little-endian.
+
+## Python reference reader
+
+[`eid.py`](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/eid.py) is a dependency-free decoder for server EIDs and type-4 MPI object references. [`test_eid.py`](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/test_eid.py) contains synthetic tests only. From `examples/python`, run `python -m unittest discover`.
+
+```python
+from eid import BitCursor, decode_mpi_object_ref, decode_server_eid
+
+entity = decode_server_eid(BitCursor(bytes.fromhex("05 00")))
+assert (entity["form"], entity["index"], entity["generation"]) == ("2", 1, 0)
+
+reference = decode_mpi_object_ref(BitCursor(bytes.fromhex("ff 07 80 30")))
+assert (reference["kind"], reference["index"], reference["generation"]) == ("extended", 6, 0)
+```

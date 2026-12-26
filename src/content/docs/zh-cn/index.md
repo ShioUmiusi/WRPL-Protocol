@@ -23,5 +23,7 @@ title: 战争雷霆回放协议参考
 - [武器事件](./systems/weapon-events/) — 武器事件记录及其字段。
 - [发动机](./systems/engines/) — 发动机相关记录与字段。
 - [组件匹配](./ecs/component-matching/) — ECS 组件如何匹配到已知定义。
+- [FlightModel 快照](./reconstruction/flight/) — 位打包的 FlightModel 记录与可选第二组边界。
+- [Python 示例](https://github.com/ShioUmiusi/WRPL-Protocol/tree/main/examples/python) — 标准库入口，包括[分帧](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/framing.py)、[反射记录](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/reflection.py)、[弹药快照](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/ammo.py)、[舰船事件](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/naval.py)、[D047](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/d047.py)、[F09A](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/f09a.py)、[实体 ID](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/eid.py)，以及**实验性** [F0AB](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/experimental_f0ab.py)。在 `examples/python` 下运行 `python -m unittest discover`。
 
 [贡献与证据要求](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/CONTRIBUTING.md)

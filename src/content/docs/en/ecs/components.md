@@ -45,3 +45,11 @@ The full receiver template is `tank+unit_death_substract_team_tickets+nuclear_es
 For `tank+unit_aps+player_unit`, read `aps__demandAngles` as a compressed count and signed 16-bit elements. Angle units, scaling and channel order remain open. The template declares `aps__engaged` as a boolean list. Its element mapping remains unresolved. Remaining rounds use `aps__shotCountRemain`.
 
 **Sync descriptor.** For `0x96B0BD40` on `ammo_box_primary`, read two compressed integers and a third if the second is nonzero. The observed encoding consumed 64 bits. Verify the component terminator and block end after decoding the variable-length values.
+
+## Declaration tags and replication lists
+
+In template declarations, `_tags` and `_replicated` describe different things. `_tags` is a load-time filter. An untagged declaration always loads. A tagged declaration loads only when every listed tag is present in the active tag set of the build reading the configuration. A server build includes the `server` tag and an ordinary client does not, so `_tags: server` marks a declaration for server-side loading. A `_tags` value on a nearer group or component replaces the inherited one.
+
+`_replicated` is a replication list, not a tag. It names components that take part in replication and is read separately from `_tags`. The `_replicate: true` boolean is a third marker with its own scope and is not the same as the `_replicated` list. A template can carry both a server tag and a replication list, and either marker can also appear without the other. Components skipped by tag filtering are left out when the replication list is built.
+
+These are declaration-layer facts. They show which declarations a build loads and which names a list contains. A component absent from a particular replay is not thereby proven to be never sent. Runtime behaviour, the effective merged declarations and the specific recording still need their own checks.

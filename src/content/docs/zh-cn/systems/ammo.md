@@ -12,6 +12,29 @@ title: 弹药架、装填与后勤
 
 检查计数非负并恰好读至有效位终点。按局、完整收件 EID、生命周期、槽序号更新，保留同毫秒包序。重复快照不能累计成射击次数，快照频率也不能证明锁定。
 
+## Python 读取器
+
+仓库提供仅依赖标准库的读取器，输入为一个 `0x68E53F5D` 事件载荷。在 `examples/python` 中可这样导入：
+
+```python
+from ammo import decode_event
+
+payload = bytes.fromhex("5d 3f e5 68 22 00 02 03 86 80")
+snapshot = decode_event(payload)
+print(snapshot["slots"][0]["state"])   # partial
+print(snapshot["slots"][0]["rounds"])  # 13
+```
+
+该合成载荷含一个部分装填槽，弹种索引为 7。畸形输入会抛出 `AmmoDecodeError`。架数与槽数采用 `100000` 项的解析器保护上限。传入 `capacities={ordinal: capacity}` 可还原满槽弹数；若已知外层事件位长，可传入 `outer_bits`。不超过七位的非零外层尾位记入 `warnings`，不判作字段解析失败。
+
+从 `examples/python` 运行合成测试：
+
+```text
+python -m unittest discover
+```
+
+文件：[弹药架读取器](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/ammo.py) · [合成测试](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/test_ammo.py)。
+
 ## 装填与补给事件
 
 |类型及声明|类型后字段|含类型位数|

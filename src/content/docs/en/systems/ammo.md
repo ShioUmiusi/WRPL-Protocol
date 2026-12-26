@@ -12,6 +12,29 @@ Read little-endian `eventType:u32` inside `0x82`. Only one nested stream follows
 
 Require nonnegative counts and exact consumption of valid bits. Update by replay, full recipient EID, lifetime and slot ordinal in packet order, including timestamp ties. Repeated snapshots cannot count shots or establish target lock from frequency.
 
+## Python reader
+
+The repository includes a dependency-free reader for one `0x68E53F5D` event payload. From `examples/python`, import the decoder:
+
+```python
+from ammo import decode_event
+
+payload = bytes.fromhex("5d 3f e5 68 22 00 02 03 86 80")
+snapshot = decode_event(payload)
+print(snapshot["slots"][0]["state"])   # partial
+print(snapshot["slots"][0]["rounds"])  # 13
+```
+
+The synthetic payload contains one partial slot with ammo index 7. Malformed input raises `AmmoDecodeError`. Rack and slot counts use a `100000`-item decoder guard. Pass `capacities={ordinal: capacity}` to resolve full slots, and `outer_bits` when the enclosing event bit length is already known. Nonzero outer trailing bits of up to seven bits are reported in `warnings` instead of failing the field parse.
+
+Run the synthetic tests from `examples/python`:
+
+```text
+python -m unittest discover
+```
+
+Files: [ammo reader](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/ammo.py) · [synthetic tests](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/test_ammo.py).
+
 ## Reload and replenishment events
 
 |Type and declaration|Fields after type|Bits including type|

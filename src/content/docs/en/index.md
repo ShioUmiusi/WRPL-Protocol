@@ -23,5 +23,7 @@ Start at a file offset or look up a single message. Press **Ctrl + K** to find a
 - [Weapon events](./systems/weapon-events/) — weapon event records and their fields.
 - [Engines](./systems/engines/) — engine-related records and fields.
 - [Component matching](./ecs/component-matching/) — how ECS components are matched to known definitions.
+- [FlightModel snapshots](./reconstruction/flight/) — bit-packed FlightModel records and optional second-group boundaries.
+- [Python examples](https://github.com/ShioUmiusi/WRPL-Protocol/tree/main/examples/python) — standard-library entrypoints for [framing](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/framing.py), [reflection](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/reflection.py), [ammunition](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/ammo.py), [naval events](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/naval.py), [D047](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/d047.py), [F09A](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/f09a.py), [entity IDs](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/eid.py), and the **experimental** [F0AB](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/experimental_f0ab.py). Run `python -m unittest discover` from `examples/python`.
 
 [Contributing and evidence requirements](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/CONTRIBUTING.md)

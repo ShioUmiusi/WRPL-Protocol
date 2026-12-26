@@ -63,3 +63,36 @@ title: MPI 消息与关键字段
 - 字段数据从字节 4、即第 32 位开始，按宽度表依次占用所列位数，不逐字段对齐到字节边界；字段数据之后到索引区起点之间为填充位，须满足 `32 + Σwidth ≤ 8 × (off - M)`。64 位字段只要求完整保留 64 个原始比特，读取或比较时不得经仅 53 位精确整数范围的浮点值而丢失低位；其数值类型与语义待核。索引区末尾不足一字节的未用位，以及上述填充位，在已核对记录中观测为零；现有证据不足以把它定为强制零值约束，不能仅因非零就判非法，应保留并另行核对。
 
 三类均按上述 `off`、`cnt`、宽度表、索引区和数据区共同校验。索引给出字段编号及其值的位置，但仅凭编号集合或值出现变化的频率不能确定该集合表示存在、刷新还是增量。
+
+## 读取单条反射记录
+
+`examples/python/reflection.py` 提供仅依赖标准库的 Python 参考读取器，合成测试位于 `examples/python/test_reflection.py`。在 `examples/python` 目录运行：
+
+```sh
+python -m unittest test_reflection
+```
+
+- `read_reflection_fields(record) -> str` 接收 `bytes`、`bytearray` 或 `memoryview`，内容为已剥离对象引用的单条内层记录。返回按宽度表顺序拼接的字段数据位串。
+- `read_reflection_record(record)` 返回同一位串，并给出索引、位宽、精确无符号整数、索引尾位、数据填充位和位偏移。`iter_fields(record)` 逐项产生字段。
+- 结构不合法时抛出带稳定错误码 `code` 的 `ReflectionFormatError`。
+
+下面的合成记录已剥离对象引用，仅含一个位于索引 4 的 8 位字段，原始值为 `0xA5`：
+
+```python
+from reflection import iter_fields, read_reflection_fields, read_reflection_record
+
+# 合成剥离记录：一个位于索引 4 的 8 位字段，原始值 0xA5。
+record = bytes.fromhex("06 00 01 30 A5 80 40")
+parsed = read_reflection_record(record)
+print(read_reflection_fields(record))  # 10100101
+print(parsed.widths, parsed.indices)  # (8,) (4,)
+print([(field.index, field.width, field.value) for field in iter_fields(record)])  # [(4, 8, 165)]
+```
+
+使用时注意以下边界：
+
+- 调用读取器前，先解析批次、记录长度、对象引用和压缩封装。读取器不解析身份、生命周期、压缩或字段语义。
+- 每个字节内按高位到低位读取。字段与宽度表项均不按字节对齐。每个索引项按至多八位一组拼接，先读到的组是低位组。
+- 直接保留字段位。64 位字段不得经过仅有 53 位精确整数范围的浮点值。
+- 非零数据填充位和未用的索引尾位会保留下来供另行核对，仅凭其非零不能判记录非法。
+- 索引和数值属于结构数据。位宽或数值重复不能证明存在、刷新、增量，也不能确定某个字段编号的固定含义。

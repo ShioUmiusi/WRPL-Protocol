@@ -8,13 +8,41 @@ title: 发动机与转速遥测
 
 编号之后先读控制字节 `b`，再按以下方式解码正文：
 
-1. 令槽位数 `n = b >> 4`。在所有已核实的布局中，低四位均为零。
+1. 令槽位数 `n = b >> 4`。低四位 `b & 0x0F` 应原样保留；其含义未知，在所有已核实的布局中均为零。
 2. 正文长度必须等于 `1 + 2n`。
 3. 读取 `n` 个小端无符号 16 位值。各位置是固定顺序的发动机槽位，并非只列出当前工作的发动机。
 
 `n` 等于被引用飞机的飞行模型配置中顶层 `EngineN` 条目数。槽位限值可由 `EngineN.Main` 读取；若 `EngineN.Type` 指向共享发动机类型，则由 `EngineTypeK.Main` 读取。该计数表示已分配的推进槽位。一个槽位可以在其他槽位非零时仍为零，全零数组也仍属于具有完整槽位数的飞机。不能把非零字段数当作正在运转的发动机数。
 
 数组序号按配置顺序 `Engine0` 至 `EngineN-1` 解释。这是当前采用的位置映射。协议没有在数组内附加独立的发动机序列号或物理安装位置标识。
+
+## Python 读取器
+
+仓库提供仅依赖标准库的读取器，输入从 `0xD047` 编号之后开始。在 `examples/python` 中可这样导入：
+
+```python
+from d047 import decode_d047_slots
+
+# 合成字节：两个槽位的原始值为 1337 和 0。
+decoded = decode_d047_slots(bytes.fromhex("20 39 05 00 00"))
+print(decoded["slot_count"])       # 2
+print(decoded["slot_raw_values"])  # (1337, 0)
+print(decoded["low_nibble"])       # 0
+```
+
+畸形正文会抛出 `D047DecodeError`。也可从仓库根目录用命令行读取同一组合成输入：
+
+```text
+python examples/python/d047.py "20 39 05 00 00"
+```
+
+从 `examples/python` 运行合成测试：
+
+```text
+python -m unittest discover
+```
+
+文件：[D047 读取器](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/d047.py) · [合成测试](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/test_d047.py)。
 
 ## 量纲与限值
 

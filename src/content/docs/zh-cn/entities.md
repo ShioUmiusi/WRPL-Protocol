@@ -22,6 +22,8 @@ title: ECS 实体与消息
 | `f & 2` | 3 | `f >>> 2` | `thirdByte + 2` |
 | 其余 | 4 | `(v >>> 2) & 0xFFFFF` | `v >>> 22` |
 
+就这套编码而言，版本 `101404`、`101421`、`101431` 共用同一组分支。其他文档中的版本差异涉及类头、事件分派和载荷布局。二字节与三字节分支已有回放流量验证。四字节分支仅由源码实现和合成向量验证，本文不将其表述为回放实证。四字节线上 EID 的索引为 20 位，代际位于高位。Dagor 内存中的 `EntityId` 与 MPI 扩展值采用另一种排布，以 `(index << 10) | generation` 打包 22 位索引和 10 位代际。线上与内存两套排布应分开处理。
+
 ## 生命周期
 
 每局新建活动实体表，以 `(index, generation)` 为键。按录制顺序处理，同一时间戳内也保留原始包序。
@@ -43,3 +45,17 @@ title: ECS 实体与消息
 原始类头为 `0x12`、`0x18`、`0x22`、`0x5A`、`0x6A`、`0x82` 时，从还原后的载荷起点读取嵌套位流。`bomb` 的 `0x14`、`0x30` 先保留五字节载荷，再读位流。
 
 读取 ULEB128 有效位数 `n`，对齐到字节边界，父流跨过 `ceil(n / 8)` 字节。子流只读前 `n` 位。字节内从高位向低位读，定宽多字节标量按小端还原。
+
+## Python 参考读取器
+
+[`eid.py`](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/eid.py) 仅依赖标准库，读取服务器 EID 和类型 4 的 MPI 对象引用。[`test_eid.py`](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/test_eid.py) 只含合成测试。在 `examples/python` 下运行 `python -m unittest discover`。
+
+```python
+from eid import BitCursor, decode_mpi_object_ref, decode_server_eid
+
+entity = decode_server_eid(BitCursor(bytes.fromhex("05 00")))
+assert (entity["form"], entity["index"], entity["generation"]) == ("2", 1, 0)
+
+reference = decode_mpi_object_ref(BitCursor(bytes.fromhex("ff 07 80 30")))
+assert (reference["kind"], reference["index"], reference["generation"]) == ("extended", 6, 0)
+```

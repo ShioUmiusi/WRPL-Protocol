@@ -8,13 +8,41 @@ title: Engines and RPM telemetry
 
 After the identifier, read a control byte `b`, then decode the payload:
 
-1. Set the slot count `n = b >> 4`. The low nibble is zero in every verified layout.
+1. Set the slot count `n = b >> 4`. Preserve the low nibble `b & 0x0F` verbatim. Its meaning is unknown, and it is zero in every verified layout.
 2. Require the body length to equal `1 + 2n`.
 3. Read `n` unsigned little-endian 16-bit values. Their positions are ordered engine slots, not a variable-length list of active engines.
 
 `n` matches the number of top-level `EngineN` entries in the referenced aircraft's flight-model configuration. Resolve a slot's limits through `EngineN.Main`, or through `EngineTypeK.Main` when `EngineN.Type` selects a shared engine type. The count describes the allocated propulsion slots. A slot may report zero while another slot is nonzero, and an all-zero array still belongs to an aircraft with the full slot count. Do not count nonzero fields as engines running.
 
 The array ordinal is treated as the configuration order `Engine0` through `EngineN-1`. This is a working positional mapping. The protocol does not add a separate engine serial number or a physical mount identifier inside the array.
+
+## Python reader
+
+The repository includes a dependency-free reader for the slot-array body that starts immediately after the `0xD047` identifier. From `examples/python`, import the decoder:
+
+```python
+from d047 import decode_d047_slots
+
+# Synthetic bytes: two slots containing 1337 and 0.
+decoded = decode_d047_slots(bytes.fromhex("20 39 05 00 00"))
+print(decoded["slot_count"])       # 2
+print(decoded["slot_raw_values"])  # (1337, 0)
+print(decoded["low_nibble"])       # 0
+```
+
+Malformed bodies raise `D047DecodeError`. From the repository root, the same synthetic input can be read on the command line:
+
+```text
+python examples/python/d047.py "20 39 05 00 00"
+```
+
+Run the synthetic tests from `examples/python`:
+
+```text
+python -m unittest discover
+```
+
+Files: [D047 reader](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/d047.py) · [synthetic tests](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/test_d047.py).
 
 ## Quantity and limits
 

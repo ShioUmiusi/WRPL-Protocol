@@ -3,6 +3,8 @@ title: ECS message classes
 ---
 Type 6 · `ecs.control.0x20` (plain) or `ecs.control.0x21` (LZ4). Read the recipient server EID at `+1`, then preserve the complete raw header byte. For `0x21` decompress only the bytes after it. Index `ecs.class` by build, direction, [recipient template](../templates/) and raw header.
 
+Keep build, recipient template, raw header and encoding (plain or LZ4) separate when grouping observations. The same build and header can match different recipient templates, and a header can recur in another build. Do not mix plain and LZ4 observations when validating a layout. If the recipient template is unknown, keep it unknown; a matching build, header or encoding does not justify coercing it to a known template.
+
 In [version 101431](../../versions/), header `0x88` can carry script events. The table below covers layouts in 101404 and 101421.
 
 ## Verified boundaries and observed meanings
@@ -23,6 +25,6 @@ Read a ULEB128 bit count `n`, align and reserve `ceil(n/8)` bytes. Limit the chi
 
 ## Class table limits
 
-Dagor sorts unsigned FNV-1 name hashes by direction and uses table indices. Inner script events use FNV-1a. Both six ID bits plus parity and padding, and seven plus parity fit the observed headers. The exact width is **unknown**. Parity equals the population count modulo two.
+Dagor sorts unsigned FNV-1 name hashes by direction and uses table indices. Inner script events use FNV-1a. Both six ID bits plus parity and padding, and seven plus parity fit the observed headers. The exact width is **unknown**. Parity equals the population count modulo two. Header parity alone does not distinguish the mapped class entries, so use it as a table constraint rather than a class selector.
 
 The engine can send `u16 0xFFFF` on agreement or `u16 count`, `count × u32` hashes and `u16 incomingCnt`. Isolated `FF FF` or a single matching hash cannot establish that a replay contains this exchange.

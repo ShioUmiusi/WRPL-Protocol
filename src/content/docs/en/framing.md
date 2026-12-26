@@ -39,6 +39,19 @@ After the outer bit-length prefix, start a bit cursor at 0 and read records unti
 
 The candidate record length is `8k + 32 + 1` bits or `8k + 32 + 16 + 1` bits. The final record must end exactly at bit N. A reader must bound every variable-width read by the parent packet and by N, and reject truncation or overflow instead of reading past them. The outer byte may contain bits above N in its final byte, and those unused bits can be nonzero. They lie outside the bit-length prefix and must not be required to be zero or interpreted as record data. Likewise, the observed zero terminator and the observed `t` ranges do not establish mandatory reserved-bit rules or rejection of all other values. The operational meanings of `A`, `W`, `x`, `y` and `z` remain unresolved.
 
+The **experimental** Python reader `experimental_f0ab.py` parses one complete candidate message body, including the outer ULEB128 bit-length prefix and excluding the F0AB opcode. It implements only the fitted rule above. The synthetic message below has one short record with `A = 1`, `W = 0xA1B2C300` and `z = 0`; the fields are kept as opaque numbers:
+
+```python
+from experimental_f0ab import parse_message
+
+# Synthetic candidate message: one short record, A = 1, W = 0xA1B2C300, z = 0.
+message = bytes.fromhex("29 01 A1 B2 C3 00 00")
+parsed = parse_message(message)
+print(parsed["record_count"], parsed["short_records"], parsed["long_records"])  # 1 1 0
+record = parsed["records"][0]
+print(record["a"], hex(record["w"]), record["z"])  # 1 0xa1b2c300 0
+```
+
 ## F09A plain and LZ4 branches
 
 The outer ULEB128 count N includes the inner length word. Observed child streams end on a byte boundary. Read a signed little-endian i32 S at the child start and treat the remaining bytes as a single block.
@@ -50,6 +63,26 @@ The outer ULEB128 count N includes the inner length word. Observed child streams
 | S = 0 | Preserve the unresolved branch | Pending verification |
 
 Check that N is at least 32 and fits in the parent. Bound decompression output and require a multiple of eight for the absolute value of S in these layouts. Equal body lengths can select different branches. The decoded fields remain under study.
+
+The public repository includes a dependency-free [Python reference decoder](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/f09a.py) and its [synthetic tests](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/test_f09a.py). The caller injects a bounded raw LZ4 callback:
+
+```python
+import struct
+from f09a import parse_f09a
+
+# Synthetic LZ4 branch: the callback stands in for a real raw-LZ4 decoder.
+body = b"abcd" + struct.pack("<iII", 32, 10, 11)
+
+def lz4_decode(block, expected_size, max_output):
+    assert expected_size == len(body) <= max_output
+    return body
+
+payload = struct.pack("<i", 8 * len(body)) + b"\x00"
+result = parse_f09a(bytes([8 * len(payload)]) + payload, lz4_decode, max_output=1 << 20)
+print(result["branch"], result["body"][:4])  # lz4 b'abcd'
+```
+
+`lz4_decode(block, expected_size, max_output)` must enforce the supplied limit. Pass the most recent full body length as `baseline_size` to check plain delta indices. Run the tests from `examples/python` with `python -m unittest discover`. The `S = 0` branch stays unresolved by default and can be rejected with `allow_unresolved=False`.
 
 Recomputation gives a fixed 12-byte tail. Let `i` be the decoded body length minus 12, `L` the signed little-endian i32 at the start of the tail, and `A` and `B` the next two little-endian u32 values. The following constraints are verified:
 

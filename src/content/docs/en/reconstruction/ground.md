@@ -51,6 +51,8 @@ This decoder requires `lower < upper <= 2048`. The `2048` bound is a decoder val
 4. `opaque2` (1 bit), `hasDir` (1 bit), `turretCount` (u8) and `compressed` (1 bit). This decoder requires `compressed` to be one. That is an unsupported-branch guard, not proof that a zero flag is invalid.
 5. `full` (1 bit), `pnd` (5 bits), `npn` (13 bits, low eight bits first), `size` as a varint, byte alignment, then `size` packed bytes. This decoder guards `1 <= size <= 16384` and enough bytes remaining. The `16384` cap is a parser guard, not a protocol maximum.
 
+Except at the explicit alignment points, every field is read directly from the current bit cursor. A `u8` field such as `turretCount`, `tbyte` or `ammo`, and each byte of a `varint`, likewise consumes eight consecutive bits starting there, with no preceding padding. When `hasUnit` is zero, or when `val2` and `val3` are both one and the rest of the unit is skipped, do not align; the next UID starts at the current bit. Only a unit that reaches the end of the turret and sensor branches aligns to the next byte at its end. The other alignment points are only after reading `bodyBits` and `size`.
+
 ## History patch and position differencing
 
 Each UID owns a 32-slot history. A slot stores a sequence tag and a reconstructed body. Sequence numbers are reduced modulo 32 for the slot and masked with `0x1fff` for the tag.
@@ -66,7 +68,7 @@ else:
 history[npn % 32] = { tag: npn & 0x1fff, body: body }
 ```
 
-`xorZeroExtended` XORs the common prefix and copies the unmatched tail from the longer operand. The patch is first expanded by `rle0ki`. This decoder accepts final bytes `111` or `222`. Earlier bytes are visited low nibble first, then high nibble. When the final byte is `111`, only the low nibble of the preceding byte is used. Each nibble supplies `val0 = bits 0..1` and `val1 = bits 2..3`.
+`xorZeroExtended` XORs the common prefix and copies the unmatched tail from the longer operand. The patch is first expanded by `rle0ki`. This decoder requires the final byte to be `111` or `222`, and the terminating byte itself emits no nibble. If a preceding byte exists, `111` enables only its low nibble, while `222` enables both its low and high nibbles. All earlier bytes are always visited low nibble first, then high nibble. Each nibble supplies `val0 = bits 0..1` and `val1 = bits 2..3`.
 
 The state `code` persists across nibbles and starts at `-1`. If `code != 4`, set `code = val0`. Then apply one case.
 
@@ -112,6 +114,10 @@ After extracting a position from the reconstructed body, return to the nested un
 4. Align to the next byte and continue with the next UID.
 
 `turretCount` is read in the unit header, while `hasTurretData` and each `hasData` are separate gates. The decoder uses `ammo` as a count of 16-bit words. It skips the 64-bit turret block instead of decoding two u32 fields. The meanings of `tbyte`, the skipped turret block, `hasPoint4` and the seeker bits are not established.
+
+## Error and recovery boundaries
+
+Errors are contained per packet. Each matching type 4 payload of at least eight bytes is parsed independently. If any read or consistency check throws, the remaining UIDs in that packet are abandoned, but writes already completed before the throw are not rolled back. Each UID's history table is shared across all packets in the replay, so history slots already written (including the current UID's slot written just before the throw) and position samples already emitted are retained. Later packets continue with the same history. The reference decoder counts the error and continues with the next packet. This is reference implementation behavior, not a normative claim about protocol recovery after malformed streams.
 
 ## Counterexamples and limits
 

@@ -27,3 +27,32 @@ Read each entire list in sequence, then join by index i. The first count measure
 Compare adjacent snapshots by breach ID within the ship lifetime. Establish a baseline on first observation, update recurring IDs and clear the breach set on three zero counts. Leave gaps unknown. Counting messages overcounts new breaches even when the list is empty.
 
 With one byte per count, valid lengths including the event type are `48 + 64N` bits for water and `64 + 320N` for breaches. Adjust for the actual count widths otherwise.
+
+## Python reader
+
+The dependency-free reader accepts one complete, decompressed naval event valid-bit payload. The payload starts with `eventType:u32` and includes `unitVersion:u8` and every encoded list. From `examples/python`, import the decoder:
+
+```python
+import struct
+from naval import decode_naval_event
+
+# Synthetic flooding snapshot: two parts, unit version 7.
+payload = (
+    struct.pack("<IB", 0x93A6EC2C, 7)
+    + b"\x04"
+    + struct.pack("<4f", 1.5, -2.25, 3.5, 4.0)
+)
+snapshot = decode_naval_event(payload)
+print(snapshot["parts"])       # [[1.5, 3.5], [-2.25, 4.0]]
+print(snapshot["valid_bits"])  # 176
+```
+
+Malformed payloads raise `NavalDecodeError`, whose `code` identifies the failed structural check. The reader preserves `unitVersion` and reports the exact valid-bit length.
+
+Run the synthetic tests from `examples/python`:
+
+```text
+python -m unittest test_naval
+```
+
+Files: [naval reader](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/naval.py) · [synthetic tests](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/test_naval.py).

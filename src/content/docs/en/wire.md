@@ -4,17 +4,25 @@ title: WRPL container, framing and MPI encoding
 
 ## File layout
 
-For versions `101404` and `101421`, offsets are absolute and ranges are half-open. Read fixed-width integers in little-endian order.
+For versions `101404` and `101421`, offsets are absolute and ranges are half-open. Read fixed-width integers in little-endian order. Before using any fixed offset, identify the container:
+
+| Offset or range | Content |
+| --- | --- |
+| `0` | `u32` magic, little-endian `0x1000ACE5` (bytes `E5 AC 00 10`) |
+| `4` | `u32` file version, little-endian |
+| `[0, 1224)` | Fixed file header, 1224 bytes |
+
+Reject a file whose magic does not match. The container offsets above are verified for versions `101404` and `101421`; do not silently apply them to an unknown version. The packet framing below has also been compared for `101431` starting from an already decompressed stream, without assuming that its file container layout is identical. Version-dependent behavior is listed under [version differences](../versions/).
 
 | Offset | Content |
 | --- | --- |
 | 684 | `u32 R` gives the results offset |
 | 748 | `u16 S` gives the settings length in bytes. Bytes 750 and 751 must both be zero for this layout |
 | 1234 | Settings FAT BLK, `S` bytes |
-| `1234 + S` | One Zstandard frame ending just before `R`. Decompress it into a continuous packet stream |
+| `1234 + S` | One Zstandard frame ending just before `R`, starting with magic bytes `28 B5 2F FD` (little-endian `0xFD2FB528`). Decompress it into a continuous packet stream |
 | `R` | Results FAT BLK through EOF |
 
-Check `1234 + S ≤ R ≤ file size`.
+Check `1224 ≤ 1234 + S ≤ R ≤ file size` and verify the Zstandard magic before decompressing.
 
 Both FAT BLKs start with `0x01`. Counts, byte lengths and indices use ULEB128. Each byte contributes seven low bits, least significant group first. Bit 7 signals another byte.
 
@@ -25,7 +33,7 @@ Both FAT BLKs start with `0x01`. Counts, byte lengths and indices use ULEB128. E
 
 ## Packet stream
 
-At frame offset `p`, read prefix bytes `f`, `b1`, `b2` as needed. Length `N` counts the header and body only.
+This framing layer is verified for versions `101404`, `101421` and `101431`. At frame offset `p`, read prefix bytes `f`, `b1`, `b2` as needed. Length `N` counts the header and body only.
 
 | First byte | Prefix bytes `w` | `N` |
 | --- | ---: | --- |
@@ -38,7 +46,12 @@ Reject unknown or truncated prefixes. Set `start = p + w` and `end = start + N`.
 - If `t & 0x10` is zero, require a 6-byte header. Read the replay time in milliseconds as a little-endian `u32` at `start + 2`.
 - Otherwise the header is 2 bytes. Inherit the previous frame’s time across packet types. Time is unknown until the first explicit timestamp.
 
-Resolve time before filtering. For header length `h`, require `N ≥ h`. The body `B` spans `[start + h, end)` and may be empty. The next frame starts at `end`.
+The header length is therefore exactly 6 bytes for an explicit timestamp and exactly 2 bytes for an inherited timestamp. A 5-byte header is invalid. Resolve time before filtering. For header length `h`, require `N ≥ h`. The body `B` spans `[start + h, end)` and may be empty. The next frame starts at `end`.
+
+Synthetic regression vectors, with prefix included:
+
+- `86 04 00 E8 03 00 00` has `N = 6`, `ptype = 4`, explicit timestamp `1000` ms and an empty body.
+- `84 14 00 AA BB` has `N = 4`, `ptype = 4`, inherits the preceding timestamp and has body `AA BB`.
 
 | `ptype` | Body |
 | ---: | --- |
@@ -48,7 +61,25 @@ Resolve time before filtering. For header length `h`, require `N ≥ h`. The bod
 | 3 | Chat, two strings each prefixed by a `u8` byte length, then a variable tail |
 | 4 | Dagor MPI |
 | 6 | ECS, control code at `B[0]` |
+| 7 | Not yet interpreted. Preserve all `N - h` body bytes as opaque and continue reading |
 | 8 | Opening packet, use the body length derived from the frame |
+
+Do not discard an uninterpreted body or treat it as stream corruption. Other unlisted type values likewise have no body layout assigned on this page and should be preserved as opaque until a rule is verified.
+
+## Python reference iterator
+
+The public repository provides a dependency-free [Python framing iterator](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/framing.py) and its [synthetic tests](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/test_framing.py). It consumes an already decompressed packet stream:
+
+```python
+from framing import iter_frames
+
+# Synthetic stream: explicit timestamp 1000 ms, then an inherited timestamp with body AA BB.
+packet_stream = bytes.fromhex("86 04 00 E8 03 00 00 84 14 00 AA BB")
+for frame in iter_frames(packet_stream, ptypes={4}):
+    print(frame.index, frame.timestamp_ms, frame.payload.hex())
+```
+
+The iterator restores timestamps before filtering, returns read-only `memoryview` payloads and raises `ProtocolError` for malformed framing. Run the tests from `examples/python` with `python -m unittest discover`.
 
 ## Dagor MPI
 

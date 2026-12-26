@@ -63,3 +63,36 @@ The inner payload is laid out from byte zero as follows. Within each byte, the b
 - Field data starts at byte 4, bit 32, and occupies the widths listed in the table in order, without per-field byte alignment. Padding between the end of field data and the start of the index region must satisfy `32 + Σwidth ≤ 8 × (off - M)`. For a 64-bit field, the requirement is only to preserve all 64 raw bits without precision loss; reading or comparison must not lose low bits through a floating-point value with only 53 bits of exact integer precision. Its numeric type and meaning remain open. Unused bits at the end of the final index byte and the padding above were observed as zero in the checked records. The evidence does not establish a mandatory zero rule, so nonzero values alone do not make a record invalid; retain them for separate review.
 
 Validate `off`, `cnt`, the width table, index region, and data region together in all three messages. The indices locate fields and their values, but the set of identifiers or how often values change cannot establish whether that set means presence, refresh, or delta.
+
+## Reading one reflection record
+
+A dependency-free Python reference reader is provided in `examples/python/reflection.py`, with synthetic tests in `examples/python/test_reflection.py`. From `examples/python`, run:
+
+```sh
+python -m unittest test_reflection
+```
+
+- `read_reflection_fields(record) -> str` accepts `bytes`, `bytearray`, or `memoryview` containing one inner record with its object reference already removed. It returns the field-data bits concatenated in width-table order.
+- `read_reflection_record(record)` returns the same bit string together with indices, widths, exact unsigned integers, index-tail bits, data padding bits, and bit offsets. `iter_fields(record)` yields the individual fields.
+- Malformed input raises `ReflectionFormatError` with a stable `code`.
+
+The synthetic stripped record below has one 8-bit field at index 4 with raw value `0xA5`:
+
+```python
+from reflection import iter_fields, read_reflection_fields, read_reflection_record
+
+# Synthetic stripped record: one 8-bit field at index 4 with raw value 0xA5.
+record = bytes.fromhex("06 00 01 30 A5 80 40")
+parsed = read_reflection_record(record)
+print(read_reflection_fields(record))  # 10100101
+print(parsed.widths, parsed.indices)  # (8,) (4,)
+print([(field.index, field.width, field.value) for field in iter_fields(record)])  # [(4, 8, 165)]
+```
+
+Keep these boundaries in mind:
+
+- Parse batches, record lengths, object references, and compressed envelopes before calling the reader. It does not resolve identity, lifecycle, compression, or field semantics.
+- Bits are read most-significant first within each byte. Fields and width-table entries are not byte-aligned. Each index item is assembled from groups of up to eight bits, starting with the least significant group.
+- Preserve field bits directly. A 64-bit field must not pass through a floating-point value with only 53 bits of exact integer precision.
+- Nonzero data padding and unused index-tail bits are retained for separate review. Their presence alone does not invalidate a record.
+- Indices and values are structural data. Repeated widths or values do not establish presence, refresh, delta, or a fixed meaning for a field index.
