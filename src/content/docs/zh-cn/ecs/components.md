@@ -26,9 +26,9 @@ title: ECS 复制组件
 | `0xA697C5DC` | 未知 | `tank` + `nuclear_escalation_awacs` | `ecs::EidList` |
 | `0x34BD8C00` | 未知 | `tank` + `unit_aps+player_unit` | `ecs::Int16List` |
 
-## 核战预警模板的飞机列表
+## 核战地面远程雷达的飞机列表
 
-完整收件模板为 `tank+unit_death_substract_team_tickets+nuclear_escalation_awacs`。保留模板原始拼写。按包序为每个收件实体的生命周期维护独立状态。
+完整收件模板为 `tank+unit_death_substract_team_tickets+nuclear_escalation_awacs`。其中 `awacs` 是任务模板后缀。构造组件 `unit__className` 标明地面雷达型号，分别为 `tankModels/ussr_ai_aew_radar_55j6` (55J6) / `tankModels/us_ai_aew_radar_tps_59` (TPS-59)。按包序为每个收件实体的生命周期维护独立状态。
 
 - `0x302A80C9` 读一位。常见相邻更新间隔为 1 到 0 约 30 秒，0 到 1 约 60 秒。存在同值重复写入，不能用固定周期推算缺失状态。
 - `0xA697C5DC` 先读压缩元素数，再逐一读取服务器 EID，保留代际。长度为零表示本次列表为空。已解析的成员均指向存续的 aircraft。移出列表的飞机仍可存续，应单独处理销毁消息。

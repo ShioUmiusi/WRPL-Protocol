@@ -26,9 +26,9 @@ Use the `ecs.component` namespace. Compute FNV-1a over the exact UTF-8 spelling,
 | `0xA697C5DC` | unknown | `tank` + `nuclear_escalation_awacs` | `ecs::EidList` |
 | `0x34BD8C00` | unknown | `tank` + `unit_aps+player_unit` | `ecs::Int16List` |
 
-## Aircraft lists on the nuclear escalation AWACS template
+## Aircraft lists for ground-based long-range radar
 
-The full receiver template is `tank+unit_death_substract_team_tickets+nuclear_escalation_awacs`. Preserve its original spelling. Maintain separate state for each receiver lifetime in packet order.
+The full receiver template is `tank+unit_death_substract_team_tickets+nuclear_escalation_awacs`. The suffix `awacs` belongs to the mission template. Read `unit__className` at construction to identify the ground radar model. Observed classes include `tankModels/ussr_ai_aew_radar_55j6` (55J6) / `tankModels/us_ai_aew_radar_tps_59` (TPS-59). Maintain separate state for each receiver lifetime in packet order.
 
 - Read `0x302A80C9` as one bit. Typical intervals are about 30 seconds from 1 to 0 and 60 seconds from 0 to 1. Repeated writes of the same value occur. Use observed updates for timing.
 - For `0xA697C5DC`, read a compressed element count followed by server EIDs including generations. Zero denotes an empty list. Resolved members were live aircraft. Aircraft can remain alive after removal. Process destruction independently.
