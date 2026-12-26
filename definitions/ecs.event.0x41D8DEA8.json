@@ -25,8 +25,5 @@
   ],
   "notes": [
     "Preserve the spelling Replanishment in the event hash. / 计算事件哈希时沿用原始拼写 Replanishment。"
-  ],
-  "sources": [
-    "https://github.com/gszabi99/War-Thunder-Datamine/blob/6142de74d1e9a7125f0fd7e6517d4af7411db29e/game.vromfs.bin_u/gamecommon/unit/ammo_stowage_events.das#L123"
   ]
 }

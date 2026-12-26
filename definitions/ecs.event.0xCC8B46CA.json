@@ -35,8 +35,5 @@
   ],
   "notes": [
     "160 bits including the identifier. Preserve negative timers. / 含事件编号共 160 位，保留负计时值。"
-  ],
-  "sources": [
-    "https://github.com/gszabi99/War-Thunder-Datamine/blob/6142de74d1e9a7125f0fd7e6517d4af7411db29e/game.vromfs.bin_u/gamecommon/unit/extinguish_system_events.das#L59"
   ]
 }

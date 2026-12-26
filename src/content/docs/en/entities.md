@@ -41,5 +41,3 @@ Read the recipient EID at `+1`, then preserve the raw class byte, including pari
 For raw headers `0x12`, `0x18`, `0x22`, `0x5A`, `0x6A` and `0x82`, a nested bitstream starts at the decoded payload start. For `bomb` headers `0x14` and `0x30`, preserve five payload bytes first.
 
 Read the ULEB128 bit count `n`, align to a byte and advance the parent by `ceil(n / 8)` bytes. Limit the child to `n` bits. Read bits most significant first and fixed-width multibyte scalars little-endian.
-
-WTACRP · ECS-Control · ECS-Messages

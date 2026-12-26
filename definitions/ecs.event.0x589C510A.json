@@ -26,8 +26,5 @@
   "notes": [
     "Read the compressed element count immediately after the flag without alignment. Each record contains three i32 values. / 标志位后紧接压缩元素计数。每三个 i32 组成一条记录。",
     "The flag may be true with an empty list. The effect ID may be −1. / 列表为空时仍可能起火，效果编号允许为 −1。"
-  ],
-  "sources": [
-    "https://github.com/gszabi99/War-Thunder-Datamine/blob/6142de74d1e9a7125f0fd7e6517d4af7411db29e/game.vromfs.bin_u/gamecommon/dm/fire_system_events.das#L69"
   ]
 }

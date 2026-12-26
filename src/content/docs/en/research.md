@@ -24,5 +24,3 @@ For [F117](../reference/mpi-0xf117/), P is 24, W is 48 + 8 + 32 = 88 and T is 14
 - **F126** carries a one-bit flag immediately followed by 32 bits. Flag resets cluster near launches on some air defence vehicles. The trailing value was zero. Weapon controls, target tracking and launch require separate evidence.
 - **F09A** has a 21-byte layout on aircraft, tanks and ships. Match the source aircraft by full EID, lifetime and packet order, then compare time-shifted windows. Including rocket+arh_shell changes the population. Its sources lack corresponding messages, confounding source and template effects.
 - **0xA697C5DC** carries an ecs::EidList. Compare membership changes against referenced templates and destruction times.
-
-Sources include WTACRP WRPL-Recognition, MPI-Unit, MPI-Damage and ECS-Messages.

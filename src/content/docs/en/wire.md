@@ -60,5 +60,3 @@ The following layout is verified for `0xF058`, `0xF056` and `0xF157` with refere
 2. At offset 2, read a ULEB128 mask. Visit set bits from low to high. Each bit index is a field ID with one size entry.
 3. Read a 3-bit code per entry. Codes 1–7 map to 1, 8, 16, 32, 64, 96 and 128 bits respectively. Code 0 introduces a variable-length width.
 4. Read field bits after the mask in the same order. Rounding the end of the data up to a byte boundary must yield the size table offset.
-
-Sources in the WTACRP — *File-Container*, *Packet-Framing*, *Packet-Types*, *Dagor-MPI*.

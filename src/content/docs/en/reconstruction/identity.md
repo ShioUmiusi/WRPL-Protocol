@@ -30,7 +30,3 @@ Associate support with the match, full player EID and main-vehicle sortie number
 For playback, count a vehicle loss once at confirmed permanent combat loss of control. Preserve a time range if that is all the evidence supports. Continue plotting observed wreck positions. Record reports, score changes, ownership release and destruction at their own times.
 
 At replay end, stop each track at its last observation. Leave unobserved destruction and uncertain loss times open. Settlement cleanup and gaps in position updates alone provide insufficient evidence of a combat loss.
-
-## Sources
-
-WTACRP Wiki · `Vehicle-Lifecycle` · `First-Position` · `ECS-Control` · `Dagor-MPI` · `Weapon-States`

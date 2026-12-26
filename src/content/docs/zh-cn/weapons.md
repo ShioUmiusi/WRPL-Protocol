@@ -34,5 +34,3 @@ omitTail 为零时，读取一个变长标量、三个 u32、六个 u16，再读
 
 - branch 为零时，继续读 u32 和一位，再读 u16 位长并跳过对应位数。
 - branch 为一时再读一位。置位的扩展布局待核，遇到该分支时隔离整包。
-
-WTACRP · Weapon-States · [wrpl-acmi](https://github.com/3794432/wrpl-acmi) · projectiles/positions.go

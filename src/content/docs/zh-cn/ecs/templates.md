@@ -23,7 +23,3 @@ title: ECS 实体模板
 - **`sync_player`** — 通过 `ownedByPlr` 回查该模板。[复制更新](../components/)清空引用时只结束归属区间。另行追踪 `possessedByPlr`。
 - **`bomb`、`rocket`** — 已观察到的武器数据依次为变长武器编号、两个服务器 EID、标志字节和 99 字节固定区。首引用可能指向来源。仅凭 `rocket`，制导类型仍为 **unknown**。
 - **`msg_sink`** — 按收件模板和原始头选择[消息布局](../classes/)。来源可能是其他实体。
-
-## 出处
-
-WTACRP Wiki · ECS-Control · Vehicle-Lifecycle · Weapon-States · ECS-Messages。DagorEngine `dagor_2026_08_01` · `connection.cpp` 65–89（服务器 EID）。

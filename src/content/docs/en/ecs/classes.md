@@ -24,7 +24,3 @@ Read a ULEB128 bit count `n`, align and reserve `ceil(n/8)` bytes. Limit the chi
 Dagor sorts unsigned FNV-1 name hashes by direction and uses table indices. Inner script events use FNV-1a. Both six ID bits plus parity and padding, and seven plus parity fit the observed headers. The exact width is **unknown**. Parity equals the population count modulo two.
 
 The engine can send `u16 0xFFFF` on agreement or `u16 count`, `count × u32` hashes and `u16 incomingCnt`. Isolated `FF FF` or a single matching hash cannot establish that a replay contains this exchange.
-
-## Sources
-
-WTACRP Wiki · ECS-Messages · ECS-Events · Part-Damage-and-Repair · Weapon-States. DagorEngine `dagor_2026_08_01` · `network.cpp` 446–468, 614–651 · `message.cpp` 64–202, 253–349 · `dasEventES.cpp.inl` 27–31, 247–302.

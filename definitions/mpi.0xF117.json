@@ -41,8 +41,5 @@
   "notes": [
     "17 bytes after opcode. Receivers include tank, aircraft, ship and fortification. / 编号后 17 字节，收件实体包括坦克、飞机、舰船和工事。",
     "The final 32 bits of field1 do not consistently resolve to a live entity. Do not infer target lock. / 字段一末 32 位无法稳定对应存续实体，不能据此判定锁定。"
-  ],
-  "sources": [
-    "WTACRP · WRPL-Unknown · F117"
   ]
 }

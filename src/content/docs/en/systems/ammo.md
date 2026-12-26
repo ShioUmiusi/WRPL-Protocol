@@ -32,7 +32,3 @@ Pair empty `F075` with 5-byte `F077` across timestamps, allowing unrelated messa
 - 2 · `F0F9` refuel
 
 An additional `F033` follows the selected actions before `F077`. Code 0 still has a trailing `F033`, and code 1 produces two. Codes 4 and 6 remain unverified. Repair and rearm notices also occur outside sequences. A notice alone cannot prove completed repairs, and sequence duration cannot establish actual servicing time or quantities.
-
-## Sources
-
-WTACRP Wiki · Damage-and-Ammo · ECS-Events · MPI-Logistics · WRPL-Recognition · `ammo_stowage_events.das` 119–128 · `ammo_stowage_common.das` 763–789 · `ammo_stowage_setup.das` 537–601

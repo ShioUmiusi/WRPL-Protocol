@@ -1,8 +1,8 @@
 # Contributing / 贡献指南
 
-Use a pull request for definitions and an issue for open questions. Include the protocol layer, identifier, version scope, a reproducible check and any counterexample. Credit original authors with project, file, symbol and revision where available. Distinguish upstream projects from forks. Submit only material you have permission to publish.
+Use a pull request for definitions and an issue for open questions. Include the protocol layer, identifier, version scope, a reproducible check and any counterexample. List community repositories once in the bilingual repository directory. Distinguish upstream projects from forks. Submit only material you have permission to publish.
 
-请通过 PR 提交定义，通过 Issue 讨论未决问题。标注协议层、编号、版本范围、复核方法、反例和原始贡献者。同源实现不能当作独立证据。请勿上传回放、玩家信息、内部路径、样本数量、命中统计或第三方源码。
+请通过 PR 提交定义，通过 Issue 讨论未决问题。标注协议层、编号、版本范围、复核方法、反例。社区仓库统一登记在双语参考仓库页。同源实现不能当作独立证据。请勿上传回放、玩家信息、内部路径、样本数量、命中统计或第三方源码。
 
 ## Editorial rules / 编辑规范
 
@@ -12,6 +12,4 @@ Use a pull request for definitions and an issue for open questions. Include the 
 - Keep run statistics private. Update the reference when a rule, exception or attribution changes. 仅在知识或出处变化时更新公开文档。
 - Run npm run build and python tools/build.py --check before submitting. 提交 JSON 和双语指南，构建系统负责生成字段页。
 
-## Sources / 资料来源
-
-[War Thunder Datamine](https://github.com/gszabi99/War-Thunder-Datamine) provides game declarations. [DagorEngine](https://github.com/GaijinEntertainment/DagorEngine) provides engine context. [wrpl-acmi](https://github.com/3794432/wrpl-acmi) and its upstream [wrpl-inspector](https://github.com/maxsupermanhd/wrpl-inspector) are community implementation references. Listing a project does not attribute every definition to that project.
+[Community repositories](src/content/docs/en/sources.md) · [社区参考仓库](src/content/docs/zh-cn/sources.md)

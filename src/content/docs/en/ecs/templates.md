@@ -23,7 +23,3 @@ At `0x26`, read `u8 + 1` at `+1` and server EIDs from `+2`. Close each matching 
 - **`sync_player`** — Follow `ownedByPlr` to this template. When [replication](../components/) clears the reference, close ownership only. Track `possessedByPlr` separately.
 - **`bomb`, `rocket`** — The observed weapon data starts with a variable-length weapon ID, two server EIDs, a flag byte and a 99-byte region. The first reference may identify the source. A plain `rocket` leaves guidance **unknown**.
 - **`msg_sink`** — Select the [message layout](../classes/) by recipient and raw header. The source may be another entity.
-
-## Sources
-
-WTACRP Wiki · ECS-Control · Vehicle-Lifecycle · Weapon-States · ECS-Messages. DagorEngine `dagor_2026_08_01` · `connection.cpp` 65–89 (server EID).

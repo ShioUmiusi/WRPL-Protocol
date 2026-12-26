@@ -35,9 +35,5 @@
   ],
   "notes": [
     "Receiver: ship. Each list carries its own element count. N may be zero. / 收件实体为舰船。各列表独立计数，零破口快照有效。"
-  ],
-  "sources": [
-    "https://github.com/gszabi99/War-Thunder-Datamine/blob/6142de74d1e9a7125f0fd7e6517d4af7411db29e/game.vromfs.bin_u/gamecommon/unit/ship_events.das#L78-L87",
-    "https://github.com/gszabi99/War-Thunder-Datamine/blob/6142de74d1e9a7125f0fd7e6517d4af7411db29e/game.vromfs.bin_u/gamecommon/unit/ship_breaches.das#L852-L925"
   ]
 }

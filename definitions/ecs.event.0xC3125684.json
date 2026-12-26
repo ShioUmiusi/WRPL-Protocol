@@ -20,8 +20,5 @@
   ],
   "notes": [
     "33 valid bits including the identifier. / 含事件编号共 33 个有效位。"
-  ],
-  "sources": [
-    "https://github.com/gszabi99/War-Thunder-Datamine/blob/6142de74d1e9a7125f0fd7e6517d4af7411db29e/game.vromfs.bin_u/gamecommon/unit/unit_events.das#L66"
   ]
 }

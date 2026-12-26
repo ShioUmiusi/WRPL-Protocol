@@ -32,7 +32,3 @@ title: 弹药架、装填与后勤
 - 2 · `F0F9` 加油
 
 选中动作后还固定追加 `F033`，再到 `F077`。码 0 仍有尾部 `F033`，码 1 会出现两次。码 4、6 未核实。序列外也有维修和补给通知。单条通知无法证明维修完成，起止间隔也不能直接换算实际补给耗时或数量。
-
-## 出处
-
-WTACRP Wiki · Damage-and-Ammo · ECS-Events · MPI-Logistics · WRPL-Recognition · `ammo_stowage_events.das` 119–128 · `ammo_stowage_common.das` 763–789 · `ammo_stowage_setup.das` 537–601

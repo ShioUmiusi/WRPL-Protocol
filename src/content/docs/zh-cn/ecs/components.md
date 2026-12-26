@@ -27,7 +27,3 @@ title: ECS 复制组件
 | `0x34BD8C00` | 未知 | `tank` | `ecs::Int16List` |
 
 **反例。** `0x22` 中出现过首索引合法、`RendInstDesc` 值却未读完的块，应保留未解码状态。`EidList` 仅说明元素是实体引用。单凭这些字段，传感器归属和业务触发条件仍为 **unknown**。
-
-## 出处
-
-WTACRP Wiki · ECS-Messages · ECS-Control。DagorEngine · `Connection::readReplicationPacket`、`Object::deserializeComps`、`read_component_index`。War Thunder Datamine · `factory_equip.blkx`（储备字段）、`factory_tank.blkx`（生成点）。

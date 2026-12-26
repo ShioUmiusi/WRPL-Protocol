@@ -20,8 +20,5 @@
   ],
   "notes": [
     "Check the next slot snapshot to establish the outcome. / 通过后续弹药槽快照核实装填结果。"
-  ],
-  "sources": [
-    "https://github.com/gszabi99/War-Thunder-Datamine/blob/6142de74d1e9a7125f0fd7e6517d4af7411db29e/game.vromfs.bin_u/gamecommon/unit/ammo_stowage_events.das#L128"
   ]
 }

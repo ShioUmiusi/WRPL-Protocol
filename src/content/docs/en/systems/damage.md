@@ -36,7 +36,3 @@ For these `82` events count offsets from the little-endian `u32` type.
 In `82`, `0xB99F9703` (`EventProximityVisualDamageNetSync`) gives a local explosion point at +4 (`3 × f32`) and a property ID `projectilePropsId:u32` at +16. It cannot identify a projectile EID. At +20 read an unsigned variable bit length and align. Expect `directionsCount:i32` then N pairs of `partId:i16` and `pos:3 × f32`. Verify `32 + 112N` valid child bits.
 
 Transform both points with the recipient pose at event time including translation. Use `normalize(P − E)` only for distinct points. Keep local points if pose is missing. Resolve id against the recipient part table and preserve duplicates and order. Visual points may be shuffled and truncated. Limits by globalId cannot be applied to wire id. The points cannot establish full penetration paths or damage amounts.
-
-## Sources
-
-WTACRP Wiki · Part-Damage-and-Repair · ECS-Events · Damage-and-Ammo · `dm_events.das` 5–9 · `repair_system_events.das` 24–30 · `fire_system.das` 181–218, 282–296 · `tank_engine.das` 99–173

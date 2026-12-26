@@ -2,7 +2,7 @@
 
 [English](https://shioumiusi.github.io/WRPL-Protocol/en/) · [中文](https://shioumiusi.github.io/WRPL-Protocol/zh-cn/) · [Contributing](CONTRIBUTING.md)
 
-Community documentation for reading War Thunder replay files offline. Search by packet type, MPI identifier, ECS event or field. Maintained independently of [WTACRP](https://github.com/ShioUmiusi/WTACRP).
+Community documentation for reading War Thunder replay files offline. Search by packet type, MPI identifier, ECS event or field.
 
 战争雷霆回放协议社区参考手册。按协议层、消息编号和字段检索，结构与功能分别评级。欢迎通过 PR 补充已验证的布局、社区别名和反例。
 

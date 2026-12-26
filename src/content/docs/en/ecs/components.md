@@ -27,7 +27,3 @@ Use the `ecs.component` namespace. Compute FNV-1a over the exact UTF-8 spelling,
 | `0x34BD8C00` | unknown | `tank` | `ecs::Int16List` |
 
 **Counterexamples.** A valid first index in `0x22` led to an incomplete `RendInstDesc` decode. Keep the value unresolved. An `EidList` establishes the element type only. Sensor ownership and gameplay triggers remain **unknown** from these fields alone.
-
-## Sources
-
-WTACRP Wiki · ECS-Messages · ECS-Control. DagorEngine · `Connection::readReplicationPacket`, `Object::deserializeComps`, `read_component_index`. War Thunder Datamine · `factory_equip.blkx` (storage), `factory_tank.blkx` (spawn points).

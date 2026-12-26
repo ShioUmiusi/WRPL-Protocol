@@ -41,7 +41,3 @@ For type 4 `FF 07 / FF 0F / FF 87 / FF 8F`, read a variable-length reference at 
 For type 6 `msg_sink` headers `AA` or `A6`, read a variable-length weapon number, u16 short ID, one bit and three f32 components in branches `02` and `03`. For bomb branch `02`, compare weapon type and the low 11 bits of the `0xF133` short ID near destruction. For rocket branch `03`, filter by weapon number and source UID.
 
 Require a unique match in both directions. Keep shared candidates unresolved during salvos. Plot candidate vectors separately from observations. Their timing alone cannot establish impact, fuse activation or a kill.
-
-## Sources
-
-WTACRP Wiki · `Weapon-Physics` · `Weapon-States` · `ECS-Messages` · `Vehicle-Lifecycle`

@@ -8,7 +8,7 @@ For layouts with a width table, read its relative offset at `+0` (`u16`) and the
 
 ## Evidence and scope
 
-Unmarked IDs have a functional association in both sources. **†** marks functions accepted by WRPL-Recognition but tentative in MPI-Index. **‡** marks the reverse case, pending review in WRPL-Recognition. Message names and individual field meanings can still be tentative.
+**†** marks a function accepted in the audit but tentative in the index. **‡** marks an association pending audit. Names and individual field meanings may remain tentative.
 
 ## Combat and reports
 
@@ -20,14 +20,14 @@ Unmarked IDs have a functional association in both sources. **†** marks functi
 | `F0E9` / `F133` | Hit effects / explosion notification. Match the full entity ID (EID) against weapon state. |
 | `F078` † | Reward or streak. For object `0x5802`, read the token length at `+7 u8`, then the token (e.g. `hidden_kill`). Keep trailing bytes separate. |
 
-MPI-Damage still treats `F09A` as tentative. Its width table remains unverified, so preserve the raw payload. Timing alone cannot establish HP changes, lock-on or launch.
+The function of `F09A` remains tentative. Its width table remains unverified, so preserve the raw payload. Timing alone cannot establish HP changes, lock-on or launch.
 
 ## Units and weapons
 
 - `F073` and `F074` share a ground movement reader. The ID alone cannot establish replay origin. `F0DB` batches weapon positions keyed by full EID.
 - `F01B` † carries firing state (group and unknown value, both `u8`). Match `F01C` stop events by entity and group (`u8`). Refreshes and repeated stops make event counts unreliable for counting shots.
 - `F0B1` records a single shot as three `u8` fields. The first may index the weapon configuration, the others are unresolved. Salvo timing alone cannot identify the barrel.
-- `F04B` ‡ has an empty body. MPI-Unit associates it with death. Track entity destruction separately.
+- `F04B` ‡ has an empty body. It is associated with unit death. Track entity destruction separately.
 
 ## Logistics
 
@@ -46,7 +46,3 @@ Pair `F075` † (empty start) with `F077` † (end) by full object reference in 
 - `D039` carries deferred object construction data. The runway marker branch exposes model and direction. `D043` carries camera parameters. Read four `f32` values at +4 as a possible quaternion and three each at +20, +36 and +48 as vectors. Component order and frame remain open.
 - `D04A` † batches properties on object `0x5803`. Read N at `+2 u16`, then N pairs from +4 (`u16` key and 32 raw bits). Cockpit attribution, names and units remain tentative.
 - `F02D` on object `0x5802` begins with a compression byte. Zero leads directly to a reflection batch. Otherwise skip two ULEB128 values and decompress with Zstandard. `F0AA` starts directly with a single-record batch. Read a `u16` count, then a `u16` byte length per record excluding itself. Each record begins with an object reference. Slot records are one subtype.
-
-## Sources
-
-WTACRP · `MPI-Index`, `WRPL-Recognition` (type 4 and cross-check), `Dagor-MPI`, `MPI-Combat`, `MPI-Damage`, `MPI-Unit`, `MPI-Logistics`, `MPI-Mission`, `MPI-Replay`.

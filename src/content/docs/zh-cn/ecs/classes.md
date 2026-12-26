@@ -24,7 +24,3 @@ title: ECS 消息类
 Dagor 按方向将名称的 FNV-1 哈希按无符号值排序，以表索引编号。内层脚本事件使用 FNV-1a。六位编号加奇偶位和补位、七位编号加奇偶位均符合观测，确切位宽为 **unknown**。奇偶位取编号置位数模二。
 
 引擎可在表一致时发送 `u16 0xFFFF`，或发送 `u16 count`、`count × u32` 哈希及 `u16 incomingCnt`。孤立的 `FF FF` 或单个命中哈希不足以识别回放中的同步过程。
-
-## 出处
-
-WTACRP Wiki · ECS-Messages · ECS-Events · Part-Damage-and-Repair · Weapon-States. DagorEngine `dagor_2026_08_01` · `network.cpp` 446–468, 614–651 · `message.cpp` 64–202, 253–349 · `dasEventES.cpp.inl` 27–31, 247–302.

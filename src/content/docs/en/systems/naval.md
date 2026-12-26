@@ -27,7 +27,3 @@ Read each entire list in sequence, then join by index i. The first count measure
 Compare adjacent snapshots by breach ID within the ship lifetime. Establish a baseline on first observation, update recurring IDs and clear the breach set on three zero counts. Leave gaps unknown. Counting messages overcounts new breaches even when the list is empty.
 
 With one byte per count, valid lengths including the event type are `48 + 64N` bits for water and `64 + 320N` for breaches. Adjust for the actual count widths otherwise.
-
-## Sources
-
-WTACRP Wiki · ECS-Events · WRPL-Recognition · `ship_events.das` 78–87 · `ship_breaches.das` 852–925

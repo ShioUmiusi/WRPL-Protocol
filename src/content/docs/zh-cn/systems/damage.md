@@ -36,7 +36,3 @@ title: 部件毁伤、维修与起火
 `82` 内 `0xB99F9703`（`EventProximityVisualDamageNetSync`）在 +4 读局部爆点 `3 × f32`，+16 读属性号 `projectilePropsId:u32`，不能当弹体 EID。+20 读无符号变长有效位数并对齐，子流为 `directionsCount:i32` 后接 N 组 `partId:i16` 和 `pos:3 × f32`，校验 `32 + 112N` 位。
 
 用事件时收件单位姿态将两点都按位置变换（含平移），方向取 `normalize(P − E)`。重合时方向未定义，缺姿态则保留局部点。按单位部件表查 id，保留重复和顺序。视觉点可打乱截断，按 globalId 的限制不能套在线上 id，无法据此重建完整穿透路径或伤害量。
-
-## 出处
-
-WTACRP Wiki · Part-Damage-and-Repair · ECS-Events · Damage-and-Ammo · `dm_events.das` 5–9 · `repair_system_events.das` 24–30 · `fire_system.das` 181–218, 282–296 · `tank_engine.das` 99–173

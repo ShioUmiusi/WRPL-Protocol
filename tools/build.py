@@ -15,9 +15,9 @@ def validate(path):
     key = d["id"]
     if key != path.stem or not re.fullmatch(r"(mpi[.]0x[A-F0-9]{4}|ecs[.]event[.]0x[A-F0-9]{8})", key):
         raise ValueError(path)
-    if set(d) != set("id name title layout semantics scope envelope fields notes sources".split()):
+    if set(d) != set("id name title layout semantics scope envelope fields notes".split()):
         raise ValueError(f"Unexpected definition keys in {key}")
-    if {d["layout"], d["semantics"]} - LEVELS or not d["sources"]:
+    if {d["layout"], d["semantics"]} - LEVELS:
         raise ValueError(key)
     if not d["fields"] or len({f[0] for f in d["fields"]}) != len(d["fields"]):
         raise ValueError(f"Missing or duplicate fields in {key}")
@@ -52,12 +52,6 @@ def render(entry, locale):
     lines += ["", "## 读取说明" if zh else "## Decoding notes", ""]
     for note in entry["notes"]:
         lines += [translate(note), ""]
-    lines += ["## 来源" if zh else "## Sources", ""]
-    for url in entry["sources"]:
-        if url.startswith("https://"):
-            lines.append(f"- [{url.split('/')[-1]}]({url})")
-        else:
-            lines.append(f"- {url}")
     return "\n".join(lines) + "\n"
 
 

@@ -31,8 +31,8 @@ def catalog(root, locale):
         return ["---", f"title: {title}", "---", ""]
 
     index = page(tr("MPI index", "MPI 编号索引"))
-    index += [tr("Select an opcode for its layout. Aliases are community labels. The audit column records whether WRPL-Recognition credits the function. The status follows MPI-Index.",
-                 "点击编号查看布局。英文别名沿用社区称呼。状态取自 MPI-Index，功能审计列表示 WRPL-Recognition 是否已计入功能识别。"),
+    index += [tr("Select an opcode for its layout. Aliases are community labels. Status describes the association. Audit shows whether the function passed review.",
+                 "点击编号查看布局。英文别名沿用社区称呼。状态表示功能关联的证据等级，功能审计列表示该解释是否已通过复核。"),
               "", tr("| Opcode | Alias | Group | Status | Audit |", "| 编号 | 别名 | 分类 | 状态 | 功能审计 |"),
               "|---|---|---|---|---|"]
     sections = {}
@@ -75,6 +75,5 @@ def catalog(root, locale):
             lines += [tr("[Evidence and limits](../../research/)", "[验证规则与反例](../../research/)"), ""]
     pages = {"mpi-index.md": index}
     for group, lines in sections.items():
-        lines.append("WTACRP · MPI-Index · " + ("WRPL-Unknown" if group == "unknown" else "MPI-" + group.title()))
         pages["mpi-" + group + ".md"] = lines
     return {name: "\n".join(lines) + "\n" for name, lines in pages.items()}

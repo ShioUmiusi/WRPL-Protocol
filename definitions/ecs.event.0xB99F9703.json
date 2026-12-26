@@ -31,8 +31,5 @@
   "notes": [
     "Read the compressed bit length and align. Read directionsCount as i32le, then N pairs of partId (i16le) and pos (3 × f32le). / 读取压缩位长并对齐。子流先读 i32le 记录数，再逐条读取部件号 i16le 和三个 f32le 坐标。",
     "The nested stream occupies 32 + 112N bits. Transform both points using the receiving unit’s pose at the event time. Preserve repeated part IDs. / 子流占 32 + 112N 位。爆点与部件点均按收件单位在事件时的姿态转换到世界坐标，保留重复部件号。"
-  ],
-  "sources": [
-    "https://github.com/gszabi99/War-Thunder-Datamine/blob/6142de74d1e9a7125f0fd7e6517d4af7411db29e/game.vromfs.bin_u/gamecommon/unit/unit_proximity_damage_events.das#L17"
   ]
 }

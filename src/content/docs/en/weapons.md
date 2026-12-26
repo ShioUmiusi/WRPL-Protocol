@@ -34,5 +34,3 @@ If omitTail is clear, read a variable-length scalar, three u32 values, six u16 v
 
 - For branch zero, read a u32 and one bit, then a u16 bit count and skip that many bits.
 - For branch one, read one more bit. If set, quarantine the packet pending identification of the extension.
-
-WTACRP · Weapon-States · [wrpl-acmi](https://github.com/3794432/wrpl-acmi) · projectiles/positions.go
