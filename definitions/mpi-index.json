@@ -1,0 +1,866 @@
+[
+  {
+    "code": "D01F",
+    "alias": "PlayFlakExplosionVisual",
+    "group": "combat",
+    "zh": "高射炮爆炸视觉效果",
+    "en": "Flak explosion visual effect",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "D020",
+    "alias": "GmSetGunAngles",
+    "group": "unit",
+    "zh": "设置火炮角度",
+    "en": "Set gun angles",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "D039",
+    "alias": "DeferredReplicatedObjectCreate",
+    "group": "replay",
+    "zh": "延迟复制对象构造数据",
+    "en": "Deferred construction data for replicated objects",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "D041",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "D043",
+    "alias": "ReplayCameraParams",
+    "group": "replay",
+    "zh": "回放镜头参数",
+    "en": "Replay camera parameters",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "D044",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "D045",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "D046",
+    "alias": "UnitReloadGun",
+    "group": "logistics",
+    "zh": "单位武器装填事件",
+    "en": "Unit weapon reload event",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "D047",
+    "alias": "FmwRpm",
+    "group": "replay",
+    "zh": "发动机转速",
+    "en": "Engine RPM",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "D048",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "D04A",
+    "alias": "ReplayCockpitParams",
+    "group": "replay",
+    "zh": "回放座舱参数批量同步（仅核实键值批量同步，具体属性待核，见 MPI-Replay § 0xD04A）",
+    "en": "Batch synchronization of replay cockpit parameters. Only batched key-value updates are established. The properties remain unidentified. See MPI-Replay § 0xD04A.",
+    "status": "hypothesis",
+    "audited": true
+  },
+  {
+    "code": "D08E",
+    "alias": "PlayExplosionVisual",
+    "group": "combat",
+    "zh": "爆炸视觉效果",
+    "en": "Explosion visual effect",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "D0AD",
+    "alias": "UnitDelayedStatusChange",
+    "group": "unit",
+    "zh": "单位延迟状态变化",
+    "en": "Delayed unit status change",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "D0FE",
+    "alias": "ProjectileHitReplay",
+    "group": "combat",
+    "zh": "命中回放记录",
+    "en": "Hit replay record",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "D11B",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F015",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F016",
+    "alias": "GmGroundExplosionSmokeEffect",
+    "group": "combat",
+    "zh": "地面爆炸烟雾效果",
+    "en": "Ground explosion smoke effect",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F017",
+    "alias": "GmGroundExplosionFireEffect",
+    "group": "combat",
+    "zh": "地面爆炸火焰效果",
+    "en": "Ground explosion fire effect",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F018",
+    "alias": "GmDoInactive",
+    "group": "unit",
+    "zh": "切换非活动状态",
+    "en": "Switch to inactive state",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F01A",
+    "alias": "GmDoSingleShotReliable",
+    "group": "unit",
+    "zh": "可靠单发请求",
+    "en": "Reliable single-shot request",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F01B",
+    "alias": "GmDoStartFire",
+    "group": "unit",
+    "zh": "开火相关状态",
+    "en": "Firing-related state",
+    "status": "hypothesis",
+    "audited": true
+  },
+  {
+    "code": "F01C",
+    "alias": "GmDoStopFire",
+    "group": "unit",
+    "zh": "停火事件（事件可重复，条数不能用于推算射击次数，见 MPI-Unit § 0xF01C）",
+    "en": "Cease-fire event. Events can repeat, so counting them cannot establish shot counts. See MPI-Unit § 0xF01C.",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F026",
+    "alias": "TurretYawImmobile",
+    "group": "unit",
+    "zh": "炮塔水平转动受限",
+    "en": "Restricted turret traverse",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F027",
+    "alias": "TurretPitchImmobile",
+    "group": "unit",
+    "zh": "炮塔俯仰受限",
+    "en": "Restricted turret elevation",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F028",
+    "alias": "RunTriggerAction",
+    "group": "mission",
+    "zh": "任务触发动作",
+    "en": "Mission trigger action",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F02D",
+    "alias": "ReflectionData",
+    "group": "replay",
+    "zh": "反射数据批次，含玩家槽位记录",
+    "en": "Reflection data batch including player slot records",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F030",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F031",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F033",
+    "alias": "UnitRepair",
+    "group": "logistics",
+    "zh": "维修相关通知",
+    "en": "Repair-related notification",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F037",
+    "alias": "UnitDetected",
+    "group": "unit",
+    "zh": "单位被发现",
+    "en": "Unit spotted",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F04B",
+    "alias": "OnUnitDead",
+    "group": "unit",
+    "zh": "单位死亡事件（死亡通知不等于实体销毁，见 MPI-Unit § 0xF04B）",
+    "en": "Unit death event. Death alone does not establish entity destruction. See MPI-Unit § 0xF04B.",
+    "status": "associated",
+    "audited": false
+  },
+  {
+    "code": "F04D",
+    "alias": "UnitDoExplosion",
+    "group": "combat",
+    "zh": "单位触发爆炸",
+    "en": "Unit-triggered explosion",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F04E",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F04F",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F050",
+    "alias": "UnitBailoutResponse",
+    "group": "unit",
+    "zh": "弃车或跳伞响应",
+    "en": "Vehicle abandonment or bailout response",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F052",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F054",
+    "alias": "UnitRearm",
+    "group": "logistics",
+    "zh": "单位补给通知",
+    "en": "Unit resupply notification",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F056",
+    "alias": "TextCriticalHitReport",
+    "group": "combat",
+    "zh": "暴击战报",
+    "en": "Critical hit report",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F058",
+    "alias": "TextKillReport",
+    "group": "combat",
+    "zh": "击毁战报",
+    "en": "Kill report",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F05D",
+    "alias": "FadeToDebriefing",
+    "group": "mission",
+    "zh": "结算阶段通知",
+    "en": "End-of-match notification",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F061",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F070",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F073",
+    "alias": "GroundModelPositions",
+    "group": "unit",
+    "zh": "地面单位批量位置同步",
+    "en": "Batch position synchronization for ground units",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F074",
+    "alias": "GroundModelPositionsServerReplay",
+    "group": "unit",
+    "zh": "地面单位运动同步变体",
+    "en": "Ground unit movement synchronization variant",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F075",
+    "alias": null,
+    "group": "logistics",
+    "zh": "后勤序列起点",
+    "en": "Start of a logistics sequence",
+    "status": "hypothesis",
+    "audited": true
+  },
+  {
+    "code": "F077",
+    "alias": null,
+    "group": "logistics",
+    "zh": "后勤序列结束与动作组合",
+    "en": "End of a logistics sequence and combination of actions",
+    "status": "hypothesis",
+    "audited": true
+  },
+  {
+    "code": "F078",
+    "alias": "TextStreak",
+    "group": "combat",
+    "zh": "连续战果或奖励通知",
+    "en": "Streak or award notification",
+    "status": "hypothesis",
+    "audited": true
+  },
+  {
+    "code": "F07A",
+    "alias": "MissionProgressData",
+    "group": "mission",
+    "zh": "任务进度数据",
+    "en": "Mission progress data",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F07C",
+    "alias": "MissionProgressTimeData",
+    "group": "mission",
+    "zh": "任务进度计时",
+    "en": "Mission progress timer",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F092",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F093",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F09A",
+    "alias": "DvmUnreliableHpReflectionData",
+    "group": "damage",
+    "zh": "耐久值反射同步（21 字节分支也见于坦克和舰船，不能据此判定发射或耐久变化，见 MPI-Damage § 0xF09A）",
+    "en": "Hit point synchronization via reflection. The 21-byte variant also occurs on tanks and ships and does not establish a launch or a change in hit points. See MPI-Damage § 0xF09A.",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F09C",
+    "alias": "EconUpdateWeapon",
+    "group": "logistics",
+    "zh": "武器经济状态更新",
+    "en": "Weapon economy state update",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F09F",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F0A0",
+    "alias": "GmDoSingleShotUnreliable",
+    "group": "unit",
+    "zh": "非可靠单发请求",
+    "en": "Unreliable single-shot request",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F0A1",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F0A6",
+    "alias": "UnitArtilleryShootingAtPos",
+    "group": "combat",
+    "zh": "指定位置炮击",
+    "en": "Artillery strike at a specified position",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F0AA",
+    "alias": "RedundancyReflectionData",
+    "group": "replay",
+    "zh": "单记录反射同步",
+    "en": "Single-record reflection update",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F0AB",
+    "alias": "DvmCutDecor",
+    "group": "damage",
+    "zh": "装饰物脱落",
+    "en": "Decoration detachment",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F0B1",
+    "alias": "UnitSingleShot",
+    "group": "unit",
+    "zh": "单位单发事件（齐射时仅凭时间无法确定炮管，见 MPI-Unit § 0xF0B1）",
+    "en": "Unit single-shot event. Timing alone cannot identify the barrel during a salvo. See MPI-Unit § 0xF0B1.",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F0BC",
+    "alias": "UnitResponseDamageModelEvents",
+    "group": "damage",
+    "zh": "损伤模型事件响应",
+    "en": "Damage model event response",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F0BD",
+    "alias": "UnitBulletRearm",
+    "group": "logistics",
+    "zh": "弹药补充",
+    "en": "Ammunition replenishment",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F0C2",
+    "alias": "UnitLastEffectiveHit",
+    "group": "combat",
+    "zh": "携带双方空间参考的命中记录",
+    "en": "Hit record with spatial references for both parties",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F0C3",
+    "alias": "MessageStartGame",
+    "group": "mission",
+    "zh": "开局参数",
+    "en": "Match initialization parameters",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F0C7",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F0D7",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F0DB",
+    "alias": "ShellsData",
+    "group": "unit",
+    "zh": "武器位置批次",
+    "en": "Batch of weapon positions",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F0DF",
+    "alias": "CustomWeatherParams",
+    "group": "mission",
+    "zh": "天气与天光参数同步",
+    "en": "Weather and skylight parameter synchronization",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F0E6",
+    "alias": "GmApplyExplosionImpulse",
+    "group": "combat",
+    "zh": "施加爆炸冲量",
+    "en": "Apply explosion impulse",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F0E9",
+    "alias": "UnitHitEffects",
+    "group": "combat",
+    "zh": "单位命中效果通知",
+    "en": "Unit hit effect notification",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F0EC",
+    "alias": "MissionPlayHint",
+    "group": "mission",
+    "zh": "任务提示显示或隐藏",
+    "en": "Show or hide a mission prompt",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F0F6",
+    "alias": "UnitScoutResult",
+    "group": "unit",
+    "zh": "侦察结果",
+    "en": "Scouting result",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F0F7",
+    "alias": "InteractiveObjectAuthorityApprovedState",
+    "group": "replay",
+    "zh": "交互对象权威状态",
+    "en": "Authoritative state of an interactive object",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F0F8",
+    "alias": "InteractiveObjectAuthorityApprovedPartialState",
+    "group": "replay",
+    "zh": "交互对象局部权威状态",
+    "en": "Partial authoritative state of an interactive object",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F0F9",
+    "alias": "UnitRefuel",
+    "group": "logistics",
+    "zh": "加油相关通知",
+    "en": "Refueling-related notification",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F0FF",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F117",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知（字段一末 32 位无法稳定对应存续实体，不能据此判定目标锁定，见 WRPL-Unknown § 0xF117）",
+    "en": "Unknown function. The last 32 bits of field 1 do not consistently resolve to a live entity and cannot establish target lock. See WRPL-Unknown § 0xF117.",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F118",
+    "alias": "UnitDamagePartKill",
+    "group": "damage",
+    "zh": "部件损毁",
+    "en": "Part destruction",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F121",
+    "alias": "ActiveProtectionSystemTriggering",
+    "group": "combat",
+    "zh": "主动防护系统触发",
+    "en": "Active protection system activation",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F122",
+    "alias": "TerraformPatchAlt",
+    "group": "mission",
+    "zh": "地形高度修改",
+    "en": "Terrain height modification",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F126",
+    "alias": "GmDoWeaponLockOnUnreliable",
+    "group": "unit",
+    "zh": "武器锁定状态（标志可为零，消息出现不能证明已锁定，也无法区分武器与传感器锁定，见 MPI-Unit § 0xF126）",
+    "en": "Weapon lock state. The flag can be zero. Receipt alone establishes neither a lock nor whether it concerns a weapon or a sensor. See MPI-Unit § 0xF126.",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F129",
+    "alias": "UnitResponseSwitchOnSupport",
+    "group": "unit",
+    "zh": "启用支援响应",
+    "en": "Support activation response",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F133",
+    "alias": "UnitOnExplosion",
+    "group": "combat",
+    "zh": "单位相关爆炸通知",
+    "en": "Unit-related explosion notification",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F13A",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F13C",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F13E",
+    "alias": null,
+    "group": "unknown",
+    "zh": "飞机记录，可同刻成对出现",
+    "en": "Aircraft records that can occur in pairs at the same timestamp",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F142",
+    "alias": "TargetDesignationMark",
+    "group": "unit",
+    "zh": "目标指示标记",
+    "en": "Target designation marker",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F144",
+    "alias": "UnitOnHit",
+    "group": "combat",
+    "zh": "单位受击",
+    "en": "Unit hit",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "F14B",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F14C",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F156",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F157",
+    "alias": null,
+    "group": "combat",
+    "zh": "严重毁伤战报",
+    "en": "Severe damage report",
+    "status": "associated",
+    "audited": true
+  },
+  {
+    "code": "F159",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F15E",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F15F",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F16A",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知",
+    "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  }
+]

@@ -1,0 +1,80 @@
+from pathlib import Path
+import json
+import re
+
+GROUPS = {
+    "combat": ("Combat", "战斗与命中"),
+    "damage": ("Damage", "毁伤"),
+    "unit": ("Unit state", "单位状态"),
+    "logistics": ("Logistics", "装填与后勤"),
+    "mission": ("Mission", "任务与结算"),
+    "replay": ("Replay", "回放与复制"),
+    "unknown": ("Unresolved messages", "功能待核"),
+}
+STATUS = {"associated": ("Associated", "已关联"), "hypothesis": ("Hypothesis", "推测"),
+          "unknown": ("Unknown", "未知")}
+
+
+def catalog(root, locale):
+    folder = root / "definitions"
+    entries = json.loads((folder / "mpi-index.json").read_text(encoding="utf-8-sig"))
+    layouts = json.loads((folder / "mpi-layouts.json").read_text())
+    codes = {e["code"] for e in entries}
+    if len(codes) != len(entries) or layouts.keys() - codes:
+        raise ValueError("Duplicate or orphan MPI identifiers")
+    zh = locale == "zh-cn"
+
+    def tr(en, cn):
+        return cn if zh else en
+
+    def page(title):
+        return ["---", f"title: {title}", "---", ""]
+
+    index = page(tr("MPI index", "MPI 编号索引"))
+    index += [tr("Select an opcode for its layout. Aliases are community labels. The audit column records whether WRPL-Recognition credits the function. The status follows MPI-Index.",
+                 "点击编号查看布局。英文别名沿用社区称呼。状态取自 MPI-Index，功能审计列表示 WRPL-Recognition 是否已计入功能识别。"),
+              "", tr("| Opcode | Alias | Group | Status | Audit |", "| 编号 | 别名 | 分类 | 状态 | 功能审计 |"),
+              "|---|---|---|---|---|"]
+    sections = {}
+    for group, titles in GROUPS.items():
+        sections[group] = page(tr(*titles)) + [
+            tr("Field numbers are mask bit positions. Widths are in bits. Alternatives describe observed layouts. Read the mask and width table for each record.",
+               "字段号对应掩码位号。宽度以位为单位，列出已核对的布局。解码时按每条消息的掩码和位宽表读取。"),
+            "", tr("[All opcodes](../mpi-index/) · [Encoding](../../wire/)", "[全部编号](../mpi-index/) · [编码规则](../../wire/)"), ""]
+    for entry in sorted(entries, key=lambda e: e["code"]):
+        code = entry["code"]
+        if not re.fullmatch("[DF][A-F0-9]{3}", code) or type(entry["audited"]) is not bool:
+            raise ValueError(code)
+        group = entry["group"]
+        status = tr(*STATUS[entry["status"]])
+        alias = entry["alias"] or "—"
+        audit = tr("Yes", "是") if entry["audited"] else tr("Pending", "待核")
+        index.append(f"| [0x{code}](../mpi-{group}/#0x{code.lower()}) | {alias} | {tr(*GROUPS[group])} | {status} | {audit} |")
+        lines = sections[group]
+        lines += [f"## 0x{code}", "", f"**{status}** · {alias}", "", entry["zh" if zh else "en"], ""]
+        layout = layouts.get(code, {})
+        if layout.get("kind") == "table":
+            widths = []
+            for field in layout["fields"]:
+                values = field["widths"]
+                value = tr("variable", "变长") if values == "variable" else "/".join(map(str, values))
+                optional = "?" if field["optional"] else ""
+                widths.append(f"{field['field']}{optional} → {value}")
+            lines += [tr("Field → bits", "字段 → 位宽") + " · " + " · ".join(f"`{w}`" for w in widths), ""]
+            if any(f["optional"] for f in layout["fields"]):
+                lines += [tr("? marks conditional fields.", "? 表示字段按掩码出现。"), ""]
+        elif layout.get("kind") == "empty":
+            lines += [tr("Empty payload after the opcode.", "编号后正文为空。"), ""]
+        else:
+            lines += [tr("Use the message-specific format. The generic width table check fails.", "通用位宽表校验未通过，按专用格式处理。"), ""]
+        if code == "F117":
+            lines += [tr("[Field offsets](../mpi-0xf117/)", "[逐字段偏移](../mpi-0xf117/)"), ""]
+        if code == "F0DB":
+            lines += [tr("[Position decoder](../../weapons/)", "[位置解码](../../weapons/)"), ""]
+        if code in ("D047", "D048", "F09A", "F126"):
+            lines += [tr("[Evidence and limits](../../research/)", "[验证规则与反例](../../research/)"), ""]
+    pages = {"mpi-index.md": index}
+    for group, lines in sections.items():
+        lines.append("WTACRP · MPI-Index · " + ("WRPL-Unknown" if group == "unknown" else "MPI-" + group.title()))
+        pages["mpi-" + group + ".md"] = lines
+    return {name: "\n".join(lines) + "\n" for name, lines in pages.items()}

@@ -3,6 +3,8 @@ title: 战争雷霆回放协议参考
 ---
 从文件偏移开始解析 WRPL，或按编号查找单条消息。按 **Ctrl + K** 可搜索事件名、十六进制编号和字段。
 
+[MPI 编号索引](./reference/mpi-index/) · [ECS 消息类](./ecs/classes/) · [组件哈希](./ecs/components/) · [战场重建](./reconstruction/identity/) · [待核问题](./research/)
+
 ## 解析顺序
 
 1. [文件、分帧与 MPI 编码](./wire/) — 定位压缩流、恢复时间戳、读取包类型。

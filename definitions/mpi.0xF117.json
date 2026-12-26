@@ -35,7 +35,7 @@
     [
       "widthTable",
       "24 bits @ +14",
-      "17 descriptor bits and 7 unresolved bits / 位宽描述及剩余位"
+      "17 descriptor bits followed by 7 bits observed as zero / 描述占 17 位，其后 7 位观测为零，用途待核"
     ]
   ],
   "notes": [

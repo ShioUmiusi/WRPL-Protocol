@@ -2,6 +2,7 @@
 import json
 import re
 import sys
+from catalog import catalog
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,13 +62,14 @@ def render(entry, locale):
 
 
 def build():
-    entries = [validate(p) for p in sorted((ROOT / "definitions").glob("*.json"))]
+    entries = [validate(p) for p in sorted((ROOT / "definitions").glob("*.0x*.json"))]
     if not entries:
         raise ValueError("Empty catalog")
     for locale in ("en", "zh-cn"):
         folder = OUTPUT / locale / "reference"
         pages = {d["id"].lower().replace(".", "-") + ".md": render(d, locale)
                  for d in entries}
+        pages.update(catalog(ROOT, locale))
         current = {p.name: p.read_text(encoding="utf8") for p in folder.glob("*.md")}
         if "--check" in sys.argv:
             if current != pages:

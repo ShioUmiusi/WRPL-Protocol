@@ -1,0 +1,2048 @@
+{
+  "D01F": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          96
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "D020": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "D041": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          96
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "D043": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          128
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          96
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          96
+        ],
+        "optional": false
+      },
+      {
+        "field": 5,
+        "widths": [
+          96
+        ],
+        "optional": false
+      },
+      {
+        "field": 6,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 7,
+        "widths": [
+          16,
+          24
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "D044": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "D045": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "D046": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          16
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "D08E": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          96
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          96
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "D0AD": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          1
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "D0FE": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": "variable",
+        "optional": false
+      }
+    ]
+  },
+  "D11B": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          1
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F015": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          48
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F016": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F017": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F018": {
+    "kind": "empty"
+  },
+  "F01A": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F01B": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          8
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F01C": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          8
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F026": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          1
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F027": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          1
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F028": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          88,
+          120,
+          136,
+          144
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": "variable",
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": "variable",
+        "optional": false
+      }
+    ]
+  },
+  "F030": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          96
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          128
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          96
+        ],
+        "optional": false
+      },
+      {
+        "field": 5,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 6,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 7,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 8,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 9,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 10,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 11,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F031": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          1
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F033": {
+    "kind": "empty"
+  },
+  "F037": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          16
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F04B": {
+    "kind": "empty"
+  },
+  "F04D": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          96
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          96
+        ],
+        "optional": false
+      },
+      {
+        "field": 5,
+        "widths": [
+          96
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F04E": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          96
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F04F": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F050": {
+    "kind": "empty"
+  },
+  "F052": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          16
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F054": {
+    "kind": "empty"
+  },
+  "F056": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": "variable",
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 5,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 6,
+        "widths": [
+          8
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F058": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": "variable",
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 5,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 6,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 7,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 8,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 9,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 10,
+        "widths": "variable",
+        "optional": false
+      },
+      {
+        "field": 11,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 12,
+        "widths": "variable",
+        "optional": false
+      },
+      {
+        "field": 13,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 14,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 15,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 16,
+        "widths": [
+          8,
+          24
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F05D": {
+    "kind": "empty"
+  },
+  "F061": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 5,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 6,
+        "widths": [
+          1
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F070": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          16
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F075": {
+    "kind": "empty"
+  },
+  "F077": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          8
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F078": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": "variable",
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 5,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F07A": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          880
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F07C": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          72
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F092": {
+    "kind": "empty"
+  },
+  "F093": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          96
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          128
+        ],
+        "optional": false
+      },
+      {
+        "field": 5,
+        "widths": [
+          96
+        ],
+        "optional": false
+      },
+      {
+        "field": 6,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 7,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 8,
+        "widths": [
+          1
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F09C": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          64
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          40
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          136
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F09F": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F0A0": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F0A1": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F0A6": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          96
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          64
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F0B1": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          8
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F0BC": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": "variable",
+        "optional": false
+      }
+    ]
+  },
+  "F0BD": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F0C2": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": "variable",
+        "optional": false
+      }
+    ]
+  },
+  "F0C3": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          64
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": "variable",
+        "optional": false
+      }
+    ]
+  },
+  "F0C7": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          16
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F0D7": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          96
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 5,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 6,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 8,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 9,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 10,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F0DF": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          3448,
+          3544
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          3424,
+          3520
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          1
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F0E6": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          96
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          96
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F0E9": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          296,
+          304,
+          312
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F0EC": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          2160
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F0F6": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          1
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F0F9": {
+    "kind": "empty"
+  },
+  "F0FF": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F117": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          48
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F118": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          16
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F121": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          96
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F126": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F129": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 5,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F133": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          48
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F13A": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 2,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          8
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F13C": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          48
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F13E": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          96
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F142": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          96
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          1
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F144": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          8
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F14B": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 5,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 6,
+        "widths": [
+          48
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F14C": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 5,
+        "widths": [
+          1
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F156": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": "variable",
+        "optional": false
+      }
+    ]
+  },
+  "F157": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": "variable",
+        "optional": false
+      },
+      {
+        "field": 4,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 5,
+        "widths": [
+          8
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F159": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F15E": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          32
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F15F": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          16
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": "variable",
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          16
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F16A": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          32
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          1
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          96
+        ],
+        "optional": false
+      }
+    ]
+  }
+}
