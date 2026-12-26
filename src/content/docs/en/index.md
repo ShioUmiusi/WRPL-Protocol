@@ -3,7 +3,7 @@ title: War Thunder Replay Protocol Reference
 ---
 Start at a file offset or look up a single message. Press **Ctrl + K** to find a hex identifier, event name or field.
 
-[MPI index](./reference/mpi-index/) · [ECS classes](./ecs/classes/) · [Component hashes](./ecs/components/) · [Reconstruction](./reconstruction/identity/) · [Open questions](./research/)
+[Datamine matching](./datamine/) · [MPI index](./reference/mpi-index/) · [ECS classes](./ecs/classes/) · [Component hashes](./ecs/components/) · [Reconstruction](./reconstruction/identity/) · [Open questions](./research/)
 
 ## Reading a replay
 

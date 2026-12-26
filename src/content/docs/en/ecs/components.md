@@ -21,10 +21,16 @@ Use the `ecs.component` namespace. Compute FNV-1a over the exact UTF-8 spelling,
 | `0x1AD73F9A` | `equip_storage__relHp` | `fortification` | `float` |
 | `0xCC4034FA` | `tank_factory__spawnPoints` | `fortification` | `float` |
 | `0x96B0BD40` | `ri_extra__riSyncDesc` | `ammo_box_primary` | `rendinst::RendInstDesc` |
-| `0x175F954E` | `aps__timeToReady` | `tank` | `ecs::FloatList` |
-| `0x302A80C9` | unknown | `tank` + `nuclear_escalation_awacs` | `bool` |
-| `0xA697C5DC` | unknown | `tank` + `nuclear_escalation_awacs` | `ecs::EidList` |
-| `0x34BD8C00` | unknown | `tank` + `unit_aps+player_unit` | `ecs::Int16List` |
+| `0x302A80C9` | `nuclear_escalation_awacs__isActive` | `nuclear_escalation_awacs` | `bool` |
+| `0xA697C5DC` | `nuclear_escalation_awacs__detectedUnits` | `nuclear_escalation_awacs` | `ecs::EidList` |
+| `0x43F23139` | `aps__rearmState` | `unit_aps` | `int` |
+| `0x07477738` | `aps__timeToRearm` | `unit_aps` | `float` |
+| `0x893DE59E` | `aps__shotCountRemain` | `unit_aps` | `ecs::IntList` |
+| `0x175F954E` | `aps__timeToReady` | `unit_aps` | `ecs::FloatList` |
+| `0x34BD8C00` | `aps__demandAngles` | `unit_aps` | `ecs::Int16List` |
+| `0x67AA31B4` | `aps__engaged` | `unit_aps` | `ecs::BoolList` |
+
+The radar and APS fields match both name and type hashes in 101421 construction templates. See [Datamine matching](../../datamine/).
 
 ## Aircraft lists for ground-based long-range radar
 
@@ -36,6 +42,6 @@ The full receiver template is `tank+unit_death_substract_team_tickets+nuclear_es
 
 ## Active protection template
 
-`0x34BD8C00` appears on `tank+unit_aps+player_unit`. Read a compressed count and signed 16-bit elements. An all-zero list is valid. The name `aps__shotCountRemain` hashes to `0x893DE59E` under FNV-1a. The ammunition interpretation remains unresolved.
+For `tank+unit_aps+player_unit`, read `aps__demandAngles` as a compressed count and signed 16-bit elements. Angle units, scaling and channel order remain open. The template declares `aps__engaged` as a boolean list. Its element mapping remains unresolved. Remaining rounds use `aps__shotCountRemain`.
 
 **Sync descriptor.** For `0x96B0BD40` on `ammo_box_primary`, read two compressed integers and a third if the second is nonzero. The observed encoding consumed 64 bits. Verify the component terminator and block end after decoding the variable-length values.

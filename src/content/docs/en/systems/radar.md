@@ -23,3 +23,11 @@ Decode the complete ground stream in packet order before filtering by UID and li
 Use the translation of the radar creation transform as the station location. For each active aircraft with a unique UID, take its most recent valid type 2 position. Compare straight-line distances to opposing aircraft at the same station update.
 
 Both models admitted a farther aircraft while a closer, higher aircraft remained outside the list. To select counterexamples, require positions at most 250 ms old and less than 50 ms apart, with a range difference over 2 km and altitude difference over 200 m. Maximum range, terrain masking, scan direction and map visibility remain open questions.
+
+## Server rotation logic
+
+In Datamine `2.63.0.47`, a change in `nuclear_escalation_awacs__isActive` triggers a sensor power update. Deactivation clears `nuclear_escalation_awacs__detectedUnits`, the detected unit list. Target eligibility and map visibility remain open.
+
+Each team has a roster of live stations outside delayed status. Multiple stations rotate through 30-second work windows. A lone station alternates 30 seconds of work with 10 seconds of rest. In a three-station rotation the other two work windows account for a 60-second wait. The HUD sweep period of 10 seconds is a rendering parameter.
+
+Earlier replays support the observable multi-station rotation. The controller fields belong to the server group. The single-station rest rule comes from the newer declaration. Apply writes at each timestamp in packet order before measuring active intervals. Repeated values continue the existing interval.

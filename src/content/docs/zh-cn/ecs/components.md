@@ -21,10 +21,16 @@ title: ECS 复制组件
 | `0x1AD73F9A` | `equip_storage__relHp` | `fortification` | `float` |
 | `0xCC4034FA` | `tank_factory__spawnPoints` | `fortification` | `float` |
 | `0x96B0BD40` | `ri_extra__riSyncDesc` | `ammo_box_primary` | `rendinst::RendInstDesc` |
-| `0x175F954E` | `aps__timeToReady` | `tank` | `ecs::FloatList` |
-| `0x302A80C9` | 未知 | `tank` + `nuclear_escalation_awacs` | `bool` |
-| `0xA697C5DC` | 未知 | `tank` + `nuclear_escalation_awacs` | `ecs::EidList` |
-| `0x34BD8C00` | 未知 | `tank` + `unit_aps+player_unit` | `ecs::Int16List` |
+| `0x302A80C9` | `nuclear_escalation_awacs__isActive` | `nuclear_escalation_awacs` | `bool` |
+| `0xA697C5DC` | `nuclear_escalation_awacs__detectedUnits` | `nuclear_escalation_awacs` | `ecs::EidList` |
+| `0x43F23139` | `aps__rearmState` | `unit_aps` | `int` |
+| `0x07477738` | `aps__timeToRearm` | `unit_aps` | `float` |
+| `0x893DE59E` | `aps__shotCountRemain` | `unit_aps` | `ecs::IntList` |
+| `0x175F954E` | `aps__timeToReady` | `unit_aps` | `ecs::FloatList` |
+| `0x34BD8C00` | `aps__demandAngles` | `unit_aps` | `ecs::Int16List` |
+| `0x67AA31B4` | `aps__engaged` | `unit_aps` | `ecs::BoolList` |
+
+以上雷达与主动防护字段在 101421 的构造模板中同时匹配名称哈希与类型哈希。复核方法见[配置与回放对照](../../datamine/)。
 
 ## 核战地面远程雷达的飞机列表
 
@@ -36,6 +42,6 @@ title: ECS 复制组件
 
 ## 主动防护模板
 
-`0x34BD8C00` 在 `tank+unit_aps+player_unit` 上出现。按压缩计数和有符号 16 位元素读取。已观察到全零列表。配置名 `aps__shotCountRemain` 的 FNV-1a 为 `0x893DE59E`，与该组件标识不同，弹数解释待核。
+在 `tank+unit_aps+player_unit` 中，`aps__demandAngles` 读取压缩计数和有符号 16 位元素。角度单位、缩放和通道顺序待核。`aps__engaged` 在模板中声明为布尔列表，逐项对应关系待核。剩余弹数对应另一字段 `aps__shotCountRemain`。
 
 **同步描述符。** 对 `ammo_box_primary` 的 `0x96B0BD40` 调用组件专用读取器。连续读取两个压缩整数，第二个非零时再读一个。已核验实例消费 64 位，随后验证组件终止位和块尾。该位数仅适用于已观察的编码。

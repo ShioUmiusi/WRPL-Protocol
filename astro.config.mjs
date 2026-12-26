@@ -44,7 +44,7 @@ export default defineConfig({
           'weapons', 'systems/radar', 'systems/damage', 'systems/ammo', 'systems/naval',
         ]),
         group('Reconstruction', '战场重建', ['reconstruction/identity', 'reconstruction/trajectory', 'reconstruction/objects']),
-        group('Research & community', '研究与社区', ['research', 'sources']),
+        group('Research & community', '研究与社区', ['datamine', 'research', 'sources']),
       ],
     }),
   ],
