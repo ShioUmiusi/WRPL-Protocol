@@ -256,6 +256,14 @@
       }
     ]
   },
+  "D136": {
+    "kind": "prefixed-zstd",
+    "version": 101431
+  },
+  "D137": {
+    "kind": "zstd",
+    "version": 101431
+  },
   "F015": {
     "kind": "table",
     "fields": [
@@ -1507,6 +1515,22 @@
       }
     ]
   },
+  "F0F7": {
+    "kind": "physics",
+    "bitLengthOffset": 5,
+    "validBits": [
+      930,
+      937
+    ]
+  },
+  "F0F8": {
+    "kind": "physics",
+    "bitLengthOffset": 5,
+    "validBits": [
+      553,
+      560
+    ]
+  },
   "F0F9": {
     "kind": "empty"
   },
@@ -1696,6 +1720,10 @@
         "optional": false
       }
     ]
+  },
+  "F13B": {
+    "kind": "bitstream",
+    "version": 101431
   },
   "F13C": {
     "kind": "table",
@@ -2040,6 +2068,32 @@
         "field": 3,
         "widths": [
           96
+        ],
+        "optional": false
+      }
+    ]
+  },
+  "F17A": {
+    "kind": "table",
+    "fields": [
+      {
+        "field": 1,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 2,
+        "widths": [
+          8
+        ],
+        "optional": false
+      },
+      {
+        "field": 3,
+        "widths": [
+          8
         ],
         "optional": false
       }

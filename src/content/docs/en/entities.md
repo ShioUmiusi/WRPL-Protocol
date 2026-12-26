@@ -2,6 +2,8 @@
 title: ECS entities and messages
 ---
 
+The class headers below apply to the layouts in `101404` and `101421`. In [version 101431](../versions/), `0x88` can carry script events.
+
 After removing the type 6 packet header, read the control byte at offset `+0`. All offsets below are relative to that byte.
 
 | Operation | Plain | LZ4 block starts at |

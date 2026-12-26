@@ -38,4 +38,4 @@ The full receiver template is `tank+unit_death_substract_team_tickets+nuclear_es
 
 `0x34BD8C00` appears on `tank+unit_aps+player_unit`. Read a compressed count and signed 16-bit elements. An all-zero list is valid. The name `aps__shotCountRemain` hashes to `0x893DE59E` under FNV-1a. The ammunition interpretation remains unresolved.
 
-**Decoding limit.** A valid first component index in `0x22` can precede an incomplete RendInstDesc value. Keep that value unresolved.
+**Sync descriptor.** For `0x96B0BD40` on `ammo_box_primary`, read two compressed integers and a third if the second is nonzero. The observed encoding consumed 64 bits. Verify the component terminator and block end after decoding the variable-length values.

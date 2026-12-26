@@ -3,6 +3,8 @@ title: ECS message classes
 ---
 Type 6 · `ecs.control.0x20` (plain) or `ecs.control.0x21` (LZ4). Read the recipient server EID at `+1`, then preserve the complete raw header byte. For `0x21` decompress only the bytes after it. Index `ecs.class` by build, direction, [recipient template](../templates/) and raw header.
 
+In [version 101431](../../versions/), header `0x88` can carry script events. The table below covers layouts in 101404 and 101421.
+
 ## Verified boundaries and observed meanings
 
 Offsets and lengths include the raw header at `+0` and use decoded bytes. Scalars are little-endian. Layouts are **verified** within the documented contexts. Native class names remain **hypotheses**.

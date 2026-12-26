@@ -135,6 +135,24 @@
     "audited": false
   },
   {
+    "code": "D136",
+    "alias": "DeferredReflectionData",
+    "group": "replay",
+    "zh": "延迟反射数据候选，带前导字节的 Zstandard 块",
+    "en": "Candidate deferred reflection data in a prefixed Zstandard block",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
+    "code": "D137",
+    "alias": "UnitDataSnapshot",
+    "group": "replay",
+    "zh": "单位快照候选，双长度 Zstandard 块",
+    "en": "Candidate unit snapshot in a dual-length Zstandard block",
+    "status": "hypothesis",
+    "audited": false
+  },
+  {
     "code": "F015",
     "alias": null,
     "group": "unknown",
@@ -651,19 +669,19 @@
     "code": "F0F7",
     "alias": "InteractiveObjectAuthorityApprovedState",
     "group": "replay",
-    "zh": "交互对象权威状态",
-    "en": "Authoritative state of an interactive object",
-    "status": "hypothesis",
-    "audited": false
+    "zh": "对象物理状态（长布局）",
+    "en": "Object physics state (long layout)",
+    "status": "associated",
+    "audited": true
   },
   {
     "code": "F0F8",
     "alias": "InteractiveObjectAuthorityApprovedPartialState",
     "group": "replay",
-    "zh": "交互对象局部权威状态",
-    "en": "Partial authoritative state of an interactive object",
-    "status": "hypothesis",
-    "audited": false
+    "zh": "对象物理状态（短布局）",
+    "en": "Object physics state (short layout)",
+    "status": "associated",
+    "audited": true
   },
   {
     "code": "F0F9",
@@ -753,6 +771,15 @@
     "zh": "功能未知",
     "en": "Unknown function",
     "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F13B",
+    "alias": "DvmDamageDataForReplay",
+    "group": "damage",
+    "zh": "回放毁伤数据候选，嵌套位流",
+    "en": "Candidate replay damage data in a nested bitstream",
+    "status": "hypothesis",
     "audited": false
   },
   {
@@ -860,6 +887,15 @@
     "group": "unknown",
     "zh": "功能未知",
     "en": "Unknown function",
+    "status": "unknown",
+    "audited": false
+  },
+  {
+    "code": "F17A",
+    "alias": null,
+    "group": "unknown",
+    "zh": "功能未知，三个 8 位字段",
+    "en": "Unknown function with three 8-bit fields",
     "status": "unknown",
     "audited": false
   }

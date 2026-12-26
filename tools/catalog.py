@@ -63,6 +63,11 @@ def catalog(root, locale):
             lines += [tr("Field → bits", "字段 → 位宽") + " · " + " · ".join(f"`{w}`" for w in widths), ""]
             if any(f["optional"] for f in layout["fields"]):
                 lines += [tr("? marks conditional fields.", "? 表示字段按掩码出现。"), ""]
+        elif layout.get("kind") in {"prefixed-zstd", "zstd", "bitstream"}:
+            lines += [tr("[Version 101431 · decoding](../../versions/)", "[版本 101431 · 解码规则](../../versions/)"), ""]
+        elif layout.get("kind") == "physics":
+            lengths = " / ".join(map(str, layout["validBits"]))
+            lines += [tr("[Physics layout](../../reconstruction/objects/)", "[物理状态布局](../../reconstruction/objects/)") + f" · {lengths} bit", ""]
         elif layout.get("kind") == "empty":
             lines += [tr("Empty payload after the opcode.", "编号后正文为空。"), ""]
         else:

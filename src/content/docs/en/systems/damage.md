@@ -2,6 +2,8 @@
 title: Part damage, repairs and fire
 ---
 
+The class headers below apply to the layouts in `101404` and `101421`. In [version 101431](../../versions/), `0x88` can carry script events.
+
 ## Part state and restoration
 
 Identify the replay’s header pair `A0/AA` or `A6/AC` for recipients whose first template segment is `tank`. Count offsets and lengths from the decompressed raw header, inclusive. Use little-endian scalars. The same `AA/A6` headers on `msg_sink` have other layouts. Direct outer dispatch can bypass the inner `82` hash registry.

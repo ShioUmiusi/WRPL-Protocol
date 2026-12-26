@@ -18,6 +18,8 @@ Grouping writes of 1 by team gives a typical interval of about 30 seconds. An in
 
 ## Range and altitude counterexamples
 
+Decode the complete ground stream in packet order before filtering by UID and lifetime to preserve delta baselines. Station positions stayed fixed in ground updates. Some differed from their construction position by a constant offset of about five metres. Record the position source for precise distances.
+
 Use the translation of the radar creation transform as the station location. For each active aircraft with a unique UID, take its most recent valid type 2 position. Compare straight-line distances to opposing aircraft at the same station update.
 
 Both models admitted a farther aircraft while a closer, higher aircraft remained outside the list. To select counterexamples, require positions at most 250 ms old and less than 50 ms apart, with a range difference over 2 km and altitude difference over 200 m. Maximum range, terrain masking, scan direction and map visibility remain open questions.

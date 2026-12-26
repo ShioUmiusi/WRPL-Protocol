@@ -19,6 +19,7 @@ export default defineConfig({
       sidebar: [
         { slug: 'index', ...label('Overview', '手册首页') },
         group('File format & encoding', '文件与编码', [
+          'versions',
           { slug: 'wire', ...label('Container, framing & fields', '容器、分帧与字段编码') },
         ]),
         group('MPI messages', 'MPI 消息', [
@@ -42,7 +43,7 @@ export default defineConfig({
         group('Battlefield systems', '战场系统', [
           'weapons', 'systems/radar', 'systems/damage', 'systems/ammo', 'systems/naval',
         ]),
-        group('Reconstruction', '战场重建', ['reconstruction/identity', 'reconstruction/trajectory']),
+        group('Reconstruction', '战场重建', ['reconstruction/identity', 'reconstruction/trajectory', 'reconstruction/objects']),
         group('Research & community', '研究与社区', ['research', 'sources']),
       ],
     }),
