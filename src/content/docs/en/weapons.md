@@ -6,7 +6,7 @@ Join creation, position batches and direct updates by full EID within a lifetime
 
 ## Creation prefix
 
-In bomb and rocket components, read a variable-length weapon ID, two server EIDs, one flag byte and a 99-byte block. The first reference can identify the source. Offsets start at the block.
+In bomb, rocket and torpedo components, read a variable-length weapon ID, two server EIDs, one flag byte and a 99-byte block. The first reference can identify the source. Offsets start at the block.
 
 | Offset | Encoding | Meaning |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ An entity-looking bit pattern is only a reference candidate. Verify field bounda
 
 - Decoding an 18-bit third stream as an EID from bit 1 can yield an index that was not constructed in the current replay. A syntactically valid reference therefore does not guarantee an active entity, and the resolved index need not equal the source or the weapon.
 - Long third streams contain constant 16-bit windows that naive EID scans resolve to live entities. In this experiment these occur at bit offsets `287` and `296` for length `455`, `405` and `413` for `453`, `761` and `801` for `817`, and `763` and `803` for `819`. Each window has a single bit pattern across its group. A live match from such a fixed window is a false positive and cannot be called a target reference.
-- For a `Rocket` whose category candidate is `19` and whose third-stream length is `819`, the first six 32-bit records begin after the leading `n mod 32` bits. A 14-bit index candidate can be read at `+13` bits in each record as `u16 >>> 2`. Its constructed-index and live-index match rates exceed a random-index baseline, yet it does not consistently equal the source or weapon entity. Treat it as an index candidate with unresolved target semantics, and compare against shuffled or lifetime-controlled baselines before using it.
+- For a `Rocket` whose category candidate is `19` and whose third-stream length is `819`, the first six 32-bit records begin after the leading `n mod 32` bits. A 14-bit index candidate can be read at `+13` bits in each record as `u16 >>> 2`. It carries an index only and no generation. Its constructed-index and live-index match rates exceed a random-index baseline, but its live-aircraft rate is only modestly above a wrong-time baseline and its live-projectile rate is nearly indistinguishable from that baseline. It also does not consistently equal the source or weapon entity. Treat it as an index candidate with unresolved target semantics, and compare against wrong-time and lifetime-controlled baselines before using it.
 
 No independent message has been identified for these values. Their absence from other channels does not establish that an asset is missing.
 
@@ -64,7 +64,11 @@ If omitTail is clear, read a variable-length scalar, three u32 values, six u16 v
 
 ## Torpedoes and launch platforms
 
-Follow each preset’s `blk` reference into `gamedata/weapons/torpedoes/`. These configurations share `torpedoGun = true` and `torpedo.bulletType = torpedo`.
+The ECS `torpedo` component value uses the same creation prefix. Resolve its first server reference by the complete EID, preserving both index and generation, then require a matching entity constructed earlier and not destroyed at the torpedo event. The verified surface-vessel instances resolve uniquely to `ship+player_unit`, while the second reference is null. An index-only match is insufficient: short EIDs carry a one-bit generation, medium EIDs carry an extra generation byte, and long EIDs carry a ten-bit generation. Keep the variable encoded width when recording raw references.
+
+Offsets must name the representation they measure. The component-value offset is relative to the entity block. The weapon-ID offset follows its variable-length integer. The source-reference offset follows the weapon ID and has the EID's encoded bit width as its extent. A packet-absolute bit offset additionally requires the decompressed packet base, the payload header length and the entity-block start. Report an interval only after checking that its end coincides with the next field. Exact complete-EID joins and their lifetime checks establish the construction source, but they do not identify a particular tube or prove travel.
+
+Evaluate a preset from its complete, unfiltered `Weapon` list. Establish whether the listed mounts belong to the torpedo group before selecting any subset. Filtering for `triggerGroup = torpedoes` and then checking that the filtered items have that same group is circular and proves nothing about omitted entries. Follow every selected `blk` reference into `gamedata/weapons/torpedoes/` and check `torpedoGun = true` and `torpedo.bulletType = torpedo` in the referenced configuration. These checks establish static compatibility with the current configuration snapshot, not that the snapshot matches the recording build or that a launch occurred.
 
 | Platform | Preset | Torpedo configuration |
 |---|---|---|
@@ -72,10 +76,10 @@ Follow each preset’s `blk` reference into `gamedata/weapons/torpedoes/`. These
 | Surface vessel | `it_p493_freccia_torpedoes` | `it_533mm_si270_tipo_l_torpedo` |
 | Submarine | `us_sub_dolphin_default` | `us_533mm_21in_mark14_mod3_torpedo` |
 
-The ECS `torpedo` template inherits `shell`. Resolve the platform from the launcher and preset, then track the torpedo entity. `torpedo__syncWaterEntryTime` and `torpedo__syncCourseDistTraveled` are candidate comparison points across platforms; their actual updates remain unverified. Launch depth limits and underwater launch effects belong to vehicle and preset configuration. Submarine initialization and replication layouts await replay verification.
+The ECS `torpedo` template inherits `shell`. Resolve the platform from the launcher and preset, then track the torpedo entity. `torpedo__syncWaterEntryTime` and `torpedo__syncCourseDistTraveled` are candidate comparison points across platforms; their actual updates remain unverified. Launch depth limits and underwater launch effects belong to vehicle and preset configuration. Submarine initialization and replication layouts await replay verification. The complete-EID source join establishes a construction source only; it does not establish per-tube launch, continuous travel or a hit.
 
 ### Torpedo component boundary
 
-Some construction records store the slot 0 `Torpedo` component value 16 bits longer than the generic rocket layout. The current walker consumes 16 bits too few, so the following component data is misread as a component index and the walk fails with an out-of-range index. In every observed failure the extra 16 bits are zero. Moving this component's end boundary 16 bits later allows the declared component list to parse to its end with seven bits left over.
+Some construction records store the slot 0 `Torpedo` component value 16 bits longer than the generic rocket layout. With the standard walker, ordinary records yield slot 1 `active = false` and slot 2 `traceHandle = 1537`. In the longer records the walker finishes the first component too early, reads the following bits as the next component index, and fails with an out-of-range index. That failure is not an `active = false` result and must not be counted as one.
 
-Treat the correction as local to this Torpedo case and conditional on the observed boundary. Do not add 16 bits to every rocket or bomb value, and do not infer the trigger, field meaning, or whether the bits are a tail extension from zero values alone. To validate, compare the walker's end bit with the first following component, confirm the zero gap, parse the declared component count from the shifted boundary, and check the remaining bits. Successful walks in this experiment recover only the first three component slots, so the remaining template slots are not yet measured. Some replays contain no torpedo template. A template, a readable construction record, or a successful walk does not establish launch, ownership, a continuous trajectory, or updates of `torpedo__syncWaterEntryTime` and `torpedo__syncCourseDistTraveled`.
+Measure both sides of the boundary. At the standard walker's end, the next 16 bits are zero in every observed longer record. Moving the first following component's start 16 bits later makes the declared list parse to its end with seven bits left over. Keep the decoded values from that conditional parse. Its slot 1 is a Boolean with `active = true` for those longer records, while the ordinary records decoded by the standard walker have `active = false`. The longer records also expose later slots according to their declared list length, including float and integer fields after slot 1. Therefore only the standard successes may be summarized as inactive, and only the corrected records as `active = true` under the shifted-boundary interpretation.

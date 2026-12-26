@@ -3,7 +3,7 @@ title: 战争雷霆回放协议参考
 ---
 从文件偏移开始解析 WRPL，或按编号查找单条消息。按 **Ctrl + K** 可搜索事件名、十六进制编号和字段。
 
-[配置与回放对照](./datamine/) · [MPI 编号索引](./reference/mpi-index/) · [ECS 消息类](./ecs/classes/) · [组件哈希](./ecs/components/) · [战场重建](./reconstruction/identity/) · [待核问题](./research/)
+[配置与回放对照](./datamine/) · [MPI 编号索引](./reference/mpi-index/) · [ECS 消息类](./ecs/classes/) · [组件哈希](./ecs/components/) · [战场重建](./reconstruction/identity/) · [研究领域](./research-fields/) · [待核问题](./research/)
 
 ## 解析顺序
 
@@ -17,5 +17,11 @@ title: 战争雷霆回放协议参考
 - **如何还原近爆位置？** [近爆视觉毁伤](./reference/ecs-event-0xb99f9703/)说明局部坐标与收件单位的关系。
 - **舰船哪里进水？** 对照[进水同步](./reference/ecs-event-0x93a6ec2c/)和[破口同步](./reference/ecs-event-0xba3383c0/)的列表顺序。
 - **字段能读出，含义仍待核？** [F117](./reference/mpi-0xf117/)展示布局与语义的独立评级。
+
+## 更多主题
+
+- [武器事件](./systems/weapon-events/) — 武器事件记录及其字段。
+- [发动机](./systems/engines/) — 发动机相关记录与字段。
+- [组件匹配](./ecs/component-matching/) — ECS 组件如何匹配到已知定义。
 
 [贡献与证据要求](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/CONTRIBUTING.md)

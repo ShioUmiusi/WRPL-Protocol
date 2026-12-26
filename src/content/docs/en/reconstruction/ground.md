@@ -9,8 +9,8 @@ Type 4 payloads with the four-byte prefix `02 58 73 F0` or `02 58 74 F0` are han
 | Level | Reproducible content | Limit |
 | --- | --- | --- |
 | Bitstream | Signature, varints, unit header, history patch, position formulas, branch widths and alignment | Requires the exact bit order and float32 rounding shown here |
-| Structural | `recHead`, `bodyFlag`, `tbyte`, `t1`, `t2`, `ammo` and the post-position payload | Fields are read or retained, but their physical meaning is not established |
-| Open | Uncompressed body, seeker bits and tail payload | The decoder rejects uncompressed bodies, skips a bit-counted seeker area and does not interpret the tail |
+| Structural | `recHead`, `bodyFlag`, `tbyte`, `ammo`, the 64-bit turret block and seeker bits | Fields are read or skipped, but their physical meaning is not established |
+| Open | Uncompressed body, seeker bits and reconstructed-body tail | The decoder rejects uncompressed bodies, skips a bit-counted seeker area and returns coordinates only; it does not retain the reconstructed-body tail |
 
 ## Decoder guards
 
@@ -25,13 +25,14 @@ The numeric limits below are implementation guards or consistency checks. They a
 | RLE output | Require a final byte of `111` or `222`, reject overflow and cap output at 65536 bytes | Accepted sentinel values and the `65536` cap are decoder checks, not protocol maxima |
 | History reference | Require `pnd < 32`, a populated base slot and a matching tag | Consistency checks |
 | Compression flag | Require `compressed == 1` | Unsupported branch in this decoder |
-| Seeker bit count | Require `seeker <= 1048576` and enough bits in the packet | `1048576` is a parser guard, not a protocol maximum |
-| Stream bounds | Reject any read or skip beyond the packet or nested body | Container bounds |
-| Position validity | Emit a sample only when `x`, `y` and `z` are finite; playback also discards components whose magnitude exceeds `1000000` | Validation filters, not protocol limits |
+| Seeker bit count | Require `seeker <= 1048576`; the subsequent skip does not itself check remaining bits | `1048576` is a parser guard, not a protocol maximum |
+| Stream bounds | Reads reject a position beyond the packet or nested body; skip and alignment only advance the cursor | Container bounds with an implementation caveat |
+| Position validity | Return a position only when `x`, `y` and `z` are finite and each magnitude is at most `1000000` | Validation filters, not protocol limits |
+| Track retention | The reference aggregator keeps only UIDs with at least three position samples | Aggregation rule, not a protocol limit |
 
 ## Packet and unit framing
 
-Start a bit reader after the four-byte prefix. Bits are consumed most-significant first. Read `bodyBits` as a ULEB128 varint with seven payload bits per byte, least-significant group first, and the high bit as continuation. This decoder stops a varint after ten groups. Align to the next byte, then read `ceil(bodyBits / 8)` bytes as a nested bitstream. This decoder guards the byte length with `1..1048576` and requires the bytes to fit the packet. The `1048576` cap is a parser guard, not a protocol maximum. Only the first `bodyBits` bits are nested content. The unused low bits of the final byte can be nonzero and must not be read as fields or payload.
+Start a bit reader after the four-byte prefix. Within each byte, bits are consumed most-significant first. Multi-byte scalars are little-endian, and `npn` is assembled from low-order groups first. Read `bodyBits` as a ULEB128 varint with seven payload bits per byte, least-significant group first, and the high bit as continuation. This decoder stops a varint after ten groups. Align to the next byte, then read `ceil(bodyBits / 8)` bytes as a nested bitstream. This decoder guards the byte length with `1..1048576` and requires the bytes to fit the packet. The `1048576` cap is a parser guard, not a protocol maximum. Only the first `bodyBits` bits are nested content. The unused low bits of the final byte can be nonzero and are not fields or payload. The reference decoder sizes the nested buffer to the rounded byte length and does not enforce `bodyBits` as a separate bit limit.
 
 The nested stream begins with four little-endian scalars.
 
@@ -45,7 +46,7 @@ The nested stream begins with four little-endian scalars.
 This decoder requires `lower < upper <= 2048`. The `2048` bound is a decoder validation guard, not an established protocol maximum. For each UID from `lower` through `upper - 1`, read the following fields in order.
 
 1. `hasUnit` (1 bit). If zero, continue with the next UID.
-2. `opaque1` (1 bit), `hasExtra` (1 bit), and `extra4` (4 bits) only when `hasExtra` is one.
+2. `opaque1` (1 bit), `hasExtra` (1 bit), and skip 4 bits (`extra4`) only when `hasExtra` is one.
 3. `val2` (1 bit) and `val3` (1 bit). If both are one, skip the rest of this unit.
 4. `opaque2` (1 bit), `hasDir` (1 bit), `turretCount` (u8) and `compressed` (1 bit). This decoder requires `compressed` to be one. That is an unsupported-branch guard, not proof that a zero flag is invalid.
 5. `full` (1 bit), `pnd` (5 bits), `npn` (13 bits, low eight bits first), `size` as a varint, byte alignment, then `size` packed bytes. This decoder guards `1 <= size <= 16384` and enough bytes remaining. The `16384` cap is a parser guard, not a protocol maximum.
@@ -97,24 +98,27 @@ y = fround(((tv1 & 0x3ff) << 10) | (tv2 >>> 22)) * fround(0.007629402) - 100
 z = clamp(fround(tv2 & 0x3fffff) * fround(4.7683727e-7) - 1) * 36000
 ```
 
-The sample tuple is `(packet.ms * 256, x, z, y)`. When `hasPosition` is zero, emit no position sample. Only finite decoded coordinates produce a sample; playback additionally rejects components with magnitude above `1000000`. These are validation filters, not protocol limits. After the record header and any position fields have been consumed, align to the next byte. This alignment also applies when `hasPosition` is zero. All remaining bytes are retained as an opaque payload. `recHead` and, when present, `bodyFlag` are read without assigning them a meaning.
+The sample tuple is `(packet.ms * 256, x, z, y)`. When `hasPosition` is zero, the position extractor returns immediately and emits no position sample. The extractor returns a position only when `x`, `y` and `z` are finite and each magnitude is at most `1000000`. These are validation filters, not protocol limits. The reference aggregator then keeps only UIDs with at least three position samples.
+
+The position extractor returns only `{x, y, z}` or no position. It does not return a consumed-bit offset, align the reconstructed body after the position, or retain bytes that follow the position. The outer unit bitstream resumes after the packed bytes, which are already byte-aligned. That outer alignment does not mean the reconstructed body was aligned or that its tail was preserved. `recHead` and, when present, `bodyFlag`, are read without assigning them a meaning.
 
 ## Turret and sensor branches
 
-After retaining the body payload, return to the nested unit stream and continue.
+After extracting a position from the reconstructed body, return to the nested unit stream and continue.
 
 1. Read `hasPoint4`. If it is one, skip 128 bits.
-2. Read `hasTurretData`. If it is one, repeat `turretCount` times. Each entry starts with `hasData`. A zero skips that entry. Otherwise read `tbyte` (u8), `t1` (u32 little-endian), `t2` (u32 little-endian), `ammo` (u8), then skip `ammo * 16` bits.
-3. Read `hasSensor`. If it is one, read `hasSeeker`. When `hasSeeker` is also one, read `seeker` as a little-endian u32, guard `seeker <= 1048576`, and skip that many bits. The `1048576` bound is a parser guard, not a protocol maximum. The skipped bits must also fit the packet.
+2. Read `hasTurretData`. If it is one, repeat `turretCount` times. Each entry starts with `hasData`. A zero skips that entry. Otherwise read `tbyte` (u8), skip 64 bits as an opaque turret block, read `ammo` (u8), then skip `ammo * 16` bits.
+3. Read `hasSensor`. If it is one, read `hasSeeker`. When `hasSeeker` is also one, read `seeker` as a little-endian u32, guard `seeker <= 1048576`, and skip that many bits. The `1048576` bound is a parser guard, not a protocol maximum. The skip itself does not check whether those bits remain in the buffer.
 4. Align to the next byte and continue with the next UID.
 
-`turretCount` is read in the unit header, while `hasTurretData` and each `hasData` are separate gates. The decoder uses `ammo` as a count of 16-bit words. The meanings of `tbyte`, `t1`, `t2`, `hasPoint4` and the seeker bits are not established.
+`turretCount` is read in the unit header, while `hasTurretData` and each `hasData` are separate gates. The decoder uses `ammo` as a count of 16-bit words. It skips the 64-bit turret block instead of decoding two u32 fields. The meanings of `tbyte`, the skipped turret block, `hasPoint4` and the seeker bits are not established.
 
 ## Counterexamples and limits
 
 - A record with `hasPosition == 0` can still have `turretCount == 1` and a non-empty payload. Ground sync is not a position-only stream, and such a record must not create a point.
 - A positive `turretCount` does not imply `hasTurretData == 1`. Even when the outer gate is open, an entry can have `hasData == 0`. Both gates must be read before any turret fields.
 - F073 and F074 can coexist in one replay, and F073 can occur alone. No F074-only match appeared in the checked set. That absence is an observation about that set and does not establish a protocol rule. The tag alone cannot identify an origin or a replacement relationship.
-- The two turret u32 fields can be nonzero, and `ammo` is not fixed to one. Treating these fields as reserved zeros or assuming one 16-bit word per entry loses data.
-- The aligned payload after a position can contain nonzero, varying bytes. It cannot be discarded as zero padding. The same caution applies to the non-empty payload of a no-position record.
+- The reference decoder skips the 64-bit turret block and uses `ammo` as a variable word count. It does not establish that the block is zero or that `ammo` is fixed to one.
+- The reference position extractor does not expose or retain the reconstructed-body tail. Claims that the body is aligned after a position, or that its tail is preserved, are not supported by this implementation.
+- `skip` and alignment advance the bit cursor without a bounds check. A malformed skip can therefore go unnoticed until a later read fails, or until the loop ends without an error.
 - Missing standalone messages do not prove that source material is missing. The tail and several structural fields remain undecoded.

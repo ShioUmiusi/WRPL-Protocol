@@ -75,10 +75,10 @@
     "code": "D047",
     "alias": "FmwRpm",
     "group": "replay",
-    "zh": "发动机转速",
-    "en": "Engine RPM",
-    "status": "hypothesis",
-    "audited": false
+    "zh": "航空发动机分槽状态；转速解释为候选，精确单位未定",
+    "en": "Per-slot aircraft engine state; RPM interpretation is a candidate, exact units undetermined",
+    "status": "associated",
+    "audited": true
   },
   {
     "code": "D048",

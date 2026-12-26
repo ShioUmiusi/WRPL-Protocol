@@ -26,6 +26,19 @@ F073, F074, F09A, F0AB, F0DB and F122 start with a ULEB128 bit count N followed 
 - **F122** begins the child with a flag byte. Zero precedes plain data. One precedes C, U and a Zstandard frame. Other flag values remain undetermined. Validate each branch separately.
 - **F0DB** groups are documented under [weapon positions](../weapons/).
 
+## F0AB candidate record framing
+
+The following record rule is one candidate that was found by searching the current corpus. Other tail-width rules close the same observed packets, so the boundaries are not uniquely identified. It has not been validated on a fresh set of replays held out before the rule was chosen. Treat it as a reproducible working hypothesis, not as a confirmed protocol requirement.
+
+After the outer bit-length prefix, start a bit cursor at 0 and read records until the cursor reaches N bits:
+
+1. Read a ULEB128 value `A` from the current bit position; let `k` be its ULEB128 byte count.
+2. Read 32 raw bits `W`. Let `t` be the fourth byte of `W` in stream order.
+3. For `t = 0x00`, read no extra bytes. For `t` in `0x40`–`0x7f`, read two 8-bit values `x` and `y`. Other `t` values remain unresolved.
+4. Read one bit `z`. Only `z = 0` has been observed. A nonzero value is untested, not a defined rejection rule.
+
+The candidate record length is `8k + 32 + 1` bits or `8k + 32 + 16 + 1` bits. The final record must end exactly at bit N. A reader must bound every variable-width read by the parent packet and by N, and reject truncation or overflow instead of reading past them. The outer byte may contain bits above N in its final byte, and those unused bits can be nonzero. They lie outside the bit-length prefix and must not be required to be zero or interpreted as record data. Likewise, the observed zero terminator and the observed `t` ranges do not establish mandatory reserved-bit rules or rejection of all other values. The operational meanings of `A`, `W`, `x`, `y` and `z` remain unresolved.
+
 ## F09A plain and LZ4 branches
 
 The outer ULEB128 count N includes the inner length word. Observed child streams end on a byte boundary. Read a signed little-endian i32 S at the child start and treat the remaining bytes as a single block.
@@ -50,6 +63,7 @@ Counterexamples and limits:
 - Applying a plain delta to the previous full snapshot (the body from the most recent `S > 0` branch) does not always move the result closer to the next full snapshot. Some bytes already matching the next snapshot are overwritten by the delta, while other bytes are corrected. A delta cannot be assumed to improve reconstruction, and its values cannot be treated directly as final field values.
 - Treating a value byte as a bytewise complement, XORing it with the prior byte at the same index, or XORing it with a fixed mask does not establish a better reconstruction rule. These transforms leave exact snapshot recovery unchanged and agree with the next full snapshot on fewer bytes than leaving the prior snapshot untouched. Correcting an occasional changed byte does not offset the unchanged bytes they damage.
 - Scattered hits from offset searches do not establish field semantics. The meanings of `A` and `B`, the fields addressed by the indices, and the interpretation of `v` remain guesses. Only the layout, formulas and constraints above are verified; the `S = 0` branch remains unresolved.
+- Cross-checks against ECS first-component indices and template slots do not establish that `x` names either one. A bit-clearing-mask interpretation of `v` is only a candidate: OR-accumulating `v` per index and clearing those bits in the previous full snapshot still corrupts some previously matching bytes and does not increase the number of fully exact intervals. `v` cannot be treated as a final field value.
 
 ## D039 deferred creation
 

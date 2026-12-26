@@ -31,7 +31,7 @@ export default defineConfig({
           'reference/mpi-unknown', 'reference/mpi-0xf117',
         ]),
         group('ECS entities', 'ECS 实体', [
-          'entities', 'ecs/classes', 'ecs/components', 'ecs/templates',
+          'entities', 'ecs/classes', 'ecs/components', 'ecs/templates', 'ecs/component-matching',
           group('Damage & fire', '毁伤与火灾事件', [
             event('b99f9703'), event('c3125684'), event('589c510a'), event('cc8b46ca'),
           ], true),
@@ -41,10 +41,10 @@ export default defineConfig({
           group('Naval events', '舰船事件', [event('93a6ec2c'), event('ba3383c0')], true),
         ]),
         group('Battlefield systems', '战场系统', [
-          'weapons', 'systems/radar', 'systems/damage', 'systems/ammo', 'systems/naval',
+          'weapons', 'systems/weapon-events', 'systems/radar', 'systems/damage', 'systems/ammo', 'systems/naval', 'systems/engines',
         ]),
         group('Reconstruction', '战场重建', ['reconstruction/identity', 'reconstruction/trajectory', 'reconstruction/objects', 'reconstruction/ground']),
-        group('Research & community', '研究与社区', ['datamine', 'research', 'sources']),
+        group('Research & community', '研究与社区', ['research-fields', 'datamine', 'research', 'sources']),
       ],
     }),
   ],
