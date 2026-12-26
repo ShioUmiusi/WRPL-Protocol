@@ -23,3 +23,20 @@ title: ECS 实体模板
 - **`sync_player`** — 通过 `ownedByPlr` 回查该模板。[复制更新](../components/)清空引用时只结束归属区间。另行追踪 `possessedByPlr`。
 - **`bomb`、`rocket`** — 已观察到的武器数据依次为变长武器编号、两个服务器 EID、标志字节和 99 字节固定区。首引用可能指向来源。仅凭 `rocket`，制导类型仍为 **unknown**。
 - **`msg_sink`** — 按收件模板和原始头选择[消息布局](../classes/)。来源可能是其他实体。
+
+## nuclear_escalation_awacs · 核战地面远程雷达
+
+构造时读取完整模板名，按原始拼写保留 `substract`。
+
+```text
+tank+unit_death_substract_team_tickets+nuclear_escalation_awacs
+```
+
+同一模板对应两种地面雷达。用构造组件 `unit__className` 区分型号，任务实体名用于核对场景中的具体实例。下表中的星号表示任务名后缀。
+
+| 实际实体 | `unit__className` | 任务实体名模式 |
+| --- | --- | --- |
+| 55J6 | `tankModels/ussr_ai_aew_radar_55j6` | `t1_longrange_radar_*` |
+| TPS-59 | `tankModels/us_ai_aew_radar_tps_59` | `t2_longrange_radar_*` |
+
+[查看雷达活动状态与飞机列表](../components/)

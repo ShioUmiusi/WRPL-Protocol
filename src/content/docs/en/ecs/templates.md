@@ -23,3 +23,20 @@ At `0x26`, read `u8 + 1` at `+1` and server EIDs from `+2`. Close each matching 
 - **`sync_player`** — Follow `ownedByPlr` to this template. When [replication](../components/) clears the reference, close ownership only. Track `possessedByPlr` separately.
 - **`bomb`, `rocket`** — The observed weapon data starts with a variable-length weapon ID, two server EIDs, a flag byte and a 99-byte region. The first reference may identify the source. A plain `rocket` leaves guidance **unknown**.
 - **`msg_sink`** — Select the [message layout](../classes/) by recipient and raw header. The source may be another entity.
+
+## nuclear_escalation_awacs · Ground-based long-range radar in Nuclear Escalation
+
+Read the full template at construction and preserve the original spelling of `substract`.
+
+```text
+tank+unit_death_substract_team_tickets+nuclear_escalation_awacs
+```
+
+Both ground radar models share this template. Read `unit__className` to identify the model and use the mission name to locate the instance. An asterisk stands for the mission name suffix.
+
+| Ground radar | `unit__className` | Mission name pattern |
+| --- | --- | --- |
+| 55J6 | `tankModels/ussr_ai_aew_radar_55j6` | `t1_longrange_radar_*` |
+| TPS-59 | `tankModels/us_ai_aew_radar_tps_59` | `t2_longrange_radar_*` |
+
+[Radar activity and aircraft lists](../components/)
