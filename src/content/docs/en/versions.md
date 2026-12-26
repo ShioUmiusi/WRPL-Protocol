@@ -20,7 +20,7 @@ In 101431, consecutive packets at a shared timestamp follow the order `D136 → 
 
 | Opcode | Decode in order |
 | --- | --- |
-| D136 | One prefix byte (observed value 1), ULEB128 compressed bytes C, ULEB128 decoded bytes U, C bytes of Zstandard data |
+| D136 | One prefix byte (checked value 1; other values remain undetermined), ULEB128 compressed bytes C, ULEB128 decoded bytes U, C bytes of Zstandard data |
 | F13B | ULEB128 valid bit count N, then `ceil(N / 8)` bytes. Consume only the first N bits |
 | D137 | Read C and U from offset zero, followed by C bytes of Zstandard data |
 
@@ -40,3 +40,17 @@ Candidate matches use the live recipient template and decoded length including t
 | msg_sink | 34–35 | 0xA6 | 0xAA | 0xB4 |
 | bomb | 125 | — | 0x14 | 0x14 |
 | bomb | 78 | — | 0x30 | 0x36 |
+
+## FlightModel differences in 101431 and the second-group boundary
+
+In the current 101431 FlightModel layout, one extra bit is read after the seven-byte tail and before the engine-count byte. That bit was zero in every checked record, and its exact meaning is undetermined; it is not part of the engine count. If the bit is not read, later fields lose alignment, and the resulting failure cannot be used to infer that an entry or second group is absent. Other versions keep their existing layout.
+
+The first group ends when the decoded UID equals `0x7FF`; an explicit UID is masked with `& 0x7FF` before this test. First verify that at least 96 bits remain, then skip 96 bits. If fewer than 96 bits remain, the packet is not treated as a complete second group. After the 96-bit skip, a tail shorter than 16 bits cannot hold even the 16-bit terminator. If fewer than 8 bits remain, there is no second group; 0–7 bits are tail padding. If 8–15 bits remain, the tail is truncated relative to the second-group format: it is not a successfully parsed second group, and whether it is a truncated second group or an unknown tail remains undetermined. Only when at least 16 bits remain are second-group records read until the terminator:
+
+| Part | Width | Meaning |
+| --- | ---: | --- |
+| ID | 16-bit little-endian | `0x7FFF` terminates the group and has no payload |
+| Non-terminal payload | 72 bits | Read after the ID, making each non-terminal record 88 bits |
+| Tail padding | 0–7 bits | Remaining bits after the terminator; observed as zero in checked records |
+
+A second-group ID may match a position, `noData`, or `skip` entry in the same packet's first group, or it may match none. A packet may contain multiple records. The second group is not a simple repeat of first-group UIDs, and a first-group parse failure is not evidence that the second group is absent.

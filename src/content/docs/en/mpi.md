@@ -4,7 +4,7 @@ title: MPI messages and key fields
 
 For top-level **type 4** messages, read little-endian values. At the start of the packet body, read a `u16` object reference. If its low 11 bits equal `0x7FF` and the word differs from `0xFFFF`, consume a ULEB128 extension. The next `u16` is the hexadecimal message ID. **+0** starts immediately after that ID. Type 6 uses a separate dispatch table.
 
-For layouts with a width table, read its relative offset at `+0` (`u16`) and the ULEB128 mask at `+2`. Visit set bits from low to high. `#n` denotes bit position n. Check that the packed fields end at the table after rounding up to a byte.
+For the masked-width-table layout, read its relative offset at `+0` (`u16`) and the ULEB128 mask at `+2`. Visit set bits from low to high. `#n` denotes bit position n. Check that the packed fields end at the table after rounding up to a byte. Reflection payloads use the separate inner layout below, where `+2` is a `u16` count rather than a ULEB128 mask.
 
 ## Evidence and scope
 
@@ -45,4 +45,17 @@ Pair `F075` † (empty start) with `F077` † (end) by full object reference in 
 
 - `D039` carries deferred object construction data. The runway marker branch exposes model and direction. `D043` carries camera parameters. Read four `f32` values at +4 as a possible quaternion and three each at +20, +36 and +48 as vectors. Component order and frame remain open.
 - `D04A` † batches properties on object `0x5803`. Read N at `+2 u16`, then N pairs from +4 (`u16` key and 32 raw bits). Cockpit attribution, names and units remain tentative.
-- `F02D` on object `0x5802` begins with a compression byte. Zero leads directly to a reflection batch. Otherwise skip two ULEB128 values and decompress with Zstandard. `F0AA` starts directly with a single-record batch. Read a `u16` count, then a `u16` byte length per record excluding itself. Each record begins with an object reference. Slot records are one subtype.
+- `F02D` on object `0x5802` begins with a compression byte. Zero leads directly to a reflection batch; checked value 1 skips two ULEB128 values and decompresses with Zstandard. Other values remain undetermined. `F0AA` starts directly with a batch; observed batches contain one record, without fixing the count at one. Read a `u16` count, then a `u16` byte length per record excluding itself. Each record begins with an object reference. Slot records are one subtype.
+
+### Reflection inner payloads in `F02D`, `F0AA`, and `D136`
+
+Reflection records in all three messages share one field-sequence layout. `F0AA` enters the batch directly. For `F02D`, flag 0 enters the batch directly, and the checked value 1 uses the compression envelope; other flag values remain undetermined and must not be assigned to either branch. The envelope reads two ULEB128 values for the compressed and decompressed byte counts, followed by a Zstandard frame; its output is the batch. The checked first byte of `D136` is 1, followed by the same two lengths and decompression; other first-byte values remain undetermined. A batch starts with a `u16` count. Each record starts with a `u16` byte length excluding that length field, followed by an object reference and the inner payload described here.
+
+The inner payload is laid out from byte zero as follows. Within each byte, the bitstream is read from the most significant bit to the least significant bit.
+
+- Bytes 0–1 hold the width-table offset `off` (little-endian `u16`). Bytes 2–3 hold `cnt` (little-endian `u16`). The field count is `n = cnt & 0xFFF`, and the width of each index item is `b = cnt >>> 12`. A valid record requires `0 < n < 255`, `b > 0`, `off >= 4`, and `off` within the payload; the index-region start must be no earlier than bit 32.
+- The width table starts at byte boundary `off` and continues to the end of the payload. Entries are packed consecutively in bits. Read a 3-bit code: `1→1`, `2→8`, `3→16`, `4→32`, `5→64`, `6→96`, or `7→128`, in bits. Code `0` is followed by a ULEB128 giving a custom width. After all `n` entries, rounding up to a whole byte must land exactly at the payload length.
+- The index region is `M = ceil(b × n / 8)` bytes long and occupies byte range `[off - M, off)`, immediately before the width table, so its start is also a byte boundary. Item `i` occupies `b` bits and corresponds to width-table entry `i`. Read each index in groups of up to eight bits. The first bit read in a group is its most significant bit. Add each group shifted by `2^(8j)`, so earlier groups occupy less significant positions.
+- Field data starts at byte 4, bit 32, and occupies the widths listed in the table in order, without per-field byte alignment. Padding between the end of field data and the start of the index region must satisfy `32 + Σwidth ≤ 8 × (off - M)`. For a 64-bit field, the requirement is only to preserve all 64 raw bits without precision loss; reading or comparison must not lose low bits through a floating-point value with only 53 bits of exact integer precision. Its numeric type and meaning remain open. Unused bits at the end of the final index byte and the padding above were observed as zero in the checked records. The evidence does not establish a mandatory zero rule, so nonzero values alone do not make a record invalid; retain them for separate review.
+
+Validate `off`, `cnt`, the width table, index region, and data region together in all three messages. The indices locate fields and their values, but the set of identifiers or how often values change cannot establish whether that set means presence, refresh, or delta.
