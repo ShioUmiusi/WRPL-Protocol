@@ -40,7 +40,7 @@ export default defineConfig({
           group('Naval events', '舰船事件', [event('93a6ec2c'), event('ba3383c0')], true),
         ]),
         group('Battlefield systems', '战场系统', [
-          'weapons', 'systems/damage', 'systems/ammo', 'systems/naval',
+          'weapons', 'systems/radar', 'systems/damage', 'systems/ammo', 'systems/naval',
         ]),
         group('Reconstruction', '战场重建', ['reconstruction/identity', 'reconstruction/trajectory']),
         group('Research & community', '研究与社区', ['research', 'sources']),
