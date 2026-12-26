@@ -34,3 +34,15 @@ If omitTail is clear, read a variable-length scalar, three u32 values, six u16 v
 
 - For branch zero, read a u32 and one bit, then a u16 bit count and skip that many bits.
 - For branch one, read one more bit. If set, quarantine the packet pending identification of the extension.
+
+## Torpedoes and launch platforms
+
+Follow each preset’s `blk` reference into `gamedata/weapons/torpedoes/`. These configurations share `torpedoGun = true` and `torpedo.bulletType = torpedo`.
+
+| Platform | Preset | Torpedo configuration |
+|---|---|---|
+| Aircraft | `tbd_1_mk13_torpedo` | `us_mk13_torpedo` |
+| Surface vessel | `it_p493_freccia_torpedoes` | `it_533mm_si270_tipo_l_torpedo` |
+| Submarine | `us_sub_dolphin_default` | `us_533mm_21in_mark14_mod3_torpedo` |
+
+The ECS `torpedo` template inherits `shell`. Resolve the platform from the launcher and preset, then track the torpedo entity. Compare `torpedo__syncWaterEntryTime` and `torpedo__syncCourseDistTraveled` across platforms. Launch depth limits and underwater launch effects belong to vehicle and preset configuration. Submarine initialization and replication layouts await replay verification.

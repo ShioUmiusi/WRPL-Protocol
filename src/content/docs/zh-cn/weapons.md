@@ -34,3 +34,15 @@ omitTail 为零时，读取一个变长标量、三个 u32、六个 u16，再读
 
 - branch 为零时，继续读 u32 和一位，再读 u16 位长并跳过对应位数。
 - branch 为一时再读一位。置位的扩展布局待核，遇到该分支时隔离整包。
+
+## 鱼雷与发射平台
+
+沿挂载预设的 `blk` 引用进入 `gamedata/weapons/torpedoes/`。下列配置均使用 `torpedoGun = true` 和 `torpedo.bulletType = torpedo`。
+
+| 平台 | 预设 | 鱼雷配置 |
+|---|---|---|
+| 航空 | `tbd_1_mk13_torpedo` | `us_mk13_torpedo` |
+| 水面舰艇 | `it_p493_freccia_torpedoes` | `it_533mm_si270_tipo_l_torpedo` |
+| 潜艇 | `us_sub_dolphin_default` | `us_533mm_21in_mark14_mod3_torpedo` |
+
+ECS 的 `torpedo` 模板继承 `shell`。按发射实体和挂载识别平台，按鱼雷实体跟踪航行。`torpedo__syncWaterEntryTime` 与 `torpedo__syncCourseDistTraveled` 可作为跨平台比对点。潜艇的发射深度限制和水下发射效果属于平台与预设配置。潜射分支的初始化和同步布局待回放验证。

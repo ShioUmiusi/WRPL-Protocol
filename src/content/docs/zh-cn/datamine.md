@@ -47,3 +47,14 @@ title: 配置与回放对照
 ## 新回放核验顺序
 
 先按构造记录确认基础模板和型号，再跟踪完整 EID 的活动区间。保留每次位置的时间与参考系。对照水面基准、艇体原点和姿态后，再将深度时间线与潜望镜、压载或声学状态变化比对。事件类头随版本变化，见[类头对照](../versions/)。
+
+## 火炮参数的版本迁移
+
+从 Datamine `2.62.0.35` 起，`custom_gun_properties` 模板使用 `custom_gun_properties__groups:array`。旧版的 `custom_gun_properties__tiggerGroupNo`（保留原拼写）按整数列表选组，新版每项用 `triggerGroup` 名称选择一组。
+
+旧组件名去掉 `custom_gun_properties__` 前缀后，以下五个参数仍在组内读取。任务脚本对缺省值使用 `-1`。
+
+- `aimMinDist`、`aimMaxDist`
+- `attackMaxDist`、`attackMinHeight`、`attackMaxHeight`
+
+同一任务可按组设置不同参数。迁移旧数据时把共享参数应用到所选各组，保留原始组编号。新数组名的候选哈希为 `0xF34BDCFB`，回放中的复制方式待核。

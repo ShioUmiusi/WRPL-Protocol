@@ -47,3 +47,14 @@ These models set `haveActiveSonar` to false and `haveEchoVision` to true. German
 ## Validate a new replay
 
 Resolve the base template and model at construction. Track complete EID lifetimes and retain timestamps and coordinate frames. Establish the water surface, hull origin and orientation before comparing depth against periscope, ballast and acoustic state changes. Check [versioned class headers](../versions/) when dispatching events.
+
+## Gun property migration
+
+Starting with Datamine `2.62.0.35`, the `custom_gun_properties` template uses `custom_gun_properties__groups:array`. The earlier `custom_gun_properties__tiggerGroupNo` (original spelling) selected groups by integer list. Each new entry selects a group by its `triggerGroup` name.
+
+The mission script reads the same five parameters inside each group after dropping the `custom_gun_properties__` prefix. Missing values default to `-1`.
+
+- `aimMinDist`, `aimMaxDist`
+- `attackMaxDist`, `attackMinHeight`, `attackMaxHeight`
+
+Groups can now carry distinct settings. When normalizing legacy data, apply the shared settings to each selected group and preserve original group numbers. The array name hashes to `0xF34BDCFB`. Its replay encoding awaits verification.
