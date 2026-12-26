@@ -23,7 +23,7 @@ export default defineConfig({
           { slug: 'wire', ...label('Container, framing & fields', '容器、分帧与字段编码') },
         ]),
         group('MPI messages', 'MPI 消息', [
-          'reference/mpi-index', 'mpi',
+          'reference/mpi-index', 'framing', 'mpi',
           group('By function', '按功能查询', [
             'reference/mpi-combat', 'reference/mpi-damage', 'reference/mpi-unit',
             'reference/mpi-logistics', 'reference/mpi-mission', 'reference/mpi-replay',

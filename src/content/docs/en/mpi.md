@@ -20,7 +20,7 @@ For layouts with a width table, read its relative offset at `+0` (`u16`) and the
 | `F0E9` / `F133` | Hit effects / explosion notification. Match the full entity ID (EID) against weapon state. |
 | `F078` † | Reward or streak. For object `0x5802`, read the token length at `+7 u8`, then the token (e.g. `hidden_kill`). Keep trailing bytes separate. |
 
-The function of `F09A` remains tentative. Its width table remains unverified, so preserve the raw payload. Timing alone cannot establish HP changes, lock-on or launch.
+The function of `F09A` remains tentative. Use the [signed inner length](../framing/) to select the plain or LZ4 branch. Timing alone cannot establish HP changes, lock-on or launch.
 
 ## Units and weapons
 

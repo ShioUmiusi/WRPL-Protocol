@@ -58,6 +58,15 @@
       }
     ]
   },
+  "D039": {
+    "kind": "creation",
+    "inner": "partial",
+    "compressedBranch": {
+      "flag": 1,
+      "envelopeOffset": 3,
+      "codec": "zstd-with-sizes"
+    }
+  },
   "D041": {
     "kind": "table",
     "fields": [
@@ -189,6 +198,24 @@
       }
     ]
   },
+  "D047": {
+    "kind": "counted",
+    "count": "u8[0] >> 4",
+    "prefixBytes": 1,
+    "strideBytes": 2
+  },
+  "D048": {
+    "kind": "counted",
+    "count": "u8[0]",
+    "prefixBytes": 1,
+    "strideBytes": 24
+  },
+  "D04A": {
+    "kind": "counted",
+    "count": "u16le@2",
+    "prefixBytes": 4,
+    "strideBytes": 6
+  },
   "D08E": {
     "kind": "table",
     "fields": [
@@ -257,8 +284,11 @@
     ]
   },
   "D136": {
-    "kind": "prefixed-zstd",
-    "version": 101431
+    "kind": "reflection",
+    "version": 101431,
+    "wrapper": "flag-zstd",
+    "count": "u16le",
+    "recordBytes": "u16le"
   },
   "D137": {
     "kind": "zstd",
@@ -436,6 +466,12 @@
         "optional": false
       }
     ]
+  },
+  "F02D": {
+    "kind": "reflection",
+    "wrapper": "flag-zstd",
+    "count": "u16le",
+    "recordBytes": "u16le"
   },
   "F030": {
     "kind": "table",
@@ -934,6 +970,16 @@
       }
     ]
   },
+  "F073": {
+    "kind": "bitstream",
+    "length": "uleb128",
+    "unit": "bit"
+  },
+  "F074": {
+    "kind": "bitstream",
+    "length": "uleb128",
+    "unit": "bit"
+  },
   "F075": {
     "kind": "empty"
   },
@@ -1096,6 +1142,17 @@
       }
     ]
   },
+  "F09A": {
+    "kind": "bitstream",
+    "length": "uleb128",
+    "unit": "bit",
+    "inner": {
+      "decodedBits": "i32le",
+      "negative": "raw",
+      "positive": "lz4-block",
+      "zero": "unresolved"
+    }
+  },
   "F09C": {
     "kind": "table",
     "fields": [
@@ -1218,6 +1275,17 @@
         "optional": false
       }
     ]
+  },
+  "F0AA": {
+    "kind": "reflection",
+    "wrapper": "none",
+    "count": "u16le",
+    "recordBytes": "u16le"
+  },
+  "F0AB": {
+    "kind": "bitstream",
+    "length": "uleb128",
+    "unit": "bit"
   },
   "F0B1": {
     "kind": "table",
@@ -1416,6 +1484,11 @@
       }
     ]
   },
+  "F0DB": {
+    "kind": "bitstream",
+    "length": "uleb128",
+    "unit": "bit"
+  },
   "F0DF": {
     "kind": "table",
     "fields": [
@@ -1609,6 +1682,16 @@
         "optional": false
       }
     ]
+  },
+  "F122": {
+    "kind": "bitstream",
+    "length": "uleb128",
+    "unit": "bit",
+    "inner": {
+      "flag": "u8",
+      "0": "raw",
+      "1": "zstd-with-sizes"
+    }
   },
   "F126": {
     "kind": "table",

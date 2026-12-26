@@ -24,4 +24,19 @@ In 101431, consecutive packets at a shared timestamp follow the order `D136 → 
 | F13B | ULEB128 valid bit count N, then `ceil(N / 8)` bytes. Consume only the first N bits |
 | D137 | Read C and U from offset zero, followed by C bytes of Zstandard data |
 
-Check that C equals the remaining byte count, the frame starts with `28 B5 2F FD`, and decoding produces exactly U bytes. Bound the output size before decompression. Inner records and the functional relationship remain open. See the [MPI index](../reference/mpi-index/).
+Check that C equals the remaining byte count, the frame starts with `28 B5 2F FD`, and decoding produces exactly U bytes. Bound the output size before decompression. Decode D136 as a [reflection batch](../framing/). The D137 body and the relationship remain open. See the [MPI index](../reference/mpi-index/).
+
+## Compare headers by recipient
+
+Candidate matches use the live recipient template and decoded length including the header. Verify fields before assigning semantics.
+
+| Recipient | Bytes | 101404 | 101421 | 101431 |
+|---|---:|---|---|---|
+| tank | 2 | 0x84 | 0x84 | 0x8E |
+| tank | 7 | 0xA0 | 0xA6 | 0xB2 |
+| tank | 9 | 0xAA | 0xAC | 0xB8 |
+| tank | 14 | 0x88 | 0x88 | 0x90 |
+| tank | 33 | 0x8E | 0x8E | 0x96 |
+| msg_sink | 34–35 | 0xA6 | 0xAA | 0xB4 |
+| bomb | 125 | — | 0x14 | 0x14 |
+| bomb | 78 | — | 0x30 | 0x36 |

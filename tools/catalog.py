@@ -63,14 +63,19 @@ def catalog(root, locale):
             lines += [tr("Field → bits", "字段 → 位宽") + " · " + " · ".join(f"`{w}`" for w in widths), ""]
             if any(f["optional"] for f in layout["fields"]):
                 lines += [tr("? marks conditional fields.", "? 表示字段按掩码出现。"), ""]
-        elif layout.get("kind") in {"prefixed-zstd", "zstd", "bitstream"}:
+        elif layout.get("kind") == "counted":
+            formula = f"{layout['prefixBytes']} + {layout['strideBytes']} × ({layout['count']})"
+            lines += [tr("Body bytes", "正文字节数") + f" · `{formula}`", ""]
+        elif layout.get("kind") in {"reflection", "bitstream", "creation"}:
+            lines += [tr("[Body framing](../../framing/)", "[正文分帧规则](../../framing/)"), ""]
+        if layout.get("version") == 101431:
             lines += [tr("[Version 101431 · decoding](../../versions/)", "[版本 101431 · 解码规则](../../versions/)"), ""]
-        elif layout.get("kind") == "physics":
+        if layout.get("kind") == "physics":
             lengths = " / ".join(map(str, layout["validBits"]))
             lines += [tr("[Physics layout](../../reconstruction/objects/)", "[物理状态布局](../../reconstruction/objects/)") + f" · {lengths} bit", ""]
         elif layout.get("kind") == "empty":
             lines += [tr("Empty payload after the opcode.", "编号后正文为空。"), ""]
-        else:
+        elif not layout:
             lines += [tr("Use the message-specific format. The generic width table check fails.", "通用位宽表校验未通过，按专用格式处理。"), ""]
         if code == "F117":
             lines += [tr("[Field offsets](../mpi-0xf117/)", "[逐字段偏移](../mpi-0xf117/)"), ""]
