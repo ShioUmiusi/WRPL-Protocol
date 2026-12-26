@@ -22,8 +22,20 @@ Use the `ecs.component` namespace. Compute FNV-1a over the exact UTF-8 spelling,
 | `0xCC4034FA` | `tank_factory__spawnPoints` | `fortification` | `float` |
 | `0x96B0BD40` | `ri_extra__riSyncDesc` | `ammo_box_primary` | `rendinst::RendInstDesc` |
 | `0x175F954E` | `aps__timeToReady` | `tank` | `ecs::FloatList` |
-| `0x302A80C9` | unknown | `tank` | `bool` |
-| `0xA697C5DC` | unknown | `tank` | `ecs::EidList` |
-| `0x34BD8C00` | unknown | `tank` | `ecs::Int16List` |
+| `0x302A80C9` | unknown | `tank` + `nuclear_escalation_awacs` | `bool` |
+| `0xA697C5DC` | unknown | `tank` + `nuclear_escalation_awacs` | `ecs::EidList` |
+| `0x34BD8C00` | unknown | `tank` + `unit_aps+player_unit` | `ecs::Int16List` |
 
-**Counterexamples.** A valid first index in `0x22` led to an incomplete `RendInstDesc` decode. Keep the value unresolved. An `EidList` establishes the element type only. Sensor ownership and gameplay triggers remain **unknown** from these fields alone.
+## Aircraft lists on the nuclear escalation AWACS template
+
+The full receiver template is `tank+unit_death_substract_team_tickets+nuclear_escalation_awacs`. Preserve its original spelling. Maintain separate state for each receiver lifetime in packet order.
+
+- Read `0x302A80C9` as one bit. Typical intervals are about 30 seconds from 1 to 0 and 60 seconds from 0 to 1. Repeated writes of the same value occur. Use observed updates for timing.
+- For `0xA697C5DC`, read a compressed element count followed by server EIDs including generations. Zero denotes an empty list. Resolved members were live aircraft. Aircraft can remain alive after removal. Process destruction independently.
+- Both empty and populated updates followed a flag value of 1. Shifting lookup times by 30 seconds in either direction placed bracketed observations in state 0. This supports an association with an active phase. Single-target lock, team filtering and the precise trigger remain unresolved.
+
+## Active protection template
+
+`0x34BD8C00` appears on `tank+unit_aps+player_unit`. Read a compressed count and signed 16-bit elements. An all-zero list is valid. The name `aps__shotCountRemain` hashes to `0x893DE59E` under FNV-1a. The ammunition interpretation remains unresolved.
+
+**Decoding limit.** A valid first component index in `0x22` can precede an incomplete RendInstDesc value. Keep that value unresolved.

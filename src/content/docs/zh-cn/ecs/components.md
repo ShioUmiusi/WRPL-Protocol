@@ -22,8 +22,20 @@ title: ECS 复制组件
 | `0xCC4034FA` | `tank_factory__spawnPoints` | `fortification` | `float` |
 | `0x96B0BD40` | `ri_extra__riSyncDesc` | `ammo_box_primary` | `rendinst::RendInstDesc` |
 | `0x175F954E` | `aps__timeToReady` | `tank` | `ecs::FloatList` |
-| `0x302A80C9` | 未知 | `tank` | `bool` |
-| `0xA697C5DC` | 未知 | `tank` | `ecs::EidList` |
-| `0x34BD8C00` | 未知 | `tank` | `ecs::Int16List` |
+| `0x302A80C9` | 未知 | `tank` + `nuclear_escalation_awacs` | `bool` |
+| `0xA697C5DC` | 未知 | `tank` + `nuclear_escalation_awacs` | `ecs::EidList` |
+| `0x34BD8C00` | 未知 | `tank` + `unit_aps+player_unit` | `ecs::Int16List` |
 
-**反例。** `0x22` 中出现过首索引合法、`RendInstDesc` 值却未读完的块，应保留未解码状态。`EidList` 仅说明元素是实体引用。单凭这些字段，传感器归属和业务触发条件仍为 **unknown**。
+## 核战预警模板的飞机列表
+
+完整收件模板为 `tank+unit_death_substract_team_tickets+nuclear_escalation_awacs`。保留模板原始拼写。按包序为每个收件实体的生命周期维护独立状态。
+
+- `0x302A80C9` 读一位。常见相邻更新间隔为 1 到 0 约 30 秒，0 到 1 约 60 秒。存在同值重复写入，不能用固定周期推算缺失状态。
+- `0xA697C5DC` 先读压缩元素数，再逐一读取服务器 EID，保留代际。长度为零表示本次列表为空。已解析的成员均指向存续的 aircraft。移出列表的飞机仍可存续，应单独处理销毁消息。
+- 空列表和非空列表写入时，最近一次布尔更新均为 1。将查询时刻平移约 30 秒后，可核对的窗口落在 0 状态。这支持按活动阶段解释列表更新。单目标锁定、阵营筛选和具体触发机制仍待核。
+
+## 主动防护模板
+
+`0x34BD8C00` 在 `tank+unit_aps+player_unit` 上出现。按压缩计数和有符号 16 位元素读取。已观察到全零列表。配置名 `aps__shotCountRemain` 的 FNV-1a 为 `0x893DE59E`，与该组件标识不同，弹数解释待核。
+
+**解码边界。** `0x22` 的首个组件索引合法时仍可能遇到未读完的 RendInstDesc。保留未解码状态。
