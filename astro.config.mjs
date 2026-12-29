@@ -43,7 +43,7 @@ export default defineConfig({
         group('Battlefield systems', '战场系统', [
           'weapons', 'systems/weapon-events', 'systems/radar', 'systems/damage', 'systems/ammo', 'systems/naval', 'systems/engines',
         ]),
-        group('Reconstruction', '战场重建', ['reconstruction/identity', 'reconstruction/trajectory', 'reconstruction/flight', 'reconstruction/objects', 'reconstruction/ground']),
+        group('Reconstruction', '战场重建', ['reconstruction/identity', 'reconstruction/trajectory', 'reconstruction/flight', 'reconstruction/calculations', 'reconstruction/objects', 'reconstruction/ground']),
         group('Research & community', '研究与社区', ['research-fields', 'datamine', 'research', 'sources']),
       ],
     }),
