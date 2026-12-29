@@ -6,6 +6,8 @@ Configuration revision `2.63.0.47` corresponds to Datamine commit `3acfb7c4`. Re
 
 ## Resolve a configuration
 
+For laser seeker gains, see [field calculations and worked examples](../reconstruction/calculations/).
+
 | Replay key | Lookup | Check |
 | --- | --- | --- |
 | Construction component `unit__className` | Select a directory by base template, then match the model | Require a unique file and preserve country and variant suffixes |

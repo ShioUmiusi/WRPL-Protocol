@@ -106,6 +106,8 @@ Read `m = byte()`. Then read `m` pairs of two bytes, for `16 * m` bits. If `m` i
 
 ### Target block
 
+See [field calculations](../calculations/) for a conditional projection check and its failure cases.
+
 Read a four-bit target count `n`. The checked reader's code accepts zero through eight and rejects larger values. Count eight and rejection above eight have no observed valid case and rest only on that reader code path. Read each target as follows, then continue immediately with the next target or with step 15 above.
 
 | Order | Read | Branch |
