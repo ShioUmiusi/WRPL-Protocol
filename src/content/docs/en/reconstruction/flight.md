@@ -106,6 +106,8 @@ Read `m = byte()`. Then read `m` pairs of two bytes, for `16 * m` bits. If `m` i
 
 ### Target block
 
+`v1` and `v2` are community aliases for the two bytes in step 1 below. Each target entry has its own `v2` in the current aircraft's FM snapshot. Read it at the current bit cursor and preserve the entire byte, including zero. The low three bits may indicate which aircraft systems use this designation. The individual consumers remain unknown. Aircraft equipment, installed stores and a projectile's own guidance capabilities each require separate evidence.
+
 See [field calculations](../calculations/) for a conditional projection check and its failure cases.
 
 Read a four-bit target count `n`. The checked reader's code accepts zero through eight and rejects larger values. Count eight and rejection above eight have no observed valid case and rest only on that reader code path. Read each target as follows, then continue immediately with the next target or with step 15 above.

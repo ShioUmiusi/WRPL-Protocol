@@ -51,6 +51,8 @@ assert update(100, 10, 105, 0, 0.85, 0.2) == (104.25, 10)
 
 ## Reference point projection
 
+This calculation uses each entry's `v2` to select an input within the aircraft snapshot. A zero-valued entry can still supply a reference point. Reconstructing a projectile in flight requires its own identity and time series.
+
 **Hypothesis.** For the Belgian F-16A branch in 101404, first parse the [FlightModel target block](../flight/). Local aliases `v2`, `v5` and `v6` mean the second byte of target step 1, the step 4 word reinterpreted as little-endian binary32 seconds, and the step 3 point on the V = 1 branch, respectively. Read P from that point as three little-endian binary32 values.
 
 Restrict this check to the observed `v1 = 2` entries (first byte), a shared time origin and the 1176-bit step 16 payload. Count bits from zero, MSB first, excluding the length word. Require prefix `100`, bit 81 set and bits [39,48) equal to `100011000`. Read A at [82,178) and B at [178,274) as three little-endian binary32 values each. Use the same entry for P and v5. Select mask 7 from {7} or {7,0}, and mask 0 from {1,6,0}. Leave other combinations unresolved.
