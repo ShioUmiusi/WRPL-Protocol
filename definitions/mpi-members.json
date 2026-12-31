@@ -279,10 +279,10 @@
   },
   "D03F": {
     "group": "unknown",
-    "zh": "列表同步的伴随状态",
-    "en": "Companion state for list synchronization",
-    "detailZh": "#1 为一位状态，覆盖接收端缓存。在一条相机更新路径中，该位或另一个内部条件为真时，才继续检查 D044 的槽位。其他用途未定。",
-    "detailEn": "#1 overwrites a one-bit state. One camera update path checks the D044 slot only if this state or a separate internal condition is set. Other uses unresolved.",
+    "zh": "一位状态覆盖",
+    "en": "Single-bit state replacement",
+    "detailZh": "2.63.0.54 · 发送端把源字节编码为一位，接收端覆盖本地状态，值为 1 才进入附加检查。不能当作每次翻转。",
+    "detailEn": "2.63.0.54 · The sender encodes one bit from a source byte. The receiver replaces local state and performs additional checks only on one. This is not a toggle.",
     "status": "unknown",
     "nativeMembers": []
   },
@@ -702,8 +702,8 @@
     "group": "unknown",
     "zh": "委托写入位流",
     "en": "Delegated bitstream",
-    "detailZh": "2.63.0.54 · 发送端把消息及其内嵌流交给共用辅助函数，调用模式为 1。模式是函数参数，不能据此添加线上字段。具体业务待核。",
-    "detailEn": "2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 1. This is a call argument. It does not establish a wire field. Business purpose unresolved.",
+    "detailZh": "2.63.0.54 · 发送端把消息及其内嵌流交给共用辅助函数，调用模式为 1。模式是函数参数，不能据此添加线上字段。具体业务待核。 此构建的共用发送路径依次写入 32 位摘要、低七位组在前的无符号长度、文本字节和长度为 5 的 win64 字符串。文本长度前缀取低 16 位，正文按原长度写入。动态键和接收端用途待核。",
+    "detailEn": "2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 1. This is a call argument. It does not establish a wire field. Business purpose unresolved. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.",
     "status": "unknown",
     "nativeMembers": []
   },
@@ -711,8 +711,98 @@
     "group": "unknown",
     "zh": "委托写入位流",
     "en": "Delegated bitstream",
-    "detailZh": "2.63.0.54 · 发送端把消息及其内嵌流交给共用辅助函数，调用模式为 0。模式是函数参数，不能据此添加线上字段。具体业务待核。",
-    "detailEn": "2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 0. This is a call argument. It does not establish a wire field. Business purpose unresolved.",
+    "detailZh": "2.63.0.54 · 发送端把消息及其内嵌流交给共用辅助函数，调用模式为 0。模式是函数参数，不能据此添加线上字段。具体业务待核。 此构建的共用发送路径依次写入 32 位摘要、低七位组在前的无符号长度、文本字节和长度为 5 的 win64 字符串。文本长度前缀取低 16 位，正文按原长度写入。动态键和接收端用途待核。",
+    "detailEn": "2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 0. This is a call argument. It does not establish a wire field. Business purpose unresolved. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "F076": {
+    "group": "logistics",
+    "zh": "后勤动作汇总触发",
+    "en": "Logistics action summary trigger",
+    "detailZh": "2.63.0.54 · 无附加载荷。单位状态允许且本地模式为 2 时，按本地条件分别发出 F033 维修、F054 补给和 F0F9 加油通知。模式复位后发出 F077 汇总。未通过入口条件时可无响应。",
+    "detailEn": "2.63.0.54 · No extra payload. With the unit gate open and local mode 2, separate conditions can emit F033 for repair, F054 for resupply and F0F9 for refueling. A mode reset precedes the F077 summary. Failed entry checks can yield no response.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F077": {
+    "group": "logistics",
+    "zh": "后勤动作组合",
+    "en": "Logistics action mask",
+    "detailZh": "2.63.0.54 · 字段 1 为 u8。F076 的处理路径把三项本地动作标记打包。接收端在状态检查后独立检查最低三位，允许组合。高位用途未定。不能据此推断补给数量、动作耗时或每个发送点的触发条件。",
+    "detailEn": "2.63.0.54 · Field 1 is a u8. The F076 handler packs three local action flags. After state checks the receiver tests the low three bits independently, allowing combinations. Upper bits remain unresolved. The mask does not establish quantities, duration or the trigger conditions of every sender.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F0FA": {
+    "group": "logistics",
+    "zh": "加油汇总标志的条件重写",
+    "en": "Conditional rewrite of the refueling summary flag",
+    "detailZh": "2.63.0.54 · 无附加载荷。该路径要求本地标志原本为 1，另有状态条件。通过后重新写 1。同一标志参与 F0F9 条件及 F077 的 bit2。不能靠此消息把 0 变为 1，不能推断燃油增量。",
+    "detailEn": "2.63.0.54 · No extra payload. A local flag must already equal one, with additional checks. The handler writes one again. The same flag contributes to the F0F9 condition and F077 bit 2. This path cannot switch zero to one or establish a fuel increment.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F151": {
+    "group": "unit",
+    "zh": "烟花使用事件",
+    "en": "Firework use event",
+    "detailZh": "2.63.0.54 · 无附加载荷。接收端按状态选择上下文对象，检查其集合计数。正数路径可触发 F152，带有 used_firework 诊断。没有传输烟花数量或位置，收到事件不保证实际生成效果。",
+    "detailEn": "2.63.0.54 · No extra payload. The receiver selects a context object and checks its collection count. A positive count can trigger F152 on a path with a used_firework diagnostic. No firework quantity or position is transmitted. Receipt alone does not establish a visible effect.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F152": {
+    "group": "unit",
+    "zh": "烟花使用流程的后续通知",
+    "en": "Firework sequence follow-up",
+    "detailZh": "2.63.0.54 · F151 的正计数分支调用该通知的发送器。无附加载荷。接收路径使用本地数据计算几何量，不能从包内读取三维坐标或认定实际效果已出现。",
+    "detailEn": "2.63.0.54 · The positive-count branch of F151 invokes this sender. No extra payload. The receiver computes geometry from local data. This packet provides no coordinates and does not prove a visible effect.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F096": {
+    "group": "unknown",
+    "zh": "上下文对象移出登记表",
+    "en": "Context object deregistration",
+    "detailZh": "2.63.0.54 · 清理路径发送。接收端按上下文对象查表，命中后删除、压缩并更新索引。未命中仍可排入回调。无线上对象 ID。表对应的游戏对象类型未定。",
+    "detailEn": "2.63.0.54 · Sent during cleanup. The receiver looks up the context object, removes a match, compacts the table and adjusts indices. A miss can still queue a callback. No object ID is sent. The registered object type remains unknown.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "D041": {
+    "group": "unknown",
+    "zh": "带符号槽号与三分量状态",
+    "en": "Signed slot and three-component state",
+    "detailZh": "2.63.0.54 · 字段依次为 s16 索引、1 位标志和三个 f32。仅当索引非负且严格小于本地记录数时才更新该槽。三分量的物理意义和单位未定。",
+    "detailEn": "2.63.0.54 · Fields are a signed 16-bit index, one flag bit and three f32 components. Update the slot only for a nonnegative index strictly below the local count. Component meaning and units remain open.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "B085": {
+    "group": "unknown",
+    "zh": "带条件的响应请求",
+    "en": "Conditional response request",
+    "detailZh": "2.63.0.54 · 此路径无额外字段。接收端仅在本地标志字节与 4 按位与非零时回发 F050。该关系不足以确定具体玩家操作。",
+    "detailEn": "2.63.0.54 · No additional fields on this path. The receiver returns F050 only when bit 2 of a local flag byte is set. The specific player action remains unresolved.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "B13F": {
+    "group": "unknown",
+    "zh": "本地队列触发",
+    "en": "Local queue trigger",
+    "detailZh": "2.63.0.54 · 接收路径不读取附加载荷。条件通过后推进本地伪随机状态并写入队列。队列记录不属于线上字段。",
+    "detailEn": "2.63.0.54 · The receiver consumes no additional payload. A local condition can advance the pseudorandom state and enqueue a record. The queue record is local.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "F155": {
+    "group": "unknown",
+    "zh": "索引与嵌套状态流",
+    "en": "Index and nested state stream",
+    "detailZh": "2.63.0.54 · 按字段掩码读取 32 位索引和嵌套流。接收路径检查上界、对象类型和归属，索引 0 至 3 有专用槽。内层首字节参与对象分配。不得把完整字段组合视作固定长度。",
+    "detailEn": "2.63.0.54 · A field mask selects a 32-bit index and a nested stream. The handler checks bounds, type and ownership. Slots 0 through 3 have a dedicated path. The first inner byte contributes to allocation. Do not assume a fixed full-field layout.",
     "status": "unknown",
     "nativeMembers": []
   }

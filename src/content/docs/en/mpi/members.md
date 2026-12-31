@@ -80,6 +80,14 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · Three f32 components supply the death callback position. Subtract surface or water height h from the second component y. Only y − h above 10 can reach the F04D explosion path. Equality and unordered comparisons skip it.
 
+### F076 · Logistics action summary trigger
+
+2.63.0.54 · No extra payload. With the unit gate open and local mode 2, separate conditions can emit F033 for repair, F054 for resupply and F0F9 for refueling. A mode reset precedes the F077 summary. Failed entry checks can yield no response.
+
+### F077 · Logistics action mask
+
+2.63.0.54 · Field 1 is a u8. The F076 handler packs three local action flags. After state checks the receiver tests the low three bits independently, allowing combinations. Upper bits remain unresolved. The mask does not establish quantities, duration or the trigger conditions of every sender.
+
 ### F07E · Aircraft radio speech request
 
 2.63.0.54 · FlightModelWrap__sendSpeakRadio sends one 8-bit argument. The receiver derives an additional condition from unit state. The speech ID table remains unresolved.
@@ -128,6 +136,10 @@ Both fields are one bit. After mode and mission checks, add one to #2 to obtain 
 
 No additional payload. After object checks and a matching record, healingCrewPart receives the selected 16-bit part ID, initially 0xFFFF. timeToHealingCrew starts at −1. Base b comes from an indexed table or a fallback. Coefficients u and v share a part row and m comes from the healing object. The formula applies only for b above f32(4e−19). Time unit unresolved.
 
+### F0FA · Conditional rewrite of the refueling summary flag
+
+2.63.0.54 · No extra payload. A local flag must already equal one, with additional checks. The handler writes one again. The same flag contributes to the F0F9 condition and F077 bit 2. This path cannot switch zero to one or establish a fuel increment.
+
 ### F100 · Separate engine controls
 
 #1 is a bit copied to the control cache. A change updates isSeparatedEnginesControl. The bit does not select a particular engine.
@@ -167,6 +179,14 @@ After object checks, isPeriscopeEnabled = bool(#1) AND periscopeCanBeEnabled. Bo
 ### F150 · Strategy order node cleanup with slot
 
 2.63.0.54 · Nonnegative slot branch. #1 slot, #2 flag, #3 node parameter. nodeEdit calls the cleanup function after the insertion function with the flag clear. Cleanup alone does not identify an edit.
+
+### F151 · Firework use event
+
+2.63.0.54 · No extra payload. The receiver selects a context object and checks its collection count. A positive count can trigger F152 on a path with a used_firework diagnostic. No firework quantity or position is transmitted. Receipt alone does not establish a visible effect.
+
+### F152 · Firework sequence follow-up
+
+2.63.0.54 · The positive-count branch of F151 invokes this sender. No extra payload. The receiver computes geometry from local data. This packet provides no coordinates and does not prove a visible effect.
 
 ### F15B · Ship electronic warfare state update
 
@@ -234,6 +254,10 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 2.63.0.54 · A temporary stream is transferred before submission. The u16 index uses low seven-bit groups first, with continuation in the top bit of each of the first two bytes. The third byte is at most 3 on this path. A set bit clears the entry. A zero bit reads value at the configured width, preserving the old top bit and setting validity. Table domain unresolved.
 
+### B085 · Conditional response request
+
+2.63.0.54 · No additional fields on this path. The receiver returns F050 only when bit 2 of a local flag byte is set. The specific player action remains unresolved.
+
 ### B08D · Sequence-gated batch
 
 2.63.0.54 · The inner prefix has 320, 192, 32 and 8 bits, a flag and a conditional seven bits. The cursor resets to reread the same prefix. Two u8 counts are capped at 64 and 3. The tail has 192 bits. A tag can end parsing early. Older or equal sequences do not commit.
@@ -244,11 +268,15 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 ### B0B4 · Delegated bitstream
 
-2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 1. This is a call argument. It does not establish a wire field. Business purpose unresolved.
+2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 1. This is a call argument. It does not establish a wire field. Business purpose unresolved. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.
 
 ### B0BA · Delegated bitstream
 
-2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 0. This is a call argument. It does not establish a wire field. Business purpose unresolved.
+2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 0. This is a call argument. It does not establish a wire field. Business purpose unresolved. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.
+
+### B13F · Local queue trigger
+
+2.63.0.54 · The receiver consumes no additional payload. A local condition can advance the pseudorandom state and enqueue a record. The queue record is local.
 
 ### D006 · Infantry member phase transition
 
@@ -258,9 +286,13 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 #1 selects a member. #2 is stored directly as f32 with unresolved units. It shares the width of D008 but differs in type.
 
-### D03F · Companion state for list synchronization
+### D03F · Single-bit state replacement
 
-#1 overwrites a one-bit state. One camera update path checks the D044 slot only if this state or a separate internal condition is set. Other uses unresolved.
+2.63.0.54 · The sender encodes one bit from a source byte. The receiver replaces local state and performs additional checks only on one. This is not a toggle.
+
+### D041 · Signed slot and three-component state
+
+2.63.0.54 · Fields are a signed 16-bit index, one flag bit and three f32 components. Update the slot only for a nonnegative index strictly below the local count. Component meaning and units remain open.
 
 ### D048 · Fixed-stride batch
 
@@ -269,6 +301,10 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 ### F015 · Conditional explosion and damage effects
 
 Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero in #1 can request fullExploded. The nonnegative path can also request deathEffectDamaged if (flags & 0x18008) == 0x18008. Both start false and have additional state gates.
+
+### F096 · Context object deregistration
+
+2.63.0.54 · Sent during cleanup. The receiver looks up the context object, removes a match, compacts the table and adjusts indices. A miss can still queue a callback. No object ID is sent. The registered object type remains unknown.
 
 ### F0BF · Three inputs to a related object
 
@@ -305,6 +341,10 @@ No extra payload. The envelope supplies the player slot. After slot and unit che
 ### F115 · Reset a related float
 
 No additional payload. Set an f32 member of a related object to 5.0 if that object exists. Unit and purpose unresolved.
+
+### F155 · Index and nested state stream
+
+2.63.0.54 · A field mask selects a 32-bit index and a nested stream. The handler checks bounds, type and ownership. Slots 0 through 3 have a dedicated path. The first inner byte contributes to allocation. Do not assume a fixed full-field layout.
 
 ### F16A · Reference point and auxiliary state for direction calculation
 
@@ -470,6 +510,34 @@ if v == 0: w = 0xffffffff
 else:
     e = floor(log2(((v - 1) >> 7) + 1))
     w = (v + 127 - 128 * (2 ** e) + (e << 27)) & 0xffffffff
+```
+
+### F077
+
+F076 handler. All inputs are Boolean.
+
+```text
+flags = repair | (resupply << 1) | (refuel << 2)
+repair = bool(flags & 1)
+resupply = bool(flags & 2)
+refuel = bool(flags & 4)
+```
+
+### D041
+
+Slot validation.
+
+```text
+accept = 0 <= index < local_count
+```
+
+### D178
+
+L outer bits already used, n valid inner bits. k is the ULEB128 byte count. Apply both alignments for this nested writer.
+
+```text
+k = max(1, (bit_length(n) + 6) // 7)
+after = ((L + 8*k + 7) // 8 + (n + 7) // 8) * 8
 ```
 
 ### F12A

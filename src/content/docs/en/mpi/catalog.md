@@ -40,7 +40,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B07B|W066 / R066|0xe|1=8 2=8 3=8|candidate · MissionProgressDataReceived|
 |B07D|W023 / R021|0x6|1=8 2=8|candidate · MissionProgressTimeDataReceived|
 |B083|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|associated · Flight-model desynchronization statistics|
-|B085|W001 / R001|stub|—|unknown|
+|B085|W001 / R001|stub|—|unknown · Conditional response request|
 |B088|W064 / R064|0xfe|1=1 2=32 3=32 4=32 5=16 6=32 7=32|associated · Preset voice message request|
 |B08B|W017 / R012|custom|8 → S|candidate · VehicleControlsPacket|
 |B08C|W018 / R013|custom|8 → 8 → 32 → S|candidate · VehicleAuthorityApprovedState|
@@ -72,7 +72,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B10B|W043 / R043|0x6|1=T 2=8|associated · Session kick reason and message|
 |B11D|W081 / R081|0x6|1=16 2=S|candidate · CloudsTracesData|
 |B12E|W001 / R001|stub|—|candidate · TerraformIntegrityCheckDataRequest|
-|B13F|W001 / R001|stub|—|unknown|
+|B13F|W001 / R001|stub|—|unknown · Local queue trigger|
 |B145|W017 / R012|custom|8 → S|candidate · HumanControlsPacket|
 |B16B|W032 / R032|0x6|1=96 2=32|unknown|
 |D002|W070 / R070|0x6|1=32 2=96|associated · Infantry member position|
@@ -88,8 +88,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D020|W027 / R025|0x1e|1=32 2=32 3=32 4=32|hypothesis · Set gun angles|
 |D039|W001 / R001|stub|—|associated · Deferred construction data for replicated objects|
 |D03E|W089 / R089|0x1e|1=32 2=96 3=96 4=96|unknown|
-|D03F|W028 / R027|0x2|1=1|unknown · Companion state for list synchronization|
-|D041|W090 / R090|0xe|1=16 2=1 3=96|unknown|
+|D03F|W028 / R027|0x2|1=1|unknown · Single-bit state replacement|
+|D041|W090 / R090|0xe|1=16 2=1 3=96|unknown · Signed slot and three-component state|
 |D043|W045 / R045|0xfe|1=128 2=96 3=32 4=96 5=96 6=1 7=E|associated · Replay camera parameters|
 |D044|W011 / R020|0x2|1=32|associated · Camera control list slot synchronization|
 |D045|W012 / R011|0x6|1=32 2=32|associated · Set local player number|
@@ -151,8 +151,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F073|W008 / R008|stream|—|associated · Batch position synchronization for ground units|
 |F074|W008 / R008|stream|—|associated · Ground unit movement synchronization variant|
 |F075|W001 / R001|stub|—|hypothesis · Start of a logistics sequence|
-|F076|W001 / R001|stub|—|unknown|
-|F077|W025 / R023|0x2|1=8|hypothesis · End of a logistics sequence and combination of actions|
+|F076|W001 / R001|stub|—|associated · Logistics action summary trigger|
+|F077|W025 / R023|0x2|1=8|associated · Logistics action mask|
 |F078|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|hypothesis · Streak or award notification|
 |F07A|W065 / R065|0xe|1=8 2=8 3=S|hypothesis · Mission progress data|
 |F07C|W040 / R040|0x6|1=8 2=S|hypothesis · Mission progress timer|
@@ -166,7 +166,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F093|W001 / R001|stub|—|associated · Unit version resynchronization|
 |F094|W001 / R001|stub|—|associated · Base restored|
 |F095|W052 / R052|0x6|1=8 2=32|associated · Base reset|
-|F096|W001 / R001|stub|—|unknown|
+|F096|W001 / R001|stub|—|unknown · Context object deregistration|
 |F097|W001 / R001|stub|—|associated · Capture-state reset|
 |F099|W008 / R008|stream|—|candidate · PlayLandcrashExplosions|
 |F09A|W008 / R008|stream|—|hypothesis · Hit point synchronization via reflection. The 21-byte variant also occurs on tanks and ships and does not establish a launch or a change in hit points.|
@@ -228,7 +228,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0F7|W019 / R014|custom|8 → 32 → S|associated · Object physics state (long layout)|
 |F0F8|W019 / R014|custom|8 → 32 → S|associated · Object physics state (short layout)|
 |F0F9|W001 / R001|stub|—|associated · Refueling-related notification|
-|F0FA|W001 / R001|stub|—|unknown|
+|F0FA|W001 / R001|stub|—|associated · Conditional rewrite of the refueling summary flag|
 |F0FB|W028 / R027|0x2|1=1|unknown · Event argument override|
 |F0FD|W028 / R027|0x2|1=1|candidate · UnitRequestChangeShotFreq|
 |F0FF|W011 / R020|0x2|1=32|unknown · Four-byte state slot|
@@ -287,11 +287,11 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F14D|W028 / R027|0x2|1=1|associated · Periscope enable request|
 |F14F|W106 / R106|0xfe|1=32 2=1 3=32 4=32 5=96 6=32 7=32|associated · Strategy order node insertion with slot|
 |F150|W107 / R107|0xe|1=32 2=1 3=32|associated · Strategy order node cleanup with slot|
-|F151|W001 / R001|stub|—|unknown|
-|F152|W001 / R001|stub|—|unknown|
+|F151|W001 / R001|stub|—|associated · Firework use event|
+|F152|W001 / R001|stub|—|associated · Firework sequence follow-up|
 |F153|W082 / R082|0x7e|1=8 2=16 3=16 4=16 5=32 6=1|unknown|
 |F154|W001 / R001|stub|—|unknown|
-|F155|W108 / R108|0x6|1=32 2=S|unknown|
+|F155|W108 / R108|0x6|1=32 2=S|unknown · Index and nested state stream|
 |F156|W033 / R033|0x2|1=S|unknown|
 |F157|W035 / R035|0x3e|1=16 2=32 3=V 4=16 5=8|associated · Severe damage report|
 |F158|W030 / R029|0x6|1=1 2=32|associated · Mission support unit respawn|
