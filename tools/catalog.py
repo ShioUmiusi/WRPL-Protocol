@@ -20,6 +20,10 @@ def catalog(root, locale):
     entries = json.loads((folder / "mpi-index.json").read_text(encoding="utf-8-sig"))
     meanings = json.loads((folder / "mpi-consumers.json").read_text(encoding="utf-8"))
     arguments = json.loads((folder / "mpi-arguments.json").read_text(encoding="utf-8"))
+    members = json.loads((folder / "mpi-members.json").read_text(encoding="utf-8"))
+    if members.keys() & (arguments.keys() | meanings.keys()):
+        raise ValueError("Conflicting MPI member evidence")
+    meanings.update(members)
     if meanings.keys() & arguments.keys():
         raise ValueError("Conflicting MPI overlays")
     meanings.update(arguments)
@@ -61,6 +65,8 @@ def catalog(root, locale):
         layout = layouts.get(code, {})
         if code in meanings:
             page_id = "arguments" if code in arguments else "consumers"
+            if code in members:
+                page_id = "members"
             lines += [entry["detailZh" if zh else "detailEn"], "",
                       tr(f"[Consumer evidence](../../mpi/{page_id}/)", f"[业务消费者证据](../../mpi/{page_id}/)"), ""]
         if layout.get("kind") == "table":

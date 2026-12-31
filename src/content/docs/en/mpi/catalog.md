@@ -12,7 +12,7 @@ Associated, hypothesis and unknown follow the replay index. Candidate aliases ar
 
 Custom rows list widths and codecs in sequence. B? in B00D occurs only when a writer-side mode value equals 4. Its source is unresolved.
 
-[Consumers and formulas](../consumers/) · [Arguments and receiver calculations](../arguments/)
+[Consumers and formulas](../consumers/) · [Arguments and receiver calculations](../arguments/) · [Members and defaults](../members/)
 
 |ID|Write / read|Mask or branch|Field=bits|Semantic evidence|
 |---|---|---|---|---|
@@ -75,14 +75,14 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B13F|W001 / R001|stub|—|unknown|
 |B145|W017 / R012|custom|8 → S|candidate · HumanControlsPacket|
 |B16B|W032 / R032|0x6|1=96 2=32|unknown|
-|D002|W070 / R070|0x6|1=32 2=96|unknown|
+|D002|W070 / R070|0x6|1=32 2=96|unknown · Infantry member data, first destination|
 |D005|W123 / R123|0xe|1=32 2=16 3=32|associated · Infantry target assignment|
 |D006|W011 / R020|0x2|1=32|unknown|
 |D007|W046 / R046|0x6|1=32 2=1|unknown|
-|D008|W012 / R011|0x6|1=32 2=32|unknown|
-|D009|W011 / R020|0x2|1=32|unknown|
-|D00A|W070 / R070|0x6|1=32 2=96|unknown|
-|D00B|W012 / R011|0x6|1=32 2=32|unknown|
+|D008|W012 / R011|0x6|1=32 2=32|unknown · Infantry member state transition input|
+|D009|W011 / R020|0x2|1=32|unknown · Infantry object scalar|
+|D00A|W070 / R070|0x6|1=32 2=96|unknown · Infantry member data, second destination|
+|D00B|W012 / R011|0x6|1=32 2=32|unknown · Infantry member float|
 |D00F|W074 / R074|0x2|1=B|associated · Unit attachable configuration|
 |D01F|W057 / R057|0xe|1=96 2=32 3=32|hypothesis · Flak explosion visual effect|
 |D020|W027 / R025|0x1e|1=32 2=32 3=32 4=32|hypothesis · Set gun angles|
@@ -167,7 +167,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F094|W001 / R001|stub|—|unknown|
 |F095|W052 / R052|0x6|1=8 2=32|unknown|
 |F096|W001 / R001|stub|—|unknown|
-|F097|W001 / R001|stub|—|unknown|
+|F097|W001 / R001|stub|—|associated · Capture-state reset|
 |F099|W008 / R008|stream|—|candidate · PlayLandcrashExplosions|
 |F09A|W008 / R008|stream|—|hypothesis · Hit point synchronization via reflection. The 21-byte variant also occurs on tanks and ships and does not establish a launch or a change in hit points.|
 |F09B|W008 / R008|stream|—|candidate · DvmUnreliableHpReflectionReply|
@@ -176,8 +176,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F09E|W001 / R001|stub|—|unknown|
 |F09F|W091 / R091|0xe|1=16 2=16 3=32|associated · Gun belt reload completed|
 |F0A0|W011 / R020|0x2|1=32|hypothesis · Unreliable single-shot request|
-|F0A1|W052 / R052|0x6|1=8 2=32|unknown|
-|F0A5|W055 / R055|0x2|1=96|unknown|
+|F0A1|W052 / R052|0x6|1=8 2=32|unknown · Trigger-group state comparison|
+|F0A5|W055 / R055|0x2|1=96|unknown · Three-component input and conditional counter consumption|
 |F0A6|W113 / R113|0x1e|1=96 2=32 3=32 4=64|hypothesis · Artillery strike at a specified position|
 |F0A7|W047 / R047|0x2|1=16|unknown|
 |F0AA|W001 / R001|stub|—|associated · Single-record reflection update|
@@ -202,7 +202,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0C9|W025 / R023|0x2|1=8|unknown|
 |F0CA|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestRepairAssist|
 |F0CB|W008 / R008|stream|—|candidate · DvmDamageDataForReferee|
-|F0CC|W112 / R112|0xfe|1=128 2=96 3=96 4=16 5=32 6=1 7=E|unknown|
+|F0CC|W112 / R112|0xfe|1=128 2=96 3=96 4=16 5=32 6=1 7=E|unknown · View direction vectors and bounded scalar|
 |F0CF|W124 / R124|0x1e|1=8 2=96 3=1 4=1|unknown|
 |F0D2|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|candidate · OrderResult|
 |F0D5|W046 / R046|0x6|1=32 2=1|candidate · UnitToggleGunners|
@@ -237,7 +237,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F102|W069 / R069|0x1fe|1=96 2=V 3=8 4=8 5=8 6=8 7=32 8=32|unknown|
 |F103|W041 / R041|0x2|1=T|candidate · ConsoleUnitCommand|
 |F104|W067 / R067|0x1e|1=16 2=16 3=8 4=8|candidate · TextHitReport|
-|F108|W028 / R027|0x2|1=1|unknown|
+|F108|W028 / R027|0x2|1=1|associated · IR projector switch|
 |F10A|W012 / R011|0x6|1=32 2=32|candidate · UnitChangeNightVision|
 |F10C|W008 / R008|stream|—|candidate · RecreateTorpedoes|
 |F10F|W055 / R055|0x2|1=96|candidate · SquadTargetDesignationRequest|
@@ -263,14 +263,14 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F127|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestExtinguishAssist|
 |F128|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestExtinguishWithoutMod|
 |F129|W109 / R109|0x3e|1=1 2=32 3=32 4=1 5=32|hypothesis · Support activation response|
-|F12A|W011 / R020|0x2|1=32|unknown|
+|F12A|W011 / R020|0x2|1=32|associated · Sight distance setting|
 |F12F|W008 / R008|stream|—|candidate · TerraformIntegrityCheckDataResponce|
 |F130|W001 / R001|stub|—|candidate · UnitSmokeScreen|
 |F131|W011 / R020|0x2|1=32|candidate · UnitChangeCurShortcut|
 |F132|W001 / R001|stub|—|candidate · ShotFailedApsWorking|
 |F133|W003 / R003|0x1e|1=48 2=1 3=1 4=32|associated · Unit-related explosion notification|
 |F134|W011 / R020|0x2|1=32|candidate · UnitRequestChangeSupportPlane|
-|F139|W028 / R027|0x2|1=1|unknown|
+|F139|W028 / R027|0x2|1=1|associated · Ship primary and secondary trigger coupling|
 |F13A|W013 / R030|0xc|2=16 3=8|associated · Ground-model damage notification index and ratio|
 |F13B|W008 / R008|stream|—|hypothesis · Candidate replay damage data in a nested bitstream|
 |F13C|W103 / R103|0x1e|1=48 2=8 3=8 4=32|associated · Hit feedback and event sequence|
@@ -284,7 +284,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F148|W060 / R060|0x2|1=V|candidate · ForceMusic|
 |F14B|W118 / R118|0x7e|1=1 2=1 3=1 4=32 5=32 6=48|unknown|
 |F14C|W031 / R031|0x3a|1=8 3=1 4=1 5=1|unknown|
-|F14D|W028 / R027|0x2|1=1|unknown|
+|F14D|W028 / R027|0x2|1=1|associated · Periscope enable request|
 |F14F|W106 / R106|0xfe|1=32 2=1 3=32 4=32 5=96 6=32 7=32|unknown|
 |F150|W107 / R107|0xe|1=32 2=1 3=32|unknown|
 |F151|W001 / R001|stub|—|unknown|
@@ -296,8 +296,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F157|W035 / R035|0x3e|1=16 2=32 3=V 4=16 5=8|associated · Severe damage report|
 |F158|W030 / R029|0x6|1=1 2=32|associated · Mission support unit respawn|
 |F159|W051 / R051|0xe|1=16 2=32 3=32|associated · Ship hit and armor-block event|
-|F15B|W001 / R001|stub|—|unknown|
-|F15D|W025 / R023|0x2|1=8|unknown|
+|F15B|W001 / R001|stub|—|associated · Ship electronic warfare state update|
+|F15D|W025 / R023|0x2|1=8|associated · Fuse mode index|
 |F15E|W012 / R011|0x6|1=32 2=32|associated · Ship critical event and crew loss delta|
 |F15F|W119 / R119|0xe|1=16 2=S 3=16|unknown|
 |F160|W011 / R020|0x2|1=32|unknown|
@@ -310,20 +310,20 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F167|W028 / R027|0x2|1=1|unknown|
 |F168|W001 / R001|stub|—|unknown|
 |F169|W028 / R027|0x2|1=1|unknown|
-|F16A|W088 / R088|0xe|1=32 2=1 3=96|unknown|
-|F16C|W028 / R027|0x2|1=1|unknown|
+|F16A|W088 / R088|0xe|1=32 2=1 3=96|unknown · Reference point and auxiliary state for direction calculation|
+|F16C|W028 / R027|0x2|1=1|associated · Alternative tank control mode|
 |F16D|W011 / R020|0x2|1=32|unknown|
 |F16E|W034 / R034|0x6|1=1 2=64|unknown|
 |F16F|W001 / R001|stub|—|unknown|
 |F170|W025 / R023|0x2|1=8|unknown|
 |F172|W047 / R047|0x2|1=16|unknown|
-|F173|W011 / R020|0x2|1=32|unknown|
+|F173|W011 / R020|0x2|1=32|associated · Depth charge explosion depth setting|
 |F174|W011 / R020|0x2|1=32|unknown|
 |F175|W120 / R120|0xe|1=32 2=16 3=32|unknown|
 |F176|W011 / R020|0x2|1=32|associated · Ship torpedo hit notification|
-|F177|W028 / R027|0x2|1=1|unknown|
+|F177|W028 / R027|0x2|1=1|associated · FPV shell camera control|
 |F179|W001 / R001|stub|—|associated · Radio detection HUD notification|
-|F17A|W066 / R066|0xe|1=8 2=8 3=8|unknown|
+|F17A|W066 / R066|0xe|1=8 2=8 3=8|associated · Weapon object cache update|
 |F17B|W052 / R052|0x6|1=8 2=32|associated · Weapon misfire and reload notification path|
 |F17C|W008 / R008|stream|—|unknown|
-|F17D|W026 / R024|0x1e|1=8 2=1 3=8 4=16|unknown|
+|F17D|W026 / R024|0x1e|1=8 2=1 3=8 4=16|associated · Apply or remove a weapon slot selection record|

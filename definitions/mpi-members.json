@@ -1,0 +1,213 @@
+{
+  "F097": {
+    "group": "mission",
+    "zh": "占领状态重置",
+    "en": "Capture-state reset",
+    "detailZh": "处理器将 conqTeam 和 mpTimeX100 置零，两者也都初始化为零。另有状态快照复制。这里只确认接收效果，不应读取两个额外整数。",
+    "detailEn": "The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies state snapshots. These are receiver effects. Do not consume two extra integers.",
+    "status": "associated",
+    "nativeMembers": [
+      "mpTimeX100",
+      "conqTeam"
+    ]
+  },
+  "F108": {
+    "group": "unit",
+    "zh": "红外投射器开关",
+    "en": "IR projector switch",
+    "detailZh": "#1 是一位请求，写入 irProjectorEnabled，初始为假。接收端先检查单位状态和可用性，值未改变时跳过通知。一条发送路径将旧值取反，接收端按收到的值赋值。",
+    "detailEn": "#1 requests irProjectorEnabled in one bit, initially false. Unit and availability checks apply. Unchanged values skip notification. One sender inverts the old value, while the receiver assigns the transmitted value.",
+    "status": "associated",
+    "nativeMembers": [
+      "irProjectorEnabled"
+    ]
+  },
+  "F12A": {
+    "group": "unit",
+    "zh": "瞄具距离设置",
+    "en": "Sight distance setting",
+    "detailZh": "#1 为 f32 sightDistance，初始值 0。接收端先检查单位状态，再拒绝 NaN 和未变化的值。一条发送路径的变化门限见下方公式，物理单位待核。",
+    "detailEn": "#1 is f32 sightDistance, initially 0. The receiver checks unit state and rejects NaN and unchanged values. See the producer threshold below. Physical units are unresolved.",
+    "status": "associated",
+    "nativeMembers": [
+      "sightDistance"
+    ]
+  },
+  "F139": {
+    "group": "unit",
+    "zh": "舰船主副武器扳机联动",
+    "en": "Ship primary and secondary trigger coupling",
+    "detailZh": "#1 直接指定 arePriSecTriggersCombined，初始为假。状态改变才通知并写回。这一位描述联动状态，不表示开火。",
+    "detailEn": "#1 assigns arePriSecTriggersCombined, initially false. Notify and store only on change. This flag describes coupling and does not establish firing.",
+    "status": "associated",
+    "nativeMembers": [
+      "arePriSecTriggersCombined"
+    ]
+  },
+  "F14D": {
+    "group": "unit",
+    "zh": "潜望镜启用请求",
+    "en": "Periscope enable request",
+    "detailZh": "通过对象门限后，isPeriscopeEnabled = bool(#1) AND periscopeCanBeEnabled。两者初始均为假。shipPeriscopeCanBeEnabledUpdate 向 HUD 传递的是许可条件，不能单凭它推断已启用。",
+    "detailEn": "After object checks, isPeriscopeEnabled = bool(#1) AND periscopeCanBeEnabled. Both start false. shipPeriscopeCanBeEnabledUpdate supplies the permission to the HUD and does not establish activation.",
+    "status": "associated",
+    "nativeMembers": [
+      "isPeriscopeEnabled"
+    ]
+  },
+  "F15B": {
+    "group": "unit",
+    "zh": "舰船电子战状态更新",
+    "en": "Ship electronic warfare state update",
+    "detailZh": "在通过条件的分支，接收端设置 isElectronicWarfareActive = true、isCapturedByAsm = false。两者构造初始值均为假。这是处理效果，无需追加两个载荷位，也不能据此判定干扰成功。",
+    "detailEn": "The gated branch sets isElectronicWarfareActive = true and isCapturedByAsm = false. Both start false. These effects consume no extra payload bits and do not prove successful interference.",
+    "status": "associated",
+    "nativeMembers": [
+      "isCapturedByAsm",
+      "isElectronicWarfareActive"
+    ]
+  },
+  "F15D": {
+    "group": "unit",
+    "zh": "引信模式索引",
+    "en": "Fuse mode index",
+    "detailZh": "#1 按 i8 符号扩展，接受 0 至 3。fuseModeIndex 初始为 0，若与当前值相同或缺少所需对象则跳过。舰船 HUD 通过 shipFuseModeUpdate 更新 shipState.fuseMode。各模式的名称待核。",
+    "detailEn": "Sign-extend #1 as i8 and accept 0 through 3. fuseModeIndex starts at 0. Skip unchanged values and cases lacking the required objects. The ship HUD uses shipFuseModeUpdate to update shipState.fuseMode. Individual mode names remain open.",
+    "status": "associated",
+    "nativeMembers": [
+      "fuseModeIndex"
+    ]
+  },
+  "F16C": {
+    "group": "unit",
+    "zh": "坦克替代操控模式",
+    "en": "Alternative tank control mode",
+    "detailZh": "#1 直接指定 isEnableAlternativeTankControl，构造初始值为真。收到相同值时不重复写入。不能从初始值推断用户偏好。",
+    "detailEn": "#1 assigns isEnableAlternativeTankControl. Its constructor initializes it to true. An equal value skips the write. The initializer does not identify the user preference.",
+    "status": "associated",
+    "nativeMembers": [
+      "isEnableAlternativeTankControl"
+    ]
+  },
+  "F173": {
+    "group": "unit",
+    "zh": "深水炸弹起爆深度设置",
+    "en": "Depth charge explosion depth setting",
+    "detailZh": "#1 为 f32 dcExplosionDepth，构造初始值 −1，接收端拒绝 NaN，变化时按原值写入。发送端的一条调节路径采用步长 5 并在上下限之间循环。未确认深度单位。",
+    "detailEn": "#1 is f32 dcExplosionDepth, initialized to −1. The receiver rejects NaN and stores changed values directly. One adjustment path steps by 5 and wraps between the bounds. Depth units remain open.",
+    "status": "associated",
+    "nativeMembers": [
+      "dcExplosionDepth"
+    ]
+  },
+  "F177": {
+    "group": "unit",
+    "zh": "弹体第一视角相机控制",
+    "en": "FPV shell camera control",
+    "detailZh": "fpvShellCameraControlEnabled 初始为假。能力检查通过时取 #1，否则强制为假。planeShellFPVModeEnabledUpdate 另由当前视角模式比较产生，不能将控制许可等同于正在显示该视角。",
+    "detailEn": "fpvShellCameraControlEnabled starts false. It takes #1 when the capability check passes and false otherwise. planeShellFPVModeEnabledUpdate uses a separate view-mode comparison. Permission alone does not establish that the view is displayed.",
+    "status": "associated",
+    "nativeMembers": [
+      "fpvShellCameraControlEnabled"
+    ]
+  },
+  "F17A": {
+    "group": "logistics",
+    "zh": "武器对象的双字节缓存更新",
+    "en": "Weapon object cache update",
+    "detailZh": "#1 是武器表索引，要求小于表长、对象非空且类型匹配。#2 为缓存键，#3 为结果。键不是 255、等于当前索引且结果非零时重用，否则重算。一次 16 位存储覆盖两字节，不能将其解释为一个数量。结果枚举含义待核。",
+    "detailEn": "#1 indexes the weapon table. Check bounds, object presence and type. #2 is the cache key and #3 the result. Reuse only for a matching key other than 255 and a nonzero result. Otherwise recompute. The single 16-bit store copies two bytes. Result labels remain open.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F17D": {
+    "group": "logistics",
+    "zh": "武器槽选择记录的应用与删除",
+    "en": "Apply or remove a weapon slot selection record",
+    "detailZh": "#1 是键，#2 选择应用或删除。应用时 #3 的高四位用于匹配，低四位选择槽。#4 按 u16 无缩放转浮点，特定分支再加当前时基。删除时只按 #1 清理，不使用 #3 或 #4，但仍按掩码读取。详见下方公式。",
+    "detailEn": "#1 is a key and #2 selects apply or remove. On apply, the upper nibble of #3 is a match value and the lower nibble selects the slot. Convert #4 from u16 to float without scaling. One branch adds the current time base. Removal uses only #1. Still consume #3 and #4 according to the mask.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F16A": {
+    "group": "unknown",
+    "zh": "方向计算的参考点及伴随状态",
+    "en": "Reference point and auxiliary state for direction calculation",
+    "detailZh": "#1 为 f32，构造初值 10，单独输出。#2 在线上只有一位，读后展开到字节。#3 为三个 f32，在指定分支作为参考点。选择使用该点的内部条件与 #2 分开。下游公式见下。",
+    "detailEn": "#1 is f32 with an initial value of 10 and is output separately. #2 occupies one wire bit expanded into a byte. #3 is a three-f32 reference point on one path. The internal point-selection gate is separate from #2. See the formula below.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "F0CC": {
+    "group": "unknown",
+    "zh": "观察方向相关的向量与限幅标量",
+    "en": "View direction vectors and bounded scalar",
+    "detailZh": "一条接收分支将 #2 加到参考向量后减去单位位置，将 #3 作为方向归一化，将 #4 从 i16 符号扩展，并将有限的 #5 限制到 [0.01,100]。#5 与 F07F 的标量共用落点，但两条消息的限幅不同。在后续视向更新路径中，共享标量 s 按 `q = trunc(f32(clamp(s,0.01,100) * f32(655.35)))` 写成 u16。此公式仅描述该路径，不能据此认定 #5 的线宽或视场角单位。",
+    "detailEn": "One branch adds #2 to a reference vector and subtracts unit position, normalizes #3 as a direction, sign-extends #4 as i16 and clamps finite #5 to [0.01,100]. The scalar shares a destination with F07F but the bounds differ. A later view-direction update writes the shared scalar s as u16 using `q = trunc(f32(clamp(s,0.01,100) * f32(655.35)))`. This does not establish the wire width of #5 or any field-of-view unit.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "F0A1": {
+    "group": "unknown",
+    "zh": "扳机组状态比较",
+    "en": "Trigger-group state comparison",
+    "detailZh": "#1 按 i8 解释并检查组索引。#2 覆盖组内 32 位状态，按有符号大于另一个组内值时才继续处理。F09F 的一个条件分支将同一状态重置为 −1。实际单位待核。",
+    "detailEn": "Interpret #1 as i8 and check the group index. #2 replaces a 32-bit group value. Further processing requires a signed greater-than comparison with a second group value. One F09F branch resets the same state to −1. Units are unresolved.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "F0A5": {
+    "group": "unknown",
+    "zh": "三分量输入与条件计数消耗",
+    "en": "Three-component input and conditional counter consumption",
+    "detailZh": "#1 为三个 32 位分量。接收路径通过额外条件后，若关联对象的 superArtilleryCount 非零则减 1。这个计数没有作为 #1 传输。",
+    "detailEn": "#1 has three 32-bit components. A gated branch decrements the related object’s superArtilleryCount only when nonzero. That count is not transmitted as #1.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "D002": {
+    "group": "unknown",
+    "zh": "步兵成员的第一组数据",
+    "en": "Infantry member data, first destination",
+    "detailZh": "#1 选择步兵成员。#2 的 12 字节按 8 + 4 字节复制。D002 与 D00A 具有相同布局，但写入不同成员槽。尚不能命名为位置或速度。",
+    "detailEn": "#1 selects an infantry member. Copy the 12 bytes of #2 in 8- and 4-byte parts. D002 and D00A share a layout but write different slots. Position and velocity remain unproven.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "D00A": {
+    "group": "unknown",
+    "zh": "步兵成员的第二组数据",
+    "en": "Infantry member data, second destination",
+    "detailZh": "#1 选择步兵成员。#2 的 12 字节按 8 + 4 字节复制。D002 与 D00A 具有相同布局，但写入不同成员槽。尚不能命名为位置或速度。",
+    "detailEn": "#1 selects an infantry member. Copy the 12 bytes of #2 in 8- and 4-byte parts. D002 and D00A share a layout but write different slots. Position and velocity remain unproven.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "D008": {
+    "group": "unknown",
+    "zh": "步兵成员状态迁移输入",
+    "en": "Infantry member state transition input",
+    "detailZh": "#1 选择成员。#2 作为 32 位整数进入状态比较和转换，不能当成浮点值。状态枚举名称待核。",
+    "detailEn": "#1 selects a member. #2 enters state comparisons and transitions as a 32-bit integer. State labels remain open.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "D00B": {
+    "group": "unknown",
+    "zh": "步兵成员浮点值",
+    "en": "Infantry member float",
+    "detailZh": "#1 选择成员。#2 以 f32 原样写入成员状态，单位待核。与 D008 的宽度相同但类型不同。",
+    "detailEn": "#1 selects a member. #2 is stored directly as f32 with unresolved units. It shares the width of D008 but differs in type.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "D009": {
+    "group": "unknown",
+    "zh": "步兵对象标量",
+    "en": "Infantry object scalar",
+    "detailZh": "#1 作为 32 位值覆盖接收对象自身的成员，没有经过上述步兵成员索引。具体用途待核。",
+    "detailEn": "#1 overwrites a 32-bit value on the receiving object itself without indexing an infantry member. Purpose remains open.",
+    "status": "unknown",
+    "nativeMembers": []
+  }
+}
