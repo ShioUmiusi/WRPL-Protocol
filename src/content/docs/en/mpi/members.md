@@ -36,9 +36,17 @@ Unmarked entries use client 2.63.0.50. Entries marked 2.63.0.54 add evidence fro
 
 No additional payload. The sender logs a request for respawn base resynchronization and sets a local request flag. The receiving path remains unresolved. This does not prove completion.
 
+### B0C6 · Rope connection creation
+
+2.63.0.54 · A u16 object handle with null 0xffff accompanies three f32 values. The accepted path invokes the same constructor as tank.debug_ropes. The connection stores the vector. Distance uses transformed endpoints, so the vector magnitude alone is insufficient. The specific use of the rope remains open.
+
 ### D002 · Infantry member position
 
 #1 selects a member and #2 holds three f32 position components. During cleanup, if finite squared distance from the object reference exceeds 10000, rebuild position as reference plus member offset. This correction is separate from reception.
+
+### D006 · Infantry member phase transition
+
+2.63.0.54 · #1 is a member index. When both signed states are at most 11, this path updates both slots using the old state and an internal sequence. Phase labels unresolved. 2.63.0.54 · The u32 index selects the same member table as D007. Old primary states 7 and 8 use f32(0.05) as a callback parameter. Other eligible states use f32(0.01). The specific action remains unresolved.
 
 ### D007 · Infantry member slot cleanup
 
@@ -67,6 +75,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 ### D079 · Asynchronous unit change notification
 
 2.63.0.54 · One Unit::changeUnitAsyncImpl producer zero-extends a 16-bit unit identifier to 32-bit #1 and sets #2. Generic construction can initialize both to zero. Receive effects remain open. Do not require #2 to be set.
+
+### D089 · Decal list processing mode
+
+2.63.0.54 · The mask selects a nested stream and u32 mode. Modes 0 through 3 are accepted. Other values return 4. Entries matching decal are removed before mode-dependent conversion or merging and list reconstruction. Individual mode names are unresolved.
 
 ### F010 · Leave mission request
 
@@ -128,6 +140,10 @@ Both fields are one bit. After mode and mission checks, add one to #2 to obtain 
 
 #1 is an 8-bit reward index. The handler obtains the player and availability list separately. Disabled rewards or an invalid index cause rejection. A request does not establish activation.
 
+### F0C7 · Clear a pending rope connection reference
+
+2.63.0.54 · Resolve the u16 reference through the object table. The receiver belongs to the connection type created by B0C6. A matching pending slot causes a state flag to be set, the slot to clear and the corresponding record flag to reset. This does not establish destruction of the entire rope.
+
 ### F0C9 · Order request response
 
 #1 is an 8-bit response code. OrderManager reports zero as accepted and nonzero as rejected. Specific rejection reasons remain unresolved.
@@ -155,6 +171,14 @@ No additional payload. With mode value 7, a nonzero mission state and other guar
 ### F112 · Activate speed booster
 
 No additional payload. Start only when speedBoosterActivated is false and speedBoosterCount is nonzero. Record speedBoosterStartTime, consume one charge and load speedBoosterTime from the object duration.
+
+### F113 · Request turret aim direction by player slot
+
+2.63.0.54 · No extra fields. The envelope supplies a player slot. Subject to slot and unit checks, a handler can normalize a position difference and emit F114. A response is conditional.
+
+### F114 · Turret aim direction update
+
+2.63.0.54 · Three f32 components x, y and z yield the yaw and pitch checked by turret_aim::getAimAngles(). A direction does not determine range. Aim angles do not establish the current mechanical orientation.
 
 ### F116 · Mission success or failure
 
@@ -224,6 +248,10 @@ No additional payload. smokeScreenActived starts false. A gated F130 path sets i
 
 2.63.0.54 · The sender checks rearm group timing. After a unit state gate the receiver sets a separate flag to one. Cancellation and completion remain unconfirmed.
 
+### F170 · Reload group schedule reset
+
+2.63.0.54 · The first field is a signed 8-bit group index. The sender restores loop index 0 through 28 from the stack. For an accepted index, replace the schedule value A written by F0A1 with the group comparison value B and clear flag C set by F161. This does not establish ammunition count or successful reloading.
+
 ### F172 · Target reference relay
 
 2.63.0.54 · #1 is a 16-bit object reference with 0xFFFF for null. The receiver updates a reference and conditionally forwards that object to setNewTarget. One path can produce F07F. This does not establish radar lock.
@@ -245,6 +273,10 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 #1 is a key and #2 selects apply or remove. On apply, the upper nibble of #3 is a match value and the lower nibble selects the slot. Convert #4 from u16 to float without scaling. One branch adds the current time base. Removal uses only #1. Still consume #3 and #4 according to the mask.
 
 ## Field evidence only
+
+### B001 · Per-sender state byte
+
+2.63.0.54 · Store the u8 in a state slot selected by the envelope sender.
 
 ### B060 · Time-bucket removal in two tables
 
@@ -274,13 +306,13 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 0. This is a call argument. It does not establish a wire field. Business purpose unresolved. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.
 
+### B0D0 · Response trigger byte
+
+2.63.0.54 · One u8 field. This handler ignores its value and produces B0D1.
+
 ### B13F · Local queue trigger
 
 2.63.0.54 · The receiver consumes no additional payload. A local condition can advance the pseudorandom state and enqueue a record. The queue record is local.
-
-### D006 · Infantry member phase transition
-
-2.63.0.54 · #1 is a member index. When both signed states are at most 11, this path updates both slots using the old state and an internal sequence. Phase labels unresolved.
 
 ### D00B · Infantry member float
 
@@ -302,9 +334,17 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero in #1 can request fullExploded. The nonnegative path can also request deathEffectDamaged if (flags & 0x18008) == 0x18008. Both start false and have additional state gates.
 
+### F05B · Context reference switch
+
+2.63.0.54 · A u16 handle. This path additionally rejects selectors 1 and 2. A valid object must pass further checks before the context reference and timing state change.
+
 ### F096 · Context object deregistration
 
 2.63.0.54 · Sent during cleanup. The receiver looks up the context object, removes a match, compacts the table and adjusts indices. A miss can still queue a callback. No object ID is sent. The registered object type remains unknown.
+
+### F0A7 · Reference list replacement
+
+2.63.0.54 · Shares the F0C7 u16 handle codec. Under the active-object gate a non-null reference replaces the list with one element.
 
 ### F0BF · Three inputs to a related object
 
@@ -320,7 +360,7 @@ Consume three 96-bit blocks in order. This path uses #1 as three f32 values, cop
 
 ### F0EF · Record index and signed sequence
 
-#1 is a u8 record index. #2 is a nested bitstream read in 16-bit increments. Successful reads sign-extend i16 to i32. The receiving object supplies the loop bound.
+#1 is a u8 record index. #2 is a nested bitstream read in 16-bit increments. Successful reads sign-extend i16 to i32. The receiving object supplies the loop bound. 2.63.0.54 · After a successful −1, fill remaining positions with −1 without further reads. A failed read skips the current position. The record selection domain is shared with F0BF.
 
 ### F0FB · Event argument override
 
@@ -330,29 +370,41 @@ A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes f
 
 #1 overwrites a 32-bit state slot. It starts at 4 and other paths can write values from 0 through 4. Enum meanings unresolved.
 
-### F113 · Request direction calculation by player slot
-
-No extra payload. The envelope supplies the player slot. After slot and unit checks, one producer normalizes a difference of two positions and can send F114. The precise purpose is unresolved.
-
-### F114 · Direction component conversion
-
-#1 contains three f32 components x, y, z. The handler computes horizontal length sqrt(x*x + z*z) and passes y and this length to an angle calculation. Coordinate frame and use unresolved.
-
 ### F115 · Reset a related float
 
 No additional payload. Set an f32 member of a related object to 5.0 if that object exists. Unit and purpose unresolved.
+
+### F141 · Object-relative spatial query
+
+2.63.0.54 · A handle and three f32 components. After resolution the receiver subtracts the object position from the supplied point and computes Euclidean distance for a spatial query.
 
 ### F155 · Index and nested state stream
 
 2.63.0.54 · A field mask selects a 32-bit index and a nested stream. The handler checks bounds, type and ownership. Slots 0 through 3 have a dedicated path. The first inner byte contributes to allocation. Do not assume a fixed full-field layout.
 
+### F15F · Two-reference state stream
+
+2.63.0.54 · The full mask carries a u16 handle, a nested stream and another u16 handle. The handler can emit D0FE.
+
+### F160 · Set object flag by index
+
+2.63.0.54 · A u32 index. Requires an available interface, a resolved object and a successful predicate. The same codec carries a different value type in F16D.
+
+### F166 · Related object record vector
+
+2.63.0.54 · A nested stream updates a record vector with the F155 layout and copies 12 bytes from its first record. Context selects the object.
+
 ### F16A · Reference point and auxiliary state for direction calculation
 
 #1 is f32 with an initial value of 10 and is output separately. #2 occupies one wire bit expanded into a byte. #3 is a three-f32 reference point on one path. The internal point-selection gate is separate from #2. See the formula below.
 
+### F16D · Signed scalar and reset
+
+2.63.0.54 · The f32 sender reduces a dot product to −1, 0 or 1, with a separate reset to zero. The receiver rejects NaN, stores the value and computes a threshold flag. Infinity passes that check.
+
 ### F174 · Indexed state relay
 
-2.63.0.54 · #1 is u32. This branch maps 0, 1, 4, 7, 8 and 9 to slots 0 through 5 respectively. A gated relay retains the original value, not the slot. Enum labels unresolved.
+2.63.0.54 · #1 is u32. This branch maps 0, 1, 4, 7, 8 and 9 to slots 0 through 5 respectively. A gated relay retains the original value, not the slot. Enum labels unresolved. 2.63.0.54 · The sender maps k values 0, 1, 4, 7, 8 and 9 to slots 0 through 5. Signed 16-bit entries are scanned, skipping negative or out-of-range indices. The wire retains k.
 
 ### F17C · Keyed spatial record updates
 
@@ -538,6 +590,43 @@ L outer bits already used, n valid inner bits. k is the ULEB128 byte count. Appl
 ```text
 k = max(1, (bit_length(n) + 6) // 7)
 after = ((L + 8*k + 7) // 8 + (n + 7) // 8) * 8
+```
+
+### F170
+
+Update after group validation.
+
+```text
+group[i].A = group[i].B
+group[i].C = 0
+```
+
+### F16D
+
+Sender candidate for finite dot product d and receiver threshold.
+
+```text
+candidate = (d > 0) - (d < 0)
+active = abs(received) >= 2**-23
+```
+
+### B0C6
+
+P and Q are transformed connection endpoints.
+
+```text
+distance = sqrt(sum((P[i]-Q[i])**2 for i in range(3)))
+```
+
+### F0C7
+
+F0A7 shares this resolver. Bounds-check every table lookup. F05B adds restrictions.
+
+```text
+s = H >> 11
+i = H & 2047
+table = 0 if s < 3 else s if s in (9,10) else None
+if H == 65535: table = None
 ```
 
 ### F12A

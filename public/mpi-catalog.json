@@ -16,7 +16,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "发送者状态字节",
+   "en": "Per-sender state byte",
+   "detailZh": "2.63.0.54 · 将 u8 写入信封发送者所选的状态槽。",
+   "detailEn": "2.63.0.54 · Store the u8 in a state slot selected by the envelope sender.",
+   "nativeMembers": []
   },
   {
    "code": "B00C",
@@ -1063,9 +1069,15 @@
      96
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "绳索连接对象创建",
+   "en": "Rope connection creation",
+   "detailZh": "2.63.0.54 · u16 对象句柄，空值为 0xffff，另有三个 f32。接收端在条件通过后调用与 tank.debug_ropes 共用的创建函数。向量保存在连接对象上。距离由两端变换后的点计算，不能把向量长度直接当作绳长。具体连接用途未定。",
+   "detailEn": "2.63.0.54 · A u16 object handle with null 0xffff accompanies three f32 values. The accepted path invokes the same constructor as tank.debug_ropes. The connection stores the vector. Distance uses transformed endpoints, so the vector magnitude alone is insufficient. The specific use of the rope remains open.",
+   "nativeMembers": []
   },
   {
    "code": "B0CE",
@@ -1096,7 +1108,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "响应触发字节",
+   "en": "Response trigger byte",
+   "detailZh": "2.63.0.54 · 有一个 u8 字段。此接收路径忽略其值并生成 B0D1。",
+   "detailEn": "2.63.0.54 · One u8 field. This handler ignores its value and produces B0D1.",
+   "nativeMembers": []
   },
   {
    "code": "B0D1",
@@ -1437,14 +1455,14 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
+   "group": "unit",
    "zh": "步兵成员相位转换",
    "en": "Infantry member phase transition",
-   "detailZh": "2.63.0.54 · #1 为成员索引。两状态均按有符号数不大于 11 时，该路径根据旧状态和内部序列更新两个状态槽。具体相位名未定。",
-   "detailEn": "2.63.0.54 · #1 is a member index. When both signed states are at most 11, this path updates both slots using the old state and an internal sequence. Phase labels unresolved.",
+   "detailZh": "2.63.0.54 · #1 为成员索引。两状态均按有符号数不大于 11 时，该路径根据旧状态和内部序列更新两个状态槽。具体相位名未定。 2.63.0.54 · u32 索引与 D007 选择同一成员表。旧主状态为 7 或 8 时回调参数为 f32(0.05)，其余可更新状态使用 f32(0.01)。具体动作名未定。",
+   "detailEn": "2.63.0.54 · #1 is a member index. When both signed states are at most 11, this path updates both slots using the old state and an internal sequence. Phase labels unresolved. 2.63.0.54 · The u32 index selects the same member table as D007. Old primary states 7 and 8 use f32(0.05) as a callback parameter. Other eligible states use f32(0.01). The specific action remains unresolved.",
    "nativeMembers": []
   },
   {
@@ -1926,9 +1944,15 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "贴花列表处理模式",
+   "en": "Decal list processing mode",
+   "detailZh": "2.63.0.54 · 按掩码读取嵌套流和 u32 模式。处理器接受 0 至 3，其他值返回 4。先移除匹配 decal 的列表项，再根据模式合并或转换数据并重建列表。四种模式的具体名称未定。",
+   "detailEn": "2.63.0.54 · The mask selects a nested stream and u32 mode. Modes 0 through 3 are accepted. Other values return 4. Entries matching decal are removed before mode-dependent conversion or merging and list reconstruction. Individual mode names are unresolved.",
+   "nativeMembers": []
   },
   {
    "code": "D08E",
@@ -2793,7 +2817,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "上下文引用切换",
+   "en": "Context reference switch",
+   "detailZh": "2.63.0.54 · u16 句柄。接收路径还拒绝选择码 1 和 2。对象有效且通过进一步检查时替换上下文引用并更新时间状态。",
+   "detailEn": "2.63.0.54 · A u16 handle. This path additionally rejects selectors 1 and 2. A valid object must pass further checks before the context reference and timing state change.",
+   "nativeMembers": []
   },
   {
    "code": "F05D",
@@ -3644,7 +3674,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "引用列表替换",
+   "en": "Reference list replacement",
+   "detailZh": "2.63.0.54 · 与 F0C7 共用 u16 引用编解码。活动对象条件通过且引用非空时清空列表后插入该引用，结果只有一个元素。",
+   "detailEn": "2.63.0.54 · Shares the F0C7 u16 handle codec. Under the active-object gate a non-null reference replaces the list with one element.",
+   "nativeMembers": []
   },
   {
    "code": "F0AA",
@@ -4093,9 +4129,15 @@
      16
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "zh": "绳索连接待处理引用清除",
+   "en": "Clear a pending rope connection reference",
+   "detailZh": "2.63.0.54 · u16 引用经对象表解析。接收器属于 B0C6 创建的连接对象类型。按引用比较两个待处理槽，匹配时标记状态、清槽并清除对应记录标志。不能由此推断整条绳索必然销毁。",
+   "detailEn": "2.63.0.54 · Resolve the u16 reference through the object table. The receiver belongs to the connection type created by B0C6. A matching pending slot causes a state flag to be set, the slot to clear and the corresponding record flag to reset. This does not establish destruction of the entire rope.",
+   "nativeMembers": []
   },
   {
    "code": "F0C8",
@@ -4676,8 +4718,8 @@
    "group": "unknown",
    "zh": "记录索引与有符号序列",
    "en": "Record index and signed sequence",
-   "detailZh": "#1 为 u8 记录索引。#2 为嵌套位流，读取操作每次消费 16 位，成功时将 i16 符号扩展为 i32。接收对象提供循环上限。",
-   "detailEn": "#1 is a u8 record index. #2 is a nested bitstream read in 16-bit increments. Successful reads sign-extend i16 to i32. The receiving object supplies the loop bound.",
+   "detailZh": "#1 为 u8 记录索引。#2 为嵌套位流，读取操作每次消费 16 位，成功时将 i16 符号扩展为 i32。接收对象提供循环上限。 2.63.0.54 · 成功读到 −1 后余下位置也填 −1，不再读取。读取失败则跳过当前位置。记录索引与 F0BF 共用选择域。",
+   "detailEn": "#1 is a u8 record index. #2 is a nested bitstream read in 16-bit increments. Successful reads sign-extend i16 to i32. The receiving object supplies the loop bound. 2.63.0.54 · After a successful −1, fill remaining positions with −1 without further reads. A failed read skips the current position. The record selection domain is shared with F0BF.",
    "nativeMembers": []
   },
   {
@@ -5085,14 +5127,14 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "按玩家槽请求方向计算",
-   "en": "Request direction calculation by player slot",
-   "detailZh": "无额外载荷。槽号从消息信封取得。检查槽位和单位状态后，一条生成路径归一化两点之差，并可发送 F114。方向的具体用途待核。",
-   "detailEn": "No extra payload. The envelope supplies the player slot. After slot and unit checks, one producer normalizes a difference of two positions and can send F114. The precise purpose is unresolved.",
+   "group": "unit",
+   "zh": "按玩家槽请求炮塔瞄准方向",
+   "en": "Request turret aim direction by player slot",
+   "detailZh": "2.63.0.54 · 无额外字段。槽号取自消息信封。槽位和单位状态允许时，处理路径可将两点之差归一化并生成 F114。请求不保证有响应。",
+   "detailEn": "2.63.0.54 · No extra fields. The envelope supplies a player slot. Subject to slot and unit checks, a handler can normalize a position difference and emit F114. A response is conditional.",
    "nativeMembers": []
   },
   {
@@ -5107,14 +5149,14 @@
      96
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "方向分量转换",
-   "en": "Direction component conversion",
-   "detailZh": "#1 按三个 f32 分量 x、y、z 读取。处理器计算水平长度 sqrt(x*x + z*z)，再将 y 与该长度传给角度计算函数。坐标系与具体用途待核。",
-   "detailEn": "#1 contains three f32 components x, y, z. The handler computes horizontal length sqrt(x*x + z*z) and passes y and this length to an angle calculation. Coordinate frame and use unresolved.",
+   "group": "unit",
+   "zh": "炮塔瞄准方向更新",
+   "en": "Turret aim direction update",
+   "detailZh": "2.63.0.54 · 三个 f32 分量 x、y、z 转为偏航和俯仰，写入 turret_aim::getAimAngles() 所检查的角度对。分量是方向，不能据此还原距离。这些是瞄准输入，不能直接当作机械炮塔已经达到的角度。",
+   "detailEn": "2.63.0.54 · Three f32 components x, y and z yield the yaw and pitch checked by turret_aim::getAimAngles(). A direction does not determine range. Aim angles do not establish the current mechanical orientation.",
    "nativeMembers": []
   },
   {
@@ -5761,7 +5803,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "相对对象的空间查询",
+   "en": "Object-relative spatial query",
+   "detailZh": "2.63.0.54 · 句柄及三个 f32。解析成功后以三分量点减对象位置，求欧氏距离并进入空间查询。",
+   "detailEn": "2.63.0.54 · A handle and three f32 components. After resolution the receiver subtracts the object position from the supplied point and computes Euclidean distance for a spatial query.",
+   "nativeMembers": []
   },
   {
    "code": "F142",
@@ -6311,7 +6359,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unknown",
+   "zh": "双引用状态流",
+   "en": "Two-reference state stream",
+   "detailZh": "2.63.0.54 · 完整掩码下为 u16 引用、嵌套流、u16 引用。处理路径可生成 D0FE。",
+   "detailEn": "2.63.0.54 · The full mask carries a u16 handle, a nested stream and another u16 handle. The handler can emit D0FE.",
+   "nativeMembers": []
   },
   {
    "code": "F160",
@@ -6327,7 +6381,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "按索引置对象标志",
+   "en": "Set object flag by index",
+   "detailZh": "2.63.0.54 · u32 索引。接口存在、对象解析成功并通过谓词才置位。与 F16D 共用编码器，数值解释不同。",
+   "detailEn": "2.63.0.54 · A u32 index. Requires an available interface, a resolved object and a successful predicate. The same codec carries a different value type in F16D.",
+   "nativeMembers": []
   },
   {
    "code": "F161",
@@ -6456,7 +6516,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "关联对象记录向量",
+   "en": "Related object record vector",
+   "detailZh": "2.63.0.54 · 嵌套流更新与 F155 同布局的记录向量，并复制首记录的 12 字节。对象选择来自上下文。",
+   "detailEn": "2.63.0.54 · A nested stream updates a record vector with the F155 layout and copies 12 bytes from its first record. Context selects the object.",
+   "nativeMembers": []
   },
   {
    "code": "F167",
@@ -6583,7 +6649,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "有符号标量与复位",
+   "en": "Signed scalar and reset",
+   "detailZh": "2.63.0.54 · 字段为 f32。发送路径将点积转换为 −1、0 或 1，另有显式归零路径。接收路径拒绝 NaN，保存原值并计算门限标志。接收判定允许无穷值。",
+   "detailEn": "2.63.0.54 · The f32 sender reduces a dot product to −1, 0 or 1, with a separate reset to zero. The receiver rejects NaN, stores the value and computes a threshold flag. Infinity passes that check.",
+   "nativeMembers": []
   },
   {
    "code": "F16E",
@@ -6634,9 +6706,15 @@
      8
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "装填组计划值复位",
+   "en": "Reload group schedule reset",
+   "detailZh": "2.63.0.54 · 首字段为有符号 8 位组号。发送时从栈上恢复 0 至 28 的循环索引。接收端校验索引，将 F0A1 写入的计划值 A 覆盖为同组比较值 B，并清除 F161 置位的标志 C。不能由此判断弹药数量或实际装填完成。",
+   "detailEn": "2.63.0.54 · The first field is a signed 8-bit group index. The sender restores loop index 0 through 28 from the stack. For an accepted index, replace the schedule value A written by F0A1 with the group comparison value B and clear flag C set by F161. This does not establish ammunition count or successful reloading.",
+   "nativeMembers": []
   },
   {
    "code": "F172",
@@ -6702,8 +6780,8 @@
    "group": "unknown",
    "zh": "索引状态中继",
    "en": "Indexed state relay",
-   "detailZh": "2.63.0.54 · #1 为 u32。该分支依次把 0、1、4、7、8、9 映射至槽 0 至 5。通过额外门限后按原编号中继，槽号不替换 #1。枚举未定。",
-   "detailEn": "2.63.0.54 · #1 is u32. This branch maps 0, 1, 4, 7, 8 and 9 to slots 0 through 5 respectively. A gated relay retains the original value, not the slot. Enum labels unresolved.",
+   "detailZh": "2.63.0.54 · #1 为 u32。该分支依次把 0、1、4、7、8、9 映射至槽 0 至 5。通过额外门限后按原编号中继，槽号不替换 #1。枚举未定。 2.63.0.54 · 发送侧将 k 为 0、1、4、7、8、9 的情形依次映射到槽 0 至 5。扫描有符号 16 位条目，跳过负数和越界项。线上保留原始 k。",
+   "detailEn": "2.63.0.54 · #1 is u32. This branch maps 0, 1, 4, 7, 8 and 9 to slots 0 through 5 respectively. A gated relay retains the original value, not the slot. Enum labels unresolved. 2.63.0.54 · The sender maps k values 0, 1, 4, 7, 8 and 9 to slots 0 through 5. Signed 16-bit entries are scanned, skipping negative or out-of-range indices. The wire retains k.",
    "nativeMembers": []
   },
   {

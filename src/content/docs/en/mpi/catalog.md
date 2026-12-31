@@ -16,7 +16,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 
 |ID|Write / read|Mask or branch|Field=bits|Semantic evidence|
 |---|---|---|---|---|
-|B001|W025 / R023|0x2|1=8|unknown|
+|B001|W025 / R023|0x2|1=8|unknown · Per-sender state byte|
 |B00C|W065 / R065|0xe|1=8 2=8 3=S|candidate · InfTroopSync|
 |B00D|W122 / R122|custom|B → 1 → 1 → B?|associated · Player results processing|
 |B00E|W001 / R001|stub|—|candidate · ReplicatedObjectCreate|
@@ -58,9 +58,9 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B0B7|W038 / R037|custom|32 → 32 → 1 → 32 → 32 → 32 → 32 → 32 → S|associated · Host player ES update|
 |B0BA|W001 / R001|stub|—|unknown · Delegated bitstream|
 |B0C5|W029 / R028|0x6|1=1 2=1|candidate · UnitRequestWinch|
-|B0C6|W079 / R079|0x6|1=16 2=96|unknown|
+|B0C6|W079 / R079|0x6|1=16 2=96|associated · Rope connection creation|
 |B0CE|W017 / R012|custom|8 → S|candidate · WalkerControlsPacket|
-|B0D0|W025 / R023|0x2|1=8|unknown|
+|B0D0|W025 / R023|0x2|1=8|unknown · Response trigger byte|
 |B0D1|W040 / R040|0x6|1=8 2=S|candidate · ResponseChallenge|
 |B0D3|W071 / R071|0x1e|1=32 2=32 3=96 4=32|candidate · ShowUpObjToTeamResponse|
 |B0D4|W070 / R070|0x6|1=32 2=96|candidate · ShowUpObjToTeamRequest|
@@ -77,7 +77,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B16B|W032 / R032|0x6|1=96 2=32|unknown|
 |D002|W070 / R070|0x6|1=32 2=96|associated · Infantry member position|
 |D005|W123 / R123|0xe|1=32 2=16 3=32|associated · Infantry target assignment|
-|D006|W011 / R020|0x2|1=32|unknown · Infantry member phase transition|
+|D006|W011 / R020|0x2|1=32|associated · Infantry member phase transition|
 |D007|W046 / R046|0x6|1=32 2=1|associated · Infantry member slot cleanup|
 |D008|W012 / R011|0x6|1=32 2=32|associated · Infantry member state transition|
 |D009|W011 / R020|0x2|1=32|associated · Infantry object phase and cleanup gate|
@@ -98,7 +98,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D048|W001 / R001|stub|—|unknown · Fixed-stride batch|
 |D04A|W008 / R008|stream|—|hypothesis · Batch synchronization of replay cockpit parameters. Only batched key-value updates are established. The properties remain unidentified.|
 |D079|W046 / R046|0x6|1=32 2=1|associated · Asynchronous unit change notification|
-|D089|W036 / R036|0x6|1=B 2=32|unknown|
+|D089|W036 / R036|0x6|1=B 2=32|associated · Decal list processing mode|
 |D08E|W004 / R004|0x1e|1=32 2=96 3=32 4=96|hypothesis · Explosion visual effect|
 |D0AD|W028 / R027|0x2|1=1|hypothesis · Delayed unit status change|
 |D0FE|W033 / R033|0x2|1=S|associated · Hit replay record|
@@ -139,7 +139,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F055|W029 / R028|0x6|1=1 2=1|candidate · MissionFailOrSuccess|
 |F056|W010 / R010|0x7e|1=16 2=32 3=V 4=16 5=8 6=8|associated · Critical hit report|
 |F058|W054 / R054|0x1fffe|1=32 2=V 3=16 4=16 5=32 6=8 7=8 8=1 9=8 10=V 11=32 12=V 13=V 14=V 15=32 16=V|associated · Kill report|
-|F05B|W037 / R038|0x2|1=16|unknown|
+|F05B|W037 / R038|0x2|1=16|unknown · Context reference switch|
 |F05D|W001 / R001|stub|—|associated · End-of-match notification|
 |F05E|W001 / R001|stub|—|associated · Server quit notice|
 |F061|W086 / R087|0x7e|1=8 2=1 3=1 4=1 5=1 6=1|unknown · Version and five state switches|
@@ -179,7 +179,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0A1|W052 / R052|0x6|1=8 2=32|associated · Weapon reload schedule update|
 |F0A5|W055 / R055|0x2|1=96|associated · Artillery target coordinates|
 |F0A6|W113 / R113|0x1e|1=96 2=32 3=32 4=64|hypothesis · Artillery strike at a specified position|
-|F0A7|W047 / R047|0x2|1=16|unknown|
+|F0A7|W047 / R047|0x2|1=16|unknown · Reference list replacement|
 |F0AA|W001 / R001|stub|—|associated · Single-record reflection update|
 |F0AB|W008 / R008|stream|—|hypothesis · Decoration detachment|
 |F0AC|W005 / R005|0x7ffe|1=1 2=96 3=32 4=64 5=32 6=32 7=32 8=32 9=32 10=32 11=32 12=32 13=32 14=1|associated · Ground damage and destruction-model creation|
@@ -197,7 +197,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0C2|W050 / R050|0xe|1=16 2=32 3=S|associated · Hit record with spatial references for both parties|
 |F0C3|W044 / R044|0xe|1=64 2=8 3=S|associated · Match initialization parameters|
 |F0C4|W025 / R023|0x2|1=8|associated · Request a kill streak reward|
-|F0C7|W047 / R047|0x2|1=16|unknown|
+|F0C7|W047 / R047|0x2|1=16|associated · Clear a pending rope connection reference|
 |F0C8|W041 / R041|0x2|1=T|candidate · UseOrderRequest|
 |F0C9|W025 / R023|0x2|1=8|associated · Order request response|
 |F0CA|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestRepairAssist|
@@ -243,8 +243,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F10F|W055 / R055|0x2|1=96|candidate · SquadTargetDesignationRequest|
 |F111|W001 / R001|stub|—|associated · Mission result notification|
 |F112|W001 / R001|stub|—|associated · Activate speed booster|
-|F113|W001 / R001|stub|—|unknown · Request direction calculation by player slot|
-|F114|W055 / R055|0x2|1=96|unknown · Direction component conversion|
+|F113|W001 / R001|stub|—|associated · Request turret aim direction by player slot|
+|F114|W055 / R055|0x2|1=96|associated · Turret aim direction update|
 |F115|W001 / R001|stub|—|unknown · Reset a related float|
 |F116|W011 / R020|0x2|1=32|associated · Mission success or failure|
 |F117|W102 / R102|0xe|1=48 2=8 3=32|associated · Hit feedback and event sequence|
@@ -277,7 +277,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F13D|W011 / R020|0x2|1=32|candidate · GmCutAllWreckedParts|
 |F13E|W093 / R093|0x1e|1=1 2=32 3=32 4=96|unknown|
 |F140|W030 / R029|0x6|1=1 2=32|candidate · UnitRequestUnlimitedControl|
-|F141|W079 / R079|0x6|1=16 2=96|unknown|
+|F141|W079 / R079|0x6|1=16 2=96|unknown · Object-relative spatial query|
 |F142|W078 / R078|0xe|1=96 2=32 3=1|hypothesis · Target designation marker|
 |F143|W028 / R027|0x2|1=1|candidate · SetBenchmarkMode|
 |F144|W110 / R110|0x1e|1=8 2=8 3=8 4=8|hypothesis · Unit hit|
@@ -299,23 +299,23 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F15B|W001 / R001|stub|—|associated · Ship electronic warfare state update|
 |F15D|W025 / R023|0x2|1=8|associated · Fuse mode index|
 |F15E|W012 / R011|0x6|1=32 2=32|associated · Ship critical event and crew loss delta|
-|F15F|W119 / R119|0xe|1=16 2=S 3=16|unknown|
-|F160|W011 / R020|0x2|1=32|unknown|
+|F15F|W119 / R119|0xe|1=16 2=S 3=16|unknown · Two-reference state stream|
+|F160|W011 / R020|0x2|1=32|unknown · Set object flag by index|
 |F161|W001 / R001|stub|—|associated · Set rearm group flags|
 |F162|W028 / R027|0x2|1=1|unknown|
 |F163|W028 / R027|0x2|1=1|unknown|
 |F164|W117 / R117|0x3e|1=1 2=32 3=96 4=32 5=32|associated · Strategy order node insertion without slot prefix|
 |F165|W030 / R029|0x6|1=1 2=32|associated · Strategy order node cleanup without slot prefix|
-|F166|W033 / R033|0x2|1=S|unknown|
+|F166|W033 / R033|0x2|1=S|unknown · Related object record vector|
 |F167|W028 / R027|0x2|1=1|associated · Strategy mode ship action state|
 |F168|W001 / R001|stub|—|associated · Deactivate smoke screen|
 |F169|W028 / R027|0x2|1=1|unknown|
 |F16A|W088 / R088|0xe|1=32 2=1 3=96|unknown · Reference point and auxiliary state for direction calculation|
 |F16C|W028 / R027|0x2|1=1|associated · Alternative tank control mode|
-|F16D|W011 / R020|0x2|1=32|unknown|
+|F16D|W011 / R020|0x2|1=32|unknown · Signed scalar and reset|
 |F16E|W034 / R034|0x6|1=1 2=64|unknown|
 |F16F|W001 / R001|stub|—|associated · Rearm control flag|
-|F170|W025 / R023|0x2|1=8|unknown|
+|F170|W025 / R023|0x2|1=8|associated · Reload group schedule reset|
 |F172|W047 / R047|0x2|1=16|associated · Target reference relay|
 |F173|W011 / R020|0x2|1=32|associated · Depth charge explosion depth setting|
 |F174|W011 / R020|0x2|1=32|unknown · Indexed state relay|
