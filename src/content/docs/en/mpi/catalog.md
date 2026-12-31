@@ -25,8 +25,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B01E|W084 / R084|0x1e|1=8 2=T 3=T 4=32|candidate · PpChangeAircraftResponse|
 |B02C|W046 / R046|0x6|1=32 2=1|candidate · SetTimeSpeedEx|
 |B03D|W095 / R095|0x3fe|1=8 2=8 3=32 4=32 5=32 6=16 7=32 8=32 9=V|associated · Score and reward notification|
-|B040|W001 / R001|stub|—|unknown|
-|B042|W001 / R001|stub|—|unknown|
+|B040|W001 / R001|stub|—|associated · Air hit statistics submission|
+|B042|W001 / R001|stub|—|associated · Air position statistics submission|
 |B060|W001 / R001|stub|—|unknown|
 |B062|W011 / R020|0x2|1=32|candidate · SpectateRequestId|
 |B063|W033 / R033|0x2|1=S|candidate · ControlsConfirmation|
@@ -77,8 +77,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B16B|W032 / R032|0x6|1=96 2=32|unknown|
 |D002|W070 / R070|0x6|1=32 2=96|associated · Infantry member position|
 |D005|W123 / R123|0xe|1=32 2=16 3=32|associated · Infantry target assignment|
-|D006|W011 / R020|0x2|1=32|unknown|
-|D007|W046 / R046|0x6|1=32 2=1|unknown|
+|D006|W011 / R020|0x2|1=32|unknown · Infantry member phase transition|
+|D007|W046 / R046|0x6|1=32 2=1|associated · Infantry member slot cleanup|
 |D008|W012 / R011|0x6|1=32 2=32|associated · Infantry member state transition|
 |D009|W011 / R020|0x2|1=32|associated · Infantry object phase and cleanup gate|
 |D00A|W070 / R070|0x6|1=32 2=96|associated · Infantry member reference position|
@@ -91,13 +91,13 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D03F|W028 / R027|0x2|1=1|unknown · Companion state for list synchronization|
 |D041|W090 / R090|0xe|1=16 2=1 3=96|unknown|
 |D043|W045 / R045|0xfe|1=128 2=96 3=32 4=96 5=96 6=1 7=E|associated · Replay camera parameters|
-|D044|W011 / R020|0x2|1=32|unknown · Current list slot synchronization|
+|D044|W011 / R020|0x2|1=32|associated · Camera control list slot synchronization|
 |D045|W012 / R011|0x6|1=32 2=32|associated · Set local player number|
 |D046|W114 / R114|0x6|1=16 2=16|associated · Unit weapon reload event|
 |D047|W008 / R008|stream|—|associated · Per-slot aircraft engine state; RPM interpretation is a candidate, exact units undetermined|
 |D048|W001 / R001|stub|—|unknown|
 |D04A|W008 / R008|stream|—|hypothesis · Batch synchronization of replay cockpit parameters. Only batched key-value updates are established. The properties remain unidentified.|
-|D079|W046 / R046|0x6|1=32 2=1|unknown · Possible object reference and tag|
+|D079|W046 / R046|0x6|1=32 2=1|associated · Asynchronous unit change notification|
 |D089|W036 / R036|0x6|1=B 2=32|unknown|
 |D08E|W004 / R004|0x1e|1=32 2=96 3=32 4=96|hypothesis · Explosion visual effect|
 |D0AD|W028 / R027|0x2|1=1|hypothesis · Delayed unit status change|
@@ -108,7 +108,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D146|W008 / R008|stream|—|candidate · ReplayVrHandsState|
 |D171|W047 / R047|0x2|1=16|unknown|
 |D178|W008 / R008|stream|—|associated · Flight-model fuel stream|
-|F010|W001 / R001|stub|—|unknown|
+|F010|W001 / R001|stub|—|associated · Leave mission request|
 |F015|W014 / R019|0x6|1=32 2=48|unknown · Conditional explosion and damage effects|
 |F016|W011 / R020|0x2|1=32|hypothesis · Ground explosion smoke effect|
 |F017|W011 / R020|0x2|1=32|hypothesis · Ground explosion fire effect|
@@ -156,8 +156,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F078|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|hypothesis · Streak or award notification|
 |F07A|W065 / R065|0xe|1=8 2=8 3=S|hypothesis · Mission progress data|
 |F07C|W040 / R040|0x6|1=8 2=S|hypothesis · Mission progress timer|
-|F07E|W025 / R023|0x2|1=8|unknown|
-|F07F|W085 / R085|0xe|1=16 2=96 3=32|unknown · Direction normalization and scalar clamp|
+|F07E|W025 / R023|0x2|1=8|associated · Aircraft radio speech request|
+|F07F|W085 / R085|0xe|1=16 2=96 3=32|associated · Target selection and view update|
 |F082|W016 / R026|0x1e|1=32 2=64 3=96 4=64|unknown|
 |F08F|W087 / R086|0x1e|1=96 2=128 3=32 4=32|candidate · UnitAttachEffectRelative|
 |F091|W012 / R011|0x6|1=32 2=32|candidate · GmCutPartResponse|
@@ -285,8 +285,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F14B|W118 / R118|0x7e|1=1 2=1 3=1 4=32 5=32 6=48|unknown|
 |F14C|W031 / R031|0x3a|1=8 3=1 4=1 5=1|unknown|
 |F14D|W028 / R027|0x2|1=1|associated · Periscope enable request|
-|F14F|W106 / R106|0xfe|1=32 2=1 3=32 4=32 5=96 6=32 7=32|unknown|
-|F150|W107 / R107|0xe|1=32 2=1 3=32|unknown|
+|F14F|W106 / R106|0xfe|1=32 2=1 3=32 4=32 5=96 6=32 7=32|associated · Strategy order node insertion with slot|
+|F150|W107 / R107|0xe|1=32 2=1 3=32|associated · Strategy order node cleanup with slot|
 |F151|W001 / R001|stub|—|unknown|
 |F152|W001 / R001|stub|—|unknown|
 |F153|W082 / R082|0x7e|1=8 2=16 3=16 4=16 5=32 6=1|unknown|
@@ -304,10 +304,10 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F161|W001 / R001|stub|—|unknown|
 |F162|W028 / R027|0x2|1=1|unknown|
 |F163|W028 / R027|0x2|1=1|unknown|
-|F164|W117 / R117|0x3e|1=1 2=32 3=96 4=32 5=32|unknown|
-|F165|W030 / R029|0x6|1=1 2=32|unknown|
+|F164|W117 / R117|0x3e|1=1 2=32 3=96 4=32 5=32|associated · Strategy order node insertion without slot prefix|
+|F165|W030 / R029|0x6|1=1 2=32|associated · Strategy order node cleanup without slot prefix|
 |F166|W033 / R033|0x2|1=S|unknown|
-|F167|W028 / R027|0x2|1=1|unknown|
+|F167|W028 / R027|0x2|1=1|associated · Strategy mode ship action state|
 |F168|W001 / R001|stub|—|associated · Deactivate smoke screen|
 |F169|W028 / R027|0x2|1=1|unknown|
 |F16A|W088 / R088|0xe|1=32 2=1 3=96|unknown · Reference point and auxiliary state for direction calculation|
@@ -316,9 +316,9 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F16E|W034 / R034|0x6|1=1 2=64|unknown|
 |F16F|W001 / R001|stub|—|unknown|
 |F170|W025 / R023|0x2|1=8|unknown|
-|F172|W047 / R047|0x2|1=16|unknown|
+|F172|W047 / R047|0x2|1=16|associated · Target reference relay|
 |F173|W011 / R020|0x2|1=32|associated · Depth charge explosion depth setting|
-|F174|W011 / R020|0x2|1=32|unknown|
+|F174|W011 / R020|0x2|1=32|unknown · Indexed state relay|
 |F175|W120 / R120|0xe|1=32 2=16 3=32|unknown|
 |F176|W011 / R020|0x2|1=32|associated · Ship torpedo hit notification|
 |F177|W028 / R027|0x2|1=1|associated · FPV shell camera control|

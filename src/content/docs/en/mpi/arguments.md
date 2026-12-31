@@ -18,6 +18,10 @@ Player results and session statistics are processed subject to local-player and 
 
 #1 supplies a block to the attachable update path, which reads upgradedAttachables, defaultAttachables and attachables. These are configuration keys inside a block, not three MPI fields.
 
+### F07F · Target selection and view update
+
+In 2.63.0.54 setNewTarget encodes the target reference as 16-bit #1, with 0xFFFF for null. #2 comes from a direction block and #3 is a sender-side scale. This does not establish radar lock. The following receive rules are from 2.63.0.50. #2 contains three f32 values. For finite v with representable squared norm, reject dot(v,v) < 0.001 and otherwise use v / sqrt(dot(v,v)). Reject NaN for f32 #3 and store clamp(#3,0.5,4.0). Frame and purpose remain open.
+
 ### F093 · Unit version resynchronization
 
 Table variant only. #1 is a 16-bit object lookup key. On successful resolution the receiver assigns #6 to the unit version byte. The logged uid comes from the resolved unit state. The stub writer does not establish the same layout.
@@ -77,10 +81,6 @@ The fourth mismatch diagnostic argument comes from #2. The receiver compares thi
 ### F070 · Version, entry index and fixed-point pair
 
 #1 is the unit version and #2 the entry index with index < count. For representable inputs #3 and #4 use q = trunc(float32(x × 64)), sign-extended as i16. Reconstruct q/64 with absolute truncation error below 1/64. The caller supplies implicit constant 1 for diagnostic label Daisy. It consumes no payload bit. Quantity and units remain open.
-
-### F07F · Direction normalization and scalar clamp
-
-#2 contains three f32 values. For finite v with representable squared norm, reject dot(v,v) < 0.001 and otherwise use v / sqrt(dot(v,v)). Reject NaN for f32 #3 and store clamp(#3,0.5,4.0). Frame and purpose remain open.
 
 ### F0D7 · First-field components
 

@@ -269,12 +269,12 @@
     "nativeMembers": []
   },
   "D044": {
-    "group": "unknown",
-    "zh": "当前列表槽同步",
-    "en": "Current list slot synchronization",
-    "detailZh": "#1 为 32 位列表槽索引。接收时缓存并标记有效。应用阶段还要求列表就绪、允许同步且当前槽不同。缓存复位为 −1。索引不等同于相机模式或单位编号。",
-    "detailEn": "#1 is a 32-bit list slot. Receipt caches it and marks it valid. Application also requires a ready list, synchronization enabled and a different current slot. The cache resets to −1. Do not interpret this as a camera mode or unit ID.",
-    "status": "unknown",
+    "group": "unit",
+    "zh": "相机控制列表槽同步",
+    "en": "Camera control list slot synchronization",
+    "detailZh": "2.63.0.54 · FlightCameraControl 路径缓存 32 位列表槽 #1，并设置有效标志。列表就绪且允许同步、当前槽不同时才尝试应用。缓存复位为 −1。具体槽类型仍未确认。",
+    "detailEn": "2.63.0.54 · The FlightCameraControl path caches 32-bit list slot #1 and sets a valid flag. Application requires readiness, synchronization enabled and a different current slot. The cache resets to −1. The precise slot type remains open.",
+    "status": "associated",
     "nativeMembers": []
   },
   "D03F": {
@@ -474,12 +474,129 @@
     "nativeMembers": []
   },
   "D079": {
+    "group": "unit",
+    "zh": "单位异步切换关联通知",
+    "en": "Asynchronous unit change notification",
+    "detailZh": "2.63.0.54 · Unit::changeUnitAsyncImpl 的发送路径把单位的 16 位标识零扩展为 32 位 #1，#2 置一。通用构造可将两者初始化为零。未确认接收效果，不将 #2 固定为常量。",
+    "detailEn": "2.63.0.54 · One Unit::changeUnitAsyncImpl producer zero-extends a 16-bit unit identifier to 32-bit #1 and sets #2. Generic construction can initialize both to zero. Receive effects remain open. Do not require #2 to be set.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F010": {
+    "group": "mission",
+    "zh": "退出任务请求",
+    "en": "Leave mission request",
+    "detailZh": "2.63.0.54 · guiMission 的 leave_mp_session 构造 LeaveMissionClientRequest。无额外业务字段。接收路径另取信封索引。发送不代表离会已完成。",
+    "detailEn": "2.63.0.54 · The guiMission binding leave_mp_session constructs LeaveMissionClientRequest. There are no additional fields. A receive path reads the envelope index separately. A request does not establish completion.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F07E": {
+    "group": "unit",
+    "zh": "航空无线电话音请求",
+    "en": "Aircraft radio speech request",
+    "detailZh": "2.63.0.54 · FlightModelWrap__sendSpeakRadio 发出一个 8 位参数。接收端另根据对象状态计算可用条件。未恢复话音编号表。",
+    "detailEn": "2.63.0.54 · FlightModelWrap__sendSpeakRadio sends one 8-bit argument. The receiver derives an additional condition from unit state. The speech ID table remains unresolved.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F172": {
+    "group": "unit",
+    "zh": "目标引用中继",
+    "en": "Target reference relay",
+    "detailZh": "2.63.0.54 · #1 为 16 位对象引用，空引用写 0xFFFF。接收端更新引用，通过额外检查时把同一对象传入 setNewTarget。该函数的一条路径可生成 F07F。不能据此认定为雷达锁定。",
+    "detailEn": "2.63.0.54 · #1 is a 16-bit object reference with 0xFFFF for null. The receiver updates a reference and conditionally forwards that object to setNewTarget. One path can produce F07F. This does not establish radar lock.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F174": {
     "group": "unknown",
-    "zh": "对象标识候选与标签",
-    "en": "Possible object reference and tag",
-    "detailZh": "#1 为 32 位值，#2 为一位标签。构造路径存在零初值和置位标签的分支。未找到专用接收入口。",
-    "detailEn": "#1 is a 32-bit value and #2 is a one-bit tag. Construction paths include zero initialization and a set tag. No dedicated receive case has been established.",
+    "zh": "索引状态中继",
+    "en": "Indexed state relay",
+    "detailZh": "2.63.0.54 · #1 为 u32。该分支依次把 0、1、4、7、8、9 映射至槽 0 至 5。通过额外门限后按原编号中继，槽号不替换 #1。枚举未定。",
+    "detailEn": "2.63.0.54 · #1 is u32. This branch maps 0, 1, 4, 7, 8 and 9 to slots 0 through 5 respectively. A gated relay retains the original value, not the slot. Enum labels unresolved.",
     "status": "unknown",
+    "nativeMembers": []
+  },
+  "D006": {
+    "group": "unknown",
+    "zh": "步兵成员相位转换",
+    "en": "Infantry member phase transition",
+    "detailZh": "2.63.0.54 · #1 为成员索引。两状态均按有符号数不大于 11 时，该路径根据旧状态和内部序列更新两个状态槽。具体相位名未定。",
+    "detailEn": "2.63.0.54 · #1 is a member index. When both signed states are at most 11, this path updates both slots using the old state and an internal sequence. Phase labels unresolved.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "D007": {
+    "group": "unit",
+    "zh": "步兵成员槽清理通知",
+    "en": "Infantry member slot cleanup",
+    "detailZh": "2.63.0.54 · #1 为 u32 成员索引，#2 为一位分支选择。发送路径先清理成员记录的一段状态。接收端按索引选取成员，再按 #2 分支。未将两个值分别命名为死亡或撤离。",
+    "detailEn": "2.63.0.54 · #1 is a u32 member index and #2 is a branch bit. One producer clears part of the record first. The receiver selects a member by index and branches on #2. Death and evacuation labels are unverified.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "B040": {
+    "group": "unit",
+    "zh": "航空命中统计提交",
+    "en": "Air hit statistics submission",
+    "detailZh": "2.63.0.54 · 发送端操作标签 air_hit_stat。通用写入器为空桩，但提交前已逐节点向缓冲区写入两个 32 位字。下式只描述单条记录。记录数、边界及各分量名称须另行确认。",
+    "detailEn": "2.63.0.54 · Sender operation air_hit_stat. The generic writer is a stub. The producer writes two 32-bit words per node to a buffer before submission. The formula describes one record only. Count, framing and component meanings remain open.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "B042": {
+    "group": "unit",
+    "zh": "航空位置统计提交",
+    "en": "Air position statistics submission",
+    "detailZh": "2.63.0.54 · 发送端操作标签 air_pos_stat。准备函数成功后才提交。附近计时状态的 30.0 不属于已证实的字段。内部布局待核。",
+    "detailEn": "2.63.0.54 · Sender operation air_pos_stat. Submission depends on a successful preparation step. A nearby timer value of 30.0 is not a confirmed payload field. Internal layout unresolved.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F167": {
+    "group": "unit",
+    "zh": "策略模式舰船操作状态",
+    "en": "Strategy mode ship action state",
+    "detailZh": "2.63.0.54 · guiStrategyMode 的 closeStrategyMode 路径发 #1=0，launchShip 路径发 #1=1。接收端经对象检查后传入这一位。不能将其推广成所有策略界面的开关。",
+    "detailEn": "2.63.0.54 · The guiStrategyMode closeStrategyMode path emits #1=0 and launchShip emits #1=1. The receiver forwards the bit after object checks. These paths do not establish a universal strategy UI toggle.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F14F": {
+    "group": "unit",
+    "zh": "策略命令节点插入（指定槽）",
+    "en": "Strategy order node insertion with slot",
+    "detailZh": "2.63.0.54 · nodeInsert 的非负槽分支。#1 为槽，#2 为标志，#3 为命令码，#4 为附加参数，#5 为三轴位置，#6 为节点参数，#7 为序号。槽有效时位置的第二分量取自槽记录。此插入路径将标志清零，使用自增前的序号。命令码见下表。",
+    "detailEn": "2.63.0.54 · Nonnegative slot branch of nodeInsert. #1 slot, #2 flag, #3 order code, #4 extra parameter, #5 position vector, #6 node parameter, #7 sequence. For a valid slot the second component comes from the slot record. This path clears the flag and uses the sequence before increment. See the order mapping below.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F164": {
+    "group": "unit",
+    "zh": "策略命令节点插入（无槽前缀）",
+    "en": "Strategy order node insertion without slot prefix",
+    "detailZh": "2.63.0.54 · nodeInsert 的负槽分支。#1 为标志，#2 为命令码，#3 为三轴位置，#4 为节点参数，#5 为序号。此插入路径将标志清零，使用自增前的序号。命令码见下表。",
+    "detailEn": "2.63.0.54 · Negative slot branch of nodeInsert. #1 flag, #2 order code, #3 position vector, #4 node parameter, #5 sequence. This path clears the flag and uses the sequence before increment. See the order mapping below.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F150": {
+    "group": "unit",
+    "zh": "策略命令节点清理（指定槽）",
+    "en": "Strategy order node cleanup with slot",
+    "detailZh": "2.63.0.54 · 非负槽分支。#1 槽，#2 标志，#3 节点参数。nodeEdit 在调用插入函数后调用清理函数，并将标志传为零。不能由清理消息单独断定用户执行了编辑。",
+    "detailEn": "2.63.0.54 · Nonnegative slot branch. #1 slot, #2 flag, #3 node parameter. nodeEdit calls the cleanup function after the insertion function with the flag clear. Cleanup alone does not identify an edit.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F165": {
+    "group": "unit",
+    "zh": "策略命令节点清理（无槽前缀）",
+    "en": "Strategy order node cleanup without slot prefix",
+    "detailZh": "2.63.0.54 · 负槽分支。#1 标志，#2 节点参数。nodeEdit 在调用插入函数后调用清理函数，并将标志传为零。不能由清理消息单独断定用户执行了编辑。",
+    "detailEn": "2.63.0.54 · Negative slot branch. #1 flag, #2 node parameter. nodeEdit calls the cleanup function after the insertion function with the flag clear. Cleanup alone does not identify an edit.",
+    "status": "associated",
     "nativeMembers": []
   }
 }

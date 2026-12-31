@@ -2,9 +2,17 @@
 title: MPI members and defaults
 ---
 
-Client 2.63.0.50 with Datamine 2.63.0.47. Read fields using the [message catalog](../catalog/). Constructor defaults describe a fresh object. Do not reset existing state when a message is absent. Member names come from native registration. Message titles are descriptive.
+Unmarked entries use client 2.63.0.50. Entries marked 2.63.0.54 add evidence from that build. Script reference: Datamine 2.63.0.47. Read fields using the [message catalog](../catalog/). Constructor defaults describe a fresh object. Do not reset existing state when a message is absent. Member names come from native registration. Message titles are descriptive.
 
 ## Associated messages
+
+### B040 · Air hit statistics submission
+
+2.63.0.54 · Sender operation air_hit_stat. The generic writer is a stub. The producer writes two 32-bit words per node to a buffer before submission. The formula describes one record only. Count, framing and component meanings remain open.
+
+### B042 · Air position statistics submission
+
+2.63.0.54 · Sender operation air_pos_stat. Submission depends on a successful preparation step. A nearby timer value of 30.0 is not a confirmed payload field. Internal layout unresolved.
 
 ### B072 · Relayed preset voice message
 
@@ -22,6 +30,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 #1 selects a member and #2 holds three f32 position components. During cleanup, if finite squared distance from the object reference exceeds 10000, rebuild position as reference plus member offset. This correction is separate from reception.
 
+### D007 · Infantry member slot cleanup
+
+2.63.0.54 · #1 is a u32 member index and #2 is a branch bit. One producer clears part of the record first. The receiver selects a member by index and branches on #2. Death and evacuation labels are unverified.
+
 ### D008 · Infantry member state transition
 
 #1 selects a member and #2 supplies a signed 32-bit input. Both state slots receive the result. A later cleanup path selects states of at least 12. Input 1 yields 7 from state 7 and 1 from state 2. Enum labels unresolved.
@@ -34,9 +46,25 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 #1 selects a member. #2 is a three-component f32 vector distinct from D002. One producer adds the member offset to the input vector for signed states below 12. Copy it directly on receipt without adding the offset twice. Exact use unresolved.
 
+### D044 · Camera control list slot synchronization
+
+2.63.0.54 · The FlightCameraControl path caches 32-bit list slot #1 and sets a valid flag. Application requires readiness, synchronization enabled and a different current slot. The cache resets to −1. The precise slot type remains open.
+
 ### D045 · Set local player number
 
 #1 supplies the local player number as a signed 32-bit value. #2 is a separate 32-bit companion value with unresolved meaning. A player number alone does not identify a unit.
+
+### D079 · Asynchronous unit change notification
+
+2.63.0.54 · One Unit::changeUnitAsyncImpl producer zero-extends a 16-bit unit identifier to 32-bit #1 and sets #2. Generic construction can initialize both to zero. Receive effects remain open. Do not require #2 to be set.
+
+### F010 · Leave mission request
+
+2.63.0.54 · The guiMission binding leave_mp_session constructs LeaveMissionClientRequest. There are no additional fields. A receive path reads the envelope index separately. A request does not establish completion.
+
+### F07E · Aircraft radio speech request
+
+2.63.0.54 · FlightModelWrap__sendSpeakRadio sends one 8-bit argument. The receiver derives an additional condition from unit state. The speech ID table remains unresolved.
 
 ### F092 · Base destroyed
 
@@ -110,6 +138,14 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 
 After object checks, isPeriscopeEnabled = bool(#1) AND periscopeCanBeEnabled. Both start false. shipPeriscopeCanBeEnabledUpdate supplies the permission to the HUD and does not establish activation.
 
+### F14F · Strategy order node insertion with slot
+
+2.63.0.54 · Nonnegative slot branch of nodeInsert. #1 slot, #2 flag, #3 order code, #4 extra parameter, #5 position vector, #6 node parameter, #7 sequence. For a valid slot the second component comes from the slot record. This path clears the flag and uses the sequence before increment. See the order mapping below.
+
+### F150 · Strategy order node cleanup with slot
+
+2.63.0.54 · Nonnegative slot branch. #1 slot, #2 flag, #3 node parameter. nodeEdit calls the cleanup function after the insertion function with the flag clear. Cleanup alone does not identify an edit.
+
 ### F15B · Ship electronic warfare state update
 
 The gated branch sets isElectronicWarfareActive = true and isCapturedByAsm = false. Both start false. These effects consume no extra payload bits and do not prove successful interference.
@@ -118,6 +154,18 @@ The gated branch sets isElectronicWarfareActive = true and isCapturedByAsm = fal
 
 Sign-extend #1 as i8 and accept 0 through 3. fuseModeIndex starts at 0. Skip unchanged values and cases lacking the required objects. The ship HUD uses shipFuseModeUpdate to update shipState.fuseMode. Individual mode names remain open.
 
+### F164 · Strategy order node insertion without slot prefix
+
+2.63.0.54 · Negative slot branch of nodeInsert. #1 flag, #2 order code, #3 position vector, #4 node parameter, #5 sequence. This path clears the flag and uses the sequence before increment. See the order mapping below.
+
+### F165 · Strategy order node cleanup without slot prefix
+
+2.63.0.54 · Negative slot branch. #1 flag, #2 node parameter. nodeEdit calls the cleanup function after the insertion function with the flag clear. Cleanup alone does not identify an edit.
+
+### F167 · Strategy mode ship action state
+
+2.63.0.54 · The guiStrategyMode closeStrategyMode path emits #1=0 and launchShip emits #1=1. The receiver forwards the bit after object checks. These paths do not establish a universal strategy UI toggle.
+
 ### F168 · Deactivate smoke screen
 
 No additional payload. smokeScreenActived starts false. A gated F130 path sets it. F168 clears it without notifying again if already false. F030 can also clear it on respawn.
@@ -125,6 +173,10 @@ No additional payload. smokeScreenActived starts false. A gated F130 path sets i
 ### F16C · Alternative tank control mode
 
 #1 assigns isEnableAlternativeTankControl. Its constructor initializes it to true. An equal value skips the write. The initializer does not identify the user preference.
+
+### F172 · Target reference relay
+
+2.63.0.54 · #1 is a 16-bit object reference with 0xFFFF for null. The receiver updates a reference and conditionally forwards that object to setNewTarget. One path can produce F07F. This does not establish radar lock.
 
 ### F173 · Depth charge explosion depth setting
 
@@ -144,6 +196,10 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 ## Field evidence only
 
+### D006 · Infantry member phase transition
+
+2.63.0.54 · #1 is a member index. When both signed states are at most 11, this path updates both slots using the old state and an internal sequence. Phase labels unresolved.
+
 ### D00B · Infantry member float
 
 #1 selects a member. #2 is stored directly as f32 with unresolved units. It shares the width of D008 but differs in type.
@@ -151,14 +207,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 ### D03F · Companion state for list synchronization
 
 #1 overwrites a one-bit state. One camera update path checks the D044 slot only if this state or a separate internal condition is set. Other uses unresolved.
-
-### D044 · Current list slot synchronization
-
-#1 is a 32-bit list slot. Receipt caches it and marks it valid. Application also requires a ready list, synchronization enabled and a different current slot. The cache resets to −1. Do not interpret this as a camera mode or unit ID.
-
-### D079 · Possible object reference and tag
-
-#1 is a 32-bit value and #2 is a one-bit tag. Construction paths include zero initialization and a set tag. No dedicated receive case has been established.
 
 ### F015 · Conditional explosion and damage effects
 
@@ -203,6 +251,10 @@ No additional payload. Set an f32 member of a related object to 5.0 if that obje
 ### F16A · Reference point and auxiliary state for direction calculation
 
 #1 is f32 with an initial value of 10 and is output separately. #2 occupies one wire bit expanded into a byte. #3 is a three-f32 reference point on one path. The internal point-selection gate is separate from #2. See the formula below.
+
+### F174 · Indexed state relay
+
+2.63.0.54 · #1 is u32. This branch maps 0, 1, 4, 7, 8 and 9 to slots 0 through 5 respectively. A gated relay retains the original value, not the slot. Enum labels unresolved.
 
 ## Calculation rules
 
@@ -272,6 +324,39 @@ Mission status mapping for this receiver.
 
 ```text
 status = 2 if field1 == 2 else 3
+```
+
+### F14F / F164
+
+Apply only to nodeInsert inputs 1 through 6. NODE_INVALID and NODE_SELF do not enter this conversion.
+
+```text
+script   order                wire
+1        NODE_ORDER_RETURN      5
+2        NODE_ORDER_POINT       0
+3        NODE_ORDER_ATTACK      1
+4        NODE_ORDER_DEFEND      3
+5        NODE_ORDER_HUNT        2
+6        NODE_ORDER_ORBIT       4
+```
+
+### B040
+
+Each statistics node pairs low 24-bit values a and b with high bytes h0 and h1.
+
+```text
+w0 = (a & 0xffffff) | ((h0 & 255) << 24)
+w1 = (b & 0xffffff) | ((h1 & 255) << 24)
+```
+
+### D006
+
+Only when both signed states are at most 11. s is the old primary state and seed is the previous sequence value. u32 keeps the low 32 bits.
+
+```text
+seed = u32(seed + 0x9e3779b9)
+t = u32((seed ^ (seed >> 16)) * 0x21f0aaad)
+nextState = 14 - (t >> 31) if s in (7, 8) else 12
 ```
 
 ### F12A
