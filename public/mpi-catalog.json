@@ -1308,14 +1308,14 @@
      96
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "步兵成员的第一组数据",
-   "en": "Infantry member data, first destination",
-   "detailZh": "#1 选择步兵成员。#2 的 12 字节按 8 + 4 字节复制。D002 与 D00A 具有相同布局，但写入不同成员槽。尚不能命名为位置或速度。",
-   "detailEn": "#1 selects an infantry member. Copy the 12 bytes of #2 in 8- and 4-byte parts. D002 and D00A share a layout but write different slots. Position and velocity remain unproven.",
+   "group": "unit",
+   "zh": "步兵成员位置",
+   "en": "Infantry member position",
+   "detailZh": "#1 选择成员，#2 为三轴 f32 位置。对进入清理分支的成员，若有限位置与对象参考点的距离平方大于 10000，则用参考点加成员偏移重建位置。接收赋值本身不执行此修正。",
+   "detailEn": "#1 selects a member and #2 holds three f32 position components. During cleanup, if finite squared distance from the object reference exceeds 10000, rebuild position as reference plus member offset. This correction is separate from reception.",
    "nativeMembers": []
   },
   {
@@ -1399,14 +1399,14 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "步兵成员状态迁移输入",
-   "en": "Infantry member state transition input",
-   "detailZh": "#1 选择成员。#2 作为 32 位整数进入状态比较和转换，不能当成浮点值。状态枚举名称待核。",
-   "detailEn": "#1 selects a member. #2 enters state comparisons and transitions as a 32-bit integer. State labels remain open.",
+   "group": "unit",
+   "zh": "步兵成员状态迁移",
+   "en": "Infantry member state transition",
+   "detailZh": "#1 选择成员，#2 按有符号 32 位输入解释。结果写入两个状态槽。后续清理路径选择状态至少为 12 的成员。例：输入 1 在旧状态 7 得到 7，在旧状态 2 得到 1。枚举名待核。",
+   "detailEn": "#1 selects a member and #2 supplies a signed 32-bit input. Both state slots receive the result. A later cleanup path selects states of at least 12. Input 1 yields 7 from state 7 and 1 from state 2. Enum labels unresolved.",
    "nativeMembers": []
   },
   {
@@ -1421,14 +1421,14 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "步兵对象标量",
-   "en": "Infantry object scalar",
-   "detailZh": "#1 作为 32 位值覆盖接收对象自身的成员，没有经过上述步兵成员索引。具体用途待核。",
-   "detailEn": "#1 overwrites a 32-bit value on the receiving object itself without indexing an infantry member. Purpose remains open.",
+   "group": "unit",
+   "zh": "步兵对象阶段与清理条件",
+   "en": "Infantry object phase and cleanup gate",
+   "detailZh": "#1 覆盖对象级阶段码。后续清理路径在有符号阶段码至少为 12 时清零包含该码的 20 字节状态区。此条件与 D008 的逐成员筛选分开判断。",
+   "detailEn": "#1 replaces an object-level phase code. A later cleanup path clears a 20-byte state block including that code when the signed phase is at least 12. This gate is independent of per-member filtering in D008.",
    "nativeMembers": []
   },
   {
@@ -1447,14 +1447,14 @@
      96
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "步兵成员的第二组数据",
-   "en": "Infantry member data, second destination",
-   "detailZh": "#1 选择步兵成员。#2 的 12 字节按 8 + 4 字节复制。D002 与 D00A 具有相同布局，但写入不同成员槽。尚不能命名为位置或速度。",
-   "detailEn": "#1 selects an infantry member. Copy the 12 bytes of #2 in 8- and 4-byte parts. D002 and D00A share a layout but write different slots. Position and velocity remain unproven.",
+   "group": "unit",
+   "zh": "步兵成员参考位置",
+   "en": "Infantry member reference position",
+   "detailZh": "#1 选择成员。#2 为独立于 D002 的三轴 f32 向量。一条生成路径对状态小于 12 的成员逐轴计算输入向量加成员偏移。接收时直接复制，不再叠加偏移。具体用途待核。",
+   "detailEn": "#1 selects a member. #2 is a three-component f32 vector distinct from D002. One producer adds the member offset to the input vector for signed states below 12. Copy it directly on receipt without adding the offset twice. Exact use unresolved.",
    "nativeMembers": []
   },
   {
@@ -1974,7 +1974,16 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unknown",
+   "zh": "爆炸与损伤效果的条件更新",
+   "en": "Conditional explosion and damage effects",
+   "detailZh": "#1 按 i32 判断，#2 由 16 位选择字与 32 位数据组成。仅 #1 为 0 时才可能申请置位 fullExploded。非负分支在对象标志满足 (flags & 0x18008) == 0x18008 时还可能申请置位 deathEffectDamaged。两者初始为假，均有额外状态检查。",
+   "detailEn": "Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero in #1 can request fullExploded. The nonnegative path can also request deathEffectDamaged if (flags & 0x18008) == 0x18008. Both start false and have additional state gates.",
+   "nativeMembers": [
+    "fullExploded",
+    "deathEffectDamaged"
+   ]
   },
   {
    "code": "F016",
@@ -3366,14 +3375,14 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": "table",
-   "group": "unknown",
-   "zh": "扳机组状态比较",
-   "en": "Trigger-group state comparison",
-   "detailZh": "#1 按 i8 解释并检查组索引。#2 覆盖组内 32 位状态，按有符号大于另一个组内值时才继续处理。F09F 的一个条件分支将同一状态重置为 −1。实际单位待核。",
-   "detailEn": "Interpret #1 as i8 and check the group index. #2 replaces a 32-bit group value. Further processing requires a signed greater-than comparison with a second group value. One F09F branch resets the same state to −1. Units are unresolved.",
+   "group": "unit",
+   "zh": "武器装填计划更新",
+   "en": "Weapon reload schedule update",
+   "detailZh": "#1 为 i8 扳机组，#2 为 32 位装填时刻值。安排和取消共用此消息。索引有效时先覆盖时刻并递增计数，再与另一组内时刻作有符号比较，仅严格大于时继续。F09F 可将该时刻重置为 −1。",
+   "detailEn": "#1 is an i8 trigger group. #2 is a 32-bit reload time value used for scheduling and cancellation. For a valid index, store the time and increment the counter before continuing only if it exceeds a second time in the same group in signed comparison. F09F can reset this time to −1.",
    "nativeMembers": []
   },
   {
@@ -3388,15 +3397,18 @@
      96
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "三分量输入与条件计数消耗",
-   "en": "Three-component input and conditional counter consumption",
-   "detailZh": "#1 为三个 32 位分量。接收路径通过额外条件后，若关联对象的 superArtilleryCount 非零则减 1。这个计数没有作为 #1 传输。",
-   "detailEn": "#1 has three 32-bit components. A gated branch decrements the related object’s superArtilleryCount only when nonzero. That count is not transmitted as #1.",
-   "nativeMembers": []
+   "group": "unit",
+   "zh": "炮兵目标坐标请求",
+   "en": "Artillery target coordinates",
+   "detailZh": "#1 为三个 f32 坐标分量。关联对象缺失或 superArtilleryCount 为零时提前退出。后续 F0A6 可带有坐标扰动。一个条件分支将 nextUseArtilleryTime 设为 f32(当前时钟 + 调用间隔)，加法按双精度计算。关联对象的 superArtilleryCount 非零时才扣减。计数和时钟都不是 #1。",
+   "detailEn": "#1 contains three f32 coordinates. A missing related object or zero superArtilleryCount ends this path early. F0A6 can contain perturbed coordinates. A gated branch sets nextUseArtilleryTime to f32(clock + interval), adding in double precision. A related superArtilleryCount is decremented only if nonzero. Neither clock nor count is #1.",
+   "nativeMembers": [
+    "nextUseArtilleryTime",
+    "superArtilleryCount"
+   ]
   },
   {
    "code": "F0A6",
@@ -4227,9 +4239,18 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "选择治疗部位并更新乘员治疗时间",
+   "en": "Select crew healing part and update healing time",
+   "detailZh": "无额外载荷。通过对象检查并找到匹配记录后，healingCrewPart 取所选记录的 16 位部位编号，初值 0xFFFF。timeToHealingCrew 初值 −1。基值 b 取索引表项或备用值，u、v 是部位表同一行的两个系数，m 来自治疗对象。仅在 b 大于 f32(4e−19) 时执行下式。时间单位待核。",
+   "detailEn": "No additional payload. After object checks and a matching record, healingCrewPart receives the selected 16-bit part ID, initially 0xFFFF. timeToHealingCrew starts at −1. Base b comes from an indexed table or a fallback. Coefficients u and v share a part row and m comes from the healing object. The formula applies only for b above f32(4e−19). Time unit unresolved.",
+   "nativeMembers": [
+    "healingCrewPart",
+    "timeToHealingCrew"
+   ]
   },
   {
    "code": "F0E1",
@@ -4326,7 +4347,15 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "三组数据与损伤效果",
+   "en": "Three blocks and a damage effect",
+   "detailZh": "顺序读取三组 96 位。该处理路径将 #1 作为三个 f32，复制 #2 到事件，未读取 #3 的值。对象标志须满足 (flags & 0x18020) == 0x18020，并通过其他状态检查，才可能申请置位 deathEffectDamaged。仍须消费 #3 的全部位。",
+   "detailEn": "Consume three 96-bit blocks in order. This path uses #1 as three f32 values, copies #2 into an event and does not inspect #3. Requesting deathEffectDamaged requires (flags & 0x18020) == 0x18020 and further state checks. Still consume all of #3.",
+   "nativeMembers": [
+    "deathEffectDamaged"
+   ]
   },
   {
    "code": "F0E8",
@@ -6115,9 +6144,17 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "烟幕停用",
+   "en": "Deactivate smoke screen",
+   "detailZh": "无额外载荷。smokeScreenActived 初始为假。F130 的一个条件分支将它置真，F168 将它清零，已为假时不重复通知。F030 重生路径也可清零。",
+   "detailEn": "No additional payload. smokeScreenActived starts false. A gated F130 path sets it. F168 clears it without notifying again if already false. F030 can also clear it on respawn.",
+   "nativeMembers": [
+    "smokeScreenActived"
+   ]
   },
   {
    "code": "F169",

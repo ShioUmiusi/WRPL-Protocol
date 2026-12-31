@@ -75,13 +75,13 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B13F|W001 / R001|stub|—|unknown|
 |B145|W017 / R012|custom|8 → S|candidate · HumanControlsPacket|
 |B16B|W032 / R032|0x6|1=96 2=32|unknown|
-|D002|W070 / R070|0x6|1=32 2=96|unknown · Infantry member data, first destination|
+|D002|W070 / R070|0x6|1=32 2=96|associated · Infantry member position|
 |D005|W123 / R123|0xe|1=32 2=16 3=32|associated · Infantry target assignment|
 |D006|W011 / R020|0x2|1=32|unknown|
 |D007|W046 / R046|0x6|1=32 2=1|unknown|
-|D008|W012 / R011|0x6|1=32 2=32|unknown · Infantry member state transition input|
-|D009|W011 / R020|0x2|1=32|unknown · Infantry object scalar|
-|D00A|W070 / R070|0x6|1=32 2=96|unknown · Infantry member data, second destination|
+|D008|W012 / R011|0x6|1=32 2=32|associated · Infantry member state transition|
+|D009|W011 / R020|0x2|1=32|associated · Infantry object phase and cleanup gate|
+|D00A|W070 / R070|0x6|1=32 2=96|associated · Infantry member reference position|
 |D00B|W012 / R011|0x6|1=32 2=32|unknown · Infantry member float|
 |D00F|W074 / R074|0x2|1=B|associated · Unit attachable configuration|
 |D01F|W057 / R057|0xe|1=96 2=32 3=32|hypothesis · Flak explosion visual effect|
@@ -109,7 +109,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D171|W047 / R047|0x2|1=16|unknown|
 |D178|W008 / R008|stream|—|associated · Flight-model fuel stream|
 |F010|W001 / R001|stub|—|unknown|
-|F015|W014 / R019|0x6|1=32 2=48|unknown|
+|F015|W014 / R019|0x6|1=32 2=48|unknown · Conditional explosion and damage effects|
 |F016|W011 / R020|0x2|1=32|hypothesis · Ground explosion smoke effect|
 |F017|W011 / R020|0x2|1=32|hypothesis · Ground explosion fire effect|
 |F018|W001 / R001|stub|—|hypothesis · Switch to inactive state|
@@ -176,8 +176,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F09E|W001 / R001|stub|—|unknown|
 |F09F|W091 / R091|0xe|1=16 2=16 3=32|associated · Gun belt reload completed|
 |F0A0|W011 / R020|0x2|1=32|hypothesis · Unreliable single-shot request|
-|F0A1|W052 / R052|0x6|1=8 2=32|unknown · Trigger-group state comparison|
-|F0A5|W055 / R055|0x2|1=96|unknown · Three-component input and conditional counter consumption|
+|F0A1|W052 / R052|0x6|1=8 2=32|associated · Weapon reload schedule update|
+|F0A5|W055 / R055|0x2|1=96|associated · Artillery target coordinates|
 |F0A6|W113 / R113|0x1e|1=96 2=32 3=32 4=64|hypothesis · Artillery strike at a specified position|
 |F0A7|W047 / R047|0x2|1=16|unknown|
 |F0AA|W001 / R001|stub|—|associated · Single-record reflection update|
@@ -212,12 +212,12 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0DB|W008 / R008|stream|—|associated · Batch of weapon positions|
 |F0DD|W011 / R020|0x2|1=32|candidate · GmRequestToggleCurWeapon|
 |F0DF|W009 / R009|0x1e|1=B 2=B 3=32 4=1|associated · Weather and skylight parameter synchronization|
-|F0E0|W001 / R001|stub|—|unknown|
+|F0E0|W001 / R001|stub|—|associated · Select crew healing part and update healing time|
 |F0E1|W028 / R027|0x2|1=1|candidate · GmRequestChangeCrew|
 |F0E2|W029 / R028|0x6|1=1 2=1|candidate · GmRequestRepair|
 |F0E3|W115 / R115|custom|8 → 32 → 32 → S|candidate · RocketAuthorityApprovedState|
 |F0E6|W020 / R016|0x6|1=96 2=96|hypothesis · Apply explosion impulse|
-|F0E7|W021 / R017|0xe|1=96 2=96 3=96|unknown|
+|F0E7|W021 / R017|0xe|1=96 2=96 3=96|unknown · Three blocks and a damage effect|
 |F0E8|W022 / R018|0x1e|1=96 2=96 3=96 4=384|associated · Ground-model transform update|
 |F0E9|W033 / R033|0x2|1=S|associated · Unit hit effect notification|
 |F0EC|W074 / R074|0x2|1=B|associated · Show or hide a mission prompt|
@@ -308,7 +308,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F165|W030 / R029|0x6|1=1 2=32|unknown|
 |F166|W033 / R033|0x2|1=S|unknown|
 |F167|W028 / R027|0x2|1=1|unknown|
-|F168|W001 / R001|stub|—|unknown|
+|F168|W001 / R001|stub|—|associated · Deactivate smoke screen|
 |F169|W028 / R027|0x2|1=1|unknown|
 |F16A|W088 / R088|0xe|1=32 2=1 3=96|unknown · Reference point and auxiliary state for direction calculation|
 |F16C|W028 / R027|0x2|1=1|associated · Alternative tank control mode|
