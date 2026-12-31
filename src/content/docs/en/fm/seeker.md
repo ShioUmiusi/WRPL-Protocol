@@ -35,6 +35,21 @@ These layouts follow the FM slot methods in build 2.63.0.50. Start at the presen
 
 Categories 0–3 read a signed state byte at `[41,49)`. Both words are 32 bits wide. Only categories 0–2 with state exactly `0x21` read the conditional word before the fixed word. State `0x31` and the radar branch go directly to the fixed word. Preserve the low bits when testing the state.
 
+### Using the timestamp in 0x21
+
+In client 2.63.0.50, optical, optical-flow and laser slots store a float32 timestamp in seconds on entry to this state. Compute elapsed time with `GuidancePosition.time` on the same clock. This example uses the setting in Datamine 2.63.0.47 `gameplay.blkx`.
+
+```js
+const elapsed = Math.fround(Math.fround(time) - Math.fround(savedTime))
+const timedOut = elapsed > Math.fround(0.5) // postArretTimeOut
+```
+
+For a saved time of 12 seconds, 12.5 seconds still fails the timeout test and 12.625 seconds passes it. Other state conditions also apply. Decode the conditional word using the state byte alone. The threshold occupies no replay bits.
+
+### Separate optical acquisition check
+
+An optical branch also tests `t > float32(base + extra)`. The internal acquisition baseline has no established mapping to the conditional word above. In `gameparams.blkx`, the `difficulty_settings.opticalAgmArcadeControl.on` preset sets `agmOpticalGuidanceExtraAcquisitionTime` to 10 seconds and disables `agmOpticalSeekerTrackSurfaceAsTarget`. Missing keys on this load path fall back to zero seconds and enabled, respectively. Apply preset values only when the active preset is known.
+
 ## Shared substate
 
 Read one bit. Zero ends the substate after one bit. Otherwise read a second bit. Zero here ends it after two bits. For one, read three 96-bit blocks, then a bit gating an optional u8. The total including flags is 291 or 299 bits. The three blocks account for 288 bits. Their physical meaning needs separate evidence.

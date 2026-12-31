@@ -35,6 +35,21 @@ title: 导引头状态
 
 类别 0–3 的状态在 `[41,49)`，读作有符号字节。固定字和条件字各占 32 位。仅类别 0–2 在状态恰为 `0x21` 时先读取条件字，再读取固定字。状态 `0x31` 和雷达分支都直接读固定字。保留状态低位，按高四位分支会造成错位。
 
+### 0x21 保存的时刻怎么算
+
+在客户端 2.63.0.50 的光学、光流和激光槽中，条件字是进入该状态时保存的 float32 时刻，单位为秒。用同一时间轴上的 `GuidancePosition.time` 计算经过时间。下例采用 Datamine 2.63.0.47 的 `gameplay.blkx` 配置。
+
+```js
+const elapsed = Math.fround(Math.fround(time) - Math.fround(savedTime))
+const timedOut = elapsed > Math.fround(0.5) // postArretTimeOut
+```
+
+若保存时刻为 12 秒，12.5 秒仍未超时，12.625 秒通过超时判断。还需满足其他状态条件。解码时只根据状态字决定是否读取条件字，配置值不占回放位数。
+
+### 光学捕获的另一道时间门槛
+
+光学分支还会检查 `t > float32(base + extra)`。其中 `base` 是该分支的内部捕获基准，尚不能从上面的条件字直接取得。`gameparams.blkx` 的 `difficulty_settings.opticalAgmArcadeControl.on` 将 `agmOpticalGuidanceExtraAcquisitionTime` 设为 10 秒，并关闭 `agmOpticalSeekerTrackSurfaceAsTarget`。两键缺失时，该加载路径分别回退到 0 秒和开启。仅在确认使用相应预设时套用其值。
+
 ## 共享子状态
 
 先读 1 位。为零时整个子状态占 1 位。为一时再读 1 位。第二位为零时共占 2 位，为一时依次读三块各 96 位的数据，再读一位控制可选 u8。含全部门控位的长度为 291 或 299 位。三个块合计 288 位，各块的物理意义需单独验证。
