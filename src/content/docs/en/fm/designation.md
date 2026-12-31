@@ -6,6 +6,12 @@ title: Target designation
 
 Read a four-bit count (0–8). Each record starts at the current bit cursor. After its version-specific tail, read the next record or continue to the [two-word gate and seeker block](../seeker/).
 
+## Array source and HUD selection
+
+In client 2.63.0.50, the FM and common ground-model writers both emit a four-bit count for `unit.targetingSystem.targetDesignations` and call the same per-record writer. The enclosing formats determine where the array appears. Use the table only after the relevant branch reaches this count.
+
+In Datamine 2.63.0.47, `getWeaponTarget` in `ilsvhud_common.das` constructs the designation through the guidance lock object if one exists. Otherwise it uses the array directly. This HUD function returns success only when the resulting source is neither `INVALID` nor `HELMET`. A helmet designation remains a valid replay entry even if this function returns false. Preserve it when decoding.
+
 ## Wire order
 
 | Order | Read | Branch |
