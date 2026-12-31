@@ -1,9 +1,9 @@
 {
   "id": "mpi.0xF117",
   "name": null,
-  "title": "Unknown / 功能未知",
+  "title": "Hit feedback / 命中反馈",
   "layout": "verified",
-  "semantics": "unknown",
+  "semantics": "observed",
   "scope": "Observed layout only / 仅适用于已验证布局",
   "envelope": "Packet 4 → MPI → after opcode / 类型 4 → MPI → 从消息编号后起算",
   "fields": [
@@ -20,17 +20,17 @@
     [
       "field1",
       "48 bits @ +3",
-      "Unknown / 未知"
+      "Lookup key (u16le) and final sequence value (u32le) / 查找键（u16le）与序号末值（u32le）"
     ],
     [
       "field2",
       "8 bits @ +9",
-      "Unknown / 未知"
+      "Feedback flags and repetition count / 反馈标志与重复计数"
     ],
     [
       "field3",
       "32 bits @ +10",
-      "Possible f32le / 浮点候选"
+      "Feedback argument, f32le, unit unresolved / 反馈参数，f32le，单位待核"
     ],
     [
       "widthTable",
@@ -39,6 +39,7 @@
     ]
   ],
   "notes": [
+    "Field interpretations follow client 2.63.0.50. See [receiver formulas](../../mpi/arguments/). / 字段解释依据客户端 2.63.0.50，详见[接收端公式](../../mpi/arguments/)。",
     "17 bytes after opcode. Receivers include tank, aircraft, ship and fortification. / 编号后 17 字节，收件实体包括坦克、飞机、舰船和工事。",
     "The final 32 bits of field1 do not consistently resolve to a live entity. Do not infer target lock. / 字段一末 32 位无法稳定对应存续实体，不能据此判定锁定。"
   ]

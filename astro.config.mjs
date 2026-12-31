@@ -29,7 +29,7 @@ export default defineConfig({
         ]),
         'frames/chat',
         group('4 · Dagor MPI', '4 · Dagor MPI', [
-          'mpi/encoding', 'mpi/catalog', 'mpi/consumers', 'reference/mpi-index', 'framing', 'mpi',
+          'mpi/encoding', 'mpi/catalog', 'mpi/consumers', 'mpi/arguments', 'reference/mpi-index', 'framing', 'mpi',
           group('By function', '按功能查询', [
             'reference/mpi-combat', 'reference/mpi-damage', 'reference/mpi-unit',
             'reference/mpi-logistics', 'reference/mpi-mission', 'reference/mpi-replay',

@@ -32,8 +32,8 @@ title: Research fields and counterexamples
 
 ## 18 · F117
 
-- Field 3 is a finite non-negative little-endian binary32 value, but its physical quantity, unit and possible squared-distance meaning are unproved.
-- In the ordinary branch, the 48-bit field 1 is a stream of compressed unsigned varints. Its final four bytes are a suffix of that stream, not a separate 32-bit vehicle, entity or instance ID. An aircraft sentinel branch with the receiver `uid` prefix and `FFFFFFFF` suffix must be parsed separately.
+- Client 2.63.0.50 writes the 48-bit field as a 16-bit lookup key followed by a 32-bit value. In the ordinary feedback loop the latter ends a sequence. The earlier varint interpretation is withdrawn for this build. Preserve all-ones sentinel values.
+- Field 3 is passed as binary32. No physical unit has been established. See [feedback flags and calculations](../mpi/arguments/).
 
 ## 21 · F129, F13A, F13C and F13E
 

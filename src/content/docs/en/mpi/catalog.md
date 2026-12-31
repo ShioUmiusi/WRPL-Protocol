@@ -12,13 +12,13 @@ Associated, hypothesis and unknown follow the replay index. Candidate aliases ar
 
 Custom rows list widths and codecs in sequence. B? in B00D occurs only when a writer-side mode value equals 4. Its source is unresolved.
 
-[Consumers and formulas](../consumers/)
+[Consumers and formulas](../consumers/) · [Arguments and receiver calculations](../arguments/)
 
 |ID|Write / read|Mask or branch|Field=bits|Semantic evidence|
 |---|---|---|---|---|
 |B001|W025 / R023|0x2|1=8|unknown|
 |B00C|W065 / R065|0xe|1=8 2=8 3=S|candidate · InfTroopSync|
-|B00D|W122 / R122|custom|B → 1 → 1 → B?|unknown|
+|B00D|W122 / R122|custom|B → 1 → 1 → B?|associated · Player results processing|
 |B00E|W001 / R001|stub|—|candidate · ReplicatedObjectCreate|
 |B013|W056 / R056|0x1e|1=96 2=16 3=16 4=1|candidate · DoFlakExplosion|
 |B01D|W083 / R083|0x3ffffe|1=T 2=T 3=B 4=T 5=B 6=8 7=S 8=32 9=32 10=32 11=32 12=1 13=32 14=16 15=1 16=1 17=T 18=T 19=32 20=96 21=32|candidate · SemChangeAircraftRequest|
@@ -50,7 +50,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B092|W039 / R039|0x6|1=16 2=8|candidate · AppUnitVersionMatch|
 |B095|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|candidate · GmDesyncStats|
 |B097|W001 / R001|stub|—|candidate · GmDoEscape|
-|B098|W096 / R096|0x1fe|1=32 2=32 3=V 4=32 5=1 6=32 7=1 8=32|unknown|
+|B098|W096 / R096|0x1fe|1=32 2=32 3=V 4=32 5=1 6=32 7=1 8=32|associated · Respawn information and slot refresh|
 |B0A2|W001 / R001|stub|—|unknown|
 |B0A3|W019 / R014|custom|8 → 32 → S|unknown|
 |B0A8|W008 / R008|stream|—|candidate · UnitDesyncData|
@@ -83,7 +83,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D009|W011 / R020|0x2|1=32|unknown|
 |D00A|W070 / R070|0x6|1=32 2=96|unknown|
 |D00B|W012 / R011|0x6|1=32 2=32|unknown|
-|D00F|W074 / R074|0x2|1=B|unknown|
+|D00F|W074 / R074|0x2|1=B|associated · Unit attachable configuration|
 |D01F|W057 / R057|0xe|1=96 2=32 3=32|hypothesis · Flak explosion visual effect|
 |D020|W027 / R025|0x1e|1=32 2=32 3=32 4=32|hypothesis · Set gun angles|
 |D039|W001 / R001|stub|—|associated · Deferred construction data for replicated objects|
@@ -131,9 +131,9 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F04B|W001 / R001|stub|—|associated · Unit death event. Death alone does not establish entity destruction.|
 |F04D|W101 / R101|0x3e|1=1 2=32 3=96 4=96 5=96|hypothesis · Unit-triggered explosion|
 |F04E|W055 / R055|0x2|1=96|unknown|
-|F04F|W007 / R007|0xe|1=8 2=8 3=32|unknown|
+|F04F|W007 / R007|0xe|1=8 2=8 3=32|unknown · Version in field two|
 |F050|W001 / R001|stub|—|hypothesis · Vehicle abandonment or bailout response|
-|F052|W094 / R094|0x1e|1=8 2=16 3=16 4=16|unknown|
+|F052|W094 / R094|0x1e|1=8 2=16 3=16 4=16|unknown · Version, entry index and fixed-point pair|
 |F053|W001 / R001|stub|—|candidate · UnitRequestRearm|
 |F054|W001 / R001|stub|—|associated · Unit resupply notification|
 |F055|W029 / R028|0x6|1=1 2=1|candidate · MissionFailOrSuccess|
@@ -142,11 +142,11 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F05B|W037 / R038|0x2|1=16|unknown|
 |F05D|W001 / R001|stub|—|associated · End-of-match notification|
 |F05E|W001 / R001|stub|—|associated · Server quit notice|
-|F061|W086 / R087|0x7e|1=8 2=1 3=1 4=1 5=1 6=1|unknown|
+|F061|W086 / R087|0x7e|1=8 2=1 3=1 4=1 5=1 6=1|unknown · Version and five state switches|
 |F06A|W062 / R062|0x1e|1=V 2=V 3=32 4=1|candidate · DialogMessageAction|
 |F06B|W001 / R001|stub|—|candidate · ResetGroundModelPositionDeltas|
 |F06F|W028 / R027|0x2|1=1|unknown|
-|F070|W094 / R094|0x1e|1=8 2=16 3=16 4=16|unknown|
+|F070|W094 / R094|0x1e|1=8 2=16 3=16 4=16|unknown · Version, entry index and fixed-point pair|
 |F071|W001 / R001|stub|—|candidate · UnitReloadGuns|
 |F073|W008 / R008|stream|—|associated · Batch position synchronization for ground units|
 |F074|W008 / R008|stream|—|associated · Ground unit movement synchronization variant|
@@ -157,13 +157,13 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F07A|W065 / R065|0xe|1=8 2=8 3=S|hypothesis · Mission progress data|
 |F07C|W040 / R040|0x6|1=8 2=S|hypothesis · Mission progress timer|
 |F07E|W025 / R023|0x2|1=8|unknown|
-|F07F|W085 / R085|0xe|1=16 2=96 3=32|unknown|
+|F07F|W085 / R085|0xe|1=16 2=96 3=32|unknown · Direction normalization and scalar clamp|
 |F082|W016 / R026|0x1e|1=32 2=64 3=96 4=64|unknown|
 |F08F|W087 / R086|0x1e|1=96 2=128 3=32 4=32|candidate · UnitAttachEffectRelative|
 |F091|W012 / R011|0x6|1=32 2=32|candidate · GmCutPartResponse|
 |F092|W001 / R001|stub|—|unknown|
-|F093|W076 / R076|0x1fe|1=16 2=32 3=96 4=128 5=96 6=8 7=1 8=1|unknown|
-|F093|W001 / R001|stub|—|unknown|
+|F093|W076 / R076|0x1fe|1=16 2=32 3=96 4=128 5=96 6=8 7=1 8=1|associated · Unit version resynchronization|
+|F093|W001 / R001|stub|—|associated · Unit version resynchronization|
 |F094|W001 / R001|stub|—|unknown|
 |F095|W052 / R052|0x6|1=8 2=32|unknown|
 |F096|W001 / R001|stub|—|unknown|
@@ -182,7 +182,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0A7|W047 / R047|0x2|1=16|unknown|
 |F0AA|W001 / R001|stub|—|associated · Single-record reflection update|
 |F0AB|W008 / R008|stream|—|hypothesis · Decoration detachment|
-|F0AC|W005 / R005|0x7ffe|1=1 2=96 3=32 4=64 5=32 6=32 7=32 8=32 9=32 10=32 11=32 12=32 13=32 14=1|unknown|
+|F0AC|W005 / R005|0x7ffe|1=1 2=96 3=32 4=64 5=32 6=32 7=32 8=32 9=32 10=32 11=32 12=32 13=32 14=1|associated · Ground damage and destruction-model creation|
 |F0B1|W066 / R066|0xe|1=8 2=8 3=8|associated · Unit single-shot event. Timing alone cannot identify the barrel during a salvo.|
 |F0B2|W048 / R048|0xfe|1=96 2=96 3=8 4=8 5=8 6=8 7=32|unknown|
 |F0B3|W049 / R049|0x1fe|1=96 2=32 3=8 4=8 5=8 6=8 7=8 8=32|candidate · DebugSphere|
@@ -207,7 +207,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0D2|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|candidate · OrderResult|
 |F0D5|W046 / R046|0x6|1=32 2=1|candidate · UnitToggleGunners|
 |F0D6|W024 / R022|0xe|1=8 2=8 3=16|candidate · GmDoStartFireWithDist|
-|F0D7|W072 / R072|0x77e|1=96 2=32 3=8 4=8 5=32 6=8 8=8 9=32 10=32|unknown|
+|F0D7|W072 / R072|0x77e|1=96 2=32 3=8 4=8 5=32 6=8 8=8 9=32 10=32|unknown · First-field components|
 |F0D8|W073 / R073|0xe|1=96 2=32 3=8|candidate · HudMarkMapSquare|
 |F0DB|W008 / R008|stream|—|associated · Batch of weapon positions|
 |F0DD|W011 / R020|0x2|1=32|candidate · GmRequestToggleCurWeapon|
@@ -247,7 +247,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F114|W055 / R055|0x2|1=96|unknown|
 |F115|W001 / R001|stub|—|unknown|
 |F116|W011 / R020|0x2|1=32|unknown|
-|F117|W102 / R102|0xe|1=48 2=8 3=32|unknown|
+|F117|W102 / R102|0xe|1=48 2=8 3=32|associated · Hit feedback and event sequence|
 |F118|W080 / R080|0x6|1=16 2=16|hypothesis · Part destruction|
 |F119|W028 / R027|0x2|1=1|candidate · GmToggleOptics|
 |F11A|W008 / R008|stream|—|candidate · ShellsDataServerReplay|
@@ -273,7 +273,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F139|W028 / R027|0x2|1=1|unknown|
 |F13A|W013 / R030|0xc|2=16 3=8|associated · Ground-model damage notification index and ratio|
 |F13B|W008 / R008|stream|—|hypothesis · Candidate replay damage data in a nested bitstream|
-|F13C|W103 / R103|0x1e|1=48 2=8 3=8 4=32|unknown|
+|F13C|W103 / R103|0x1e|1=48 2=8 3=8 4=32|associated · Hit feedback and event sequence|
 |F13D|W011 / R020|0x2|1=32|candidate · GmCutAllWreckedParts|
 |F13E|W093 / R093|0x1e|1=1 2=32 3=32 4=96|unknown|
 |F140|W030 / R029|0x6|1=1 2=32|candidate · UnitRequestUnlimitedControl|
@@ -320,10 +320,10 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F173|W011 / R020|0x2|1=32|unknown|
 |F174|W011 / R020|0x2|1=32|unknown|
 |F175|W120 / R120|0xe|1=32 2=16 3=32|unknown|
-|F176|W011 / R020|0x2|1=32|unknown|
+|F176|W011 / R020|0x2|1=32|associated · Ship torpedo hit notification|
 |F177|W028 / R027|0x2|1=1|unknown|
-|F179|W001 / R001|stub|—|unknown|
+|F179|W001 / R001|stub|—|associated · Radio detection HUD notification|
 |F17A|W066 / R066|0xe|1=8 2=8 3=8|unknown|
-|F17B|W052 / R052|0x6|1=8 2=32|unknown|
+|F17B|W052 / R052|0x6|1=8 2=32|associated · Weapon misfire and reload notification path|
 |F17C|W008 / R008|stream|—|unknown|
 |F17D|W026 / R024|0x1e|1=8 2=1 3=8 4=16|unknown|

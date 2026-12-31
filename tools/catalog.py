@@ -19,6 +19,10 @@ def catalog(root, locale):
     folder = root / "definitions"
     entries = json.loads((folder / "mpi-index.json").read_text(encoding="utf-8-sig"))
     meanings = json.loads((folder / "mpi-consumers.json").read_text(encoding="utf-8"))
+    arguments = json.loads((folder / "mpi-arguments.json").read_text(encoding="utf-8"))
+    if meanings.keys() & arguments.keys():
+        raise ValueError("Conflicting MPI overlays")
+    meanings.update(arguments)
     entries = [{**e, **meanings.get(e["code"], {})} for e in entries]
     layouts = json.loads((folder / "mpi-layouts.json").read_text())
     codes = {e["code"] for e in entries}
@@ -56,8 +60,9 @@ def catalog(root, locale):
         lines += [f"## 0x{code}", "", f"**{status}** · {alias}", "", entry["zh" if zh else "en"], ""]
         layout = layouts.get(code, {})
         if code in meanings:
+            page_id = "arguments" if code in arguments else "consumers"
             lines += [entry["detailZh" if zh else "detailEn"], "",
-                      tr("[Consumer evidence](../../mpi/consumers/)", "[业务消费者证据](../../mpi/consumers/)"), ""]
+                      tr(f"[Consumer evidence](../../mpi/{page_id}/)", f"[业务消费者证据](../../mpi/{page_id}/)"), ""]
         if layout.get("kind") == "table":
             widths = []
             for field in layout["fields"]:
