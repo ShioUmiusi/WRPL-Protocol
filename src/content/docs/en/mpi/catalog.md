@@ -36,12 +36,12 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B068|W061 / R061|0xe|1=32 2=32 3=32|candidate · MissionEvent|
 |B069|W001 / R001|stub|—|unknown|
 |B06E|W012 / R011|0x6|1=32 2=32|candidate · UnitBulletHitPartCount|
-|B072|W063 / R063|0x1fe|1=32 2=1 3=32 4=32 5=32 6=16 7=32 8=32|unknown|
+|B072|W063 / R063|0x1fe|1=32 2=1 3=32 4=32 5=32 6=16 7=32 8=32|associated · Relayed preset voice message|
 |B07B|W066 / R066|0xe|1=8 2=8 3=8|candidate · MissionProgressDataReceived|
 |B07D|W023 / R021|0x6|1=8 2=8|candidate · MissionProgressTimeDataReceived|
 |B083|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|associated · Flight-model desynchronization statistics|
 |B085|W001 / R001|stub|—|unknown|
-|B088|W064 / R064|0xfe|1=1 2=32 3=32 4=32 5=16 6=32 7=32|unknown|
+|B088|W064 / R064|0xfe|1=1 2=32 3=32 4=32 5=16 6=32 7=32|associated · Preset voice message request|
 |B08B|W017 / R012|custom|8 → S|candidate · VehicleControlsPacket|
 |B08C|W018 / R013|custom|8 → 8 → 32 → S|candidate · VehicleAuthorityApprovedState|
 |B08D|W008 / R008|stream|—|unknown|
@@ -51,7 +51,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B095|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|candidate · GmDesyncStats|
 |B097|W001 / R001|stub|—|candidate · GmDoEscape|
 |B098|W096 / R096|0x1fe|1=32 2=32 3=V 4=32 5=1 6=32 7=1 8=32|associated · Respawn information and slot refresh|
-|B0A2|W001 / R001|stub|—|unknown|
+|B0A2|W001 / R001|stub|—|associated · Request respawn base resynchronization|
 |B0A3|W019 / R014|custom|8 → 32 → S|unknown|
 |B0A8|W008 / R008|stream|—|candidate · UnitDesyncData|
 |B0B4|W001 / R001|stub|—|unknown|
@@ -88,16 +88,16 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D020|W027 / R025|0x1e|1=32 2=32 3=32 4=32|hypothesis · Set gun angles|
 |D039|W001 / R001|stub|—|associated · Deferred construction data for replicated objects|
 |D03E|W089 / R089|0x1e|1=32 2=96 3=96 4=96|unknown|
-|D03F|W028 / R027|0x2|1=1|unknown|
+|D03F|W028 / R027|0x2|1=1|unknown · Companion state for list synchronization|
 |D041|W090 / R090|0xe|1=16 2=1 3=96|unknown|
 |D043|W045 / R045|0xfe|1=128 2=96 3=32 4=96 5=96 6=1 7=E|associated · Replay camera parameters|
-|D044|W011 / R020|0x2|1=32|unknown|
-|D045|W012 / R011|0x6|1=32 2=32|unknown|
+|D044|W011 / R020|0x2|1=32|unknown · Current list slot synchronization|
+|D045|W012 / R011|0x6|1=32 2=32|associated · Set local player number|
 |D046|W114 / R114|0x6|1=16 2=16|associated · Unit weapon reload event|
 |D047|W008 / R008|stream|—|associated · Per-slot aircraft engine state; RPM interpretation is a candidate, exact units undetermined|
 |D048|W001 / R001|stub|—|unknown|
 |D04A|W008 / R008|stream|—|hypothesis · Batch synchronization of replay cockpit parameters. Only batched key-value updates are established. The properties remain unidentified.|
-|D079|W046 / R046|0x6|1=32 2=1|unknown|
+|D079|W046 / R046|0x6|1=32 2=1|unknown · Possible object reference and tag|
 |D089|W036 / R036|0x6|1=B 2=32|unknown|
 |D08E|W004 / R004|0x1e|1=32 2=96 3=32 4=96|hypothesis · Explosion visual effect|
 |D0AD|W028 / R027|0x2|1=1|hypothesis · Delayed unit status change|
@@ -161,11 +161,11 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F082|W016 / R026|0x1e|1=32 2=64 3=96 4=64|unknown|
 |F08F|W087 / R086|0x1e|1=96 2=128 3=32 4=32|candidate · UnitAttachEffectRelative|
 |F091|W012 / R011|0x6|1=32 2=32|candidate · GmCutPartResponse|
-|F092|W001 / R001|stub|—|unknown|
+|F092|W001 / R001|stub|—|associated · Base destroyed|
 |F093|W076 / R076|0x1fe|1=16 2=32 3=96 4=128 5=96 6=8 7=1 8=1|associated · Unit version resynchronization|
 |F093|W001 / R001|stub|—|associated · Unit version resynchronization|
-|F094|W001 / R001|stub|—|unknown|
-|F095|W052 / R052|0x6|1=8 2=32|unknown|
+|F094|W001 / R001|stub|—|associated · Base restored|
+|F095|W052 / R052|0x6|1=8 2=32|associated · Base reset|
 |F096|W001 / R001|stub|—|unknown|
 |F097|W001 / R001|stub|—|associated · Capture-state reset|
 |F099|W008 / R008|stream|—|candidate · PlayLandcrashExplosions|
@@ -191,15 +191,15 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0BB|W001 / R001|stub|—|candidate · UnitRequestDamageModelEvents|
 |F0BC|W111 / R111|0x6|1=16 2=S|hypothesis · Damage model event response|
 |F0BD|W007 / R007|0xe|1=8 2=8 3=32|hypothesis · Ammunition replenishment|
-|F0BF|W121 / R121|0xe|1=8 2=16 3=32|unknown|
-|F0C0|W029 / R028|0x6|1=1 2=1|unknown|
+|F0BF|W121 / R121|0xe|1=8 2=16 3=32|unknown · Three inputs to a related object|
+|F0C0|W029 / R028|0x6|1=1 2=1|associated · Personal mission result|
 |F0C1|W099 / R099|0xe|1=64 2=V 3=V|associated · Local player ammunition initialization|
 |F0C2|W050 / R050|0xe|1=16 2=32 3=S|associated · Hit record with spatial references for both parties|
 |F0C3|W044 / R044|0xe|1=64 2=8 3=S|associated · Match initialization parameters|
-|F0C4|W025 / R023|0x2|1=8|unknown|
+|F0C4|W025 / R023|0x2|1=8|associated · Request a kill streak reward|
 |F0C7|W047 / R047|0x2|1=16|unknown|
 |F0C8|W041 / R041|0x2|1=T|candidate · UseOrderRequest|
-|F0C9|W025 / R023|0x2|1=8|unknown|
+|F0C9|W025 / R023|0x2|1=8|associated · Order request response|
 |F0CA|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestRepairAssist|
 |F0CB|W008 / R008|stream|—|candidate · DvmDamageDataForReferee|
 |F0CC|W112 / R112|0xfe|1=128 2=96 3=96 4=16 5=32 6=1 7=E|unknown · View direction vectors and bounded scalar|
@@ -222,17 +222,17 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0E9|W033 / R033|0x2|1=S|associated · Unit hit effect notification|
 |F0EC|W074 / R074|0x2|1=B|associated · Show or hide a mission prompt|
 |F0ED|W006 / R006|custom|32 → 8 → 8|candidate · UnitPickupItem|
-|F0EF|W040 / R040|0x6|1=8 2=S|unknown|
+|F0EF|W040 / R040|0x6|1=8 2=S|unknown · Record index and signed sequence|
 |F0F0|W011 / R020|0x2|1=32|candidate · UnitSetTimeFuseDistance|
 |F0F6|W029 / R028|0x6|1=1 2=1|hypothesis · Scouting result|
 |F0F7|W019 / R014|custom|8 → 32 → S|associated · Object physics state (long layout)|
 |F0F8|W019 / R014|custom|8 → 32 → S|associated · Object physics state (short layout)|
 |F0F9|W001 / R001|stub|—|associated · Refueling-related notification|
 |F0FA|W001 / R001|stub|—|unknown|
-|F0FB|W028 / R027|0x2|1=1|unknown|
+|F0FB|W028 / R027|0x2|1=1|unknown · Event argument override|
 |F0FD|W028 / R027|0x2|1=1|candidate · UnitRequestChangeShotFreq|
-|F0FF|W011 / R020|0x2|1=32|unknown|
-|F100|W028 / R027|0x2|1=1|unknown|
+|F0FF|W011 / R020|0x2|1=32|unknown · Four-byte state slot|
+|F100|W028 / R027|0x2|1=1|associated · Separate engine controls|
 |F101|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestRepairWithoutMod|
 |F102|W069 / R069|0x1fe|1=96 2=V 3=8 4=8 5=8 6=8 7=32 8=32|unknown|
 |F103|W041 / R041|0x2|1=T|candidate · ConsoleUnitCommand|
@@ -241,12 +241,12 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F10A|W012 / R011|0x6|1=32 2=32|candidate · UnitChangeNightVision|
 |F10C|W008 / R008|stream|—|candidate · RecreateTorpedoes|
 |F10F|W055 / R055|0x2|1=96|candidate · SquadTargetDesignationRequest|
-|F111|W001 / R001|stub|—|unknown|
-|F112|W001 / R001|stub|—|unknown|
-|F113|W001 / R001|stub|—|unknown|
-|F114|W055 / R055|0x2|1=96|unknown|
-|F115|W001 / R001|stub|—|unknown|
-|F116|W011 / R020|0x2|1=32|unknown|
+|F111|W001 / R001|stub|—|associated · Mission result notification|
+|F112|W001 / R001|stub|—|associated · Activate speed booster|
+|F113|W001 / R001|stub|—|unknown · Request direction calculation by player slot|
+|F114|W055 / R055|0x2|1=96|unknown · Direction component conversion|
+|F115|W001 / R001|stub|—|unknown · Reset a related float|
+|F116|W011 / R020|0x2|1=32|associated · Mission success or failure|
 |F117|W102 / R102|0xe|1=48 2=8 3=32|associated · Hit feedback and event sequence|
 |F118|W080 / R080|0x6|1=16 2=16|hypothesis · Part destruction|
 |F119|W028 / R027|0x2|1=1|candidate · GmToggleOptics|

@@ -6,6 +6,18 @@ Client 2.63.0.50 with Datamine 2.63.0.47. Read fields using the [message catalog
 
 ## Associated messages
 
+### B072 · Relayed preset voice message
+
+209 field bits. #1 is a sender index from the incoming envelope widened to 32 bits. #2 through #8 correspond to B088 fields #1 through #7, with the ID processed before relay. The consumer checks mute state and uses voice prompt resources.
+
+### B088 · Preset voice message request
+
+177 field bits. #1 is a flag, #2 a category from 1 to 4, #3 a flagged command ID, #4 a selector from 0 to 3, and #5 a 16-bit object handle with 0xFFFF for null. #6 and #7 are 32 bits each. The receiver separates bit 16 of #3 and checks the ID range. See B072.
+
+### B0A2 · Request respawn base resynchronization
+
+No additional payload. The sender logs a request for respawn base resynchronization and sets a local request flag. The receiving path remains unresolved. This does not prove completion.
+
 ### D002 · Infantry member position
 
 #1 selects a member and #2 holds three f32 position components. During cleanup, if finite squared distance from the object reference exceeds 10000, rebuild position as reference plus member offset. This correction is separate from reception.
@@ -22,6 +34,22 @@ Client 2.63.0.50 with Datamine 2.63.0.47. Read fields using the [message catalog
 
 #1 selects a member. #2 is a three-component f32 vector distinct from D002. One producer adds the member offset to the input vector for signed states below 12. Copy it directly on receipt without adding the offset twice. Exact use unresolved.
 
+### D045 · Set local player number
+
+#1 supplies the local player number as a signed 32-bit value. #2 is a separate 32-bit companion value with unresolved meaning. A player number alone does not identify a unit.
+
+### F092 · Base destroyed
+
+No additional payload. Set bit 0x10 in the base state.
+
+### F094 · Base restored
+
+No additional payload. Clear bit 0x10 in the base state.
+
+### F095 · Base reset
+
+#1 is an 8-bit team number and #2 is the signed 32-bit disableAfter value with unresolved time unit. For a destroyed base the reset path also constructs F094. Reset applies flags = flags & 0xFFD7.
+
 ### F097 · Capture-state reset
 
 The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies state snapshots. These are receiver effects. Do not consume two extra integers.
@@ -34,13 +62,41 @@ The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies
 
 #1 contains three f32 coordinates. A missing related object or zero superArtilleryCount ends this path early. F0A6 can contain perturbed coordinates. A gated branch sets nextUseArtilleryTime to f32(clock + interval), adding in double precision. A related superArtilleryCount is decremented only if nonzero. Neither clock nor count is #1.
 
+### F0C0 · Personal mission result
+
+Both fields are one bit. After mode and mission checks, add one to #2 to obtain the result argument. #1 selects the MissionResult notification when true or the personal-result path with MISSION_FAIL_OR_SUCCESS_PERSONAL when false.
+
+### F0C4 · Request a kill streak reward
+
+#1 is an 8-bit reward index. The handler obtains the player and availability list separately. Disabled rewards or an invalid index cause rejection. A request does not establish activation.
+
+### F0C9 · Order request response
+
+#1 is an 8-bit response code. OrderManager reports zero as accepted and nonzero as rejected. Specific rejection reasons remain unresolved.
+
 ### F0E0 · Select crew healing part and update healing time
 
 No additional payload. After object checks and a matching record, healingCrewPart receives the selected 16-bit part ID, initially 0xFFFF. timeToHealingCrew starts at −1. Base b comes from an indexed table or a fallback. Coefficients u and v share a part row and m comes from the healing object. The formula applies only for b above f32(4e−19). Time unit unresolved.
 
+### F100 · Separate engine controls
+
+#1 is a bit copied to the control cache. A change updates isSeparatedEnginesControl. The bit does not select a particular engine.
+
 ### F108 · IR projector switch
 
 #1 requests irProjectorEnabled in one bit, initially false. Unit and availability checks apply. Unchanged values skip notification. One sender inverts the old value, while the receiver assigns the transmitted value.
+
+### F111 · Mission result notification
+
+No additional payload. With mode value 7, a nonzero mission state and other guards met, the handler calls the MissionResult notification path with constant 4. The HUD onMissionResult consumes resultNum. Do not read 4 from the stream.
+
+### F112 · Activate speed booster
+
+No additional payload. Start only when speedBoosterActivated is false and speedBoosterCount is nonzero. Record speedBoosterStartTime, consume one charge and load speedBoosterTime from the object duration.
+
+### F116 · Mission success or failure
+
+#1 is a 32-bit input. This handler maps only 2 to MISSION_STATUS_SUCCESS and all other inputs to MISSION_STATUS_FAIL. A direct enum cast would be incorrect. Skip the update if unchanged.
 
 ### F12A · Sight distance setting
 
@@ -92,9 +148,25 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 #1 selects a member. #2 is stored directly as f32 with unresolved units. It shares the width of D008 but differs in type.
 
+### D03F · Companion state for list synchronization
+
+#1 overwrites a one-bit state. One camera update path checks the D044 slot only if this state or a separate internal condition is set. Other uses unresolved.
+
+### D044 · Current list slot synchronization
+
+#1 is a 32-bit list slot. Receipt caches it and marks it valid. Application also requires a ready list, synchronization enabled and a different current slot. The cache resets to −1. Do not interpret this as a camera mode or unit ID.
+
+### D079 · Possible object reference and tag
+
+#1 is a 32-bit value and #2 is a one-bit tag. Construction paths include zero initialization and a set tag. No dedicated receive case has been established.
+
 ### F015 · Conditional explosion and damage effects
 
 Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero in #1 can request fullExploded. The nonnegative path can also request deathEffectDamaged if (flags & 0x18008) == 0x18008. Both start false and have additional state gates.
+
+### F0BF · Three inputs to a related object
+
+#1 is a u8 record index, #2 a u16 range selector and #3 an f32 increment. One accepted path computes f32(record value + #3). Skip the call for a missing object or a finite negative #3. Units unresolved.
 
 ### F0CC · View direction vectors and bounded scalar
 
@@ -103,6 +175,30 @@ One branch adds #2 to a reference vector and subtracts unit position, normalizes
 ### F0E7 · Three blocks and a damage effect
 
 Consume three 96-bit blocks in order. This path uses #1 as three f32 values, copies #2 into an event and does not inspect #3. Requesting deathEffectDamaged requires (flags & 0x18020) == 0x18020 and further state checks. Still consume all of #3.
+
+### F0EF · Record index and signed sequence
+
+#1 is a u8 record index. #2 is a nested bitstream read in 16-bit increments. Successful reads sign-extend i16 to i32. The receiving object supplies the loop bound.
+
+### F0FB · Event argument override
+
+A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes from a related record. Argument meaning unresolved.
+
+### F0FF · Four-byte state slot
+
+#1 overwrites a 32-bit state slot. It starts at 4 and other paths can write values from 0 through 4. Enum meanings unresolved.
+
+### F113 · Request direction calculation by player slot
+
+No extra payload. The envelope supplies the player slot. After slot and unit checks, one producer normalizes a difference of two positions and can send F114. The precise purpose is unresolved.
+
+### F114 · Direction component conversion
+
+#1 contains three f32 components x, y, z. The handler computes horizontal length sqrt(x*x + z*z) and passes y and this length to an angle calculation. Coordinate frame and use unresolved.
+
+### F115 · Reset a related float
+
+No additional payload. Set an f32 member of a related object to 5.0 if that object exists. Unit and purpose unresolved.
 
 ### F16A · Reference point and auxiliary state for direction calculation
 
@@ -137,6 +233,45 @@ Use single precision in order. Update the base time before applying the multipli
 ```text
 baseTime = f32(f32(b * u) / v)
 timeToHealingCrew = f32(m * baseTime)
+```
+
+### F114
+
+Direction angles in radians for finite inputs. Set the first angle to zero if both horizontal components are near zero.
+
+```text
+eps = f32(1e-7)
+a = 0 if max(abs(x), abs(z)) < eps else -atan2(z, x)
+b = atan2(y, sqrt(x*x + z*z))
+```
+
+### B088
+
+Field transformation for accepted inputs only. The ID must be signed positive and other gates still apply.
+
+```text
+lane = (field3 >> 16) & 1
+id = field3 & 0x7ffeffff
+B072 = (sender, field1, field2, id, field4, field5, field6, field7)
+```
+
+### F112
+
+State changes after activation guards pass.
+
+```text
+speedBoosterActivated = true
+speedBoosterStartTime = f32(clock)
+speedBoosterCount = speedBoosterCount - 1
+speedBoosterTime = duration
+```
+
+### F116
+
+Mission status mapping for this receiver.
+
+```text
+status = 2 if field1 == 2 else 3
 ```
 
 ### F12A

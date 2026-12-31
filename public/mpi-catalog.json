@@ -517,9 +517,15 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "中继的预设语音指令",
+   "en": "Relayed preset voice message",
+   "detailZh": "字段共 209 位。#1 来自入站消息信封中的发送者索引，扩展为 32 位。#2 至 #8 依次对应 B088 的 #1 至 #7，标识在转发前经过处理。接收端检查静音状态并使用语音提示资源。",
+   "detailEn": "209 field bits. #1 is a sender index from the incoming envelope widened to 32 bits. #2 through #8 correspond to B088 fields #1 through #7, with the ID processed before relay. The consumer checks mute state and uses voice prompt resources.",
+   "nativeMembers": []
   },
   {
    "code": "B07B",
@@ -657,9 +663,15 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "预设语音指令请求",
+   "en": "Preset voice message request",
+   "detailZh": "字段共 177 位。#1 为一位标志，#2 为类别 1 至 4，#3 为带标志的指令标识，#4 选择值为 0 至 3，#5 为 16 位对象句柄，空引用写 0xFFFF。#6、#7 各 32 位。接收路径分离 #3 的第 16 位并检查标识范围。详见 B072。",
+   "detailEn": "177 field bits. #1 is a flag, #2 a category from 1 to 4, #3 a flagged command ID, #4 a selector from 0 to 3, and #5 a 16-bit object handle with 0xFFFF for null. #6 and #7 are 32 bits each. The receiver separates bit 16 of #3 and checks the ID range. See B072.",
+   "nativeMembers": []
   },
   {
    "code": "B08B",
@@ -875,9 +887,15 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "请求重生基地重新同步",
+   "en": "Request respawn base resynchronization",
+   "detailZh": "无额外载荷。发送路径明确记录请求服务器重新同步重生基地，并设置本地请求标志。未恢复接收端，不能由此认定重同步成功。",
+   "detailEn": "No additional payload. The sender logs a request for respawn base resynchronization and sets a local request flag. The receiving path remains unresolved. This does not prove completion.",
+   "nativeMembers": []
   },
   {
    "code": "B0A3",
@@ -1609,7 +1627,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "列表同步的伴随状态",
+   "en": "Companion state for list synchronization",
+   "detailZh": "#1 为一位状态，覆盖接收端缓存。在一条相机更新路径中，该位或另一个内部条件为真时，才继续检查 D044 的槽位。其他用途未定。",
+   "detailEn": "#1 overwrites a one-bit state. One camera update path checks the D044 slot only if this state or a separate internal condition is set. Other uses unresolved.",
+   "nativeMembers": []
   },
   {
    "code": "D041",
@@ -1689,7 +1713,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unknown",
+   "zh": "当前列表槽同步",
+   "en": "Current list slot synchronization",
+   "detailZh": "#1 为 32 位列表槽索引。接收时缓存并标记有效。应用阶段还要求列表就绪、允许同步且当前槽不同。缓存复位为 −1。索引不等同于相机模式或单位编号。",
+   "detailEn": "#1 is a 32-bit list slot. Receipt caches it and marks it valid. Application also requires a ready list, synchronization enabled and a different current slot. The cache resets to −1. Do not interpret this as a camera mode or unit ID.",
+   "nativeMembers": []
   },
   {
    "code": "D045",
@@ -1707,9 +1737,15 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "zh": "设置本地玩家编号",
+   "en": "Set local player number",
+   "detailZh": "#1 为本地玩家编号，按有符号 32 位读取。#2 为另一个 32 位伴随值，其业务意义待核。不要把玩家编号直接当作单位标识。",
+   "detailEn": "#1 supplies the local player number as a signed 32-bit value. #2 is a separate 32-bit companion value with unresolved meaning. A player number alone does not identify a unit.",
+   "nativeMembers": []
   },
   {
    "code": "D046",
@@ -1782,7 +1818,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "对象标识候选与标签",
+   "en": "Possible object reference and tag",
+   "detailZh": "#1 为 32 位值，#2 为一位标签。构造路径存在零初值和置位标签的分支。未找到专用接收入口。",
+   "detailEn": "#1 is a 32-bit value and #2 is a one-bit tag. Construction paths include zero initialization and a set tag. No dedicated receive case has been established.",
+   "nativeMembers": []
   },
   {
    "code": "D089",
@@ -3082,9 +3124,15 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": "empty"
+   "observedLayout": "empty",
+   "group": "unit",
+   "zh": "基地被摧毁",
+   "en": "Base destroyed",
+   "detailZh": "无额外载荷。将基地状态中的 0x10 位置一。",
+   "detailEn": "No additional payload. Set bit 0x10 in the base state.",
+   "nativeMembers": []
   },
   {
    "code": "F093",
@@ -3158,9 +3206,15 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "基地恢复",
+   "en": "Base restored",
+   "detailZh": "无额外载荷。清除基地状态中的 0x10 位。",
+   "detailEn": "No additional payload. Clear bit 0x10 in the base state.",
+   "nativeMembers": []
   },
   {
    "code": "F095",
@@ -3178,9 +3232,15 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "基地重置",
+   "en": "Base reset",
+   "detailZh": "#1 为 8 位队伍号 team，#2 为 有符号 32 位 disableAfter，时间单位待核。若基地已标记为摧毁，重置路径还会构造 F094。重置时有 flags = flags & 0xFFD7。",
+   "detailEn": "#1 is an 8-bit team number and #2 is the signed 32-bit disableAfter value with unresolved time unit. For a destroyed base the reset path also constructs F094. Reset applies flags = flags & 0xFFD7.",
+   "nativeMembers": []
   },
   {
    "code": "F096",
@@ -3756,7 +3816,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "关联对象的三个输入",
+   "en": "Three inputs to a related object",
+   "detailZh": "#1 为 u8 记录索引，#2 为 u16 范围号，#3 为 f32 增量。通过检查后计算 f32(记录值 + #3)。关联对象缺失或 #3 为有限负数时跳过调用。单位未定。",
+   "detailEn": "#1 is a u8 record index, #2 a u16 range selector and #3 an f32 increment. One accepted path computes f32(record value + #3). Skip the call for a missing object or a finite negative #3. Units unresolved.",
+   "nativeMembers": []
   },
   {
    "code": "F0C0",
@@ -3774,9 +3840,15 @@
      1
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "mission",
+   "zh": "个人任务结果",
+   "en": "Personal mission result",
+   "detailZh": "两个字段各一位。通过模式和任务状态检查后，#2 加 1 得到结果参数。#1 为真时走 MissionResult 通知路径，为假时走个人结果处理与 MISSION_FAIL_OR_SUCCESS_PERSONAL 事件路径。",
+   "detailEn": "Both fields are one bit. After mode and mission checks, add one to #2 to obtain the result argument. #1 selects the MissionResult notification when true or the personal-result path with MISSION_FAIL_OR_SUCCESS_PERSONAL when false.",
+   "nativeMembers": []
   },
   {
    "code": "F0C1",
@@ -3867,9 +3939,15 @@
      8
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "mission",
+   "zh": "请求使用连杀奖励",
+   "en": "Request a kill streak reward",
+   "detailZh": "#1 是 8 位奖励索引。处理器另查玩家和可用列表，未开放或索引无效时拒绝。请求不保证奖励已触发。",
+   "detailEn": "#1 is an 8-bit reward index. The handler obtains the player and availability list separately. Disabled rewards or an invalid index cause rejection. A request does not establish activation.",
+   "nativeMembers": []
   },
   {
    "code": "F0C7",
@@ -3915,9 +3993,15 @@
      8
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "mission",
+   "zh": "指令请求答复",
+   "en": "Order request response",
+   "detailZh": "#1 为 8 位答复码。OrderManager 的日志将零解释为接受，非零解释为拒绝。非零细分原因未定。",
+   "detailEn": "#1 is an 8-bit response code. OrderManager reports zero as accepted and nonzero as rejected. Specific rejection reasons remain unresolved.",
+   "nativeMembers": []
   },
   {
    "code": "F0CA",
@@ -4456,7 +4540,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "记录索引与有符号序列",
+   "en": "Record index and signed sequence",
+   "detailZh": "#1 为 u8 记录索引。#2 为嵌套位流，读取操作每次消费 16 位，成功时将 i16 符号扩展为 i32。接收对象提供循环上限。",
+   "detailEn": "#1 is a u8 record index. #2 is a nested bitstream read in 16-bit increments. Successful reads sign-extend i16 to i32. The receiving object supplies the loop bound.",
+   "nativeMembers": []
   },
   {
    "code": "F0F0",
@@ -4562,7 +4652,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "事件参数覆盖选择",
+   "en": "Event argument override",
+   "detailZh": "#1 非零时将后续参数设为 −1，否则取关联记录中的值。参数名称待核。",
+   "detailEn": "A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes from a related record. Argument meaning unresolved.",
+   "nativeMembers": []
   },
   {
    "code": "F0FD",
@@ -4594,7 +4690,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unknown",
+   "zh": "四字节状态槽",
+   "en": "Four-byte state slot",
+   "detailZh": "#1 按 32 位覆盖接收对象的状态槽。构造初值 4，其他路径可写 0 至 4。枚举含义待核。",
+   "detailEn": "#1 overwrites a 32-bit state slot. It starts at 4 and other paths can write values from 0 through 4. Enum meanings unresolved.",
+   "nativeMembers": []
   },
   {
    "code": "F100",
@@ -4608,9 +4710,17 @@
      1
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "独立发动机控制开关",
+   "en": "Separate engine controls",
+   "detailZh": "#1 为一位，写入控制缓存，并在状态变化时更新 isSeparatedEnginesControl。该位不标识具体发动机。",
+   "detailEn": "#1 is a bit copied to the control cache. A change updates isSeparatedEnginesControl. The bit does not select a particular engine.",
+   "nativeMembers": [
+    "isSeparatedEnginesControl"
+   ]
   },
   {
    "code": "F101",
@@ -4798,9 +4908,15 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "mission",
+   "zh": "任务结果通知",
+   "en": "Mission result notification",
+   "detailZh": "无额外载荷。在模式值 7 且任务状态非零等条件下，以常量 4 调用 MissionResult 通知路径。HUD 的 onMissionResult 读取 resultNum。4 来自处理器，不能从流中再读。",
+   "detailEn": "No additional payload. With mode value 7, a nonzero mission state and other guards met, the handler calls the MissionResult notification path with constant 4. The HUD onMissionResult consumes resultNum. Do not read 4 from the stream.",
+   "nativeMembers": []
   },
   {
    "code": "F112",
@@ -4809,9 +4925,20 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "启动速度增压",
+   "en": "Activate speed booster",
+   "detailZh": "无额外载荷。仅当 speedBoosterActivated 为假且 speedBoosterCount 非零时启动。记录 speedBoosterStartTime，扣减一次，并从对象的时长值装入 speedBoosterTime。",
+   "detailEn": "No additional payload. Start only when speedBoosterActivated is false and speedBoosterCount is nonzero. Record speedBoosterStartTime, consume one charge and load speedBoosterTime from the object duration.",
+   "nativeMembers": [
+    "speedBoosterActivated",
+    "speedBoosterCount",
+    "speedBoosterStartTime",
+    "speedBoosterTime"
+   ]
   },
   {
    "code": "F113",
@@ -4822,7 +4949,13 @@
    "fields": [],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "按玩家槽请求方向计算",
+   "en": "Request direction calculation by player slot",
+   "detailZh": "无额外载荷。槽号从消息信封取得。检查槽位和单位状态后，一条生成路径归一化两点之差，并可发送 F114。方向的具体用途待核。",
+   "detailEn": "No extra payload. The envelope supplies the player slot. After slot and unit checks, one producer normalizes a difference of two positions and can send F114. The precise purpose is unresolved.",
+   "nativeMembers": []
   },
   {
    "code": "F114",
@@ -4838,7 +4971,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "方向分量转换",
+   "en": "Direction component conversion",
+   "detailZh": "#1 按三个 f32 分量 x、y、z 读取。处理器计算水平长度 sqrt(x*x + z*z)，再将 y 与该长度传给角度计算函数。坐标系与具体用途待核。",
+   "detailEn": "#1 contains three f32 components x, y, z. The handler computes horizontal length sqrt(x*x + z*z) and passes y and this length to an angle calculation. Coordinate frame and use unresolved.",
+   "nativeMembers": []
   },
   {
    "code": "F115",
@@ -4849,7 +4988,13 @@
    "fields": [],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "关联对象浮点值重设",
+   "en": "Reset a related float",
+   "detailZh": "无额外载荷。关联对象存在时将一个 f32 成员设为 5.0。单位及用途未定。",
+   "detailEn": "No additional payload. Set an f32 member of a related object to 5.0 if that object exists. Unit and purpose unresolved.",
+   "nativeMembers": []
   },
   {
    "code": "F116",
@@ -4863,9 +5008,15 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "mission",
+   "zh": "任务成功或失败",
+   "en": "Mission success or failure",
+   "detailZh": "#1 是 32 位输入。在该处理分支中，仅 2 映射到 MISSION_STATUS_SUCCESS，其他值映射到 MISSION_STATUS_FAIL。不能按枚举直接强制转换。状态相同则跳过更新。",
+   "detailEn": "#1 is a 32-bit input. This handler maps only 2 to MISSION_STATUS_SUCCESS and all other inputs to MISSION_STATUS_FAIL. A direct enum cast would be incorrect. Skip the update if unchanged.",
+   "nativeMembers": []
   },
   {
    "code": "F117",
