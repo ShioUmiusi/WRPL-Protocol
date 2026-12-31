@@ -44,7 +44,7 @@ title: MPI 静态类型目录
 |B088|W064 / R064|0xfe|1=1 2=32 3=32 4=32 5=16 6=32 7=32|关联 · 预设语音指令请求|
 |B08B|W017 / R012|custom|8 → S|候选 · VehicleControlsPacket|
 |B08C|W018 / R013|custom|8 → 8 → 32 → S|候选 · VehicleAuthorityApprovedState|
-|B08D|W008 / R008|stream|—|未知 · 序列门控的批次|
+|B08D|W008 / R008|stream|—|关联 · 含武器状态的序列批次|
 |B090|W097 / R097|0x6|1=T 2=32|未知|
 |B091|W075 / R075|0xe|1=16 2=8 3=8|候选 · AppUnitVersionMismatch|
 |B092|W039 / R039|0x6|1=16 2=8|候选 · AppUnitVersionMatch|
@@ -203,7 +203,7 @@ title: MPI 静态类型目录
 |F0CA|W104 / R104|0x6|1=16 2=1|候选 · UnitRequestRepairAssist|
 |F0CB|W008 / R008|stream|—|候选 · DvmDamageDataForReferee|
 |F0CC|W112 / R112|0xfe|1=128 2=96 3=96 4=16 5=32 6=1 7=E|未知 · 观察方向相关的向量与限幅标量|
-|F0CF|W124 / R124|0x1e|1=8 2=96 3=1 4=1|未知|
+|F0CF|W124 / R124|0x1e|1=8 2=96 3=1 4=1|关联 · 恢复状态与槽位几何同步|
 |F0D2|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|候选 · OrderResult|
 |F0D5|W046 / R046|0x6|1=32 2=1|候选 · UnitToggleGunners|
 |F0D6|W024 / R022|0xe|1=8 2=8 3=16|候选 · GmDoStartFireWithDist|

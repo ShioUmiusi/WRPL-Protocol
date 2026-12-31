@@ -679,12 +679,12 @@
     "nativeMembers": []
   },
   "B08D": {
-    "group": "unknown",
-    "zh": "序列门控的批次",
-    "en": "Sequence-gated batch",
-    "detailZh": "2.63.0.54 · 内层前导依次为 320、192、32、8 位及一位标志和条件七位。游标复位重读同一前导。两个 u8 计数分别限制到 64、3，尾块 192 位。标签可提前终止，旧序列或相同序列不会提交。",
-    "detailEn": "2.63.0.54 · The inner prefix has 320, 192, 32 and 8 bits, a flag and a conditional seven bits. The cursor resets to reread the same prefix. Two u8 counts are capped at 64 and 3. The tail has 192 bits. A tag can end parsing early. Older or equal sequences do not commit.",
-    "status": "unknown",
+    "group": "unit",
+    "zh": "含武器状态的序列批次",
+    "en": "Sequenced batch with weapon states",
+    "detailZh": "2.63.0.54 · 内层前导依次为 320、192、32、8 位及一位标志和条件七位。游标复位重读同一前导。两个 u8 计数分别限制到 64、3，尾块 192 位。标签可提前终止，旧序列或相同序列不会提交。 第一个计数对应 WeaponState 数组。下列规则仅适用于其中一条记录，第二组使用另一套编解码。",
+    "detailEn": "2.63.0.54 · The inner prefix has 320, 192, 32 and 8 bits, a flag and a conditional seven bits. The cursor resets to reread the same prefix. Two u8 counts are capped at 64 and 3. The tail has 192 bits. A tag can end parsing early. Older or equal sequences do not commit. The first count covers the WeaponState array. The following rules describe one entry. The second array has its own codec.",
+    "status": "associated",
     "nativeMembers": []
   },
   "F17C": {
@@ -1046,5 +1046,14 @@
     "detailEn": "2.63.0.54 · Field 1 is one bit. The writer encodes true when the input byte equals 1. The object starts at 1 and a successful read replaces the flag. One update path requires a nonzero flag, global mode byte 1 and a false preceding state check. The crew-hit path also uses this flag in a count adjustment. The native setting name is unresolved.",
     "status": "associated",
     "nativeMembers": []
+  },
+  "F0CF": {
+    "group": "unit",
+    "status": "associated",
+    "zh": "恢复状态与槽位几何同步",
+    "en": "Recovery state and per-slot geometry update",
+    "nativeMembers": [],
+    "detailZh": "2.63.0.54 · 依次读取 u8 槽号、三 f32 空间点、变换位和历史更新位。越界槽号退出。历史更新位置 1 时先保存上一组几何结果并重置累积量。变换位为 0 时进入几何求解路径，为 1 时走方向变换。常规刷新和恢复状态变化都可发送。timeToRestore 是本地触发条件，线上没有倒计时字段。",
+    "detailEn": "2.63.0.54 · Read a u8 slot, a point of three f32 values, a transform bit and a history-update bit. Reject out-of-range slots. The history bit saves the previous geometry and resets an accumulator. Transform bit 0 selects the geometry solver and 1 selects the direction transform. Both regular refreshes and recovery transitions can send this message. The local timeToRestore countdown is not on the wire."
   }
 }

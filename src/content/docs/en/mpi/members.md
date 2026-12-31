@@ -52,6 +52,10 @@ This layout alone does not identify the event represented by F14B.
 
 177 field bits. #1 is a flag, #2 a category from 1 to 4, #3 a flagged command ID, #4 a selector from 0 to 3, and #5 a 16-bit object handle with 0xFFFF for null. #6 and #7 are 32 bits each. The receiver separates bit 16 of #3 and checks the ID range. See B072.
 
+### B08D · Sequenced batch with weapon states
+
+2.63.0.54 · The inner prefix has 320, 192, 32 and 8 bits, a flag and a conditional seven bits. The cursor resets to reread the same prefix. Two u8 counts are capped at 64 and 3. The tail has 192 bits. A tag can end parsing early. Older or equal sequences do not commit. The first count covers the WeaponState array. The following rules describe one entry. The second array has its own codec.
+
 ### B0A2 · Request respawn base resynchronization
 
 No additional payload. The sender logs a request for respawn base resynchronization and sets a local request flag. The receiving path remains unresolved. This does not prove completion.
@@ -211,6 +215,10 @@ Both fields are one bit. After mode and mission checks, add one to #2 to obtain 
 ### F0C9 · Order request response
 
 #1 is an 8-bit response code. OrderManager reports zero as accepted and nonzero as rejected. Specific rejection reasons remain unresolved.
+
+### F0CF · Recovery state and per-slot geometry update
+
+2.63.0.54 · Read a u8 slot, a point of three f32 values, a transform bit and a history-update bit. Reject out-of-range slots. The history bit saves the previous geometry and resets an accumulator. Transform bit 0 selects the geometry solver and 1 selects the direction transform. Both regular refreshes and recovery transitions can send this message. The local timeToRestore countdown is not on the wire.
 
 ### F0E0 · Select crew healing part and update healing time
 
@@ -385,10 +393,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 ### B085 · Conditional response request
 
 2.63.0.54 · No additional fields on this path. The receiver returns F050 only when bit 2 of a local flag byte is set. The specific player action remains unresolved.
-
-### B08D · Sequence-gated batch
-
-2.63.0.54 · The inner prefix has 320, 192, 32 and 8 bits, a flag and a conditional seven bits. The cursor resets to reread the same prefix. Two u8 counts are capped at 64 and 3. The tail has 192 bits. A tag can end parsing early. Older or equal sequences do not commit.
 
 ### B0A3 · Context and snapshot
 
@@ -754,6 +758,47 @@ For an active matching entry only.
 ```text
 cleanup = field4 or field5
 set_auxiliary = field3
+```
+
+### B08D
+
+The first bit selects an implicit single set (0) or an explicit u8 count (1). Each set has bulletsLeft (s16) and bulletsBorn (u16). Read one jettisoned bit and flags (u8). Continue only for extended records. Both set counts are limited to 6. Each scheduledBulletSets entry occupies one byte.
+
+```text
+n = read_u8() if read_bit() else 1
+assert n <= 6
+bulletSets = [(read_s16(), read_u16()) for _ in range(n)]
+jettisoned = read_bit()
+flags = read_u8()
+extended = (flags & 0x84) == 0x80
+if extended:
+    overheatCurrentTimer, nextShotAtTime, lastShotAtTime = read_f32x3()
+    shootingCharge = float32(read_u8() * (1.0 / 255.0))
+    scheduledShotCount = read_s8()
+    jettisoning = read_bit()
+    chosenBulletType = read_u8()
+    m = read_u8() if read_bit() else 0
+    assert m <= 6
+    scheduledBulletSets = [read_u8() for _ in range(m)]
+    scheduledReloadTick = read_s32()
+    shotStep = read_f32()
+    misfireCount = read_u8()
+# Encode a finite charge
+q = trunc(float32(clamp(float32(charge), 0, 1) * 255))
+```
+
+### F0CF
+
+With the countdown active, finite values trigger recovery strictly below zero. A state change with available slots emits per-slot updates with the history bit set. The distance test uses the final points of the previous and current geometry. It produces a local result, separate from the transmitted bits.
+
+```text
+timeToRestore = timeToRestore - dt
+if timeToRestore < 0: recovered = 1
+# Transition path
+transformBit = recovered ^ 1
+# After geometry update
+delta = previousPoint - currentPoint
+changed = dot(delta, delta) > 0.25
 ```
 
 ### F12A

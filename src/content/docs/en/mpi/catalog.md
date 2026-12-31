@@ -44,7 +44,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B088|W064 / R064|0xfe|1=1 2=32 3=32 4=32 5=16 6=32 7=32|associated · Preset voice message request|
 |B08B|W017 / R012|custom|8 → S|candidate · VehicleControlsPacket|
 |B08C|W018 / R013|custom|8 → 8 → 32 → S|candidate · VehicleAuthorityApprovedState|
-|B08D|W008 / R008|stream|—|unknown · Sequence-gated batch|
+|B08D|W008 / R008|stream|—|associated · Sequenced batch with weapon states|
 |B090|W097 / R097|0x6|1=T 2=32|unknown|
 |B091|W075 / R075|0xe|1=16 2=8 3=8|candidate · AppUnitVersionMismatch|
 |B092|W039 / R039|0x6|1=16 2=8|candidate · AppUnitVersionMatch|
@@ -203,7 +203,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0CA|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestRepairAssist|
 |F0CB|W008 / R008|stream|—|candidate · DvmDamageDataForReferee|
 |F0CC|W112 / R112|0xfe|1=128 2=96 3=96 4=16 5=32 6=1 7=E|unknown · View direction vectors and bounded scalar|
-|F0CF|W124 / R124|0x1e|1=8 2=96 3=1 4=1|unknown|
+|F0CF|W124 / R124|0x1e|1=8 2=96 3=1 4=1|associated · Recovery state and per-slot geometry update|
 |F0D2|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|candidate · OrderResult|
 |F0D5|W046 / R046|0x6|1=32 2=1|candidate · UnitToggleGunners|
 |F0D6|W024 / R022|0xe|1=8 2=8 3=16|candidate · GmDoStartFireWithDist|

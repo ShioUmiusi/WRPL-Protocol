@@ -52,6 +52,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 字段共 177 位。#1 为一位标志，#2 为类别 1 至 4，#3 为带标志的指令标识，#4 选择值为 0 至 3，#5 为 16 位对象句柄，空引用写 0xFFFF。#6、#7 各 32 位。接收路径分离 #3 的第 16 位并检查标识范围。详见 B072。
 
+### B08D · 含武器状态的序列批次
+
+2.63.0.54 · 内层前导依次为 320、192、32、8 位及一位标志和条件七位。游标复位重读同一前导。两个 u8 计数分别限制到 64、3，尾块 192 位。标签可提前终止，旧序列或相同序列不会提交。 第一个计数对应 WeaponState 数组。下列规则仅适用于其中一条记录，第二组使用另一套编解码。
+
 ### B0A2 · 请求重生基地重新同步
 
 无额外载荷。发送路径明确记录请求服务器重新同步重生基地，并设置本地请求标志。未恢复接收端，不能由此认定重同步成功。
@@ -211,6 +215,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F0C9 · 指令请求答复
 
 #1 为 8 位答复码。OrderManager 的日志将零解释为接受，非零解释为拒绝。非零细分原因未定。
+
+### F0CF · 恢复状态与槽位几何同步
+
+2.63.0.54 · 依次读取 u8 槽号、三 f32 空间点、变换位和历史更新位。越界槽号退出。历史更新位置 1 时先保存上一组几何结果并重置累积量。变换位为 0 时进入几何求解路径，为 1 时走方向变换。常规刷新和恢复状态变化都可发送。timeToRestore 是本地触发条件，线上没有倒计时字段。
 
 ### F0E0 · 选择治疗部位并更新乘员治疗时间
 
@@ -385,10 +393,6 @@ fpvShellCameraControlEnabled 初始为假。能力检查通过时取 #1，否则
 ### B085 · 带条件的响应请求
 
 2.63.0.54 · 此路径无额外字段。接收端仅在本地标志字节与 4 按位与非零时回发 F050。该关系不足以确定具体玩家操作。
-
-### B08D · 序列门控的批次
-
-2.63.0.54 · 内层前导依次为 320、192、32、8 位及一位标志和条件七位。游标复位重读同一前导。两个 u8 计数分别限制到 64、3，尾块 192 位。标签可提前终止，旧序列或相同序列不会提交。
 
 ### B0A3 · 上下文与快照
 
@@ -754,6 +758,47 @@ flag = (timer >= 0)
 ```text
 cleanup = field4 or field5
 set_auxiliary = field3
+```
+
+### B08D
+
+首位为 0 时弹组数 n 默认为 1，否则读 u8。每组为 bulletsLeft (s16)、bulletsBorn (u16)，随后读 jettisoned 一位和 flags (u8)。仅 extended 为真时继续。两个弹组计数均最多 6。scheduledBulletSets 每项只有一个字节。
+
+```text
+n = read_u8() if read_bit() else 1
+assert n <= 6
+bulletSets = [(read_s16(), read_u16()) for _ in range(n)]
+jettisoned = read_bit()
+flags = read_u8()
+extended = (flags & 0x84) == 0x80
+if extended:
+    overheatCurrentTimer, nextShotAtTime, lastShotAtTime = read_f32x3()
+    shootingCharge = float32(read_u8() * (1.0 / 255.0))
+    scheduledShotCount = read_s8()
+    jettisoning = read_bit()
+    chosenBulletType = read_u8()
+    m = read_u8() if read_bit() else 0
+    assert m <= 6
+    scheduledBulletSets = [read_u8() for _ in range(m)]
+    scheduledReloadTick = read_s32()
+    shotStep = read_f32()
+    misfireCount = read_u8()
+# Encode a finite charge
+q = trunc(float32(clamp(float32(charge), 0, 1) * 255))
+```
+
+### F0CF
+
+启用倒计时后，有限值严格小于零才触发恢复。状态变化且存在槽位时逐槽发送，历史更新位置 1。下式的距离判定是接收后的本地结果，使用前后两组几何末点，不能直接当作线上标志。
+
+```text
+timeToRestore = timeToRestore - dt
+if timeToRestore < 0: recovered = 1
+# Transition path
+transformBit = recovered ^ 1
+# After geometry update
+delta = previousPoint - currentPoint
+changed = dot(delta, delta) > 0.25
 ```
 
 ### F12A
