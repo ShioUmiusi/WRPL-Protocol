@@ -1,0 +1,327 @@
+---
+title: Static MPI type catalog
+---
+
+Look up hexadecimal IDs from construction paths in client 2.63.0.50, including types without replay validation. Locate the ID using the [object reference rules](../encoding/) and compare the [replay index](../../reference/mpi-index/). [Download JSON](/WRPL-Protocol/mpi-catalog.json).
+
+**Reading a row** — W/R identify shared writer and reader functions within this catalog build. The mask is the integer constructed by the writer. For table messages, read a little-endian u16 table offset and a ULEB128 mask, then visit set bits in ascending order. Entries show field number=width in bits. For example, F13A has mask 0xC and only fields #2 and #3, totaling 24 data bits. Use the packet width table for actual sizes. V, S, T, B and E identify distinct codec pairs with no implied fixed width. D043 uses E for a 16- or 24-bit object reference.
+
+**Choosing a branch** — stream delegates to an inner bitstream, custom uses a dedicated codec, and stub returns immediately. A stub alone cannot establish an empty packet. F093 has two variants. Check the actual offset, mask and length. Static construction paths do not establish replay reachability or exhaustive coverage.
+
+Associated, hypothesis and unknown follow the replay index. Candidate aliases are community labels from [wrpl-inspector](https://github.com/maxsupermanhd/wrpl-inspector) without native name confirmation. Identical encodings can serve different purposes.
+
+Custom rows list widths and codecs in sequence. B? in B00D occurs only when a writer-side mode value equals 4. Its source is unresolved.
+
+|ID|Write / read|Mask or branch|Field=bits|Semantic evidence|
+|---|---|---|---|---|
+|B001|W025 / R023|0x2|1=8|unknown|
+|B00C|W065 / R065|0xe|1=8 2=8 3=S|candidate · InfTroopSync|
+|B00D|W122 / R122|custom|B → 1 → 1 → B?|unknown|
+|B00E|W001 / R001|stub|—|candidate · ReplicatedObjectCreate|
+|B013|W056 / R056|0x1e|1=96 2=16 3=16 4=1|candidate · DoFlakExplosion|
+|B01D|W083 / R083|0x3ffffe|1=T 2=T 3=B 4=T 5=B 6=8 7=S 8=32 9=32 10=32 11=32 12=1 13=32 14=16 15=1 16=1 17=T 18=T 19=32 20=96 21=32|candidate · SemChangeAircraftRequest|
+|B01E|W084 / R084|0x1e|1=8 2=T 3=T 4=32|candidate · PpChangeAircraftResponse|
+|B02C|W046 / R046|0x6|1=32 2=1|candidate · SetTimeSpeedEx|
+|B03D|W095 / R095|0x3fe|1=8 2=8 3=32 4=32 5=32 6=16 7=32 8=32 9=V|unknown|
+|B040|W001 / R001|stub|—|unknown|
+|B042|W001 / R001|stub|—|unknown|
+|B060|W001 / R001|stub|—|unknown|
+|B062|W011 / R020|0x2|1=32|candidate · SpectateRequestId|
+|B063|W033 / R033|0x2|1=S|candidate · ControlsConfirmation|
+|B065|W017 / R012|custom|8 → S|candidate · FmwControlsPacket|
+|B066|W018 / R013|custom|8 → 8 → 32 → S|candidate · FmwAuthorityApprovedState|
+|B067|W039 / R039|0x6|1=16 2=8|unknown|
+|B068|W061 / R061|0xe|1=32 2=32 3=32|candidate · MissionEvent|
+|B069|W001 / R001|stub|—|unknown|
+|B06E|W012 / R011|0x6|1=32 2=32|candidate · UnitBulletHitPartCount|
+|B072|W063 / R063|0x1fe|1=32 2=1 3=32 4=32 5=32 6=16 7=32 8=32|unknown|
+|B07B|W066 / R066|0xe|1=8 2=8 3=8|candidate · MissionProgressDataReceived|
+|B07D|W023 / R021|0x6|1=8 2=8|candidate · MissionProgressTimeDataReceived|
+|B083|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|unknown|
+|B085|W001 / R001|stub|—|unknown|
+|B088|W064 / R064|0xfe|1=1 2=32 3=32 4=32 5=16 6=32 7=32|unknown|
+|B08B|W017 / R012|custom|8 → S|candidate · VehicleControlsPacket|
+|B08C|W018 / R013|custom|8 → 8 → 32 → S|candidate · VehicleAuthorityApprovedState|
+|B08D|W008 / R008|stream|—|unknown|
+|B090|W097 / R097|0x6|1=T 2=32|unknown|
+|B091|W075 / R075|0xe|1=16 2=8 3=8|candidate · AppUnitVersionMismatch|
+|B092|W039 / R039|0x6|1=16 2=8|candidate · AppUnitVersionMatch|
+|B095|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|candidate · GmDesyncStats|
+|B097|W001 / R001|stub|—|candidate · GmDoEscape|
+|B098|W096 / R096|0x1fe|1=32 2=32 3=V 4=32 5=1 6=32 7=1 8=32|unknown|
+|B0A2|W001 / R001|stub|—|unknown|
+|B0A3|W019 / R014|custom|8 → 32 → S|unknown|
+|B0A8|W008 / R008|stream|—|candidate · UnitDesyncData|
+|B0B4|W001 / R001|stub|—|unknown|
+|B0B7|W038 / R037|custom|32 → 32 → 1 → 32 → 32 → 32 → 32 → 32 → S|unknown|
+|B0BA|W001 / R001|stub|—|unknown|
+|B0C5|W029 / R028|0x6|1=1 2=1|candidate · UnitRequestWinch|
+|B0C6|W079 / R079|0x6|1=16 2=96|unknown|
+|B0CE|W017 / R012|custom|8 → S|candidate · WalkerControlsPacket|
+|B0D0|W025 / R023|0x2|1=8|unknown|
+|B0D1|W040 / R040|0x6|1=8 2=S|candidate · ResponseChallenge|
+|B0D3|W071 / R071|0x1e|1=32 2=32 3=96 4=32|candidate · ShowUpObjToTeamResponse|
+|B0D4|W070 / R070|0x6|1=32 2=96|candidate · ShowUpObjToTeamRequest|
+|B0DC|W019 / R014|custom|8 → 32 → S|candidate · RocketControlsPacket|
+|B0E5|W025 / R023|0x2|1=8|candidate · ConfirmAuthorityApprovedState|
+|B0F5|W077 / R077|0xe|1=16 2=16 3=96|candidate · UnitHighlight|
+|B106|W042 / R042|0x6|1=S 2=8|unknown|
+|B107|W042 / R042|0x6|1=S 2=8|candidate · EACClientToServerMsg|
+|B10B|W043 / R043|0x6|1=T 2=8|unknown|
+|B11D|W081 / R081|0x6|1=16 2=S|candidate · CloudsTracesData|
+|B12E|W001 / R001|stub|—|candidate · TerraformIntegrityCheckDataRequest|
+|B13F|W001 / R001|stub|—|unknown|
+|B145|W017 / R012|custom|8 → S|candidate · HumanControlsPacket|
+|B16B|W032 / R032|0x6|1=96 2=32|unknown|
+|D002|W070 / R070|0x6|1=32 2=96|unknown|
+|D005|W123 / R123|0xe|1=32 2=16 3=32|unknown|
+|D006|W011 / R020|0x2|1=32|unknown|
+|D007|W046 / R046|0x6|1=32 2=1|unknown|
+|D008|W012 / R011|0x6|1=32 2=32|unknown|
+|D009|W011 / R020|0x2|1=32|unknown|
+|D00A|W070 / R070|0x6|1=32 2=96|unknown|
+|D00B|W012 / R011|0x6|1=32 2=32|unknown|
+|D00F|W074 / R074|0x2|1=B|unknown|
+|D01F|W057 / R057|0xe|1=96 2=32 3=32|hypothesis · Flak explosion visual effect|
+|D020|W027 / R025|0x1e|1=32 2=32 3=32 4=32|hypothesis · Set gun angles|
+|D039|W001 / R001|stub|—|associated · Deferred construction data for replicated objects|
+|D03E|W089 / R089|0x1e|1=32 2=96 3=96 4=96|unknown|
+|D03F|W028 / R027|0x2|1=1|unknown|
+|D041|W090 / R090|0xe|1=16 2=1 3=96|unknown|
+|D043|W045 / R045|0xfe|1=128 2=96 3=32 4=96 5=96 6=1 7=E|associated · Replay camera parameters|
+|D044|W011 / R020|0x2|1=32|unknown|
+|D045|W012 / R011|0x6|1=32 2=32|unknown|
+|D046|W114 / R114|0x6|1=16 2=16|associated · Unit weapon reload event|
+|D047|W008 / R008|stream|—|associated · Per-slot aircraft engine state; RPM interpretation is a candidate, exact units undetermined|
+|D048|W001 / R001|stub|—|unknown|
+|D04A|W008 / R008|stream|—|hypothesis · Batch synchronization of replay cockpit parameters. Only batched key-value updates are established. The properties remain unidentified.|
+|D079|W046 / R046|0x6|1=32 2=1|unknown|
+|D089|W036 / R036|0x6|1=B 2=32|unknown|
+|D08E|W004 / R004|0x1e|1=32 2=96 3=32 4=96|hypothesis · Explosion visual effect|
+|D0AD|W028 / R027|0x2|1=1|hypothesis · Delayed unit status change|
+|D0FE|W033 / R033|0x2|1=S|associated · Hit replay record|
+|D11B|W028 / R027|0x2|1=1|unknown|
+|D136|W001 / R001|stub|—|hypothesis · Candidate deferred reflection data in a prefixed Zstandard block|
+|D137|W001 / R001|stub|—|hypothesis · Candidate unit snapshot in a dual-length Zstandard block|
+|D146|W008 / R008|stream|—|candidate · ReplayVrHandsState|
+|D171|W047 / R047|0x2|1=16|unknown|
+|D178|W008 / R008|stream|—|unknown|
+|F010|W001 / R001|stub|—|unknown|
+|F015|W014 / R019|0x6|1=32 2=48|unknown|
+|F016|W011 / R020|0x2|1=32|hypothesis · Ground explosion smoke effect|
+|F017|W011 / R020|0x2|1=32|hypothesis · Ground explosion fire effect|
+|F018|W001 / R001|stub|—|hypothesis · Switch to inactive state|
+|F01A|W012 / R011|0x6|1=32 2=32|hypothesis · Reliable single-shot request|
+|F01B|W023 / R021|0x6|1=8 2=8|hypothesis · Firing-related state|
+|F01C|W025 / R023|0x2|1=8|associated · Cease-fire event. Events can repeat, so counting them cannot establish shot counts.|
+|F026|W116 / R116|0xe|1=32 2=32 3=1|hypothesis · Restricted turret traverse|
+|F027|W116 / R116|0xe|1=32 2=32 3=1|hypothesis · Restricted turret elevation|
+|F028|W058 / R058|0xe|1=V 2=B 3=S|associated · Mission trigger action|
+|F02D|W001 / R001|stub|—|associated · Reflection data batch including player slot records|
+|F02F|W053 / R053|0xe|1=8 2=32 3=96|candidate · UnitRequestRespawn|
+|F030|W100 / R100|0xffe|1=32 2=96 3=128 4=96 5=8 6=1 7=1 8=32 9=32 10=32 11=32|unknown|
+|F031|W092 / R092|0x1e|1=32 2=32 3=1 4=1|unknown|
+|F032|W001 / R001|stub|—|candidate · UnitRequestRepair|
+|F033|W001 / R001|stub|—|associated · Repair-related notification|
+|F037|W059 / R059|0x6|1=16 2=16|hypothesis · Unit spotted|
+|F038|W001 / R001|stub|—|candidate · OwnerPlayerViewDirection|
+|F03B|W060 / R060|0x2|1=V|candidate · HintPlayFromScript|
+|F04B|W001 / R001|stub|—|associated · Unit death event. Death alone does not establish entity destruction.|
+|F04D|W101 / R101|0x3e|1=1 2=32 3=96 4=96 5=96|hypothesis · Unit-triggered explosion|
+|F04E|W055 / R055|0x2|1=96|unknown|
+|F04F|W007 / R007|0xe|1=8 2=8 3=32|unknown|
+|F050|W001 / R001|stub|—|hypothesis · Vehicle abandonment or bailout response|
+|F052|W094 / R094|0x1e|1=8 2=16 3=16 4=16|unknown|
+|F053|W001 / R001|stub|—|candidate · UnitRequestRearm|
+|F054|W001 / R001|stub|—|associated · Unit resupply notification|
+|F055|W029 / R028|0x6|1=1 2=1|candidate · MissionFailOrSuccess|
+|F056|W010 / R010|0x7e|1=16 2=32 3=V 4=16 5=8 6=8|associated · Critical hit report|
+|F058|W054 / R054|0x1fffe|1=32 2=V 3=16 4=16 5=32 6=8 7=8 8=1 9=8 10=V 11=32 12=V 13=V 14=V 15=32 16=V|associated · Kill report|
+|F05B|W037 / R038|0x2|1=16|unknown|
+|F05D|W001 / R001|stub|—|associated · End-of-match notification|
+|F05E|W001 / R001|stub|—|unknown|
+|F061|W086 / R087|0x7e|1=8 2=1 3=1 4=1 5=1 6=1|unknown|
+|F06A|W062 / R062|0x1e|1=V 2=V 3=32 4=1|candidate · DialogMessageAction|
+|F06B|W001 / R001|stub|—|candidate · ResetGroundModelPositionDeltas|
+|F06F|W028 / R027|0x2|1=1|unknown|
+|F070|W094 / R094|0x1e|1=8 2=16 3=16 4=16|unknown|
+|F071|W001 / R001|stub|—|candidate · UnitReloadGuns|
+|F073|W008 / R008|stream|—|associated · Batch position synchronization for ground units|
+|F074|W008 / R008|stream|—|associated · Ground unit movement synchronization variant|
+|F075|W001 / R001|stub|—|hypothesis · Start of a logistics sequence|
+|F076|W001 / R001|stub|—|unknown|
+|F077|W025 / R023|0x2|1=8|hypothesis · End of a logistics sequence and combination of actions|
+|F078|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|hypothesis · Streak or award notification|
+|F07A|W065 / R065|0xe|1=8 2=8 3=S|hypothesis · Mission progress data|
+|F07C|W040 / R040|0x6|1=8 2=S|hypothesis · Mission progress timer|
+|F07E|W025 / R023|0x2|1=8|unknown|
+|F07F|W085 / R085|0xe|1=16 2=96 3=32|unknown|
+|F082|W016 / R026|0x1e|1=32 2=64 3=96 4=64|unknown|
+|F08F|W087 / R086|0x1e|1=96 2=128 3=32 4=32|candidate · UnitAttachEffectRelative|
+|F091|W012 / R011|0x6|1=32 2=32|candidate · GmCutPartResponse|
+|F092|W001 / R001|stub|—|unknown|
+|F093|W076 / R076|0x1fe|1=16 2=32 3=96 4=128 5=96 6=8 7=1 8=1|unknown|
+|F093|W001 / R001|stub|—|unknown|
+|F094|W001 / R001|stub|—|unknown|
+|F095|W052 / R052|0x6|1=8 2=32|unknown|
+|F096|W001 / R001|stub|—|unknown|
+|F097|W001 / R001|stub|—|unknown|
+|F099|W008 / R008|stream|—|candidate · PlayLandcrashExplosions|
+|F09A|W008 / R008|stream|—|hypothesis · Hit point synchronization via reflection. The 21-byte variant also occurs on tanks and ships and does not establish a launch or a change in hit points.|
+|F09B|W008 / R008|stream|—|candidate · DvmUnreliableHpReflectionReply|
+|F09C|W002 / R002|0x1e|1=64 2=V 3=V 4=32|hypothesis · Weapon economy state update|
+|F09D|W098 / R098|0xe|1=64 2=32 3=32|unknown|
+|F09E|W001 / R001|stub|—|unknown|
+|F09F|W091 / R091|0xe|1=16 2=16 3=32|unknown|
+|F0A0|W011 / R020|0x2|1=32|hypothesis · Unreliable single-shot request|
+|F0A1|W052 / R052|0x6|1=8 2=32|unknown|
+|F0A5|W055 / R055|0x2|1=96|unknown|
+|F0A6|W113 / R113|0x1e|1=96 2=32 3=32 4=64|hypothesis · Artillery strike at a specified position|
+|F0A7|W047 / R047|0x2|1=16|unknown|
+|F0AA|W001 / R001|stub|—|associated · Single-record reflection update|
+|F0AB|W008 / R008|stream|—|hypothesis · Decoration detachment|
+|F0AC|W005 / R005|0x7ffe|1=1 2=96 3=32 4=64 5=32 6=32 7=32 8=32 9=32 10=32 11=32 12=32 13=32 14=1|unknown|
+|F0B1|W066 / R066|0xe|1=8 2=8 3=8|associated · Unit single-shot event. Timing alone cannot identify the barrel during a salvo.|
+|F0B2|W048 / R048|0xfe|1=96 2=96 3=8 4=8 5=8 6=8 7=32|unknown|
+|F0B3|W049 / R049|0x1fe|1=96 2=32 3=8 4=8 5=8 6=8 7=8 8=32|candidate · DebugSphere|
+|F0B6|W001 / R001|stub|—|candidate · SmartCutsceneFinished|
+|F0B8|W008 / R008|stream|—|candidate · PlayAreaEffects|
+|F0BB|W001 / R001|stub|—|candidate · UnitRequestDamageModelEvents|
+|F0BC|W111 / R111|0x6|1=16 2=S|hypothesis · Damage model event response|
+|F0BD|W007 / R007|0xe|1=8 2=8 3=32|hypothesis · Ammunition replenishment|
+|F0BF|W121 / R121|0xe|1=8 2=16 3=32|unknown|
+|F0C0|W029 / R028|0x6|1=1 2=1|unknown|
+|F0C1|W099 / R099|0xe|1=64 2=V 3=V|unknown|
+|F0C2|W050 / R050|0xe|1=16 2=32 3=S|associated · Hit record with spatial references for both parties|
+|F0C3|W044 / R044|0xe|1=64 2=8 3=S|associated · Match initialization parameters|
+|F0C4|W025 / R023|0x2|1=8|unknown|
+|F0C7|W047 / R047|0x2|1=16|unknown|
+|F0C8|W041 / R041|0x2|1=T|candidate · UseOrderRequest|
+|F0C9|W025 / R023|0x2|1=8|unknown|
+|F0CA|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestRepairAssist|
+|F0CB|W008 / R008|stream|—|candidate · DvmDamageDataForReferee|
+|F0CC|W112 / R112|0xfe|1=128 2=96 3=96 4=16 5=32 6=1 7=E|unknown|
+|F0CF|W124 / R124|0x1e|1=8 2=96 3=1 4=1|unknown|
+|F0D2|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|candidate · OrderResult|
+|F0D5|W046 / R046|0x6|1=32 2=1|candidate · UnitToggleGunners|
+|F0D6|W024 / R022|0xe|1=8 2=8 3=16|candidate · GmDoStartFireWithDist|
+|F0D7|W072 / R072|0x77e|1=96 2=32 3=8 4=8 5=32 6=8 8=8 9=32 10=32|unknown|
+|F0D8|W073 / R073|0xe|1=96 2=32 3=8|candidate · HudMarkMapSquare|
+|F0DB|W008 / R008|stream|—|associated · Batch of weapon positions|
+|F0DD|W011 / R020|0x2|1=32|candidate · GmRequestToggleCurWeapon|
+|F0DF|W009 / R009|0x1e|1=B 2=B 3=32 4=1|associated · Weather and skylight parameter synchronization|
+|F0E0|W001 / R001|stub|—|unknown|
+|F0E1|W028 / R027|0x2|1=1|candidate · GmRequestChangeCrew|
+|F0E2|W029 / R028|0x6|1=1 2=1|candidate · GmRequestRepair|
+|F0E3|W115 / R115|custom|8 → 32 → 32 → S|candidate · RocketAuthorityApprovedState|
+|F0E6|W020 / R016|0x6|1=96 2=96|hypothesis · Apply explosion impulse|
+|F0E7|W021 / R017|0xe|1=96 2=96 3=96|unknown|
+|F0E8|W022 / R018|0x1e|1=96 2=96 3=96 4=384|unknown|
+|F0E9|W033 / R033|0x2|1=S|associated · Unit hit effect notification|
+|F0EC|W074 / R074|0x2|1=B|associated · Show or hide a mission prompt|
+|F0ED|W006 / R006|custom|32 → 8 → 8|candidate · UnitPickupItem|
+|F0EF|W040 / R040|0x6|1=8 2=S|unknown|
+|F0F0|W011 / R020|0x2|1=32|candidate · UnitSetTimeFuseDistance|
+|F0F6|W029 / R028|0x6|1=1 2=1|hypothesis · Scouting result|
+|F0F7|W019 / R014|custom|8 → 32 → S|associated · Object physics state (long layout)|
+|F0F8|W019 / R014|custom|8 → 32 → S|associated · Object physics state (short layout)|
+|F0F9|W001 / R001|stub|—|associated · Refueling-related notification|
+|F0FA|W001 / R001|stub|—|unknown|
+|F0FB|W028 / R027|0x2|1=1|unknown|
+|F0FD|W028 / R027|0x2|1=1|candidate · UnitRequestChangeShotFreq|
+|F0FF|W011 / R020|0x2|1=32|unknown|
+|F100|W028 / R027|0x2|1=1|unknown|
+|F101|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestRepairWithoutMod|
+|F102|W069 / R069|0x1fe|1=96 2=V 3=8 4=8 5=8 6=8 7=32 8=32|unknown|
+|F103|W041 / R041|0x2|1=T|candidate · ConsoleUnitCommand|
+|F104|W067 / R067|0x1e|1=16 2=16 3=8 4=8|candidate · TextHitReport|
+|F108|W028 / R027|0x2|1=1|unknown|
+|F10A|W012 / R011|0x6|1=32 2=32|candidate · UnitChangeNightVision|
+|F10C|W008 / R008|stream|—|candidate · RecreateTorpedoes|
+|F10F|W055 / R055|0x2|1=96|candidate · SquadTargetDesignationRequest|
+|F111|W001 / R001|stub|—|unknown|
+|F112|W001 / R001|stub|—|unknown|
+|F113|W001 / R001|stub|—|unknown|
+|F114|W055 / R055|0x2|1=96|unknown|
+|F115|W001 / R001|stub|—|unknown|
+|F116|W011 / R020|0x2|1=32|unknown|
+|F117|W102 / R102|0xe|1=48 2=8 3=32|unknown|
+|F118|W080 / R080|0x6|1=16 2=16|hypothesis · Part destruction|
+|F119|W028 / R027|0x2|1=1|candidate · GmToggleOptics|
+|F11A|W008 / R008|stream|—|candidate · ShellsDataServerReplay|
+|F11E|W105 / R105|0xfe|1=1 2=32 3=32 4=8 5=1 6=1 7=384|candidate · UnitRequestSwitchOnSupport|
+|F11F|W028 / R027|0x2|1=1|candidate · GmRequestToggleStealth|
+|F120|W001 / R001|stub|—|candidate · UnitFriendlyFire|
+|F121|W070 / R070|0x6|1=32 2=96|hypothesis · Active protection system activation|
+|F122|W008 / R008|stream|—|hypothesis · Terrain height modification|
+|F123|W008 / R008|stream|—|candidate · TerraformData|
+|F124|W028 / R027|0x2|1=1|candidate · GmToggleTerraform|
+|F125|W030 / R029|0x6|1=1 2=32|candidate · GmDoWeaponLockOnReliable|
+|F126|W030 / R029|0x6|1=1 2=32|hypothesis · Weapon lock state. The flag can be zero. Receipt alone establishes neither a lock nor whether it concerns a weapon or a sensor.|
+|F127|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestExtinguishAssist|
+|F128|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestExtinguishWithoutMod|
+|F129|W109 / R109|0x3e|1=1 2=32 3=32 4=1 5=32|hypothesis · Support activation response|
+|F12A|W011 / R020|0x2|1=32|unknown|
+|F12F|W008 / R008|stream|—|candidate · TerraformIntegrityCheckDataResponce|
+|F130|W001 / R001|stub|—|candidate · UnitSmokeScreen|
+|F131|W011 / R020|0x2|1=32|candidate · UnitChangeCurShortcut|
+|F132|W001 / R001|stub|—|candidate · ShotFailedApsWorking|
+|F133|W003 / R003|0x1e|1=48 2=1 3=1 4=32|associated · Unit-related explosion notification|
+|F134|W011 / R020|0x2|1=32|candidate · UnitRequestChangeSupportPlane|
+|F139|W028 / R027|0x2|1=1|unknown|
+|F13A|W013 / R030|0xc|2=16 3=8|unknown|
+|F13B|W008 / R008|stream|—|hypothesis · Candidate replay damage data in a nested bitstream|
+|F13C|W103 / R103|0x1e|1=48 2=8 3=8 4=32|unknown|
+|F13D|W011 / R020|0x2|1=32|candidate · GmCutAllWreckedParts|
+|F13E|W093 / R093|0x1e|1=1 2=32 3=32 4=96|unknown|
+|F140|W030 / R029|0x6|1=1 2=32|candidate · UnitRequestUnlimitedControl|
+|F141|W079 / R079|0x6|1=16 2=96|unknown|
+|F142|W078 / R078|0xe|1=96 2=32 3=1|hypothesis · Target designation marker|
+|F143|W028 / R027|0x2|1=1|candidate · SetBenchmarkMode|
+|F144|W110 / R110|0x1e|1=8 2=8 3=8 4=8|hypothesis · Unit hit|
+|F148|W060 / R060|0x2|1=V|candidate · ForceMusic|
+|F14B|W118 / R118|0x7e|1=1 2=1 3=1 4=32 5=32 6=48|unknown|
+|F14C|W031 / R031|0x3a|1=8 3=1 4=1 5=1|unknown|
+|F14D|W028 / R027|0x2|1=1|unknown|
+|F14F|W106 / R106|0xfe|1=32 2=1 3=32 4=32 5=96 6=32 7=32|unknown|
+|F150|W107 / R107|0xe|1=32 2=1 3=32|unknown|
+|F151|W001 / R001|stub|—|unknown|
+|F152|W001 / R001|stub|—|unknown|
+|F153|W082 / R082|0x7e|1=8 2=16 3=16 4=16 5=32 6=1|unknown|
+|F154|W001 / R001|stub|—|unknown|
+|F155|W108 / R108|0x6|1=32 2=S|unknown|
+|F156|W033 / R033|0x2|1=S|unknown|
+|F157|W035 / R035|0x3e|1=16 2=32 3=V 4=16 5=8|associated · Severe damage report|
+|F158|W030 / R029|0x6|1=1 2=32|unknown|
+|F159|W051 / R051|0xe|1=16 2=32 3=32|unknown|
+|F15B|W001 / R001|stub|—|unknown|
+|F15D|W025 / R023|0x2|1=8|unknown|
+|F15E|W012 / R011|0x6|1=32 2=32|unknown|
+|F15F|W119 / R119|0xe|1=16 2=S 3=16|unknown|
+|F160|W011 / R020|0x2|1=32|unknown|
+|F161|W001 / R001|stub|—|unknown|
+|F162|W028 / R027|0x2|1=1|unknown|
+|F163|W028 / R027|0x2|1=1|unknown|
+|F164|W117 / R117|0x3e|1=1 2=32 3=96 4=32 5=32|unknown|
+|F165|W030 / R029|0x6|1=1 2=32|unknown|
+|F166|W033 / R033|0x2|1=S|unknown|
+|F167|W028 / R027|0x2|1=1|unknown|
+|F168|W001 / R001|stub|—|unknown|
+|F169|W028 / R027|0x2|1=1|unknown|
+|F16A|W088 / R088|0xe|1=32 2=1 3=96|unknown|
+|F16C|W028 / R027|0x2|1=1|unknown|
+|F16D|W011 / R020|0x2|1=32|unknown|
+|F16E|W034 / R034|0x6|1=1 2=64|unknown|
+|F16F|W001 / R001|stub|—|unknown|
+|F170|W025 / R023|0x2|1=8|unknown|
+|F172|W047 / R047|0x2|1=16|unknown|
+|F173|W011 / R020|0x2|1=32|unknown|
+|F174|W011 / R020|0x2|1=32|unknown|
+|F175|W120 / R120|0xe|1=32 2=16 3=32|unknown|
+|F176|W011 / R020|0x2|1=32|unknown|
+|F177|W028 / R027|0x2|1=1|unknown|
+|F179|W001 / R001|stub|—|unknown|
+|F17A|W066 / R066|0xe|1=8 2=8 3=8|unknown|
+|F17B|W052 / R052|0x6|1=8 2=32|unknown|
+|F17C|W008 / R008|stream|—|unknown|
+|F17D|W026 / R024|0x1e|1=8 2=1 3=8 4=16|unknown|

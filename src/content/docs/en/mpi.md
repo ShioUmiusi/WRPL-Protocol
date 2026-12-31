@@ -2,6 +2,8 @@
 title: MPI messages and key fields
 ---
 
+[Static catalog of MPI types and codec pairs](./catalog/)
+
 For top-level **type 4** messages, read little-endian values. At the start of the packet body, read a `u16` object reference. If its low 11 bits equal `0x7FF` and the word differs from `0xFFFF`, consume a ULEB128 extension. The next `u16` is the hexadecimal message ID. **+0** starts immediately after that ID. Type 6 uses a separate dispatch table.
 
 For the masked-width-table layout, read its relative offset at `+0` (`u16`) and the ULEB128 mask at `+2`. Visit set bits from low to high. `#n` denotes bit position n. Check that the packed fields end at the table after rounding up to a byte. Reflection payloads use the separate inner layout below, where `+2` is a `u16` count rather than a ULEB128 mask.

@@ -1,0 +1,6179 @@
+{
+ "build": "2.63.0.50",
+ "scope": "Static candidates; variants keyed by code, writer and reader. See mpi/catalog.",
+ "entries": [
+  {
+   "code": "B001",
+   "writer": "W025",
+   "reader": "R023",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     8
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B00C",
+   "writer": "W065",
+   "reader": "R065",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     "S"
+    ]
+   ],
+   "status": "candidate",
+   "alias": "InfTroopSync",
+   "observedLayout": null
+  },
+  {
+   "code": "B00D",
+   "writer": "W122",
+   "reader": "R122",
+   "kind": "custom",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null,
+   "sequence": [
+    "B",
+    1,
+    1,
+    "B?"
+   ]
+  },
+  {
+   "code": "B00E",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "ReplicatedObjectCreate",
+   "observedLayout": null
+  },
+  {
+   "code": "B013",
+   "writer": "W056",
+   "reader": "R056",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     96
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     16
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "status": "candidate",
+   "alias": "DoFlakExplosion",
+   "observedLayout": null
+  },
+  {
+   "code": "B01D",
+   "writer": "W083",
+   "reader": "R083",
+   "kind": "table",
+   "mask": "0x3ffffe",
+   "fields": [
+    [
+     1,
+     "T"
+    ],
+    [
+     2,
+     "T"
+    ],
+    [
+     3,
+     "B"
+    ],
+    [
+     4,
+     "T"
+    ],
+    [
+     5,
+     "B"
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     "S"
+    ],
+    [
+     8,
+     32
+    ],
+    [
+     9,
+     32
+    ],
+    [
+     10,
+     32
+    ],
+    [
+     11,
+     32
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     13,
+     32
+    ],
+    [
+     14,
+     16
+    ],
+    [
+     15,
+     1
+    ],
+    [
+     16,
+     1
+    ],
+    [
+     17,
+     "T"
+    ],
+    [
+     18,
+     "T"
+    ],
+    [
+     19,
+     32
+    ],
+    [
+     20,
+     96
+    ],
+    [
+     21,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "SemChangeAircraftRequest",
+   "observedLayout": null
+  },
+  {
+   "code": "B01E",
+   "writer": "W084",
+   "reader": "R084",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     "T"
+    ],
+    [
+     3,
+     "T"
+    ],
+    [
+     4,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "PpChangeAircraftResponse",
+   "observedLayout": null
+  },
+  {
+   "code": "B02C",
+   "writer": "W046",
+   "reader": "R046",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "status": "candidate",
+   "alias": "SetTimeSpeedEx",
+   "observedLayout": null
+  },
+  {
+   "code": "B03D",
+   "writer": "W095",
+   "reader": "R095",
+   "kind": "table",
+   "mask": "0x3fe",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     32
+    ],
+    [
+     5,
+     32
+    ],
+    [
+     6,
+     16
+    ],
+    [
+     7,
+     32
+    ],
+    [
+     8,
+     32
+    ],
+    [
+     9,
+     "V"
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B040",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B042",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B060",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B062",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "SpectateRequestId",
+   "observedLayout": null
+  },
+  {
+   "code": "B063",
+   "writer": "W033",
+   "reader": "R033",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     "S"
+    ]
+   ],
+   "status": "candidate",
+   "alias": "ControlsConfirmation",
+   "observedLayout": null
+  },
+  {
+   "code": "B065",
+   "writer": "W017",
+   "reader": "R012",
+   "kind": "custom",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "FmwControlsPacket",
+   "observedLayout": null,
+   "sequence": [
+    8,
+    "S"
+   ]
+  },
+  {
+   "code": "B066",
+   "writer": "W018",
+   "reader": "R013",
+   "kind": "custom",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "FmwAuthorityApprovedState",
+   "observedLayout": null,
+   "sequence": [
+    8,
+    8,
+    32,
+    "S"
+   ]
+  },
+  {
+   "code": "B067",
+   "writer": "W039",
+   "reader": "R039",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     8
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B068",
+   "writer": "W061",
+   "reader": "R061",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "MissionEvent",
+   "observedLayout": null
+  },
+  {
+   "code": "B069",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B06E",
+   "writer": "W012",
+   "reader": "R011",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UnitBulletHitPartCount",
+   "observedLayout": null
+  },
+  {
+   "code": "B072",
+   "writer": "W063",
+   "reader": "R063",
+   "kind": "table",
+   "mask": "0x1fe",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     32
+    ],
+    [
+     5,
+     32
+    ],
+    [
+     6,
+     16
+    ],
+    [
+     7,
+     32
+    ],
+    [
+     8,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B07B",
+   "writer": "W066",
+   "reader": "R066",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "status": "candidate",
+   "alias": "MissionProgressDataReceived",
+   "observedLayout": null
+  },
+  {
+   "code": "B07D",
+   "writer": "W023",
+   "reader": "R021",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ]
+   ],
+   "status": "candidate",
+   "alias": "MissionProgressTimeDataReceived",
+   "observedLayout": null
+  },
+  {
+   "code": "B083",
+   "writer": "W015",
+   "reader": "R015",
+   "kind": "table",
+   "mask": "0xfe",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     32
+    ],
+    [
+     5,
+     32
+    ],
+    [
+     6,
+     32
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B085",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B088",
+   "writer": "W064",
+   "reader": "R064",
+   "kind": "table",
+   "mask": "0xfe",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     32
+    ],
+    [
+     5,
+     16
+    ],
+    [
+     6,
+     32
+    ],
+    [
+     7,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B08B",
+   "writer": "W017",
+   "reader": "R012",
+   "kind": "custom",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "VehicleControlsPacket",
+   "observedLayout": null,
+   "sequence": [
+    8,
+    "S"
+   ]
+  },
+  {
+   "code": "B08C",
+   "writer": "W018",
+   "reader": "R013",
+   "kind": "custom",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "VehicleAuthorityApprovedState",
+   "observedLayout": null,
+   "sequence": [
+    8,
+    8,
+    32,
+    "S"
+   ]
+  },
+  {
+   "code": "B08D",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B090",
+   "writer": "W097",
+   "reader": "R097",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     "T"
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B091",
+   "writer": "W075",
+   "reader": "R075",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "status": "candidate",
+   "alias": "AppUnitVersionMismatch",
+   "observedLayout": null
+  },
+  {
+   "code": "B092",
+   "writer": "W039",
+   "reader": "R039",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     8
+    ]
+   ],
+   "status": "candidate",
+   "alias": "AppUnitVersionMatch",
+   "observedLayout": null
+  },
+  {
+   "code": "B095",
+   "writer": "W015",
+   "reader": "R015",
+   "kind": "table",
+   "mask": "0xfe",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     32
+    ],
+    [
+     5,
+     32
+    ],
+    [
+     6,
+     32
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "status": "candidate",
+   "alias": "GmDesyncStats",
+   "observedLayout": null
+  },
+  {
+   "code": "B097",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "GmDoEscape",
+   "observedLayout": null
+  },
+  {
+   "code": "B098",
+   "writer": "W096",
+   "reader": "R096",
+   "kind": "table",
+   "mask": "0x1fe",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     "V"
+    ],
+    [
+     4,
+     32
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     32
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B0A2",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B0A3",
+   "writer": "W019",
+   "reader": "R014",
+   "kind": "custom",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null,
+   "sequence": [
+    8,
+    32,
+    "S"
+   ]
+  },
+  {
+   "code": "B0A8",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "UnitDesyncData",
+   "observedLayout": null
+  },
+  {
+   "code": "B0B4",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B0B7",
+   "writer": "W038",
+   "reader": "R037",
+   "kind": "custom",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null,
+   "sequence": [
+    32,
+    32,
+    1,
+    32,
+    32,
+    32,
+    32,
+    32,
+    "S"
+   ]
+  },
+  {
+   "code": "B0BA",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B0C5",
+   "writer": "W029",
+   "reader": "R028",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UnitRequestWinch",
+   "observedLayout": null
+  },
+  {
+   "code": "B0C6",
+   "writer": "W079",
+   "reader": "R079",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     96
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B0CE",
+   "writer": "W017",
+   "reader": "R012",
+   "kind": "custom",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "WalkerControlsPacket",
+   "observedLayout": null,
+   "sequence": [
+    8,
+    "S"
+   ]
+  },
+  {
+   "code": "B0D0",
+   "writer": "W025",
+   "reader": "R023",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     8
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B0D1",
+   "writer": "W040",
+   "reader": "R040",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     "S"
+    ]
+   ],
+   "status": "candidate",
+   "alias": "ResponseChallenge",
+   "observedLayout": null
+  },
+  {
+   "code": "B0D3",
+   "writer": "W071",
+   "reader": "R071",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     96
+    ],
+    [
+     4,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "ShowUpObjToTeamResponse",
+   "observedLayout": null
+  },
+  {
+   "code": "B0D4",
+   "writer": "W070",
+   "reader": "R070",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     96
+    ]
+   ],
+   "status": "candidate",
+   "alias": "ShowUpObjToTeamRequest",
+   "observedLayout": null
+  },
+  {
+   "code": "B0DC",
+   "writer": "W019",
+   "reader": "R014",
+   "kind": "custom",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "RocketControlsPacket",
+   "observedLayout": null,
+   "sequence": [
+    8,
+    32,
+    "S"
+   ]
+  },
+  {
+   "code": "B0E5",
+   "writer": "W025",
+   "reader": "R023",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     8
+    ]
+   ],
+   "status": "candidate",
+   "alias": "ConfirmAuthorityApprovedState",
+   "observedLayout": null
+  },
+  {
+   "code": "B0F5",
+   "writer": "W077",
+   "reader": "R077",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     96
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UnitHighlight",
+   "observedLayout": null
+  },
+  {
+   "code": "B106",
+   "writer": "W042",
+   "reader": "R042",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     "S"
+    ],
+    [
+     2,
+     8
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B107",
+   "writer": "W042",
+   "reader": "R042",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     "S"
+    ],
+    [
+     2,
+     8
+    ]
+   ],
+   "status": "candidate",
+   "alias": "EACClientToServerMsg",
+   "observedLayout": null
+  },
+  {
+   "code": "B10B",
+   "writer": "W043",
+   "reader": "R043",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     "T"
+    ],
+    [
+     2,
+     8
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B11D",
+   "writer": "W081",
+   "reader": "R081",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     "S"
+    ]
+   ],
+   "status": "candidate",
+   "alias": "CloudsTracesData",
+   "observedLayout": null
+  },
+  {
+   "code": "B12E",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "TerraformIntegrityCheckDataRequest",
+   "observedLayout": null
+  },
+  {
+   "code": "B13F",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "B145",
+   "writer": "W017",
+   "reader": "R012",
+   "kind": "custom",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "HumanControlsPacket",
+   "observedLayout": null,
+   "sequence": [
+    8,
+    "S"
+   ]
+  },
+  {
+   "code": "B16B",
+   "writer": "W032",
+   "reader": "R032",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     96
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "D002",
+   "writer": "W070",
+   "reader": "R070",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     96
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "D005",
+   "writer": "W123",
+   "reader": "R123",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "D006",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "D007",
+   "writer": "W046",
+   "reader": "R046",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "D008",
+   "writer": "W012",
+   "reader": "R011",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "D009",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "D00A",
+   "writer": "W070",
+   "reader": "R070",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     96
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "D00B",
+   "writer": "W012",
+   "reader": "R011",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "D00F",
+   "writer": "W074",
+   "reader": "R074",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     "B"
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "D01F",
+   "writer": "W057",
+   "reader": "R057",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     96
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     32
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "PlayFlakExplosionVisual",
+   "observedLayout": "table"
+  },
+  {
+   "code": "D020",
+   "writer": "W027",
+   "reader": "R025",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     32
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "GmSetGunAngles",
+   "observedLayout": "table"
+  },
+  {
+   "code": "D039",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "associated",
+   "alias": "DeferredReplicatedObjectCreate",
+   "observedLayout": "creation"
+  },
+  {
+   "code": "D03E",
+   "writer": "W089",
+   "reader": "R089",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     96
+    ],
+    [
+     3,
+     96
+    ],
+    [
+     4,
+     96
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "D03F",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "D041",
+   "writer": "W090",
+   "reader": "R090",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     96
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "D043",
+   "writer": "W045",
+   "reader": "R045",
+   "kind": "table",
+   "mask": "0xfe",
+   "fields": [
+    [
+     1,
+     128
+    ],
+    [
+     2,
+     96
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     96
+    ],
+    [
+     5,
+     96
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     "E"
+    ]
+   ],
+   "status": "associated",
+   "alias": "ReplayCameraParams",
+   "observedLayout": "table"
+  },
+  {
+   "code": "D044",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "D045",
+   "writer": "W012",
+   "reader": "R011",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "D046",
+   "writer": "W114",
+   "reader": "R114",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     16
+    ]
+   ],
+   "status": "associated",
+   "alias": "UnitReloadGun",
+   "observedLayout": "table"
+  },
+  {
+   "code": "D047",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "associated",
+   "alias": "FmwRpm",
+   "observedLayout": "counted"
+  },
+  {
+   "code": "D048",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "counted"
+  },
+  {
+   "code": "D04A",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "hypothesis",
+   "alias": "ReplayCockpitParams",
+   "observedLayout": "counted"
+  },
+  {
+   "code": "D079",
+   "writer": "W046",
+   "reader": "R046",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "D089",
+   "writer": "W036",
+   "reader": "R036",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     "B"
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "D08E",
+   "writer": "W004",
+   "reader": "R004",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     96
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     96
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "PlayExplosionVisual",
+   "observedLayout": "table"
+  },
+  {
+   "code": "D0AD",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "UnitDelayedStatusChange",
+   "observedLayout": "table"
+  },
+  {
+   "code": "D0FE",
+   "writer": "W033",
+   "reader": "R033",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     "S"
+    ]
+   ],
+   "status": "associated",
+   "alias": "ProjectileHitReplay",
+   "observedLayout": "table"
+  },
+  {
+   "code": "D11B",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "D136",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "hypothesis",
+   "alias": "DeferredReflectionData",
+   "observedLayout": "reflection"
+  },
+  {
+   "code": "D137",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "hypothesis",
+   "alias": "UnitDataSnapshot",
+   "observedLayout": "zstd"
+  },
+  {
+   "code": "D146",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "ReplayVrHandsState",
+   "observedLayout": null
+  },
+  {
+   "code": "D171",
+   "writer": "W047",
+   "reader": "R047",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     16
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "D178",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F010",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F015",
+   "writer": "W014",
+   "reader": "R019",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     48
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F016",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "GmGroundExplosionSmokeEffect",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F017",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "GmGroundExplosionFireEffect",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F018",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "hypothesis",
+   "alias": "GmDoInactive",
+   "observedLayout": "empty"
+  },
+  {
+   "code": "F01A",
+   "writer": "W012",
+   "reader": "R011",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "GmDoSingleShotReliable",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F01B",
+   "writer": "W023",
+   "reader": "R021",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "GmDoStartFire",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F01C",
+   "writer": "W025",
+   "reader": "R023",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     8
+    ]
+   ],
+   "status": "associated",
+   "alias": "GmDoStopFire",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F026",
+   "writer": "W116",
+   "reader": "R116",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "TurretYawImmobile",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F027",
+   "writer": "W116",
+   "reader": "R116",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "TurretPitchImmobile",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F028",
+   "writer": "W058",
+   "reader": "R058",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     "V"
+    ],
+    [
+     2,
+     "B"
+    ],
+    [
+     3,
+     "S"
+    ]
+   ],
+   "status": "associated",
+   "alias": "RunTriggerAction",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F02D",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "associated",
+   "alias": "ReflectionData",
+   "observedLayout": "reflection"
+  },
+  {
+   "code": "F02F",
+   "writer": "W053",
+   "reader": "R053",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     96
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UnitRequestRespawn",
+   "observedLayout": null
+  },
+  {
+   "code": "F030",
+   "writer": "W100",
+   "reader": "R100",
+   "kind": "table",
+   "mask": "0xffe",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     96
+    ],
+    [
+     3,
+     128
+    ],
+    [
+     4,
+     96
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     32
+    ],
+    [
+     9,
+     32
+    ],
+    [
+     10,
+     32
+    ],
+    [
+     11,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F031",
+   "writer": "W092",
+   "reader": "R092",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F032",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "UnitRequestRepair",
+   "observedLayout": null
+  },
+  {
+   "code": "F033",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "associated",
+   "alias": "UnitRepair",
+   "observedLayout": "empty"
+  },
+  {
+   "code": "F037",
+   "writer": "W059",
+   "reader": "R059",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     16
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "UnitDetected",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F038",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "OwnerPlayerViewDirection",
+   "observedLayout": null
+  },
+  {
+   "code": "F03B",
+   "writer": "W060",
+   "reader": "R060",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     "V"
+    ]
+   ],
+   "status": "candidate",
+   "alias": "HintPlayFromScript",
+   "observedLayout": null
+  },
+  {
+   "code": "F04B",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "associated",
+   "alias": "OnUnitDead",
+   "observedLayout": "empty"
+  },
+  {
+   "code": "F04D",
+   "writer": "W101",
+   "reader": "R101",
+   "kind": "table",
+   "mask": "0x3e",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     96
+    ],
+    [
+     4,
+     96
+    ],
+    [
+     5,
+     96
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "UnitDoExplosion",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F04E",
+   "writer": "W055",
+   "reader": "R055",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     96
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F04F",
+   "writer": "W007",
+   "reader": "R007",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F050",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "hypothesis",
+   "alias": "UnitBailoutResponse",
+   "observedLayout": "empty"
+  },
+  {
+   "code": "F052",
+   "writer": "W094",
+   "reader": "R094",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     16
+    ],
+    [
+     4,
+     16
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F053",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "UnitRequestRearm",
+   "observedLayout": null
+  },
+  {
+   "code": "F054",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "associated",
+   "alias": "UnitRearm",
+   "observedLayout": "empty"
+  },
+  {
+   "code": "F055",
+   "writer": "W029",
+   "reader": "R028",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "status": "candidate",
+   "alias": "MissionFailOrSuccess",
+   "observedLayout": null
+  },
+  {
+   "code": "F056",
+   "writer": "W010",
+   "reader": "R010",
+   "kind": "table",
+   "mask": "0x7e",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     "V"
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   "status": "associated",
+   "alias": "TextCriticalHitReport",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F058",
+   "writer": "W054",
+   "reader": "R054",
+   "kind": "table",
+   "mask": "0x1fffe",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     "V"
+    ],
+    [
+     3,
+     16
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     5,
+     32
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     10,
+     "V"
+    ],
+    [
+     11,
+     32
+    ],
+    [
+     12,
+     "V"
+    ],
+    [
+     13,
+     "V"
+    ],
+    [
+     14,
+     "V"
+    ],
+    [
+     15,
+     32
+    ],
+    [
+     16,
+     "V"
+    ]
+   ],
+   "status": "associated",
+   "alias": "TextKillReport",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F05B",
+   "writer": "W037",
+   "reader": "R038",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     16
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F05D",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "associated",
+   "alias": "FadeToDebriefing",
+   "observedLayout": "empty"
+  },
+  {
+   "code": "F05E",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F061",
+   "writer": "W086",
+   "reader": "R087",
+   "kind": "table",
+   "mask": "0x7e",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F06A",
+   "writer": "W062",
+   "reader": "R062",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     "V"
+    ],
+    [
+     2,
+     "V"
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "status": "candidate",
+   "alias": "DialogMessageAction",
+   "observedLayout": null
+  },
+  {
+   "code": "F06B",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "ResetGroundModelPositionDeltas",
+   "observedLayout": null
+  },
+  {
+   "code": "F06F",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F070",
+   "writer": "W094",
+   "reader": "R094",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     16
+    ],
+    [
+     4,
+     16
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F071",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "UnitReloadGuns",
+   "observedLayout": null
+  },
+  {
+   "code": "F073",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "associated",
+   "alias": "GroundModelPositions",
+   "observedLayout": "bitstream"
+  },
+  {
+   "code": "F074",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "associated",
+   "alias": "GroundModelPositionsServerReplay",
+   "observedLayout": "bitstream"
+  },
+  {
+   "code": "F075",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "hypothesis",
+   "alias": null,
+   "observedLayout": "empty"
+  },
+  {
+   "code": "F076",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F077",
+   "writer": "W025",
+   "reader": "R023",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     8
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F078",
+   "writer": "W068",
+   "reader": "R068",
+   "kind": "table",
+   "mask": "0x3e",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     "V"
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     32
+    ],
+    [
+     5,
+     32
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "TextStreak",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F07A",
+   "writer": "W065",
+   "reader": "R065",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     "S"
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "MissionProgressData",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F07C",
+   "writer": "W040",
+   "reader": "R040",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     "S"
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "MissionProgressTimeData",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F07E",
+   "writer": "W025",
+   "reader": "R023",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     8
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F07F",
+   "writer": "W085",
+   "reader": "R085",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     96
+    ],
+    [
+     3,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F082",
+   "writer": "W016",
+   "reader": "R026",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     64
+    ],
+    [
+     3,
+     96
+    ],
+    [
+     4,
+     64
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F08F",
+   "writer": "W087",
+   "reader": "R086",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     96
+    ],
+    [
+     2,
+     128
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UnitAttachEffectRelative",
+   "observedLayout": null
+  },
+  {
+   "code": "F091",
+   "writer": "W012",
+   "reader": "R011",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "GmCutPartResponse",
+   "observedLayout": null
+  },
+  {
+   "code": "F092",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "empty"
+  },
+  {
+   "code": "F093",
+   "writer": "W076",
+   "reader": "R076",
+   "kind": "table",
+   "mask": "0x1fe",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     96
+    ],
+    [
+     4,
+     128
+    ],
+    [
+     5,
+     96
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F093",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F094",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F095",
+   "writer": "W052",
+   "reader": "R052",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F096",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F097",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F099",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "PlayLandcrashExplosions",
+   "observedLayout": null
+  },
+  {
+   "code": "F09A",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "hypothesis",
+   "alias": "DvmUnreliableHpReflectionData",
+   "observedLayout": "bitstream"
+  },
+  {
+   "code": "F09B",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "DvmUnreliableHpReflectionReply",
+   "observedLayout": null
+  },
+  {
+   "code": "F09C",
+   "writer": "W002",
+   "reader": "R002",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     64
+    ],
+    [
+     2,
+     "V"
+    ],
+    [
+     3,
+     "V"
+    ],
+    [
+     4,
+     32
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "EconUpdateWeapon",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F09D",
+   "writer": "W098",
+   "reader": "R098",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     64
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F09E",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F09F",
+   "writer": "W091",
+   "reader": "R091",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F0A0",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "GmDoSingleShotUnreliable",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F0A1",
+   "writer": "W052",
+   "reader": "R052",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F0A5",
+   "writer": "W055",
+   "reader": "R055",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     96
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F0A6",
+   "writer": "W113",
+   "reader": "R113",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     96
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     64
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "UnitArtilleryShootingAtPos",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F0A7",
+   "writer": "W047",
+   "reader": "R047",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     16
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F0AA",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "associated",
+   "alias": "RedundancyReflectionData",
+   "observedLayout": "reflection"
+  },
+  {
+   "code": "F0AB",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "hypothesis",
+   "alias": "DvmCutDecor",
+   "observedLayout": "bitstream"
+  },
+  {
+   "code": "F0AC",
+   "writer": "W005",
+   "reader": "R005",
+   "kind": "table",
+   "mask": "0x7ffe",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     96
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     64
+    ],
+    [
+     5,
+     32
+    ],
+    [
+     6,
+     32
+    ],
+    [
+     7,
+     32
+    ],
+    [
+     8,
+     32
+    ],
+    [
+     9,
+     32
+    ],
+    [
+     10,
+     32
+    ],
+    [
+     11,
+     32
+    ],
+    [
+     12,
+     32
+    ],
+    [
+     13,
+     32
+    ],
+    [
+     14,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F0B1",
+   "writer": "W066",
+   "reader": "R066",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "status": "associated",
+   "alias": "UnitSingleShot",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F0B2",
+   "writer": "W048",
+   "reader": "R048",
+   "kind": "table",
+   "mask": "0xfe",
+   "fields": [
+    [
+     1,
+     96
+    ],
+    [
+     2,
+     96
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F0B3",
+   "writer": "W049",
+   "reader": "R049",
+   "kind": "table",
+   "mask": "0x1fe",
+   "fields": [
+    [
+     1,
+     96
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "DebugSphere",
+   "observedLayout": null
+  },
+  {
+   "code": "F0B6",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "SmartCutsceneFinished",
+   "observedLayout": null
+  },
+  {
+   "code": "F0B8",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "PlayAreaEffects",
+   "observedLayout": null
+  },
+  {
+   "code": "F0BB",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "UnitRequestDamageModelEvents",
+   "observedLayout": null
+  },
+  {
+   "code": "F0BC",
+   "writer": "W111",
+   "reader": "R111",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     "S"
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "UnitResponseDamageModelEvents",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F0BD",
+   "writer": "W007",
+   "reader": "R007",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     32
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "UnitBulletRearm",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F0BF",
+   "writer": "W121",
+   "reader": "R121",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F0C0",
+   "writer": "W029",
+   "reader": "R028",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F0C1",
+   "writer": "W099",
+   "reader": "R099",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     64
+    ],
+    [
+     2,
+     "V"
+    ],
+    [
+     3,
+     "V"
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F0C2",
+   "writer": "W050",
+   "reader": "R050",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     "S"
+    ]
+   ],
+   "status": "associated",
+   "alias": "UnitLastEffectiveHit",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F0C3",
+   "writer": "W044",
+   "reader": "R044",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     64
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     "S"
+    ]
+   ],
+   "status": "associated",
+   "alias": "MessageStartGame",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F0C4",
+   "writer": "W025",
+   "reader": "R023",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     8
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F0C7",
+   "writer": "W047",
+   "reader": "R047",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     16
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F0C8",
+   "writer": "W041",
+   "reader": "R041",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     "T"
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UseOrderRequest",
+   "observedLayout": null
+  },
+  {
+   "code": "F0C9",
+   "writer": "W025",
+   "reader": "R023",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     8
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F0CA",
+   "writer": "W104",
+   "reader": "R104",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UnitRequestRepairAssist",
+   "observedLayout": null
+  },
+  {
+   "code": "F0CB",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "DvmDamageDataForReferee",
+   "observedLayout": null
+  },
+  {
+   "code": "F0CC",
+   "writer": "W112",
+   "reader": "R112",
+   "kind": "table",
+   "mask": "0xfe",
+   "fields": [
+    [
+     1,
+     128
+    ],
+    [
+     2,
+     96
+    ],
+    [
+     3,
+     96
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     5,
+     32
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     "E"
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F0CF",
+   "writer": "W124",
+   "reader": "R124",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     96
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F0D2",
+   "writer": "W068",
+   "reader": "R068",
+   "kind": "table",
+   "mask": "0x3e",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     "V"
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     32
+    ],
+    [
+     5,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "OrderResult",
+   "observedLayout": null
+  },
+  {
+   "code": "F0D5",
+   "writer": "W046",
+   "reader": "R046",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UnitToggleGunners",
+   "observedLayout": null
+  },
+  {
+   "code": "F0D6",
+   "writer": "W024",
+   "reader": "R022",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     16
+    ]
+   ],
+   "status": "candidate",
+   "alias": "GmDoStartFireWithDist",
+   "observedLayout": null
+  },
+  {
+   "code": "F0D7",
+   "writer": "W072",
+   "reader": "R072",
+   "kind": "table",
+   "mask": "0x77e",
+   "fields": [
+    [
+     1,
+     96
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     32
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     9,
+     32
+    ],
+    [
+     10,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F0D8",
+   "writer": "W073",
+   "reader": "R073",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     96
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "status": "candidate",
+   "alias": "HudMarkMapSquare",
+   "observedLayout": null
+  },
+  {
+   "code": "F0DB",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "associated",
+   "alias": "ShellsData",
+   "observedLayout": "bitstream"
+  },
+  {
+   "code": "F0DD",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "GmRequestToggleCurWeapon",
+   "observedLayout": null
+  },
+  {
+   "code": "F0DF",
+   "writer": "W009",
+   "reader": "R009",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     "B"
+    ],
+    [
+     2,
+     "B"
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "status": "associated",
+   "alias": "CustomWeatherParams",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F0E0",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F0E1",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "candidate",
+   "alias": "GmRequestChangeCrew",
+   "observedLayout": null
+  },
+  {
+   "code": "F0E2",
+   "writer": "W029",
+   "reader": "R028",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "status": "candidate",
+   "alias": "GmRequestRepair",
+   "observedLayout": null
+  },
+  {
+   "code": "F0E3",
+   "writer": "W115",
+   "reader": "R115",
+   "kind": "custom",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "RocketAuthorityApprovedState",
+   "observedLayout": null,
+   "sequence": [
+    8,
+    32,
+    32,
+    "S"
+   ]
+  },
+  {
+   "code": "F0E6",
+   "writer": "W020",
+   "reader": "R016",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     96
+    ],
+    [
+     2,
+     96
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "GmApplyExplosionImpulse",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F0E7",
+   "writer": "W021",
+   "reader": "R017",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     96
+    ],
+    [
+     2,
+     96
+    ],
+    [
+     3,
+     96
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F0E8",
+   "writer": "W022",
+   "reader": "R018",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     96
+    ],
+    [
+     2,
+     96
+    ],
+    [
+     3,
+     96
+    ],
+    [
+     4,
+     384
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F0E9",
+   "writer": "W033",
+   "reader": "R033",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     "S"
+    ]
+   ],
+   "status": "associated",
+   "alias": "UnitHitEffects",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F0EC",
+   "writer": "W074",
+   "reader": "R074",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     "B"
+    ]
+   ],
+   "status": "associated",
+   "alias": "MissionPlayHint",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F0ED",
+   "writer": "W006",
+   "reader": "R006",
+   "kind": "custom",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "UnitPickupItem",
+   "observedLayout": null,
+   "sequence": [
+    32,
+    8,
+    8
+   ]
+  },
+  {
+   "code": "F0EF",
+   "writer": "W040",
+   "reader": "R040",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     "S"
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F0F0",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UnitSetTimeFuseDistance",
+   "observedLayout": null
+  },
+  {
+   "code": "F0F6",
+   "writer": "W029",
+   "reader": "R028",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "UnitScoutResult",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F0F7",
+   "writer": "W019",
+   "reader": "R014",
+   "kind": "custom",
+   "mask": null,
+   "fields": [],
+   "status": "associated",
+   "alias": "InteractiveObjectAuthorityApprovedState",
+   "observedLayout": "physics",
+   "sequence": [
+    8,
+    32,
+    "S"
+   ]
+  },
+  {
+   "code": "F0F8",
+   "writer": "W019",
+   "reader": "R014",
+   "kind": "custom",
+   "mask": null,
+   "fields": [],
+   "status": "associated",
+   "alias": "InteractiveObjectAuthorityApprovedPartialState",
+   "observedLayout": "physics",
+   "sequence": [
+    8,
+    32,
+    "S"
+   ]
+  },
+  {
+   "code": "F0F9",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "associated",
+   "alias": "UnitRefuel",
+   "observedLayout": "empty"
+  },
+  {
+   "code": "F0FA",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F0FB",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F0FD",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UnitRequestChangeShotFreq",
+   "observedLayout": null
+  },
+  {
+   "code": "F0FF",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F100",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F101",
+   "writer": "W104",
+   "reader": "R104",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UnitRequestRepairWithoutMod",
+   "observedLayout": null
+  },
+  {
+   "code": "F102",
+   "writer": "W069",
+   "reader": "R069",
+   "kind": "table",
+   "mask": "0x1fe",
+   "fields": [
+    [
+     1,
+     96
+    ],
+    [
+     2,
+     "V"
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     32
+    ],
+    [
+     8,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F103",
+   "writer": "W041",
+   "reader": "R041",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     "T"
+    ]
+   ],
+   "status": "candidate",
+   "alias": "ConsoleUnitCommand",
+   "observedLayout": null
+  },
+  {
+   "code": "F104",
+   "writer": "W067",
+   "reader": "R067",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "status": "candidate",
+   "alias": "TextHitReport",
+   "observedLayout": null
+  },
+  {
+   "code": "F108",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F10A",
+   "writer": "W012",
+   "reader": "R011",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UnitChangeNightVision",
+   "observedLayout": null
+  },
+  {
+   "code": "F10C",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "RecreateTorpedoes",
+   "observedLayout": null
+  },
+  {
+   "code": "F10F",
+   "writer": "W055",
+   "reader": "R055",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     96
+    ]
+   ],
+   "status": "candidate",
+   "alias": "SquadTargetDesignationRequest",
+   "observedLayout": null
+  },
+  {
+   "code": "F111",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F112",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F113",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F114",
+   "writer": "W055",
+   "reader": "R055",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     96
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F115",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F116",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F117",
+   "writer": "W102",
+   "reader": "R102",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     48
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F118",
+   "writer": "W080",
+   "reader": "R080",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     16
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "UnitDamagePartKill",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F119",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "candidate",
+   "alias": "GmToggleOptics",
+   "observedLayout": null
+  },
+  {
+   "code": "F11A",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "ShellsDataServerReplay",
+   "observedLayout": null
+  },
+  {
+   "code": "F11E",
+   "writer": "W105",
+   "reader": "R105",
+   "kind": "table",
+   "mask": "0xfe",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     384
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UnitRequestSwitchOnSupport",
+   "observedLayout": null
+  },
+  {
+   "code": "F11F",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "candidate",
+   "alias": "GmRequestToggleStealth",
+   "observedLayout": null
+  },
+  {
+   "code": "F120",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "UnitFriendlyFire",
+   "observedLayout": null
+  },
+  {
+   "code": "F121",
+   "writer": "W070",
+   "reader": "R070",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     96
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "ActiveProtectionSystemTriggering",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F122",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "hypothesis",
+   "alias": "TerraformPatchAlt",
+   "observedLayout": "bitstream"
+  },
+  {
+   "code": "F123",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "TerraformData",
+   "observedLayout": null
+  },
+  {
+   "code": "F124",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "candidate",
+   "alias": "GmToggleTerraform",
+   "observedLayout": null
+  },
+  {
+   "code": "F125",
+   "writer": "W030",
+   "reader": "R029",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "GmDoWeaponLockOnReliable",
+   "observedLayout": null
+  },
+  {
+   "code": "F126",
+   "writer": "W030",
+   "reader": "R029",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "GmDoWeaponLockOnUnreliable",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F127",
+   "writer": "W104",
+   "reader": "R104",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UnitRequestExtinguishAssist",
+   "observedLayout": null
+  },
+  {
+   "code": "F128",
+   "writer": "W104",
+   "reader": "R104",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UnitRequestExtinguishWithoutMod",
+   "observedLayout": null
+  },
+  {
+   "code": "F129",
+   "writer": "W109",
+   "reader": "R109",
+   "kind": "table",
+   "mask": "0x3e",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     32
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "UnitResponseSwitchOnSupport",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F12A",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F12F",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "TerraformIntegrityCheckDataResponce",
+   "observedLayout": null
+  },
+  {
+   "code": "F130",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "UnitSmokeScreen",
+   "observedLayout": null
+  },
+  {
+   "code": "F131",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UnitChangeCurShortcut",
+   "observedLayout": null
+  },
+  {
+   "code": "F132",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "candidate",
+   "alias": "ShotFailedApsWorking",
+   "observedLayout": null
+  },
+  {
+   "code": "F133",
+   "writer": "W003",
+   "reader": "R003",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     48
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     32
+    ]
+   ],
+   "status": "associated",
+   "alias": "UnitOnExplosion",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F134",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UnitRequestChangeSupportPlane",
+   "observedLayout": null
+  },
+  {
+   "code": "F139",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F13A",
+   "writer": "W013",
+   "reader": "R030",
+   "kind": "table",
+   "mask": "0xc",
+   "fields": [
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F13B",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "hypothesis",
+   "alias": "DvmDamageDataForReplay",
+   "observedLayout": "bitstream"
+  },
+  {
+   "code": "F13C",
+   "writer": "W103",
+   "reader": "R103",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     48
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F13D",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "GmCutAllWreckedParts",
+   "observedLayout": null
+  },
+  {
+   "code": "F13E",
+   "writer": "W093",
+   "reader": "R093",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     96
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F140",
+   "writer": "W030",
+   "reader": "R029",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "candidate",
+   "alias": "UnitRequestUnlimitedControl",
+   "observedLayout": null
+  },
+  {
+   "code": "F141",
+   "writer": "W079",
+   "reader": "R079",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     96
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F142",
+   "writer": "W078",
+   "reader": "R078",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     96
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "TargetDesignationMark",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F143",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "candidate",
+   "alias": "SetBenchmarkMode",
+   "observedLayout": null
+  },
+  {
+   "code": "F144",
+   "writer": "W110",
+   "reader": "R110",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "status": "hypothesis",
+   "alias": "UnitOnHit",
+   "observedLayout": "table"
+  },
+  {
+   "code": "F148",
+   "writer": "W060",
+   "reader": "R060",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     "V"
+    ]
+   ],
+   "status": "candidate",
+   "alias": "ForceMusic",
+   "observedLayout": null
+  },
+  {
+   "code": "F14B",
+   "writer": "W118",
+   "reader": "R118",
+   "kind": "table",
+   "mask": "0x7e",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     32
+    ],
+    [
+     5,
+     32
+    ],
+    [
+     6,
+     48
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F14C",
+   "writer": "W031",
+   "reader": "R031",
+   "kind": "table",
+   "mask": "0x3a",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F14D",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F14F",
+   "writer": "W106",
+   "reader": "R106",
+   "kind": "table",
+   "mask": "0xfe",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     4,
+     32
+    ],
+    [
+     5,
+     96
+    ],
+    [
+     6,
+     32
+    ],
+    [
+     7,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F150",
+   "writer": "W107",
+   "reader": "R107",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F151",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F152",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F153",
+   "writer": "W082",
+   "reader": "R082",
+   "kind": "table",
+   "mask": "0x7e",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     16
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     5,
+     32
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F154",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F155",
+   "writer": "W108",
+   "reader": "R108",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     "S"
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F156",
+   "writer": "W033",
+   "reader": "R033",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     "S"
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F157",
+   "writer": "W035",
+   "reader": "R035",
+   "kind": "table",
+   "mask": "0x3e",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     "V"
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     5,
+     8
+    ]
+   ],
+   "status": "associated",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F158",
+   "writer": "W030",
+   "reader": "R029",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F159",
+   "writer": "W051",
+   "reader": "R051",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F15B",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F15D",
+   "writer": "W025",
+   "reader": "R023",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     8
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F15E",
+   "writer": "W012",
+   "reader": "R011",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F15F",
+   "writer": "W119",
+   "reader": "R119",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     "S"
+    ],
+    [
+     3,
+     16
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F160",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F161",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F162",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F163",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F164",
+   "writer": "W117",
+   "reader": "R117",
+   "kind": "table",
+   "mask": "0x3e",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     32
+    ],
+    [
+     3,
+     96
+    ],
+    [
+     4,
+     32
+    ],
+    [
+     5,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F165",
+   "writer": "W030",
+   "reader": "R029",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F166",
+   "writer": "W033",
+   "reader": "R033",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     "S"
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F167",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F168",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F169",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F16A",
+   "writer": "W088",
+   "reader": "R088",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     96
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F16C",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F16D",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F16E",
+   "writer": "W034",
+   "reader": "R034",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     64
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F16F",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F170",
+   "writer": "W025",
+   "reader": "R023",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     8
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F172",
+   "writer": "W047",
+   "reader": "R047",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     16
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F173",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F174",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F175",
+   "writer": "W120",
+   "reader": "R120",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     16
+    ],
+    [
+     3,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F176",
+   "writer": "W011",
+   "reader": "R020",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F177",
+   "writer": "W028",
+   "reader": "R027",
+   "kind": "table",
+   "mask": "0x2",
+   "fields": [
+    [
+     1,
+     1
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F179",
+   "writer": "W001",
+   "reader": "R001",
+   "kind": "stub",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F17A",
+   "writer": "W066",
+   "reader": "R066",
+   "kind": "table",
+   "mask": "0xe",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": "table"
+  },
+  {
+   "code": "F17B",
+   "writer": "W052",
+   "reader": "R052",
+   "kind": "table",
+   "mask": "0x6",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     32
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F17C",
+   "writer": "W008",
+   "reader": "R008",
+   "kind": "stream",
+   "mask": null,
+   "fields": [],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  },
+  {
+   "code": "F17D",
+   "writer": "W026",
+   "reader": "R024",
+   "kind": "table",
+   "mask": "0x1e",
+   "fields": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     16
+    ]
+   ],
+   "status": "unknown",
+   "alias": null,
+   "observedLayout": null
+  }
+ ]
+}
