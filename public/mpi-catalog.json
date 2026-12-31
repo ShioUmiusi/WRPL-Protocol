@@ -1715,14 +1715,14 @@
      1
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "一位状态覆盖",
-   "en": "Single-bit state replacement",
-   "detailZh": "2.63.0.54 · 发送端把源字节编码为一位，接收端覆盖本地状态，值为 1 才进入附加检查。不能当作每次翻转。",
-   "detailEn": "2.63.0.54 · The sender encodes one bit from a source byte. The receiver replaces local state and performs additional checks only on one. This is not a toggle.",
+   "group": "mission",
+   "zh": "过场动画计时状态",
+   "en": "Cutscene timer state",
+   "detailZh": "2.63.0.54 · 一位。missionStartCutscene 的一条路径将 duration（缺省 10）写入计时状态。showSmartCutscene 和 missionStopCutscene 也修改同一状态。发送端比较计时值与零，状态变化时可发送。接收端用该位覆盖本地标志，另有视角条件。线上不携带时长。",
+   "detailEn": "2.63.0.54 · One bit. A missionStartCutscene path puts duration (default 10) in the timer. showSmartCutscene and missionStopCutscene also modify it. A transition in the comparison with zero can cause transmission. The receiver replaces its flag and applies further view conditions. The duration is not sent.",
    "nativeMembers": []
   },
   {
@@ -2081,9 +2081,15 @@
      16
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "当前选定的锁定目标引用",
+   "en": "Current selected target reference",
+   "detailZh": "2.63.0.54 · 一项 u16 对象引用，0xffff 为空。playerLockTarget 的目标选择路径向本机单位复制目标引用，回放记录器检测引用变化。接收时还原对象并按其标识更新选择状态。空引用或零标识清空选择。任务条件 isTargetLocked 将此引用与指定对象比较。该消息不能单独证明雷达跟踪或导引头锁定。",
+   "detailEn": "2.63.0.54 · One u16 reference, null 0xffff. The playerLockTarget selection path copies a target reference to the local unit. The recorder detects reference changes. The receiver resolves the object and updates selection using its identifier. Null or a zero identifier clears selection. Mission condition isTargetLocked compares the reference with a specified object. This alone establishes neither radar tracking nor seeker lock.",
+   "nativeMembers": []
   },
   {
    "code": "D178",
@@ -2134,14 +2140,14 @@
      48
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": "table",
-   "group": "unknown",
+   "group": "unit",
    "zh": "爆炸与损伤效果的条件更新",
    "en": "Conditional explosion and damage effects",
-   "detailZh": "#1 按 i32 判断，#2 由 16 位选择字与 32 位数据组成。仅 #1 为 0 时才可能申请置位 fullExploded。非负分支在对象标志满足 (flags & 0x18008) == 0x18008 时还可能申请置位 deathEffectDamaged。两者初始为假，均有额外状态检查。",
-   "detailEn": "Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero in #1 can request fullExploded. The nonnegative path can also request deathEffectDamaged if (flags & 0x18008) == 0x18008. Both start false and have additional state gates.",
+   "detailZh": "#1 按 i32 判断，#2 由 16 位选择字与 32 位数据组成。仅 #1 为 0 时才可能申请置位 fullExploded。非负分支在对象标志满足 (flags & 0x18008) == 0x18008 时还可能申请置位 deathEffectDamaged。两者初始为假，均有额外状态检查。 2.63.0.54 的 unitDamage 路径要求 doExplosion 为真，再经单位状态检查才可能发送。该条件不是线上字段。",
+   "detailEn": "Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero in #1 can request fullExploded. The nonnegative path can also request deathEffectDamaged if (flags & 0x18008) == 0x18008. Both start false and have additional state gates. In 2.63.0.54 one unitDamage path requires doExplosion and further unit checks. This condition is not a wire field.",
    "nativeMembers": [
     "fullExploded",
     "deathEffectDamaged"
@@ -3857,7 +3863,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "双向量与附加参数",
+   "en": "Two vectors and auxiliary parameters",
+   "detailZh": "2.63.0.54 · 两组三分量 f32，接四个 u8 和一个 32 位量。不同发送路径分别出现在目标计算和侦察上下文。不能把其中一条路径的触发条件推广到另一条。",
+   "detailEn": "2.63.0.54 · Two triples of f32 components precede four u8 values and one 32-bit value. Separate producers occur in target computation and scouting contexts. Their triggers are not interchangeable.",
+   "nativeMembers": []
   },
   {
    "code": "F0B3",
@@ -4980,9 +4992,15 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "射击统计文本与关联位置",
+   "en": "Shot statistics text and associated position",
+   "detailZh": "2.63.0.54 · 发送侧证据。第一项为三分量位置，第二项为 V 文本。实产路径构造包括射击数、剩余数及连射剩余时间的统计文本，也可构造较短的组标签。随后四个字节和两个 32 位量用途未定。不能把文本中的数值当作独立二进制字段。接收效果未核实。",
+   "detailEn": "2.63.0.54 · Sender evidence. A three-component position precedes V text. A producer formats shot count, remaining shots and time left in a burst. It can also format a shorter group label. Four bytes and two 32-bit values follow with unresolved roles. Numbers inside the text are not separate binary fields. Receiver behavior remains unresolved.",
+   "nativeMembers": []
   },
   {
    "code": "F103",
@@ -5985,9 +6003,15 @@
      1
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "zh": "舰船部件损伤效果控制",
+   "en": "Ship part damage effect control",
+   "detailZh": "2.63.0.54 · unitDamage 的 setOnFire 分支可通过舰船部件损伤效果处理器发送。另有清理路径。字段 1 为 u8 条目标识，按标识匹配活动条目。字段 3、4、5 各一位。字段 4 或 5 为真时执行清理并取消活动状态。字段 3 独立置位。不得把每条消息都解释成起火。",
+   "detailEn": "2.63.0.54 · The setOnFire branch of unitDamage can send through the ship part damage effect handler. There is also a cleanup path. Field 1 is a u8 entry identifier matched against active entries. Fields 3, 4 and 5 are single bits. Either field 4 or 5 invokes cleanup and deactivates the entry. Field 3 sets a separate flag. Receipt does not necessarily mean ignition.",
+   "nativeMembers": []
   },
   {
    "code": "F14D",
@@ -6848,7 +6872,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "按有符号索引分派参数",
+   "en": "Dispatch by signed index",
+   "detailZh": "2.63.0.54 · 字段依次为 u32、i16 索引和 f32。索引及间接表项有效且目标存在时，将第一和第三字段传给目标方法。与 F174 共用查表层，目标方法不同。",
+   "detailEn": "2.63.0.54 · Fields are u32, an i16 index and f32. With a valid index, valid mapped entry and resolved object, fields one and three are passed to a method. F174 shares the lookup but invokes another method.",
+   "nativeMembers": []
   },
   {
    "code": "F176",

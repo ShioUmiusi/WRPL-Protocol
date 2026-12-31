@@ -14,6 +14,12 @@ Unmarked entries use client 2.63.0.50. Entries marked 2.63.0.54 add evidence fro
 - **D136 / D137** D136 starts with a u8 mode. Zero selects raw records and any nonzero value selects compression. D137 starts directly with compression. Read compressed and original byte lengths in that order as unsigned LEB128. Each must be below 1048576. Require sufficient compressed bytes and exact Zstandard output length. Decompressed D137 starts with a u16 record count.
 
 
+## 2.63.0.54 · Field masks and V strings
+
+Read the little-endian u16 table offset, then the unsigned low-first seven-bit groups of the mask. Keep field numbers even when a bit is absent. For example, mask bytes FE 0E give 0x77E. F0D7 selects 1 through 6 and 8 through 10, skipping 7. Inline flags use the most significant remaining bit of the current byte first.
+
+For the V codec, the sender computes n = max(stored byte count − 1, 0), excluding the trailing terminator. The prefix encodes the low 16 bits of n in one to three groups, with continuation in the high bit of the first two bytes. The body uses n bytes without the terminator. For a consistent record require n at most 65535. At an unaligned position, continue at the current bit cursor. This is distinct from the byte alignment of nested S streams.
+
 ## Associated messages
 
 ### B001 · Infantry synchronization ring read cursor
@@ -72,6 +78,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 #1 selects a member. #2 is stored directly as f32 with unresolved units. It shares the width of D008 but differs in type. In 2.63.0.54 field two multiplies the position integration step. One sender selects a coefficient by member state. Units of metres per second are unconfirmed.
 
+### D03F · Cutscene timer state
+
+2.63.0.54 · One bit. A missionStartCutscene path puts duration (default 10) in the timer. showSmartCutscene and missionStopCutscene also modify it. A transition in the comparison with zero can cause transmission. The receiver replaces its flag and applies further view conditions. The duration is not sent.
+
 ### D044 · Camera control list slot synchronization
 
 2.63.0.54 · The FlightCameraControl path caches 32-bit list slot #1 and sets a valid flag. Application requires readiness, synchronization enabled and a different current slot. The cache resets to −1. The precise slot type remains open.
@@ -92,9 +102,17 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · Field 1 is a single bit replacing mission setting useKillStreaks. Mission loading gates this setting on gt_versus. The message handler does not reapply that gate. The air raid alarm logic reads the same flag alongside separate state and timing checks.
 
+### D171 · Current selected target reference
+
+2.63.0.54 · One u16 reference, null 0xffff. The playerLockTarget selection path copies a target reference to the local unit. The recorder detects reference changes. The receiver resolves the object and updates selection using its identifier. Null or a zero identifier clears selection. Mission condition isTargetLocked compares the reference with a specified object. This alone establishes neither radar tracking nor seeker lock.
+
 ### F010 · Leave mission request
 
 2.63.0.54 · The guiMission binding leave_mp_session constructs LeaveMissionClientRequest. There are no additional fields. A receive path reads the envelope index separately. A request does not establish completion.
+
+### F015 · Conditional explosion and damage effects
+
+Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero in #1 can request fullExploded. The nonnegative path can also request deathEffectDamaged if (flags & 0x18008) == 0x18008. Both start false and have additional state gates. In 2.63.0.54 one unitDamage path requires doExplosion and further unit checks. This condition is not a wire field.
 
 ### F031 · Damage part state update
 
@@ -192,6 +210,10 @@ No additional payload. After object checks and a matching record, healingCrewPar
 
 #1 is a bit copied to the control cache. A change updates isSeparatedEnginesControl. The bit does not select a particular engine.
 
+### F102 · Shot statistics text and associated position
+
+2.63.0.54 · Sender evidence. A three-component position precedes V text. A producer formats shot count, remaining shots and time left in a burst. It can also format a shorter group label. Four bytes and two 32-bit values follow with unresolved roles. Numbers inside the text are not separate binary fields. Receiver behavior remains unresolved.
+
 ### F108 · IR projector switch
 
 #1 requests irProjectorEnabled in one bit, initially false. Unit and availability checks apply. Unchanged values skip notification. One sender inverts the old value, while the receiver assigns the transmitted value.
@@ -235,6 +257,10 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 ### F143 · Benchmark mode setting
 
 2.63.0.54 · Mission action missionSetBenchmarkMode reads value and sends one bit. The receiver replaces the forceBenchmark setting. This is not a benchmark score.
+
+### F14C · Ship part damage effect control
+
+2.63.0.54 · The setOnFire branch of unitDamage can send through the ship part damage effect handler. There is also a cleanup path. Field 1 is a u8 entry identifier matched against active entries. Fields 3, 4 and 5 are single bits. Either field 4 or 5 invokes cleanup and deactivates the entry. Field 3 sets a separate flag. Receipt does not necessarily mean ignition.
 
 ### F14D · Periscope enable request
 
@@ -358,10 +384,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 2.63.0.54 · The receiver consumes no additional payload. A local condition can advance the pseudorandom state and enqueue a record. The queue record is local.
 
-### D03F · Single-bit state replacement
-
-2.63.0.54 · The sender encodes one bit from a source byte. The receiver replaces local state and performs additional checks only on one. This is not a toggle.
-
 ### D041 · Signed slot and three-component state
 
 2.63.0.54 · Fields are a signed 16-bit index, one flag bit and three f32 components. Update the slot only for a nonnegative index strictly below the local count. Component meaning and units remain open.
@@ -370,10 +392,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 2.63.0.54 · The count uses up to five low-first seven-bit varuint32 groups. Require a positive count no greater than floor(remainingBits / 192). Each record contains u32, a four-byte gap, f64, u8 and a seven-byte gap. The receiver narrows f64 to f32. Preserve gaps without assuming zeros.
 
-### F015 · Conditional explosion and damage effects
-
-Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero in #1 can request fullExploded. The nonnegative path can also request deathEffectDamaged if (flags & 0x18008) == 0x18008. Both start false and have additional state gates.
-
 ### F05B · Context reference switch
 
 2.63.0.54 · A u16 handle. This path additionally rejects selectors 1 and 2. A valid object must pass further checks before the context reference and timing state change.
@@ -381,6 +399,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 ### F0A7 · Reference list replacement
 
 2.63.0.54 · Shares the F0C7 u16 handle codec. Under the active-object gate a non-null reference replaces the list with one element.
+
+### F0B2 · Two vectors and auxiliary parameters
+
+2.63.0.54 · Two triples of f32 components precede four u8 values and one 32-bit value. Separate producers occur in target computation and scouting contexts. Their triggers are not interchangeable.
 
 ### F0CC · View direction vectors and bounded scalar
 
@@ -433,6 +455,10 @@ A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes f
 ### F174 · Indexed state relay
 
 2.63.0.54 · #1 is u32. This branch maps 0, 1, 4, 7, 8 and 9 to slots 0 through 5 respectively. A gated relay retains the original value, not the slot. Enum labels unresolved. 2.63.0.54 · The sender maps k values 0, 1, 4, 7, 8 and 9 to slots 0 through 5. Signed 16-bit entries are scanned, skipping negative or out-of-range indices. The wire retains k.
+
+### F175 · Dispatch by signed index
+
+2.63.0.54 · Fields are u32, an i16 index and f32. With a valid index, valid mapped entry and resolved object, fields one and three are passed to a method. F174 shares the lookup but invokes another method.
 
 ### F17C · Keyed spatial record updates
 
@@ -693,6 +719,23 @@ Reset and subsequent finite positive time steps.
 remaining = 5.0
 # each update while positive
 remaining = max(0.0, remaining - dt)
+```
+
+### D03F
+
+For finite input, zero still sets the flag.
+
+```text
+flag = (timer >= 0)
+```
+
+### F14C
+
+For an active matching entry only.
+
+```text
+cleanup = field4 or field5
+set_auxiliary = field3
 ```
 
 ### F12A

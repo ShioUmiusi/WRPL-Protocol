@@ -88,7 +88,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D020|W027 / R025|0x1e|1=32 2=32 3=32 4=32|hypothesis · Set gun angles|
 |D039|W001 / R001|stub|—|associated · Deferred construction data for replicated objects|
 |D03E|W089 / R089|0x1e|1=32 2=96 3=96 4=96|unknown|
-|D03F|W028 / R027|0x2|1=1|unknown · Single-bit state replacement|
+|D03F|W028 / R027|0x2|1=1|associated · Cutscene timer state|
 |D041|W090 / R090|0xe|1=16 2=1 3=96|unknown · Signed slot and three-component state|
 |D043|W045 / R045|0xfe|1=128 2=96 3=32 4=96 5=96 6=1 7=E|associated · Replay camera parameters|
 |D044|W011 / R020|0x2|1=32|associated · Camera control list slot synchronization|
@@ -106,10 +106,10 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D136|W001 / R001|stub|—|hypothesis · Candidate deferred reflection data in a prefixed Zstandard block|
 |D137|W001 / R001|stub|—|hypothesis · Candidate unit snapshot in a dual-length Zstandard block|
 |D146|W008 / R008|stream|—|candidate · ReplayVrHandsState|
-|D171|W047 / R047|0x2|1=16|unknown|
+|D171|W047 / R047|0x2|1=16|associated · Current selected target reference|
 |D178|W008 / R008|stream|—|associated · Flight-model fuel stream|
 |F010|W001 / R001|stub|—|associated · Leave mission request|
-|F015|W014 / R019|0x6|1=32 2=48|unknown · Conditional explosion and damage effects|
+|F015|W014 / R019|0x6|1=32 2=48|associated · Conditional explosion and damage effects|
 |F016|W011 / R020|0x2|1=32|hypothesis · Ground explosion smoke effect|
 |F017|W011 / R020|0x2|1=32|hypothesis · Ground explosion fire effect|
 |F018|W001 / R001|stub|—|hypothesis · Switch to inactive state|
@@ -184,7 +184,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0AB|W008 / R008|stream|—|hypothesis · Decoration detachment|
 |F0AC|W005 / R005|0x7ffe|1=1 2=96 3=32 4=64 5=32 6=32 7=32 8=32 9=32 10=32 11=32 12=32 13=32 14=1|associated · Ground damage and destruction-model creation|
 |F0B1|W066 / R066|0xe|1=8 2=8 3=8|associated · Unit single-shot event. Timing alone cannot identify the barrel during a salvo.|
-|F0B2|W048 / R048|0xfe|1=96 2=96 3=8 4=8 5=8 6=8 7=32|unknown|
+|F0B2|W048 / R048|0xfe|1=96 2=96 3=8 4=8 5=8 6=8 7=32|unknown · Two vectors and auxiliary parameters|
 |F0B3|W049 / R049|0x1fe|1=96 2=32 3=8 4=8 5=8 6=8 7=8 8=32|candidate · DebugSphere|
 |F0B6|W001 / R001|stub|—|candidate · SmartCutsceneFinished|
 |F0B8|W008 / R008|stream|—|candidate · PlayAreaEffects|
@@ -234,7 +234,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0FF|W011 / R020|0x2|1=32|unknown · Four-byte state slot|
 |F100|W028 / R027|0x2|1=1|associated · Separate engine controls|
 |F101|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestRepairWithoutMod|
-|F102|W069 / R069|0x1fe|1=96 2=V 3=8 4=8 5=8 6=8 7=32 8=32|unknown|
+|F102|W069 / R069|0x1fe|1=96 2=V 3=8 4=8 5=8 6=8 7=32 8=32|associated · Shot statistics text and associated position|
 |F103|W041 / R041|0x2|1=T|candidate · ConsoleUnitCommand|
 |F104|W067 / R067|0x1e|1=16 2=16 3=8 4=8|candidate · TextHitReport|
 |F108|W028 / R027|0x2|1=1|associated · IR projector switch|
@@ -283,7 +283,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F144|W110 / R110|0x1e|1=8 2=8 3=8 4=8|hypothesis · Unit hit|
 |F148|W060 / R060|0x2|1=V|candidate · ForceMusic|
 |F14B|W118 / R118|0x7e|1=1 2=1 3=1 4=32 5=32 6=48|unknown|
-|F14C|W031 / R031|0x3a|1=8 3=1 4=1 5=1|unknown|
+|F14C|W031 / R031|0x3a|1=8 3=1 4=1 5=1|associated · Ship part damage effect control|
 |F14D|W028 / R027|0x2|1=1|associated · Periscope enable request|
 |F14F|W106 / R106|0xfe|1=32 2=1 3=32 4=32 5=96 6=32 7=32|associated · Strategy order node insertion with slot|
 |F150|W107 / R107|0xe|1=32 2=1 3=32|associated · Strategy order node cleanup with slot|
@@ -319,7 +319,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F172|W047 / R047|0x2|1=16|associated · Target reference relay|
 |F173|W011 / R020|0x2|1=32|associated · Depth charge explosion depth setting|
 |F174|W011 / R020|0x2|1=32|unknown · Indexed state relay|
-|F175|W120 / R120|0xe|1=32 2=16 3=32|unknown|
+|F175|W120 / R120|0xe|1=32 2=16 3=32|unknown · Dispatch by signed index|
 |F176|W011 / R020|0x2|1=32|associated · Ship torpedo hit notification|
 |F177|W028 / R027|0x2|1=1|associated · FPV shell camera control|
 |F179|W001 / R001|stub|—|associated · Radio detection HUD notification|
