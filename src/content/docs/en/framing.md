@@ -1,10 +1,58 @@
 ---
-title: MPI body framing
+title: WRPL outer framing and MPI body framing
 ---
+
+WRPL packet frames and Dagor MPI message bodies use separate framing layers. The outer writer rules below are statically checked for replay version `101431` (build `2.63.0.50`); the [file format and framing](../wire/) page covers the file container and packet-stream reader.
+
+## WRPL outer frames
+
+Each frame is `prefix + header + payload`. The prefix encodes byte count `N`, which includes the header and byte-aligned payload and excludes the prefix. The native writer rounds the written bit count up to whole bytes before emitting the prefix. `N` therefore does not preserve how many bits in the final payload byte are valid; the body framing must supply that boundary.
+
+The native writer selects a 1–5 byte prefix by `N`:
+
+| Writer `N` range | Prefix bytes | Prefix |
+| --- | ---: | --- |
+| `0..63` | 1 | `10xxxxxx`, `0x80 + N` |
+| `64..8,191` | 2 | `01xxxxxx b1`, `0x40 + (N >> 8)`, `N & 0xff` |
+| `8,192..1,048,575` | 3 | `001xxxxx b1 b2`, `0x20 + (N >> 16)`, `(N >> 8) & 0xff`, `N & 0xff` |
+| `1,048,576..134,217,727` | 4 | `0001xxxx b1 b2 b3`, `0x10 + (N >> 24)` followed by three big-endian bytes |
+| `134,217,728..268,435,456` | 5 | `00` followed by big-endian `u32` `N` |
+
+The 2–4 byte bit patterns have greater numeric capacity than the ranges the native writer emits. The table states the writer's selection thresholds and does not by itself establish whether a reader rejects noncanonical encodings. The 4- and 5-byte branches exist in the native writer even though the packet-stream observations on the [file format and framing](../wire/) page use only 1–3 byte forms.
+
+### Type and timestamp header
+
+Immediately after the prefix, the native writer emits a little-endian 16-bit type word. Bit 4 (`0x10`) is the timestamp-inheritance flag. On the first record or when the timestamp differs from the previous emitted timestamp, it writes the low type byte, a zero high byte and a little-endian `u32` timestamp, giving a 6-byte header. When the timestamp is unchanged, it writes only `type | 0x10` in two bytes and inherits the previous timestamp, giving a 2-byte header. The base type is `word & ~0x10`, or `t & 0xEF` in the first header byte.
+
+### Static writer producers
+
+In build `2.63.0.50`, the static producer paths assign base types `0`–`8` as follows. These are writer-side dispatch facts. They do not assign meanings to unresolved fields or bodies.
+
+| Base type | Static writer behavior |
+| ---: | --- |
+| 0 | Empty end record |
+| 1 | Empty continuation record |
+| 2 | Flight-model replay record; payload is the flight-model replay bitstream |
+| 3 | Chat or system message. The producer writes two length-prefixed strings, one byte, two flags and a third length-prefixed string. |
+| 4 | Dagor MPI. Serializes an in-memory packet with its object reference, message ID and payload. |
+| 5 | Writes the next replay segment ID as one 16-bit value immediately after the time header |
+| 6 | ECS control message. The main adapter accepts codes `0x20`–`0x26` at the start of the payload |
+| 7 | Replay snapshot. Wraps a byte-length-prefixed inner snapshot in the outer frame. |
+| 8 | Opening record from the start-record path, which also writes the replay magic and version |
+
+Other type values remain unassigned on this page and should be preserved as opaque.
+
+The type 5 writer derives the next segment ID from the current part number `n` as `n + (n & 1) + 1`. An even `n` advances by one and an odd `n` advances by two. The result is odd, matching the segment ID namespace in replay metadata.
+
+Type 3 string lengths count bytes. Read seven-bit groups least significant first, with the high bit marking continuation. Length 128 encodes as `80 01`. Start the third string immediately after the two flags without realigning.
+
+Type 7 starts with a table of u32 pairs bracketed by two equal u32le byte lengths. A u16 counts entries in the first group. Each entry starts with a zero byte and an entity ID. For a nonempty snapshot read `ULEB128(ceil(bits / 8))` and that many bytes. Later groups require separate layouts.
+
+## MPI body framing
 
 Offsets begin after the object reference and opcode. Bound reads by the outer packet and preserve packet order and the full reference.
 
-## Reflection batches
+### Reflection batches
 
 | Opcode | Before reading the batch |
 | --- | --- |
@@ -18,7 +66,7 @@ Read a little-endian u16 record count. Each record starts with a little-endian u
 
 D136 can contain multiple records for the same entity. Preserve their order. Resolve extended references against full EIDs and lifetimes. Handle short references separately.
 
-## Bit-length prefix
+### MPI bit-length prefix
 
 F073, F074, F09A, F0AB, F0DB and F122 start with a ULEB128 bit count N followed by exactly `ceil(N / 8)` bytes. Consume only N bits. Unused bits in the last byte of F073, F0AB and F0DB can be nonzero.
 
@@ -26,7 +74,7 @@ F073, F074, F09A, F0AB, F0DB and F122 start with a ULEB128 bit count N followed 
 - **F122** begins the child with a flag byte. Zero precedes plain data. One precedes C, U and a Zstandard frame. Other flag values remain undetermined. Validate each branch separately.
 - **F0DB** groups are documented under [weapon positions](../weapons/).
 
-## F0AB candidate record framing
+### F0AB candidate record framing
 
 The following record rule is one candidate that was found by searching the current corpus. Other tail-width rules close the same observed packets, so the boundaries are not uniquely identified. It has not been validated on a fresh set of replays held out before the rule was chosen. Treat it as a reproducible working hypothesis, not as a confirmed protocol requirement.
 
@@ -52,7 +100,7 @@ record = parsed["records"][0]
 print(record["a"], hex(record["w"]), record["z"])  # 1 0xa1b2c300 0
 ```
 
-## F09A plain and LZ4 branches
+### F09A plain and LZ4 branches
 
 The outer ULEB128 count N includes the inner length word. Observed child streams end on a byte boundary. Read a signed little-endian i32 S at the child start and treat the remaining bytes as a single block.
 
@@ -98,6 +146,6 @@ Counterexamples and limits:
 - Scattered hits from offset searches do not establish field semantics. The meanings of `A` and `B`, the fields addressed by the indices, and the interpretation of `v` remain guesses. Only the layout, formulas and constraints above are verified; the `S = 0` branch remains unresolved.
 - Cross-checks against ECS first-component indices and template slots do not establish that `x` names either one. A bit-clearing-mask interpretation of `v` is only a candidate: OR-accumulating `v` per index and clearing those bits in the previous full snapshot still corrupts some previously matching bytes and does not increase the number of fully exact intervals. `v` cannot be treated as a final field value.
 
-## D039 deferred creation
+### D039 deferred creation
 
 Read one flag byte and preserve the following two raw bytes. For the observed flag 1 branch, read C, U and the Zstandard frame from +3. With flag 0, the little-endian u16 at +1 sometimes equals the number of bytes remaining at +3. Counterexamples leave the inner record boundaries open.

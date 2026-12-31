@@ -2,7 +2,7 @@
 title: FlightModel snapshots and second-group boundaries
 ---
 
-Type 2 carries FlightModel snapshots as a bit-packed first group and an optional second group. The order below reproduces the checked layouts for versions 101404, 101421 and 101431. Related pages are [version differences](../../versions/), [layout checks and open questions](../../research/), [engine slots](../../systems/engines/), [entity identity](../identity/) and [weapon trajectories](../trajectory/).
+Type 2 carries FlightModel snapshots as a bit-packed first group and an optional second group. The order below reproduces the checked layouts for versions 101404, 101421 and 101431. Related pages are [version differences](../../versions/), [layout checks and open questions](../../research/), [engine slots](../../systems/engines/), [entity identity](../identity/), [weapon trajectories](../trajectory/) and [sensor records and seeker blocks](../../systems/radar/).
 
 ## Reader conventions
 
@@ -57,7 +57,7 @@ Read these fields in order after the non-`skip` marker.
 | 13 | Byte-pair block | Defined below. |
 | 14 | Target block | Defined below. |
 | 15 | `gate = bit()` | If `gate` is one, read two `u16()` values. |
-| 16 | `gate = bit()` | If `gate` is one, read `L = u32()`, then advance `L` bits. `L` is a bit count. Reject a skip beyond the payload. |
+| 16 | Seeker block | Defined below. The reader first reads one guard bit. If it is one, read `L = u32()`, then skip `L` bits. `L` is a bit count. Reject a skip beyond the payload. |
 
 After step 16, continue with the next UID entry. A complete first-group parse reaches the `0x7FF` terminator with every preceding entry consumed cleanly.
 
@@ -84,7 +84,7 @@ The checked reader's code accepts counts from zero through fifteen and rejects l
 
 Read a count byte `c`. The checked reader's code accepts zero through four and rejects larger values. Rejection above four has no observed valid case and rests only on that reader code path. Then read `c` sensor records back to back with no alignment between them. When `c` is nonzero, read one extra trailing byte after the last sensor record.
 
-Every sensor record starts with a one-bit `first` value and a status byte `st`. Let `type = st >> 4`. The low nibble has no branch in this reader.
+Every sensor record starts with a one-bit `first` value and a status byte `st`. In the paired writer and reader implementations of `2.63.0.50`, `first` is an independent boolean, the high nibble of `st` is `kind`, and the low nibble is `slot`. The writer fills the low nibble from a separate slot field, while the reader branches only on the high nibble. The table below keeps the reader notation `type = st >> 4`. For `kind = 1`, the next bit `A` is a serialization gate derived from optional state fields. This bit alone does not establish tracking or lock.
 
 | `type` | Condition | Remaining reads |
 | ---: | --- | --- |
@@ -92,13 +92,13 @@ Every sensor record starts with a one-bit `first` value and a status byte `st`. 
 | 1 | `A = 1` | Read `q = u16()`, `u32()`, three `u16()` values, one `byte()` if `q >= 0x8000`, then `B = bit()` and one `byte()` if `B` is one. Continue to the common tail. |
 | 2 | `first = 0` | Return from this sensor immediately. The common tail is absent for this record. |
 | 2 | `first = 1` | Read one bit without a branch, `u16()`, 12 bytes, 12 bytes and `u32()`. Continue to the common tail. |
-| 3 | Any | Parse error after `first` and `st`. No valid checked record reaches this branch; it rests only on reader implementation. |
-| 4 | Next bit `D` | If `D` is one, read 12 bytes. Continue to the common tail. No valid checked record has type 4, so this row rests only on reader implementation. |
+| 3 | `first` | In 101431, return immediately for zero. For one, read a flag and its optional 96 bits, then 96, 128, 32 and 32 bits. Continue to the common tail. |
+| 4 | `D = bit()` | Read 96 bits if D is set. In 101431 read a second flag that gates a bit and a 16-bit value. Continue to the common tail. |
 | 0 or 5–15 | Any | No type-specific body. Continue to the common tail. No valid checked record has these types, so this row rests only on reader implementation. |
 
 For records that reach the common tail, read `C = bit()`. If `C` is zero, the sensor record ends. If `C` is one, read a six-bit count `n`, then `n` values of `u32()`, then six more bits. The final six bits are consumed without a value check.
 
-An early return leaves later fields of that sensor unread. Their values are unknown and must not be recorded as zero or as missing fields. The next sensor, when present, starts at the current bit cursor. The type, gates and lists above describe layout branches. They do not establish sensor type, tracking state, radar model or lock state.
+An early return leaves later fields of that sensor unread. Their values are unknown and must not be recorded as zero or as missing fields. The next sensor, when present, starts at the current bit cursor. The type, gates and lists above describe layout branches. They do not establish sensor type, tracking state, radar model or lock state. The record header, slot field and seeker boundary are also described under [sensor records and seeker blocks](../../systems/radar/).
 
 ### Byte-pair block
 
@@ -106,7 +106,9 @@ Read `m = byte()`. Then read `m` pairs of two bytes, for `16 * m` bits. If `m` i
 
 ### Target block
 
-`v1` and `v2` are community aliases for the two bytes in step 1 below. Each target entry has its own `v2` in the current aircraft's FM snapshot. Read it at the current bit cursor and preserve the entire byte, including zero. The low three bits may indicate which aircraft systems use this designation. The individual consumers remain unknown. Aircraft equipment, installed stores and a projectile's own guidance capabilities each require separate evidence.
+`v1` and `v2` are community aliases for the two bytes in step 1 below. The current client's reflected names are `sourceType` and `guidanceMask`. Each target entry carries its own values in the aircraft's FM snapshot. Read both bytes at the current bit cursor and preserve unknown values and bits.
+
+The native `DesignationSourceType` values are `0 DUMMY`, `1 CROSSHAIR`, `2 CAMERA`, `3 HELMET`, `4 INS`, `5 SENSOR`, `6 RADAR`, `7 RADAR_SS`, `8 ESM` and `9 SHELL_FPV`. `10 MAX` is an enum bound and `255 INVALID` marks an invalid source. The generator assigns `guidanceMask` by ORing `1 << (triggerNo - 7)` for trigger numbers 7–9. Thus bit `001` corresponds to `AGM_TRIGGER` (7), `010` to `AAM_TRIGGER` (8), and `100` to `GUIDED_BOMBS_TRIGGER` (9). A combined value, such as `101`, assigns the same designation to two trigger groups. The mask belongs to the aircraft record; it does not describe a projectile's own guidance. Zero and unrecognized high bits remain valid input to preserve.
 
 See [field calculations](../calculations/) for a conditional projection check and its failure cases.
 
@@ -114,21 +116,33 @@ Read a four-bit target count `n`. The checked reader's code accepts zero through
 
 | Order | Read | Branch |
 | ---: | --- | --- |
-| 1 | `byte()`, `byte()` | Always present. |
-| 2 | `X = bit()` | If `X` is one, read 12 bytes. Otherwise consume no vector here. No valid checked record sets `X` to one, so that branch rests only on reader implementation. |
-| 3 | `V = bit()`, then 12 bytes | The 12 bytes are always present. After them, `V = 1` adds six bytes and `V = 0` adds twelve bytes. |
-| 4 | `u32()` | Always present. |
-| 5 | Three bits `a`, `b`, `c` | The first two are consumed without a branch. If `c` is one, read one byte. No valid checked record sets `c` to one, so that branch rests only on reader implementation. |
-| 6 | Three bits `d`, `e`, `f` | The first and third are consumed without a branch. Only `e` gates a byte. Setting `f` adds nothing. |
-| 7 | `g = bit()` | If `g` is one, read `u32()`. |
+| 1 | `v1 sourceType`, `v2 guidanceMask` | u8 × 2 |
+| 2 | `v3 hasAimPos` | One bit. If set, read `v4 aimPos` as three f32 values. |
+| 3 | `hasDist` | One bit. If set, read `v6 pos` (3 × f32) and `v9 relVel` (3 × i16). Otherwise read `v7 dir` and `v9 relVel` (3 × f32 each). |
+| 4 | `v5 time` | f32 in seconds |
+| 5 | `v8 hasDopplerSpeed`, `v10 laserIllumination`, `hasAngle` | One bit each. The third bit gates the u8 code for `v11 laserBeamMaxAngle`. The absent angle defaults to −1. |
+| 6 | `d = v12 radarIllumination`, `e = hasUid`, `f = v13 isSelected` | One bit each. After f, read `v14 uid` as u8 if e is set. |
+| 7 | `g = bit()` | If set, read `v15` (u32), the input to the result’s targetId. |
 
-The always-present 12 bytes in order 3 are the vector examined under [target vectors and open questions](../../research/). The six-byte branch is read as three 16-bit groups. The twelve-byte branch is read as three binary32 values. Their directional agreement is partial and conditional. These branches do not establish a complete velocity, a target identifier, a sensor source or radar lock.
+In the paired writer and reader and reflection table of `2.63.0.50`, row 6 uses `d` for `radarIllumination`, `e` for the `uid` presence bit and `f` for `isSelected`; `uid` defaults to `0`. The 32-bit tail word in row 7 defaults to `-1`. The writer emits a zero presence bit for `-1`, and a one presence bit followed by the raw 32-bit value for every other value. The current class member table registers no separate name for this tail word.
+
+The `101431` target record in the current `2.63.0.50` writer and reader adds one optional integer after these fields. Read a presence bit first. Zero leaves the integer at its default `-1`. One starts a one-to-three-byte encoding: byte `b0` carries a continuation bit in its most significant bit and value bits `0:6` in its low seven bits; if the continuation bit is one, `b1` supplies value bits `7:13`; if it continues again, `b2` supplies value bits `14:15`. The canonical writer emits only the low 16 bits of a nonnegative 32-bit source value. The canonical ranges are `0..127` in 8 payload bits, `128..16383` in 16 payload bits and `16384..65535` in 24 payload bits, or `9`, `17` and `25` bits including the presence bit. The native reflection name is `triggerNo`. This trailing item belongs to the current `101431` layout. The earlier layouts for `101404` and `101421` are not rewritten from it.
+
+See [field calculations](../calculations/) for relative velocity quantization, time compensation and the Doppler sign, and [research notes](../../research/) for earlier directional checks.
+
+### Seeker block
+
+After the target block comes the separate optional item in step 15: one guard bit, followed by two `u16()` values when the guard is one. Step 16 then reads the seeker block. The 32-bit content in step 15 is outside the seeker length word.
+
+In the paired writer and reader implementations of `2.63.0.50`, the seeker block starts with one guard bit. Zero ends the block. One is followed by a 32-bit unsigned bit length `L` covering the subsequent slot payload and excluding the guard bit and `L` itself. Each slot starts with one presence bit. An empty slot consumes only that bit. A present slot then contains one complete 32-bit word followed by a variable-length state body determined by the object in that slot. Slots carry no separate slot count, no alignment and no fixed wire length; use `L` to locate the end of the payload.
+
+In 101431 the first 32-bit word matches a candidate object. Two different field splits give the same numbers in older samples. See [seeker blocks](../../systems/radar/) for the category registry and optical state branch.
 
 ## Unknown bits and observation limits
 
 In version 101431, the extra bit in step 10 was zero in every checked record. Its exact meaning is undetermined, and zero is an observation rather than a required value. Omitting the bit shifts every following field. A failure caused by that shift cannot be used to infer that an entry or second group is absent. Versions 101404 and 101421 keep the earlier layout without this bit.
 
-Several consumed fields have no established meaning. These include the opaque prefix bits, the gated raw block, the signed-varint lists, the seven-byte tail, the extra version bit, the per-engine fields, the opaque byte-pair block, the target flags and the final skipped bits. Their bit positions are reproducible. Their semantics remain open.
+Several consumed fields have no established meaning. These include the opaque prefix bits, the gated raw block, the signed-varint lists, the seven-byte tail, the extra version bit, the per-engine fields, the opaque byte-pair block, the remaining nested seeker fields. Their bit positions are reproducible. Their semantics remain open.
 
 The `noData` and `skip` labels mean that the entry carries no position in this first-group snapshot. They do not establish why it is absent or whether another packet contains it. A spatial association for a target vector does not prove lock state, hostile identity or radar ownership.
 

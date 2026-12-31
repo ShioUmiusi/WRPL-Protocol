@@ -4,7 +4,7 @@ title: WRPL container, framing and MPI encoding
 
 ## File layout
 
-For versions `101404` and `101421`, offsets are absolute and ranges are half-open. Read fixed-width integers in little-endian order. Before using any fixed offset, identify the container:
+For versions `101404`, `101421` and `101431`, offsets are absolute and ranges are half-open. Read fixed-width integers in little-endian order. Before using any fixed offset, identify the container:
 
 | Offset or range | Content |
 | --- | --- |
@@ -12,7 +12,7 @@ For versions `101404` and `101421`, offsets are absolute and ranges are half-ope
 | `4` | `u32` file version, little-endian |
 | `[0, 1224)` | Fixed file header, 1224 bytes |
 
-Reject a file whose magic does not match. The container offsets above are verified for versions `101404` and `101421`; do not silently apply them to an unknown version. The packet framing below has also been compared for `101431` starting from an already decompressed stream, without assuming that its file container layout is identical. Version-dependent behavior is listed under [version differences](../versions/).
+Reject a file whose magic does not match. The current `2.63.0.50` build writes replay version `101431`, and its header reader accepts only that version. The container offsets above are verified for `101404`, `101421` and `101431`; do not silently apply them to an unknown version. Version-dependent behavior is listed under [version differences](../versions/).
 
 | Offset | Content |
 | --- | --- |
@@ -33,13 +33,17 @@ Both FAT BLKs start with `0x01`. Counts, byte lengths and indices use ULEB128. E
 
 ## Packet stream
 
-This framing layer is verified for versions `101404`, `101421` and `101431`. At frame offset `p`, read prefix bytes `f`, `b1`, `b2` as needed. Length `N` counts the header and body only.
+The one-, two- and three-byte prefix forms are verified in replay traffic for versions `101404`, `101421` and `101431`. The current `2.63.0.50` writer implements all five forms below; the four- and five-byte branches rest on that writer and synthetic boundary vectors. At frame offset `p`, read `f` and the following bytes required by its leading bits. Length `N` counts the header and body only.
 
 | First byte | Prefix bytes `w` | `N` |
 | --- | ---: | --- |
 | `1xxxxxxx` | 1 | `f & 127` |
 | `01xxxxxx` | 2 | `(f & 63) × 256 + b1` |
 | `001xxxxx` | 3 | `(f & 31) × 65536 + b1 × 256 + b2` |
+| `0001xxxx` | 4 | `(f & 15) × 16777216 + b1 × 65536 + b2 × 256 + b3` |
+| `00000000` | 5 | Big-endian `u32` formed by `b1`–`b4` |
+
+The current writer selects the forms at these `N` ranges: `0..63`, `64..8191`, `8192..1048575`, `1048576..134217727`, and `134217728..268435456`. The final form writes `0x00` followed by a big-endian `u32(N)`.
 
 Reject unknown or truncated prefixes. Set `start = p + w` and `end = start + N`. Check that the packet fits in the stream and has at least two bytes. Read `t` at `start` and compute `ptype = t & 0xEF`.
 
@@ -58,10 +62,11 @@ Synthetic regression vectors, with prefix included:
 | 0 | Empty, end of stream |
 | 1 | Empty, continue reading |
 | 2 | Motion records grouped in a bitstream. Preserve the bit cursor across groups |
-| 3 | Chat, two strings each prefixed by a `u8` byte length, then a variable tail |
+| 3 | Chat or system message. Three strings have 7-bit continuation length prefixes; an intervening byte and two flags follow the first two strings. |
 | 4 | Dagor MPI |
+| 5 | Next replay segment ID as one 16-bit value |
 | 6 | ECS, control code at `B[0]` |
-| 7 | Not yet interpreted. Preserve all `N - h` body bytes as opaque and continue reading |
+| 7 | Replay snapshot with an inner byte-length-prefixed payload. Preserve uninterpreted inner fields. |
 | 8 | Opening packet, use the body length derived from the frame |
 
 Do not discard an uninterpreted body or treat it as stream corruption. Other unlisted type values likewise have no body layout assigned on this page and should be preserved as opaque until a rule is verified.
@@ -79,7 +84,7 @@ for frame in iter_frames(packet_stream, ptypes={4}):
     print(frame.index, frame.timestamp_ms, frame.payload.hex())
 ```
 
-The iterator restores timestamps before filtering, returns read-only `memoryview` payloads and raises `ProtocolError` for malformed framing. Run the tests from `examples/python` with `python -m unittest discover`.
+The iterator restores timestamps before filtering, returns read-only `memoryview` payloads and raises `ProtocolError` for malformed framing. It implements the one-, two- and three-byte prefix forms above; the four- and five-byte branches are not implemented in that example. Run the tests from `examples/python` with `python -m unittest discover`.
 
 ## Dagor MPI
 
