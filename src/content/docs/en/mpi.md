@@ -47,6 +47,30 @@ Pair `F075` † (empty start) with `F077` † (end) by full object reference in 
 - `D04A` † batches properties on object `0x5803`. Read N at `+2 u16`, then N pairs from +4 (`u16` key and 32 raw bits). Cockpit attribution, names and units remain tentative.
 - `F02D` on object `0x5802` begins with a compression byte. Zero leads directly to a reflection batch; checked value 1 skips two ULEB128 values and decompresses with Zstandard. Other values remain undetermined. `F0AA` starts directly with a batch; observed batches contain one record, without fixing the count at one. Read a `u16` count, then a `u16` byte length per record excluding itself. Each record begins with an object reference. Slot records are one subtype.
 
+### D043 camera parameters and entity reference
+
+Client 2.63.0.50 writes `FE 01` at +2, the ULEB128 encoding of mask 0xFE. Count bits from the end of the message ID with no alignment between fields. The coordinate frames of the first five fields remain unresolved.
+
+| Field | Start bit | Width in bits | Contents |
+|---|---:|---:|---|
+| #1 | 32 | 128 | Four floating-point components |
+| #2 | 160 | 96 | Three components |
+| #3 | 256 | 32 | Separate scalar |
+| #4 | 288 | 96 | Three components |
+| #5 | 384 | 96 | Three components |
+| #6 | 480 | 1 | Independent camera flag, exact mode unresolved |
+| #7 | 481 | 16, 24 or 32 | Compressed ECS entity reference |
+
+**Read #7 at bit 481 for either value of #6.** Read two octets in stream order and assemble a little-endian word W. Match the following rows in order. Read extra octets and words at the current bit cursor.
+
+| Condition | EID decoding |
+|---|---|
+| `W & 1` is nonzero | `((W >> 2) << 10) \| ((W >> 1) & 1)` |
+| Otherwise `W & 2` is nonzero | `((W >> 2) << 10) \| (2 + read_u8())` |
+| Otherwise | Set `V = W + 65536 * read_u16le()` and compute `(((V >> 2) & 0xfffff) << 10) \| (V >> 22)` using unsigned arithmetic |
+
+EID zero is invalid and can coexist with #6 set. Nonzero references can resolve to entities such as rockets or bombs. The reference alone does not establish an aiming target. Rounding the field end up to a byte gives width-table offsets of 63, 64 and 65 respectively. The current reader and writer support the 32-bit form, which remains unobserved in the checked D043 records.
+
 ### Reflection inner payloads in `F02D`, `F0AA`, and `D136`
 
 Reflection records in all three messages share one field-sequence layout. `F0AA` enters the batch directly. For `F02D`, flag 0 enters the batch directly, and the checked value 1 uses the compression envelope; other flag values remain undetermined and must not be assigned to either branch. The envelope reads two ULEB128 values for the compressed and decompressed byte counts, followed by a Zstandard frame; its output is the batch. The checked first byte of `D136` is 1, followed by the same two lengths and decompression; other first-byte values remain undetermined. A batch starts with a `u16` count. Each record starts with a `u16` byte length excluding that length field, followed by an object reference and the inner payload described here.
