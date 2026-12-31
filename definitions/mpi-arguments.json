@@ -95,14 +95,6 @@
     "detailEn": "#1 is the unit version and #2 the entry index with index < count. For representable inputs #3 and #4 use q = trunc(float32(x × 64)), sign-extended as i16. Reconstruct q/64 with absolute truncation error below 1/64. The caller supplies implicit constant 1 for diagnostic label Daisy. It consumes no payload bit. Quantity and units remain open.",
     "status": "unknown"
   },
-  "F061": {
-    "group": "unknown",
-    "zh": "版本与五个状态开关",
-    "en": "Version and five state switches",
-    "detailZh": "#1 为单位版本。#2 至 #4 各自选择一对状态槽中的一个置位。满足对象状态门限时，#5 选择 0.0 或 1.0，#6 为真时调用更新函数，否则直接赋值。五位各自独立，不能合成一个枚举。",
-    "detailEn": "#1 is the unit version. Each of #2–#4 sets one of two state slots. Under the object-state gate #5 selects 0.0 or 1.0. #6 invokes an update when set and otherwise assigns directly. Decode five individual bits.",
-    "status": "unknown"
-  },
   "F04F": {
     "group": "unit",
     "zh": "损伤碎块版本检查",

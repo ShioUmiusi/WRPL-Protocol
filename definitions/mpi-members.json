@@ -772,8 +772,8 @@
     "group": "unknown",
     "zh": "带符号槽号与三分量状态",
     "en": "Signed slot and three-component state",
-    "detailZh": "2.63.0.54 · 字段依次为 s16 索引、1 位标志和三个 f32。仅当索引非负且严格小于本地记录数时才更新该槽。三分量的物理意义和单位未定。",
-    "detailEn": "2.63.0.54 · Fields are a signed 16-bit index, one flag bit and three f32 components. Update the slot only for a nonnegative index strictly below the local count. Component meaning and units remain open.",
+    "detailZh": "2.63.0.54 · 字段依次为 s16 索引、1 位标志和三个 f32。仅当索引非负且严格小于本地记录数时才更新该槽。三分量的物理意义和单位未定。 已核实的一条发送路径从同一槽取出三个分量，标志置 1。接收时覆盖三个分量和标志，不做归一化。",
+    "detailEn": "2.63.0.54 · Fields are a signed 16-bit index, one flag bit and three f32 components. Update the slot only for a nonnegative index strictly below the local count. Component meaning and units remain open. One verified producer copies all three components from the indexed slot and sets the flag. The receiver overwrites the components and flag without normalization.",
     "status": "unknown",
     "nativeMembers": []
   },
@@ -799,8 +799,8 @@
     "group": "unknown",
     "zh": "索引与嵌套状态流",
     "en": "Index and nested state stream",
-    "detailZh": "2.63.0.54 · 按字段掩码读取 32 位索引和嵌套流。接收路径检查上界、对象类型和归属，索引 0 至 3 有专用槽。内层首字节参与对象分配。不得把完整字段组合视作固定长度。",
-    "detailEn": "2.63.0.54 · A field mask selects a 32-bit index and a nested stream. The handler checks bounds, type and ownership. Slots 0 through 3 have a dedicated path. The first inner byte contributes to allocation. Do not assume a fixed full-field layout.",
+    "detailZh": "2.63.0.54 · 按字段掩码读取 32 位索引和嵌套流。接收路径检查上界、对象类型和归属，索引 0 至 3 有专用槽。内层首字节参与对象分配。不得把完整字段组合视作固定长度。 一处内部查表直接比较完整 16 位值和表长，不能套用低 11 位索引。解析成功才复制临时记录集合，并向相关对象传播。",
+    "detailEn": "2.63.0.54 · A field mask selects a 32-bit index and a nested stream. The handler checks bounds, type and ownership. Slots 0 through 3 have a dedicated path. The first inner byte contributes to allocation. Do not assume a fixed full-field layout. An internal lookup compares the entire 16-bit value with the table size. Do not mask it to 11 bits. A successful parse copies the temporary records and propagates them to related objects.",
     "status": "unknown",
     "nativeMembers": []
   },
@@ -1055,5 +1055,41 @@
     "nativeMembers": [],
     "detailZh": "2.63.0.54 · 依次读取 u8 槽号、三 f32 空间点、变换位和历史更新位。越界槽号退出。历史更新位置 1 时先保存上一组几何结果并重置累积量。变换位为 0 时进入几何求解路径，为 1 时走方向变换。常规刷新和恢复状态变化都可发送。timeToRestore 是本地触发条件，线上没有倒计时字段。",
     "detailEn": "2.63.0.54 · Read a u8 slot, a point of three f32 values, a transform bit and a history-update bit. Reject out-of-range slots. The history bit saves the previous geometry and resets an accumulator. Transform bit 0 selects the geometry solver and 1 selects the direction transform. Both regular refreshes and recovery transitions can send this message. The local timeToRestore countdown is not on the wire."
+  },
+  "F061": {
+    "group": "unit",
+    "zh": "起落架相关状态与三个选择位",
+    "en": "Gear-related state and three selectors",
+    "detailZh": "#1 为单位版本。#2 至 #4 各自选择一对状态槽中的一个置位。满足对象状态门限时，#5 选择 0.0 或 1.0，#6 为真时调用更新函数，否则直接赋值。五位各自独立，不能合成一个枚举。 字段 5 关联起落架状态。飞行控制器在一条路径上清零该控制量并设置事件字节，调用方据此触发 onGearStateChange。字段 2 至 4 选择三对独立槽，尚未证明对应哪三个部件。",
+    "detailEn": "#1 is the unit version. Each of #2–#4 sets one of two state slots. Under the object-state gate #5 selects 0.0 or 1.0. #6 invokes an update when set and otherwise assigns directly. Decode five individual bits. Field 5 is gear-related. On one path the flight controller clears the control value and sets the event byte used to trigger onGearStateChange. Fields 2–4 select three independent pairs of slots. Their component identities remain open.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F06F": {
+    "group": "unknown",
+    "zh": "接收标记和最近一次标志",
+    "en": "Receipt marker and latest flag",
+    "detailZh": "2.63.0.54 · 字段 1 为一位。每次处理将接收标记置 1，另一个槽覆盖为当前位。收到 0 不清除接收标记。后续业务消费者待核。",
+    "detailEn": "2.63.0.54 · Field 1 is one bit. Each application sets a receipt marker and replaces a separate slot with the current bit. A zero bit leaves the receipt marker set. Its later use is unresolved.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "F154": {
+    "group": "unknown",
+    "zh": "对象关联容器维护触发",
+    "en": "Trigger for related-object container maintenance",
+    "detailZh": "2.63.0.54 · 已核实的提交路径没有附加载荷。接收端在身份检查后维护关联容器。相邻的 F160 另有索引字段，不能借用。",
+    "detailEn": "2.63.0.54 · The verified submission path has no additional payload. The receiver checks identity before maintaining a related container. The index in the neighboring F160 handler does not apply here.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "F156": {
+    "group": "unknown",
+    "zh": "嵌套流中的两类条件更新",
+    "en": "Two conditional updates in a nested stream",
+    "detailZh": "2.63.0.54 · 掩码 0x02。唯一字段为嵌套流。非空完整记录先读 u8 组号和一位分支，再读 16 位条数。两支使用不同的本地数组。缺分支位应标记截断，不能由原生回退行为推定有效的零分支。",
+    "detailEn": "2.63.0.54 · Mask 0x02 selects one nested stream. A complete nonempty record starts with a u8 group, one branch bit and a 16-bit count. Each branch updates a different local array. Flag a missing selector as truncated even though the native path can fall through to the zero branch.",
+    "status": "unknown",
+    "nativeMembers": []
   }
 }

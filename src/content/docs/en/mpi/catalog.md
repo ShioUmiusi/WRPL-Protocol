@@ -142,10 +142,10 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F05B|W037 / R038|0x2|1=16|associated · Context object reference used in camera changes|
 |F05D|W001 / R001|stub|—|associated · End-of-match notification|
 |F05E|W001 / R001|stub|—|associated · Server quit notice|
-|F061|W086 / R087|0x7e|1=8 2=1 3=1 4=1 5=1 6=1|unknown · Version and five state switches|
+|F061|W086 / R087|0x7e|1=8 2=1 3=1 4=1 5=1 6=1|associated · Gear-related state and three selectors|
 |F06A|W062 / R062|0x1e|1=V 2=V 3=32 4=1|candidate · DialogMessageAction|
 |F06B|W001 / R001|stub|—|candidate · ResetGroundModelPositionDeltas|
-|F06F|W028 / R027|0x2|1=1|unknown|
+|F06F|W028 / R027|0x2|1=1|unknown · Receipt marker and latest flag|
 |F070|W094 / R094|0x1e|1=8 2=16 3=16 4=16|unknown · Version, entry index and fixed-point pair|
 |F071|W001 / R001|stub|—|associated · In-air rearm request|
 |F073|W008 / R008|stream|—|associated · Batch position synchronization for ground units|
@@ -290,9 +290,9 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F151|W001 / R001|stub|—|associated · Firework use event|
 |F152|W001 / R001|stub|—|associated · Firework sequence follow-up|
 |F153|W082 / R082|0x7e|1=8 2=16 3=16 4=16 5=32 6=1|unknown|
-|F154|W001 / R001|stub|—|unknown|
+|F154|W001 / R001|stub|—|unknown · Trigger for related-object container maintenance|
 |F155|W108 / R108|0x6|1=32 2=S|unknown · Index and nested state stream|
-|F156|W033 / R033|0x2|1=S|unknown|
+|F156|W033 / R033|0x2|1=S|unknown · Two conditional updates in a nested stream|
 |F157|W035 / R035|0x3e|1=16 2=32 3=V 4=16 5=8|associated · Severe damage report|
 |F158|W030 / R029|0x6|1=1 2=32|associated · Mission support unit respawn|
 |F159|W051 / R051|0xe|1=16 2=32 3=32|associated · Ship hit and armor-block event|

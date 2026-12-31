@@ -156,6 +156,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 
 2.63.0.54 · Field 1 is a u16 handle h. One producer path passes through a camera list change from playerCameraFollow. Other entry points exist. After context checks the reader allows only h < 0x1800, groups 0, 1 and 2. Index the shared table with h & 0x7FF. The reader exits before lookup for 0xFFFF, so this value alone cannot clear the reference. Object and permission checks govern the update. Only one path also copies timing state.
 
+### F061 · Gear-related state and three selectors
+
+#1 is the unit version. Each of #2–#4 sets one of two state slots. Under the object-state gate #5 selects 0.0 or 1.0. #6 invokes an update when set and otherwise assigns directly. Decode five individual bits. Field 5 is gear-related. On one path the flight controller clears the control value and sets the event byte used to trigger onGearStateChange. Fields 2–4 select three independent pairs of slots. Their component identities remain open.
+
 ### F071 · In-air rearm request
 
 2.63.0.54 · No extra fields. The sender identifies in-air rearming. Airfield rearming uses F09E. The receiver combines isLimitedAmmo with other local conditions. A request establishes neither completion nor amount.
@@ -416,11 +420,15 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 ### D041 · Signed slot and three-component state
 
-2.63.0.54 · Fields are a signed 16-bit index, one flag bit and three f32 components. Update the slot only for a nonnegative index strictly below the local count. Component meaning and units remain open.
+2.63.0.54 · Fields are a signed 16-bit index, one flag bit and three f32 components. Update the slot only for a nonnegative index strictly below the local count. Component meaning and units remain open. One verified producer copies all three components from the indexed slot and sets the flag. The receiver overwrites the components and flag without normalization.
 
 ### D048 · Fixed-stride batch
 
 2.63.0.54 · The count uses up to five low-first seven-bit varuint32 groups. Require a positive count no greater than floor(remainingBits / 192). Each record contains u32, a four-byte gap, f64, u8 and a seven-byte gap. The receiver narrows f64 to f32. Preserve gaps without assuming zeros.
+
+### F06F · Receipt marker and latest flag
+
+2.63.0.54 · Field 1 is one bit. Each application sets a receipt marker and replaces a separate slot with the current bit. A zero bit leaves the receipt marker set. Its later use is unresolved.
 
 ### F0A7 · Reference list replacement
 
@@ -446,9 +454,17 @@ A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes f
 
 2.63.0.54 · A handle and three f32 components. After resolution the receiver subtracts the object position from the supplied point and computes Euclidean distance for a spatial query.
 
+### F154 · Trigger for related-object container maintenance
+
+2.63.0.54 · The verified submission path has no additional payload. The receiver checks identity before maintaining a related container. The index in the neighboring F160 handler does not apply here.
+
 ### F155 · Index and nested state stream
 
-2.63.0.54 · A field mask selects a 32-bit index and a nested stream. The handler checks bounds, type and ownership. Slots 0 through 3 have a dedicated path. The first inner byte contributes to allocation. Do not assume a fixed full-field layout.
+2.63.0.54 · A field mask selects a 32-bit index and a nested stream. The handler checks bounds, type and ownership. Slots 0 through 3 have a dedicated path. The first inner byte contributes to allocation. Do not assume a fixed full-field layout. An internal lookup compares the entire 16-bit value with the table size. Do not mask it to 11 bits. A successful parse copies the temporary records and propagates them to related objects.
+
+### F156 · Two conditional updates in a nested stream
+
+2.63.0.54 · Mask 0x02 selects one nested stream. A complete nonempty record starts with a u8 group, one branch bit and a 16-bit count. Each branch updates a different local array. Flag a missing selector as truncated even though the native path can fall through to the zero branch.
 
 ### F15F · Two-reference state stream
 
@@ -827,6 +843,33 @@ reload = timeToBailOut + (u - 1.5) * timeToBailOutDeviation
 if old > 0:
     new = float32(old - dt)
     expired = new <= 0
+```
+
+### F061
+
+In the verified producer, field 5 compares a finite state value strictly against 0.5 and field 6 is set. The receiver also supports a direct write when field 6 is clear. The full update path may fall back to 1.0 depending on local state. Additional checks govern event emission.
+
+```text
+field5 = gearRelatedValue > 0.5
+# After receiver version and state checks
+value = 1.0 if field5 else 0.0
+if field6: update(value)
+else: controlValue = value
+```
+
+### F156
+
+The local update count uses signed 16-bit comparisons. The high nibble of the group must match that of the owner version. Branch 1 adds a u16 reference after the count. Each entry begins with a presence bit. Consume surplus entries as well. The rule below covers complete records.
+
+```text
+limit = min(s16(count), s16(localCount))
+apply = ((group ^ ownerVersion) < 16) and (0 <= i < limit)
+# Per entry, after reading presence
+if branch:
+    word = read_u16() if present else 0xFFFF
+else:
+    word = (read_bits(4) << 12) if present else 0xFFFF
+    extra = read_bits(2) if present else 0
 ```
 
 ### F12A

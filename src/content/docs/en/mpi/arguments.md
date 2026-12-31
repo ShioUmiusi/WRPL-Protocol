@@ -74,10 +74,6 @@ With E=100 and flags=0x83 the calls receive 98, 99 and 100 with offsets near 0, 
 
 #1 is the unit version and #2 the entry index with index < count. For representable inputs #3 and #4 use q = trunc(float32(x × 64)), sign-extended as i16. Reconstruct q/64 with absolute truncation error below 1/64. The caller supplies implicit constant 0 for diagnostic label Amaranth. It consumes no payload bit. Quantity and units remain open.
 
-### F061 · Version and five state switches
-
-#1 is the unit version. Each of #2–#4 sets one of two state slots. Under the object-state gate #5 selects 0.0 or 1.0. #6 invokes an update when set and otherwise assigns directly. Decode five individual bits.
-
 ### F070 · Version, entry index and fixed-point pair
 
 #1 is the unit version and #2 the entry index with index < count. For representable inputs #3 and #4 use q = trunc(float32(x × 64)), sign-extended as i16. Reconstruct q/64 with absolute truncation error below 1/64. The caller supplies implicit constant 1 for diagnostic label Daisy. It consumes no payload bit. Quantity and units remain open.
