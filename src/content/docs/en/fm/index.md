@@ -40,7 +40,7 @@ The terminator entry `0x7FF` has no payload. An explicit UID is masked before th
 
 ### How the writer produces the marker
 
-Client 2.63.0.50 uses `sensorsSeparateServerSideDetection` on this path. A is the high bit of an internal flag word and B is a separate Boolean state byte. In wire order, the enabled path preserves both inputs. The disabled path writes their logical AND twice.
+The Unit script bindings in client 2.63.0.50 name the inputs. A is `isFarAway`, the general far-away flag. B is `isFarAwayForSensors`, the sensor-specific far-away flag. With `sensorsSeparateServerSideDetection` enabled, the writer preserves both inputs in that order. With it disabled, the writer emits their logical AND twice.
 
 | A | B | Enabled | Disabled |
 |---|---|---|---|
@@ -49,7 +49,9 @@ Client 2.63.0.50 uses `sensorsSeparateServerSideDetection` on this path. A is th
 | 1 | 0 | `10` | `00` |
 | 1 | 1 | `11` | `11` |
 
-The table assumes canonical Boolean values 0 and 1 for B. With separation disabled, `00` cannot distinguish the first three inputs. Only `11` skips the entry in either mode. Decoding requires no preset information. The marker alone cannot identify the sensor associated with each input.
+The table assumes canonical Boolean values 0 and 1 for B. With separation disabled, `00` cannot distinguish the first three inputs. Only `11` skips the entry in either mode. Decoding requires no preset information.
+
+For example, `10` sets only the general flag. The entry still carries position. In Datamine 2.63.0.47, `reactivegui/hud/sensorviewindicator.das` checks `!A || !B` when drawing unit information, alongside delay, rendering and distance checks. When choosing the target position for the tactical view, it separately requires `!A`. Thus `10` passes the first far-away check and fails the second. The flags alone establish neither radar lock nor visual contact and encode no specific distance.
 
 ### Position-bearing continuation
 
