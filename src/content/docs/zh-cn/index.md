@@ -1,15 +1,26 @@
 ---
-title: 战争雷霆回放协议参考
+title: WRPL 协议字典
 ---
-从文件偏移开始解析 WRPL，或按编号查找单条消息。按 **Ctrl + K** 可搜索事件名、十六进制编号和字段。
 
-[配置与回放对照](./datamine/) · [MPI 编号索引](./reference/mpi-index/) · [ECS 消息类](./ecs/classes/) · [组件哈希](./ecs/components/) · [战场重建](./reconstruction/identity/) · [研究领域](./research-fields/) · [待核问题](./research/)
+从[文件头与压缩流](./wire/)读取[版本号](./versions/)，解压后按[帧长、类型与时间戳](./frames/)定位包体。已知包类型时，直接按去掉时间继承位后的 `ptype` 查表。
 
-## 解析顺序
+| ptype | 字典入口 | 包体 |
+| ---: | --- | --- |
+| `0` | [包流结束](./frames/#control) | 空包体，停止读取。 |
+| `1` | [继续读取](./frames/#control) | 空包体，读取下一帧。 |
+| `2` | [FM 飞行模型字典](./fm/) | UID 条目、状态块、可选第二组 |
+| `3` | [聊天与系统消息](./frames/chat/) | 发送者、正文、控制字节、两位标志、第三个字符串 |
+| `4` | [Dagor MPI](./mpi/encoding/) | 对象引用 → 消息编号 → 参数区 |
+| `5` | [下一分段](./frames/segment/) | 小端 u16 分段编号 |
+| `6` | [ECS 实体与消息](./entities/) | 控制码 → 复制块或独立消息 |
+| `7` | [回放快照](./frames/snapshot/) | 快照表 → 实体组 → 带长度的内层快照 |
+| `8` | [起始记录](./frames/#control) | 按帧长确定包体边界。 |
 
-1. [文件、分帧与 MPI 编码](./wire/) — 定位压缩流、恢复时间戳、读取包类型。
-2. [MPI 消息](./mpi/) — 读取类型 4 的对象引用与字段表，核对功能依据。
-3. [ECS 实体与消息](./entities/) — 跟踪完整 EID，区分复制块和独立消息。
+## 按字段查找
+
+- **FM** · [记录位序](./fm/) · [发动机槽](./fm/engines/) · [传感器](./fm/sensors/) · [目标指定 v1–v15](./fm/designation/) · [导引头状态](./fm/seeker/)
+- **MPI** · [消息编号索引](./reference/mpi-index/) · [正文分帧](./framing/)
+- **ECS** · [消息类](./ecs/classes/) · [组件哈希](./ecs/components/) · [模板](./ecs/templates/)
 
 ## 按问题查阅
 
@@ -23,7 +34,7 @@ title: 战争雷霆回放协议参考
 - [武器事件](./systems/weapon-events/) — 武器事件记录及其字段。
 - [发动机](./systems/engines/) — 发动机相关记录与字段。
 - [组件匹配](./ecs/component-matching/) — ECS 组件如何匹配到已知定义。
-- [FlightModel 快照](./reconstruction/flight/) — 位打包的 FlightModel 记录与可选第二组边界。
+
 - [Python 示例](https://github.com/ShioUmiusi/WRPL-Protocol/tree/main/examples/python) — 标准库入口，包括[分帧](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/framing.py)、[反射记录](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/reflection.py)、[弹药快照](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/ammo.py)、[舰船事件](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/naval.py)、[D047](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/d047.py)、[F09A](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/f09a.py)、[实体 ID](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/eid.py)，以及**实验性** [F0AB](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/experimental_f0ab.py)。在 `examples/python` 下运行 `python -m unittest discover`。
 
 [贡献与证据要求](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/CONTRIBUTING.md)

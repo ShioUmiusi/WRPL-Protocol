@@ -1,0 +1,29 @@
+---
+title: Sensor records
+---
+
+[Type 2 · FM](../) / First group, step 12
+
+Read a count byte `c`. The checked reader's code accepts zero through four and rejects larger values. Rejection above four has no observed valid case and rests only on that reader code path. Then read `c` sensor records back to back with no alignment between them. When `c` is nonzero, read one extra trailing byte after the last sensor record.
+
+Every sensor record starts with a one-bit `first` value and a status byte `st`. In the paired writer and reader implementations of `2.63.0.50`, `first` is an independent boolean, the high nibble of `st` is `kind`, and the low nibble is `slot`. The writer fills the low nibble from a separate slot field, while the reader branches only on the high nibble. The table below keeps the reader notation `type = st >> 4`. For `kind = 1`, the next bit `A` is a serialization gate derived from optional state fields. This bit alone does not establish tracking or lock.
+
+| `type` | Condition | Remaining reads |
+| ---: | --- | --- |
+| 1 | Next bit `A = 0` | Return from this sensor immediately. The common tail is absent for this record. |
+| 1 | `A = 1` | Read `q = u16()`, `u32()`, three `u16()` values, one `byte()` if `q >= 0x8000`, then `B = bit()` and one `byte()` if `B` is one. Continue to the common tail. |
+| 2 | `first = 0` | Return from this sensor immediately. The common tail is absent for this record. |
+| 2 | `first = 1` | Read one bit without a branch, `u16()`, 12 bytes, 12 bytes and `u32()`. Continue to the common tail. |
+| 3 | `first` | In 101431, return immediately for zero. For one, read a flag and its optional 96 bits, then 96, 128, 32 and 32 bits. Continue to the common tail. |
+| 4 | `D = bit()` | Read 96 bits if D is set. In 101431 read a second flag that gates a bit and a 16-bit value. Continue to the common tail. |
+| 0 or 5–15 | Any | No type-specific body. Continue to the common tail. No valid checked record has these types, so this row rests only on reader implementation. |
+
+For kind 1, A is zero when the first flag is clear and both signed optional fields are negative. For kind 4 in 101431, encode the final 16-bit value as `trunc(clamp(x,0,10) × 6553.5)`.
+
+## Common tail
+
+For records that reach the common tail, read `C = bit()`. If `C` is zero, the sensor record ends. If `C` is one, read a six-bit count `n`, then `n` values of `u32()`, then six more bits. The final six bits are consumed without a value check.
+
+The writer uses the full byte as the common tail's array count while storing six count bits on the wire. The count therefore needs an upstream bound of 63 for an exact round trip; that bound has not been established at this writer.
+
+On early return, resume at the next record without consuming the common tail. After the list and its conditional byte, read the [byte pairs](../byte-pairs/).

@@ -1,0 +1,100 @@
+---
+title: Target designation
+---
+
+[Type 2 · FM](../) / First group, step 14
+
+Read a four-bit count (0–8). Each record starts at the current bit cursor. After its version-specific tail, read the next record or continue to the [two-word gate and seeker block](../seeker/).
+
+## Wire order
+
+| Order | Read | Branch |
+| ---: | --- | --- |
+| 1 | `v1 sourceType`, `v2 guidanceMask` | u8 × 2 |
+| 2 | `v3 hasAimPos` | One bit. If set, read `v4 aimPos` as three f32 values. |
+| 3 | `hasDist` | One bit. If set, read `v6 pos` (3 × f32) and `v9 relVel` (3 × i16). Otherwise read `v7 dir` and `v9 relVel` (3 × f32 each). |
+| 4 | `v5 time` | f32 in seconds |
+| 5 | `v8 hasDopplerSpeed`, `v10 laserIllumination`, `hasAngle` | One bit each. The third bit gates the u8 code for `v11 laserBeamMaxAngle`. The absent angle defaults to −1. |
+| 6 | `d = v12 radarIllumination`, `e = hasUid`, `f = v13 isSelected` | One bit each. After f, read `v14 uid` as u8 if e is set. |
+| 7 | `g = bit()` | If set, read `v15` (u32), the input to the result’s targetId. |
+
+In the paired writer and reader and reflection table of `2.63.0.50`, row 6 uses `d` for `radarIllumination`, `e` for the `uid` presence bit and `f` for `isSelected`; `uid` defaults to `0`. The 32-bit tail word in row 7 defaults to `-1`. The writer emits a zero presence bit for `-1`, and a one presence bit followed by the raw 32-bit value for every other value. The current class member table registers no separate name for this tail word.
+
+The `101431` target record in the current `2.63.0.50` writer and reader adds one optional integer after these fields. Read a presence bit first. Zero leaves the integer at its default `-1`. One starts a one-to-three-byte encoding: byte `b0` carries a continuation bit in its most significant bit and value bits `0:6` in its low seven bits; if the continuation bit is one, `b1` supplies value bits `7:13`; if it continues again, `b2` supplies value bits `14:15`. The canonical writer emits only the low 16 bits of a nonnegative 32-bit source value. The canonical ranges are `0..127` in 8 payload bits, `128..16383` in 16 payload bits and `16384..65535` in 24 payload bits, or `9`, `17` and `25` bits including the presence bit. The native reflection name is `triggerNo`. This trailing item belongs to the current `101431` layout. The earlier layouts for `101404` and `101421` are not rewritten from it.
+
+## Source and trigger groups
+
+`v1` and `v2` are community aliases for the two bytes in step 1 above. The current client's reflected names are `sourceType` and `guidanceMask`. Each target entry carries its own values in the aircraft's FM snapshot. Read both bytes at the current bit cursor and preserve unknown values and bits.
+
+### v1 · DesignationSourceType
+
+| Code | Native name | Meaning |
+| ---: | --- | --- |
+| 0 | `DUMMY` | Placeholder |
+| 1 | `CROSSHAIR` | Crosshair |
+| 2 | `CAMERA` | Camera or sight |
+| 3 | `HELMET` | Helmet |
+| 4 | `INS` | Inertial navigation |
+| 5 | `SENSOR` | Sensor |
+| 6 | `RADAR` | Radar |
+| 7 | `RADAR_SS` | Radar subtype, mode unresolved |
+| 8 | `ESM` | Electronic support |
+| 9 | `SHELL_FPV` | Projectile first-person view |
+| 10 | `MAX` | Enum bound |
+| 255 | `INVALID` | Invalid source |
+
+### v2 · Weapon trigger groups
+
+| Mask bit | Trigger number | Group |
+| --- | ---: | --- |
+| `001` | 7 | `AGM_TRIGGER` |
+| `010` | 8 | `AAM_TRIGGER` |
+| `100` | 9 | `GUIDED_BOMBS_TRIGGER` |
+
+For each trigger number n from 7 to 9, apply `guidanceMask |= 1 << (n - 7)`. A mask of `101` assigns this aircraft designation to the AGM and guided bomb groups. Preserve zero and unknown high bits. The mask alone does not establish which weapons are installed or fired.
+
+## Laser beam angle code
+
+`laserBeamMaxAngle` uses a 1-bit presence flag and a u8 code, with −1.0 for absence. For finite positive angles the writer uses `q = clamp(trunc(float32(x × 255)), 0, 255)`, and a nonpositive angle is omitted. A positive angle too small for one step stays present with code 0, for example `0.001 → 0`, which differs from absence. The reader decodes `float32(q × float32(1/255))`, so `0.5 → 127 → about 0.498039`. The angle unit is not established. Interpolation between two positive endpoints is `a + (b − a) × t`. Otherwise `t ≤ 0.5` takes the left endpoint and `t > 0.5` the right one, and a chosen nonpositive endpoint yields −1.
+
+## Designation result
+
+This construction comes from the static selected-record path in 2.63.0.50. The caller supplies a position X, velocity U and time T. The ILS script passes `hero.pos`, `hero.vel` and `app.usefulTotalTime`. Times are in seconds and T and `v5` must share one time base. Substituting the packet time requires separate confirmation. When an input is missing, keep the raw record.
+
+```text
+G = seeker.designationLagCompensationMax
+dt = clamp(T − v5, −G, +G)
+O = (v4 if v3 else X) + U × dt
+V = v9
+```
+
+`G` is a configuration parameter read by this path. Datamine `2.63.0.47` at `config/gameplay.blkx:8565` gives `0.2` seconds. O is the output `from`. `v4` is an overridable sight origin, and the physical device that carries it is not established. `filterAlpha` and `filterBetta` do not participate here.
+
+**Point branch** (`hasDist = 1`). `v6` is three little-endian binary32 values holding a reference point. `v9` is six bytes read as three little-endian signed int16 values, one per axis. For each axis the encoder uses `q = trunc(clamp(x, −4000, 4000) × 32767 / 4000)`, with each multiply and divide rounded as binary32 and truncation toward zero. The decoder computes `x = float32(q × (4000 / 32767))`. The encoder produces `[−32767, +32767]` and never emits `−32768`, while the decoder accepts any int16, so `−32768` decodes to `−4000.1220703125`. Full scale is ±4000 input units, and the physical unit of that scale is unresolved. V is the relative-velocity term in this branch.
+
+```text
+R = (U + V) × dt − O + v6
+distance = max(‖R‖, 1)
+los = R / distance
+losOmega = (V × los) / distance
+distanceRate = dot(los, V)
+hasRange = true
+```
+
+The cross product `V × los` keeps V first. The distance floor is 1, so `los` can have a length below 1 at very close range. Over the reals, R simplifies to `v6 − (v4 if v3 else X) + V × dt`.
+
+For the worked example, take X = (0, 0, 0), U = (10, 0, 0), `v3 = 0`, `v6 = (3, 4, 0)`, V = (0, 0, 0), T − `v5` = 1 s and G = 0.2 s. Then dt = 0.2 s, O = (2, 0, 0), R = (3, 4, 0), distance = 5, `los` = (0.6, 0.8, 0) and `point` = (5, 4, 0). The quantization maps +4000 to 32767 and back to +4000, +1 to 8 and back to about 0.9765923, and −1 to −8 and back to about −0.9765923.
+
+**Direction branch** (`hasDist = 0`). `v7` and `v9` are three little-endian binary32 values each. V is a term that adds to the direction over time, and its physical origin is not established. If `v7` is dimensionless, the formula uses V per second.
+
+```text
+D = v7 + V × dt
+los = D / ‖D‖   when ‖D‖ > float32(4e−19), otherwise zero vector
+losOmega = V × los
+hasRange = false
+distance = distanceRate = 0
+```
+
+**Common outputs.** `v8` controls `hasDopplerSpeed`. When it is set, `dopplerSpeed = −dot(los, V)`, otherwise the value is zero. In the point branch, a closing target has negative `distanceRate` and positive `dopplerSpeed`. A clear `v8` cannot be read as a measured zero speed. Both branches write `point = O + distance × los` and `vel = U + V`. Without a range, `point` equals O and must not be used as a target position. In the direction branch, `vel` only records the native addition. `v12` is the `radarIllumination` flag. The native reflection table names the record's `uid` field, while the adjacent target ID has no independent member entry in this class. `targetUid` and `targetId` are registered on `GuidanceDesc`. Preserve both identifiers' width and default without treating script names as a verified member mapping.
+
+See the [historical projection example](../../reconstruction/calculations/#reference-point-projection) for version 101404.

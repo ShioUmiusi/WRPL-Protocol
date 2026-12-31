@@ -1,5 +1,5 @@
 ---
-title: WRPL container, framing and MPI encoding
+title: File header and packet stream
 ---
 
 ## File layout
@@ -57,17 +57,7 @@ Synthetic regression vectors, with prefix included:
 - `86 04 00 E8 03 00 00` has `N = 6`, `ptype = 4`, explicit timestamp `1000` ms and an empty body.
 - `84 14 00 AA BB` has `N = 4`, `ptype = 4`, inherits the preceding timestamp and has body `AA BB`.
 
-| `ptype` | Body |
-| ---: | --- |
-| 0 | Empty, end of stream |
-| 1 | Empty, continue reading |
-| 2 | Motion records grouped in a bitstream. Preserve the bit cursor across groups |
-| 3 | Chat or system message. Three strings have 7-bit continuation length prefixes; an intervening byte and two flags follow the first two strings. |
-| 4 | Dagor MPI |
-| 5 | Next replay segment ID as one 16-bit value |
-| 6 | ECS, control code at `B[0]` |
-| 7 | Replay snapshot with an inner byte-length-prefixed payload. Preserve uninterpreted inner fields. |
-| 8 | Opening packet, use the body length derived from the frame |
+Use the [frame type index](../frames/) to decode the body.
 
 Do not discard an uninterpreted body or treat it as stream corruption. Other unlisted type values likewise have no body layout assigned on this page and should be preserved as opaque until a rule is verified.
 
@@ -88,11 +78,4 @@ The iterator restores timestamps before filtering, returns read-only `memoryview
 
 ## Dagor MPI
 
-Read the object reference starting with a little-endian `u16 r` at `B[0]`. Consume one additional ULEB128 value only when `(r & 0x7FF) == 0x7FF` and `r != 0xFFFF`. Read the next `u16` as the message ID. Parameters follow the ID.
-
-The following layout is verified for `0xF058`, `0xF056` and `0xF157` with reference bytes `02 58`, and for `0xF0BD` after decoding its variable-length reference.
-
-1. At parameter offset 0, read a `u16` offset to the size table, relative to the parameter start.
-2. At offset 2, read a ULEB128 mask. Visit set bits from low to high. Each bit index is a field ID with one size entry.
-3. Read a 3-bit code per entry. Codes 1–7 map to 1, 8, 16, 32, 64, 96 and 128 bits respectively. Code 0 introduces a variable-length width.
-4. Read field bits after the mask in the same order. Rounding the end of the data up to a byte boundary must yield the size table offset.
+[Type 4 object references and field encoding](../mpi/encoding/)

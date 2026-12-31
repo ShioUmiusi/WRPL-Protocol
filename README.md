@@ -6,7 +6,7 @@ Community documentation for reading War Thunder replay files offline. Search by 
 
 战争雷霆回放协议社区参考手册。按协议层、消息编号和字段检索，结构与功能分别评级。欢迎通过 PR 补充已验证的布局、社区别名和反例。
 
-Flight reconstruction: [FlightModel snapshots and second-group boundaries](https://shioumiusi.github.io/WRPL-Protocol/en/reconstruction/flight/) · [FlightModel 快照与第二组边界](https://shioumiusi.github.io/WRPL-Protocol/zh-cn/reconstruction/flight/)
+[Type 2 · FlightModel dictionary](https://shioumiusi.github.io/WRPL-Protocol/en/fm/) · [类型 2 · FM 字典](https://shioumiusi.github.io/WRPL-Protocol/zh-cn/fm/)
 
 ## Local development / 本地开发
 

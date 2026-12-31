@@ -40,7 +40,7 @@ def catalog(root, locale):
         sections[group] = page(tr(*titles)) + [
             tr("Field numbers are mask bit positions. Widths are in bits. Alternatives describe observed layouts. Read the mask and width table for each record.",
                "字段号对应掩码位号。宽度以位为单位，列出已核对的布局。解码时按每条消息的掩码和位宽表读取。"),
-            "", tr("[All opcodes](../mpi-index/) · [Encoding](../../wire/)", "[全部编号](../mpi-index/) · [编码规则](../../wire/)"), ""]
+            "", tr("[All opcodes](../mpi-index/) · [Encoding](../../mpi/encoding/)", "[全部编号](../mpi-index/) · [编码规则](../../mpi/encoding/)"), ""]
     for entry in sorted(entries, key=lambda e: e["code"]):
         code = entry["code"]
         if not re.fullmatch("[DF][A-F0-9]{3}", code) or type(entry["audited"]) is not bool:

@@ -1,15 +1,26 @@
 ---
-title: War Thunder Replay Protocol Reference
+title: WRPL protocol dictionary
 ---
-Start at a file offset or look up a single message. Press **Ctrl + K** to find a hex identifier, event name or field.
 
-[Datamine matching](./datamine/) · [MPI index](./reference/mpi-index/) · [ECS classes](./ecs/classes/) · [Component hashes](./ecs/components/) · [Reconstruction](./reconstruction/identity/) · [Research fields](./research-fields/) · [Open questions](./research/)
+Start with the [file header and compressed stream](./wire/), check the [version](./versions/), then read the [frame length, type and timestamp](./frames/). If you already have a frame, use its base type `ptype` below.
 
-## Reading a replay
+| ptype | Dictionary | Body |
+| ---: | --- | --- |
+| `0` | [End of stream](./frames/#control) | Empty body. Stop. |
+| `1` | [Continue](./frames/#control) | Empty body. Read the next frame. |
+| `2` | [FM dictionary](./fm/) | UID entries, state blocks and optional second group |
+| `3` | [Chat and system messages](./frames/chat/) | Sender, text, control byte, two flags and a third string |
+| `4` | [Dagor MPI](./mpi/encoding/) | Object reference → message ID → parameters |
+| `5` | [Next segment](./frames/segment/) | Little-endian u16 segment ID |
+| `6` | [ECS entities and messages](./entities/) | Control byte → replication or message data |
+| `7` | [Replay snapshot](./frames/snapshot/) | Table → entity groups → length-bounded snapshots |
+| `8` | [Opening record](./frames/#control) | Read to the declared frame boundary. |
 
-1. [File format and framing](./wire/) — locate the compressed stream, recover timestamps and read packet types.
-2. [MPI messages](./mpi/) — read type 4 object references and field tables, then check the evidence for each interpretation.
-3. [ECS entities and messages](./entities/) — track full EIDs and dispatch replication blocks and independent messages.
+## Look up a field
+
+- **FM** · [Record order](./fm/) · [Engine slots](./fm/engines/) · [Sensors](./fm/sensors/) · [Designation fields v1–v15](./fm/designation/) · [Seeker state](./fm/seeker/)
+- **MPI** · [Opcode index](./reference/mpi-index/) · [Body framing](./framing/)
+- **ECS** · [Message classes](./ecs/classes/) · [Component hashes](./ecs/components/) · [Templates](./ecs/templates/)
 
 ## Common questions
 
@@ -23,7 +34,7 @@ Start at a file offset or look up a single message. Press **Ctrl + K** to find a
 - [Weapon events](./systems/weapon-events/) — weapon event records and their fields.
 - [Engines](./systems/engines/) — engine-related records and fields.
 - [Component matching](./ecs/component-matching/) — how ECS components are matched to known definitions.
-- [FlightModel snapshots](./reconstruction/flight/) — bit-packed FlightModel records and optional second-group boundaries.
+
 - [Python examples](https://github.com/ShioUmiusi/WRPL-Protocol/tree/main/examples/python) — standard-library entrypoints for [framing](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/framing.py), [reflection](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/reflection.py), [ammunition](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/ammo.py), [naval events](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/naval.py), [D047](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/d047.py), [F09A](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/f09a.py), [entity IDs](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/eid.py), and the **experimental** [F0AB](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/experimental_f0ab.py). Run `python -m unittest discover` from `examples/python`.
 
 [Contributing and evidence requirements](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/CONTRIBUTING.md)
