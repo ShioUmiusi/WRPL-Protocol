@@ -38,6 +38,19 @@ repeat
 
 The terminator entry `0x7FF` has no payload. An explicit UID is masked before the test. An implicit UID increments the previous decoded value. Both `noData` and `skip` entries end immediately after their control bits and carry no position for that snapshot. Only the two-bit marker `11` selects `skip`. Markers `00`, `01` and `10` continue into the position-bearing fields with both bits already consumed.
 
+### How the writer produces the marker
+
+Client 2.63.0.50 uses `sensorsSeparateServerSideDetection` on this path. A is the high bit of an internal flag word and B is a separate Boolean state byte. In wire order, the enabled path preserves both inputs. The disabled path writes their logical AND twice.
+
+| A | B | Enabled | Disabled |
+|---|---|---|---|
+| 0 | 0 | `00` | `00` |
+| 0 | 1 | `01` | `00` |
+| 1 | 0 | `10` | `00` |
+| 1 | 1 | `11` | `11` |
+
+The table assumes canonical Boolean values 0 and 1 for B. With separation disabled, `00` cannot distinguish the first three inputs. Only `11` skips the entry in either mode. Decoding requires no preset information. The marker alone cannot identify the sensor associated with each input.
+
 ### Position-bearing continuation
 
 Read these fields in order after the non-`skip` marker.
