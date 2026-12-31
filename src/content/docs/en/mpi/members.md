@@ -60,6 +60,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · A u16 object handle with null 0xffff accompanies three f32 values. The accepted path invokes the same constructor as tank.debug_ropes. The connection stores the vector. Distance uses transformed endpoints, so the vector magnitude alone is insufficient. The specific use of the rope remains open.
 
+### B16B · Spatial reference point for direction calculation
+
+2.63.0.54 · Field 1 holds three f32 components. The receiver stores point P before testing the second field. Direction calculations use Δ = P − object position. Field 2 is a separate 32-bit word. A set 0x100 flag in receiver state preserves the previous word. Its reference type is unresolved.
+
 ### D002 · Infantry member position
 
 #1 selects a member and #2 holds three f32 position components. During cleanup, if finite squared distance from the object reference exceeds 10000, rebuild position as reference plus member offset. This correction is separate from reception.
@@ -131,6 +135,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 ### F04E · Unit death position
 
 2.63.0.54 · Three f32 components supply the death callback position. Subtract surface or water height h from the second component y. Only y − h above 10 can reach the F04D explosion path. Equality and unordered comparisons skip it.
+
+### F05B · Context object reference used in camera changes
+
+2.63.0.54 · Field 1 is a u16 handle h. One producer path passes through a camera list change from playerCameraFollow. Other entry points exist. After context checks the reader allows only h < 0x1800, groups 0, 1 and 2. Index the shared table with h & 0x7FF. The reader exits before lookup for 0xFFFF, so this value alone cannot clear the reference. Object and permission checks govern the update. Only one path also copies timing state.
 
 ### F071 · In-air rearm request
 
@@ -207,6 +215,10 @@ Both fields are one bit. After mode and mission checks, add one to #2 to obtain 
 ### F0E0 · Select crew healing part and update healing time
 
 No additional payload. After object checks and a matching record, healingCrewPart receives the selected 16-bit part ID, initially 0xFFFF. timeToHealingCrew starts at −1. Base b comes from an indexed table or a fallback. Coefficients u and v share a part row and m comes from the healing object. The formula applies only for b above f32(4e−19). Time unit unresolved.
+
+### F0E7 · Ground model kill effect and spatial clipping
+
+2.63.0.54 · Read three successive 96-bit groups. Field 1 is a point P. Field 2 is copied into an event. This handler leaves field 3 unused. When state checks pass and the effect is inactive, the handler can invoke doKillEffect and set a threshold. Let d be the projection of P minus object position onto a local axis and s = sign(d). This path stores (s, 0, 0, −d·s). For finite coordinates the effect test is s·x − d·s > 0, where x is the tested local component. Zero d fails the test. An active effect skips repeated setup.
 
 ### F0EF · Race range record sequence
 
@@ -324,6 +336,10 @@ Sign-extend #1 as i8 and accept 0 through 3. fuseModeIndex starts at 0. Skip unc
 
 No additional payload. smokeScreenActived starts false. A gated F130 path sets it. F168 clears it without notifying again if already false. F030 can also clear it on respawn.
 
+### F169 · Ground model crew-hit and update gate
+
+2.63.0.54 · Field 1 is one bit. The writer encodes true when the input byte equals 1. The object starts at 1 and a successful read replaces the flag. One update path requires a nonzero flag, global mode byte 1 and a false preceding state check. The crew-hit path also uses this flag in a count adjustment. The native setting name is unresolved.
+
 ### F16C · Alternative tank control mode
 
 #1 assigns isEnableAlternativeTankControl. Its constructor initializes it to true. An equal value skips the write. The initializer does not identify the user preference.
@@ -402,10 +418,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 2.63.0.54 · The count uses up to five low-first seven-bit varuint32 groups. Require a positive count no greater than floor(remainingBits / 192). Each record contains u32, a four-byte gap, f64, u8 and a seven-byte gap. The receiver narrows f64 to f32. Preserve gaps without assuming zeros.
 
-### F05B · Context reference switch
-
-2.63.0.54 · A u16 handle. This path additionally rejects selectors 1 and 2. A valid object must pass further checks before the context reference and timing state change.
-
 ### F0A7 · Reference list replacement
 
 2.63.0.54 · Shares the F0C7 u16 handle codec. Under the active-object gate a non-null reference replaces the list with one element.
@@ -417,10 +429,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 ### F0CC · View direction vectors and bounded scalar
 
 One branch adds #2 to a reference vector and subtracts unit position, normalizes #3 as a direction, sign-extends #4 as i16 and clamps finite #5 to [0.01,100]. The scalar shares a destination with F07F but the bounds differ. A later view-direction update writes the shared scalar s as u16 using `q = trunc(f32(clamp(s,0.01,100) * f32(655.35)))`. This does not establish the wire width of #5 or any field-of-view unit.
-
-### F0E7 · Three blocks and a damage effect
-
-Consume three 96-bit blocks in order. This path uses #1 as three f32 values, copies #2 into an event and does not inspect #3. Requesting deathEffectDamaged requires (flags & 0x18020) == 0x18020 and further state checks. Still consume all of #3.
 
 ### F0FB · Event argument override
 

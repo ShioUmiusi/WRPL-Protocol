@@ -1384,9 +1384,15 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "方向计算的空间参考点",
+   "en": "Spatial reference point for direction calculation",
+   "detailZh": "2.63.0.54 · 字段 1 是三个 f32。接收端先存参考点 P，方向计算使用 Δ = P − 对象位置。字段 2 是独立的 32 位值，接收对象状态位 0x100 置位时保留旧值。未确定该值的引用类型。",
+   "detailEn": "2.63.0.54 · Field 1 holds three f32 components. The receiver stores point P before testing the second field. Direction calculations use Δ = P − object position. Field 2 is a separate 32-bit word. A set 0x100 flag in receiver state preserves the previous word. Its reference type is unresolved.",
+   "nativeMembers": []
   },
   {
    "code": "D002",
@@ -2827,14 +2833,14 @@
      16
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "上下文引用切换",
-   "en": "Context reference switch",
-   "detailZh": "2.63.0.54 · u16 句柄。接收路径还拒绝选择码 1 和 2。对象有效且通过进一步检查时替换上下文引用并更新时间状态。",
-   "detailEn": "2.63.0.54 · A u16 handle. This path additionally rejects selectors 1 and 2. A valid object must pass further checks before the context reference and timing state change.",
+   "group": "unit",
+   "zh": "相机切换等路径的上下文对象引用",
+   "en": "Context object reference used in camera changes",
+   "detailZh": "2.63.0.54 · 字段 1 为 u16 句柄 h。playerCameraFollow 可经相机列表切换到达发送点，另有其他入口。接收端在上下文检查后只允许 h < 0x1800，即组 0、1、2。用 h & 0x7FF 索引共用表。0xFFFF 在查表前退出，不能据此清空引用。对象和权限检查决定引用更新，只有其中一条路径还复制时间状态。",
+   "detailEn": "2.63.0.54 · Field 1 is a u16 handle h. One producer path passes through a camera list change from playerCameraFollow. Other entry points exist. After context checks the reader allows only h < 0x1800, groups 0, 1 and 2. Index the shared table with h & 0x7FF. The reader exits before lookup for 0xFFFF, so this value alone cannot clear the reference. Object and permission checks govern the update. Only one path also copies timing state.",
    "nativeMembers": []
   },
   {
@@ -4633,17 +4639,15 @@
      96
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "三组数据与损伤效果",
-   "en": "Three blocks and a damage effect",
-   "detailZh": "顺序读取三组 96 位。该处理路径将 #1 作为三个 f32，复制 #2 到事件，未读取 #3 的值。对象标志须满足 (flags & 0x18020) == 0x18020，并通过其他状态检查，才可能申请置位 deathEffectDamaged。仍须消费 #3 的全部位。",
-   "detailEn": "Consume three 96-bit blocks in order. This path uses #1 as three f32 values, copies #2 into an event and does not inspect #3. Requesting deathEffectDamaged requires (flags & 0x18020) == 0x18020 and further state checks. Still consume all of #3.",
-   "nativeMembers": [
-    "deathEffectDamaged"
-   ]
+   "group": "unit",
+   "zh": "地面模型毁伤效果触发与空间裁切",
+   "en": "Ground model kill effect and spatial clipping",
+   "detailZh": "2.63.0.54 · 依次读取三组 96 位。字段 1 是空间点 P，字段 2 复制到事件中，字段 3 在此处理路径未使用。状态条件满足且效果未激活时，可触发 doKillEffect 并设置效果门限。设 d 为 P 减对象位置后在对象局部轴上的投影，s = sign(d)。此路径存储 (s, 0, 0, −d·s)。对有限坐标，效果测试为 s·x − d·s > 0，x 是被测点的局部分量。d 为零时测试不通过。效果已激活时跳过重复设置。",
+   "detailEn": "2.63.0.54 · Read three successive 96-bit groups. Field 1 is a point P. Field 2 is copied into an event. This handler leaves field 3 unused. When state checks pass and the effect is inactive, the handler can invoke doKillEffect and set a threshold. Let d be the projection of P minus object position onto a local axis and s = sign(d). This path stores (s, 0, 0, −d·s). For finite coordinates the effect test is s·x − d·s > 0, where x is the tested local component. Zero d fails the test. An active effect skips repeated setup.",
+   "nativeMembers": []
   },
   {
    "code": "F0E8",
@@ -6643,9 +6647,15 @@
      1
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "地面模型乘员命中与更新条件",
+   "en": "Ground model crew-hit and update gate",
+   "detailZh": "2.63.0.54 · 字段 1 为一位，写入器以输入字节等于 1 编码真。对象构造初值 1，读取成功后覆盖该标志。更新路径要求该标志非零、全局模式字节为 1 且前置状态检查为假。乘员命中路径也使用该位计算计数修正。未确认原生开关名称。",
+   "detailEn": "2.63.0.54 · Field 1 is one bit. The writer encodes true when the input byte equals 1. The object starts at 1 and a successful read replaces the flag. One update path requires a nonzero flag, global mode byte 1 and a false preceding state check. The crew-hit path also uses this flag in a count adjustment. The native setting name is unresolved.",
+   "nativeMembers": []
   },
   {
    "code": "F16A",

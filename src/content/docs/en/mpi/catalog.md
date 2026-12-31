@@ -74,7 +74,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B12E|W001 / R001|stub|—|candidate · TerraformIntegrityCheckDataRequest|
 |B13F|W001 / R001|stub|—|unknown · Local queue trigger|
 |B145|W017 / R012|custom|8 → S|candidate · HumanControlsPacket|
-|B16B|W032 / R032|0x6|1=96 2=32|unknown|
+|B16B|W032 / R032|0x6|1=96 2=32|associated · Spatial reference point for direction calculation|
 |D002|W070 / R070|0x6|1=32 2=96|associated · Infantry member position|
 |D005|W123 / R123|0xe|1=32 2=16 3=32|associated · Infantry target assignment|
 |D006|W011 / R020|0x2|1=32|associated · Infantry member phase transition|
@@ -139,7 +139,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F055|W029 / R028|0x6|1=1 2=1|candidate · MissionFailOrSuccess|
 |F056|W010 / R010|0x7e|1=16 2=32 3=V 4=16 5=8 6=8|associated · Critical hit report|
 |F058|W054 / R054|0x1fffe|1=32 2=V 3=16 4=16 5=32 6=8 7=8 8=1 9=8 10=V 11=32 12=V 13=V 14=V 15=32 16=V|associated · Kill report|
-|F05B|W037 / R038|0x2|1=16|unknown · Context reference switch|
+|F05B|W037 / R038|0x2|1=16|associated · Context object reference used in camera changes|
 |F05D|W001 / R001|stub|—|associated · End-of-match notification|
 |F05E|W001 / R001|stub|—|associated · Server quit notice|
 |F061|W086 / R087|0x7e|1=8 2=1 3=1 4=1 5=1 6=1|unknown · Version and five state switches|
@@ -217,7 +217,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0E2|W029 / R028|0x6|1=1 2=1|candidate · GmRequestRepair|
 |F0E3|W115 / R115|custom|8 → 32 → 32 → S|candidate · RocketAuthorityApprovedState|
 |F0E6|W020 / R016|0x6|1=96 2=96|hypothesis · Apply explosion impulse|
-|F0E7|W021 / R017|0xe|1=96 2=96 3=96|unknown · Three blocks and a damage effect|
+|F0E7|W021 / R017|0xe|1=96 2=96 3=96|associated · Ground model kill effect and spatial clipping|
 |F0E8|W022 / R018|0x1e|1=96 2=96 3=96 4=384|associated · Ground-model transform update|
 |F0E9|W033 / R033|0x2|1=S|associated · Unit hit effect notification|
 |F0EC|W074 / R074|0x2|1=B|associated · Show or hide a mission prompt|
@@ -309,7 +309,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F166|W033 / R033|0x2|1=S|unknown · Related object record vector|
 |F167|W028 / R027|0x2|1=1|associated · Strategy mode ship action state|
 |F168|W001 / R001|stub|—|associated · Deactivate smoke screen|
-|F169|W028 / R027|0x2|1=1|unknown|
+|F169|W028 / R027|0x2|1=1|associated · Ground model crew-hit and update gate|
 |F16A|W088 / R088|0xe|1=32 2=1 3=96|unknown · Reference point and auxiliary state for direction calculation|
 |F16C|W028 / R027|0x2|1=1|associated · Alternative tank control mode|
 |F16D|W011 / R020|0x2|1=32|unknown · Signed scalar and reset|
