@@ -27,14 +27,14 @@ title: MPI 静态类型目录
 |B03D|W095 / R095|0x3fe|1=8 2=8 3=32 4=32 5=32 6=16 7=32 8=32 9=V|关联 · 得分与奖励消息|
 |B040|W001 / R001|stub|—|关联 · 航空命中统计提交|
 |B042|W001 / R001|stub|—|关联 · 航空位置统计提交|
-|B060|W001 / R001|stub|—|未知 · 按时间桶清理两张表|
+|B060|W001 / R001|stub|—|关联 · 按玩家清除模型同步重试计时|
 |B062|W011 / R020|0x2|1=32|候选 · SpectateRequestId|
 |B063|W033 / R033|0x2|1=S|候选 · ControlsConfirmation|
 |B065|W017 / R012|custom|8 → S|候选 · FmwControlsPacket|
 |B066|W018 / R013|custom|8 → 8 → 32 → S|候选 · FmwAuthorityApprovedState|
 |B067|W039 / R039|0x6|1=16 2=8|关联 · 反射对象变量选择|
 |B068|W061 / R061|0xe|1=32 2=32 3=32|候选 · MissionEvent|
-|B069|W001 / R001|stub|—|未知 · 索引表增量更新|
+|B069|W001 / R001|stub|—|关联 · 单位差分同步的包号确认与重置|
 |B06E|W012 / R011|0x6|1=32 2=32|候选 · UnitBulletHitPartCount|
 |B072|W063 / R063|0x1fe|1=32 2=1 3=32 4=32 5=32 6=16 7=32 8=32|关联 · 中继的预设语音指令|
 |B07B|W066 / R066|0xe|1=8 2=8 3=8|候选 · MissionProgressDataReceived|
@@ -45,7 +45,7 @@ title: MPI 静态类型目录
 |B08B|W017 / R012|custom|8 → S|候选 · VehicleControlsPacket|
 |B08C|W018 / R013|custom|8 → 8 → 32 → S|候选 · VehicleAuthorityApprovedState|
 |B08D|W008 / R008|stream|—|关联 · 含武器状态的序列批次|
-|B090|W097 / R097|0x6|1=T 2=32|未知|
+|B090|W097 / R097|0x6|1=T 2=32|关联 · 按名称更新整数属性|
 |B091|W075 / R075|0xe|1=16 2=8 3=8|候选 · AppUnitVersionMismatch|
 |B092|W039 / R039|0x6|1=16 2=8|候选 · AppUnitVersionMatch|
 |B095|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|候选 · GmDesyncStats|
@@ -67,7 +67,7 @@ title: MPI 静态类型目录
 |B0DC|W019 / R014|custom|8 → 32 → S|候选 · RocketControlsPacket|
 |B0E5|W025 / R023|0x2|1=8|候选 · ConfirmAuthorityApprovedState|
 |B0F5|W077 / R077|0xe|1=16 2=16 3=96|候选 · UnitHighlight|
-|B106|W042 / R042|0x6|1=S 2=8|未知|
+|B106|W042 / R042|0x6|1=S 2=8|未知 · 按模式转交嵌套字节流|
 |B107|W042 / R042|0x6|1=S 2=8|候选 · EACClientToServerMsg|
 |B10B|W043 / R043|0x6|1=T 2=8|关联 · 移出会话原因和文本|
 |B11D|W081 / R081|0x6|1=16 2=S|候选 · CloudsTracesData|

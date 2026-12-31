@@ -44,6 +44,14 @@ This layout alone does not identify the event represented by F14B.
 
 2.63.0.54 · air_pos_stat submits after successful preparation. Each 20-byte source record supplies u32 a, u16 b and u8 c at offsets 0, 4 and 6. Two u16 words precede 12 bytes copied from offset 8. Each record takes 128 bits. Lost and overlapping bits prevent unique inversion.
 
+### B060 · Per-player model sync retry reset
+
+2.63.0.54 · Read u8 H and u8 T followed by as many u16 entries as the low six bits of H specify. The top two bits select a table. Senders use modes 0 and 1. Removal requires a valid index and a matching timestamp byte. Time t is promoted from f32 to f64. Mode 0 shares a table with remote aircraft updates. Mode 1 shares another with ground model updates. A matching index and time tag disable the retry threshold and zero the counter while retaining the record and timestamp.
+
+### B069 · Unit delta compression packet confirmation and reset
+
+2.63.0.54 · A temporary stream is transferred before submission. The u16 index uses low seven-bit groups first, with continuation in the top bit of each of the first two bytes. The third byte is at most 3 on this path. A set bit clears the entry. A zero bit reads value at the configured width, preserving the old top bit and setting validity. The record index and sender select the confirmation state. This build initializes historyBits = 5 and indexBits = 13. Control bit 1 resets confirmation. Bit 0 reads a 13-bit confirmedPacketNo. Entries follow one another until the stream ends. The record index and confirmed packet number are distinct.
+
 ### B072 · Relayed preset voice message
 
 209 field bits. #1 is a sender index from the incoming envelope widened to 32 bits. #2 through #8 correspond to B088 fields #1 through #7, with the ID processed before relay. The consumer checks mute state and uses voice prompt resources.
@@ -59,6 +67,10 @@ This layout alone does not identify the event represented by F14B.
 ### B08D · Sequenced batch with weapon states
 
 2.63.0.54 · The inner prefix has 320, 192, 32 and 8 bits, a flag and a conditional seven bits. The cursor resets to reread the same prefix. Two u8 counts are capped at 64 and 3. The tail has 192 bits. A tag can end parsing early. Older or equal sequences do not commit. The first count covers the WeaponState array. The following rules describe one entry. The second array has its own codec.
+
+### B090 · Named integer property update
+
+2.63.0.54 · Field 1 is a runtime name and field 2 is a u32. After name lookup, bounds and object checks, the receiver stores the arithmetic negation of field 2 with 32-bit wraparound. The target property depends on the name.
 
 ### B0A2 · Request respawn base resynchronization
 
@@ -398,14 +410,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 ## Field evidence only
 
-### B060 · Time-bucket removal in two tables
-
-2.63.0.54 · Read u8 H and u8 T followed by as many u16 entries as the low six bits of H specify. The top two bits select a table. Senders use modes 0 and 1. Removal requires a valid index and a matching timestamp byte. Time t is promoted from f32 to f64. Entity type unresolved.
-
-### B069 · Indexed table deltas
-
-2.63.0.54 · A temporary stream is transferred before submission. The u16 index uses low seven-bit groups first, with continuation in the top bit of each of the first two bytes. The third byte is at most 3 on this path. A set bit clears the entry. A zero bit reads value at the configured width, preserving the old top bit and setting validity. Table domain unresolved.
-
 ### B0A3 · Context and snapshot
 
 2.63.0.54 · A u8 context and u32 snapshot member precede a nested bitstream with fixed and linked data. This dispatch path uses fields one and three.
@@ -413,6 +417,10 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 ### B0D0 · Response trigger byte
 
 2.63.0.54 · One u8 field. This handler ignores its value and produces B0D1.
+
+### B106 · Mode-gated nested byte stream
+
+2.63.0.54 · Field 1 is a nested stream and field 2 is a u8 mode. This handler forwards data only when mode == 2 and (config & 2) != 0. The byte count is (bitLength + 7) >> 3. Configuration is local. The payload purpose remains open.
 
 ### B13F · Local queue trigger
 
@@ -626,12 +634,35 @@ index = entry & 4095
 expected = (T - (entry >> 12)) & 255
 ```
 
+The retry path increments its counter when the threshold is active and due. The local inputs now and base use the same time scale. The received tag tests only the low timestamp byte.
+
+```text
+next = now + (2 * retries + 1) * (base - now)
+if index < tableCount and expected == (timestamp & 255):
+    next = -1
+    retries = 0
+```
+
 ### B069
 
 Value branch.
 
 ```text
 new = (old & 0x80000000) | (value & 0x7fffffff)
+```
+
+For a valid index and sender, check history before modular ordering. Equality is accepted. A difference of exactly half the period is rejected. History distance uses unsigned 32-bit subtraction. For example, with current packet 0, an incoming 8191 must still pass the history test despite apparent modular proximity.
+
+```text
+if reset:
+    lastConfirmedPacketNo, valid = 0, False
+else:
+    p = confirmedPacketNo
+    slot = p & (historySize - 1)
+    usable = enabled and u32(curPacketNo - p) < historySize and bitsUsed[slot] > 0
+    forward = ((p - lastConfirmedPacketNo) & 8191) < 4096
+    if usable and (not valid or forward):
+        lastConfirmedPacketNo, valid = p, True
 ```
 
 ### F031
@@ -870,6 +901,14 @@ if branch:
 else:
     word = (read_bits(4) << 12) if present else 0xFFFF
     extra = read_bits(2) if present else 0
+```
+
+### B090
+
+Interpret the stored word as signed 32-bit. For example, 0xFFFFFFFF maps to 1.
+
+```text
+stored = s32((-field2) & 0xFFFFFFFF)
 ```
 
 ### F12A

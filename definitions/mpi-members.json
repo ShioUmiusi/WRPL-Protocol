@@ -598,21 +598,21 @@
     "nativeMembers": []
   },
   "B060": {
-    "group": "unknown",
-    "zh": "按时间桶清理两张表",
-    "en": "Time-bucket removal in two tables",
-    "detailZh": "2.63.0.54 · u8 H、u8 T 后读取 H 低六位指定的 u16 项数。H 高两位选择表，已见发送模式 0 和 1。索引有效且记录时间字节匹配才清理。t 为发送端 f32 时间，提升为 f64 运算。表中实体类型待核。",
-    "detailEn": "2.63.0.54 · Read u8 H and u8 T followed by as many u16 entries as the low six bits of H specify. The top two bits select a table. Senders use modes 0 and 1. Removal requires a valid index and a matching timestamp byte. Time t is promoted from f32 to f64. Entity type unresolved.",
-    "status": "unknown",
+    "group": "unit",
+    "zh": "按玩家清除模型同步重试计时",
+    "en": "Per-player model sync retry reset",
+    "detailZh": "2.63.0.54 · u8 H、u8 T 后读取 H 低六位指定的 u16 项数。H 高两位选择表，已见发送模式 0 和 1。索引有效且记录时间字节匹配才清理。t 为发送端 f32 时间，提升为 f64 运算。 模式 0 与远程飞机数据发送路径共用记录表，模式 1 与地面模型数据发送路径共用另一张表。索引和时间标签匹配时，仅将下次重试门限置为 −1、计数清零，保留记录及时间戳。",
+    "detailEn": "2.63.0.54 · Read u8 H and u8 T followed by as many u16 entries as the low six bits of H specify. The top two bits select a table. Senders use modes 0 and 1. Removal requires a valid index and a matching timestamp byte. Time t is promoted from f32 to f64. Mode 0 shares a table with remote aircraft updates. Mode 1 shares another with ground model updates. A matching index and time tag disable the retry threshold and zero the counter while retaining the record and timestamp.",
+    "status": "associated",
     "nativeMembers": []
   },
   "B069": {
-    "group": "unknown",
-    "zh": "索引表增量更新",
-    "en": "Indexed table deltas",
-    "detailZh": "2.63.0.54 · 提交前移交临时流。发送索引为 u16，低七位组在前，前两字节各以最高位续接，第三字节最多为 3。随后一位为 1 走清除支，为 0 按配置位宽读取 value，保留旧值最高位并置有效标记。表的业务域待核。",
-    "detailEn": "2.63.0.54 · A temporary stream is transferred before submission. The u16 index uses low seven-bit groups first, with continuation in the top bit of each of the first two bytes. The third byte is at most 3 on this path. A set bit clears the entry. A zero bit reads value at the configured width, preserving the old top bit and setting validity. Table domain unresolved.",
-    "status": "unknown",
+    "group": "unit",
+    "zh": "单位差分同步的包号确认与重置",
+    "en": "Unit delta compression packet confirmation and reset",
+    "detailZh": "2.63.0.54 · 提交前移交临时流。发送索引为 u16，低七位组在前，前两字节各以最高位续接，第三字节最多为 3。随后一位为 1 走清除支，为 0 按配置位宽读取 value，保留旧值最高位并置有效标记。 按记录索引与发送者选择确认状态。此构建初始化 historyBits = 5、indexBits = 13。控制位 1 清除确认状态，0 读取 13 位 confirmedPacketNo。每项紧接下一项，直到流结束。记录索引和确认包号属于不同空间。",
+    "detailEn": "2.63.0.54 · A temporary stream is transferred before submission. The u16 index uses low seven-bit groups first, with continuation in the top bit of each of the first two bytes. The third byte is at most 3 on this path. A set bit clears the entry. A zero bit reads value at the configured width, preserving the old top bit and setting validity. The record index and sender select the confirmation state. This build initializes historyBits = 5 and indexBits = 13. Control bit 1 resets confirmation. Bit 0 reads a 13-bit confirmedPacketNo. Entries follow one another until the stream ends. The record index and confirmed packet number are distinct.",
+    "status": "associated",
     "nativeMembers": []
   },
   "D048": {
@@ -1091,5 +1091,23 @@
     "detailEn": "2.63.0.54 · Mask 0x02 selects one nested stream. A complete nonempty record starts with a u8 group, one branch bit and a 16-bit count. Each branch updates a different local array. Flag a missing selector as truncated even though the native path can fall through to the zero branch.",
     "status": "unknown",
     "nativeMembers": []
+  },
+  "B090": {
+    "group": "session",
+    "status": "associated",
+    "zh": "按名称更新整数属性",
+    "en": "Named integer property update",
+    "nativeMembers": [],
+    "detailZh": "2.63.0.54 · 字段 1 是运行期名称，字段 2 为 u32。接收端按名称查槽，槽有效且通过对象检查后，将字段 2 的算术相反数按 32 位回绕写入属性。名称决定目标，消息号不能指定具体属性。",
+    "detailEn": "2.63.0.54 · Field 1 is a runtime name and field 2 is a u32. After name lookup, bounds and object checks, the receiver stores the arithmetic negation of field 2 with 32-bit wraparound. The target property depends on the name."
+  },
+  "B106": {
+    "group": "unknown",
+    "status": "unknown",
+    "zh": "按模式转交嵌套字节流",
+    "en": "Mode-gated nested byte stream",
+    "nativeMembers": [],
+    "detailZh": "2.63.0.54 · 字段 1 是嵌套流，字段 2 为 u8 模式。此处理分支仅在 mode == 2 且 (config & 2) != 0 时转交数据。字节数为 (bitLength + 7) >> 3。配置来自本机，内层业务类型未确认。",
+    "detailEn": "2.63.0.54 · Field 1 is a nested stream and field 2 is a u8 mode. This handler forwards data only when mode == 2 and (config & 2) != 0. The byte count is (bitLength + 7) >> 3. Configuration is local. The payload purpose remains open."
   }
 }

@@ -27,14 +27,14 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B03D|W095 / R095|0x3fe|1=8 2=8 3=32 4=32 5=32 6=16 7=32 8=32 9=V|associated · Score and reward notification|
 |B040|W001 / R001|stub|—|associated · Air hit statistics submission|
 |B042|W001 / R001|stub|—|associated · Air position statistics submission|
-|B060|W001 / R001|stub|—|unknown · Time-bucket removal in two tables|
+|B060|W001 / R001|stub|—|associated · Per-player model sync retry reset|
 |B062|W011 / R020|0x2|1=32|candidate · SpectateRequestId|
 |B063|W033 / R033|0x2|1=S|candidate · ControlsConfirmation|
 |B065|W017 / R012|custom|8 → S|candidate · FmwControlsPacket|
 |B066|W018 / R013|custom|8 → 8 → 32 → S|candidate · FmwAuthorityApprovedState|
 |B067|W039 / R039|0x6|1=16 2=8|associated · Reflection variable selection|
 |B068|W061 / R061|0xe|1=32 2=32 3=32|candidate · MissionEvent|
-|B069|W001 / R001|stub|—|unknown · Indexed table deltas|
+|B069|W001 / R001|stub|—|associated · Unit delta compression packet confirmation and reset|
 |B06E|W012 / R011|0x6|1=32 2=32|candidate · UnitBulletHitPartCount|
 |B072|W063 / R063|0x1fe|1=32 2=1 3=32 4=32 5=32 6=16 7=32 8=32|associated · Relayed preset voice message|
 |B07B|W066 / R066|0xe|1=8 2=8 3=8|candidate · MissionProgressDataReceived|
@@ -45,7 +45,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B08B|W017 / R012|custom|8 → S|candidate · VehicleControlsPacket|
 |B08C|W018 / R013|custom|8 → 8 → 32 → S|candidate · VehicleAuthorityApprovedState|
 |B08D|W008 / R008|stream|—|associated · Sequenced batch with weapon states|
-|B090|W097 / R097|0x6|1=T 2=32|unknown|
+|B090|W097 / R097|0x6|1=T 2=32|associated · Named integer property update|
 |B091|W075 / R075|0xe|1=16 2=8 3=8|candidate · AppUnitVersionMismatch|
 |B092|W039 / R039|0x6|1=16 2=8|candidate · AppUnitVersionMatch|
 |B095|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|candidate · GmDesyncStats|
@@ -67,7 +67,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B0DC|W019 / R014|custom|8 → 32 → S|candidate · RocketControlsPacket|
 |B0E5|W025 / R023|0x2|1=8|candidate · ConfirmAuthorityApprovedState|
 |B0F5|W077 / R077|0xe|1=16 2=16 3=96|candidate · UnitHighlight|
-|B106|W042 / R042|0x6|1=S 2=8|unknown|
+|B106|W042 / R042|0x6|1=S 2=8|unknown · Mode-gated nested byte stream|
 |B107|W042 / R042|0x6|1=S 2=8|candidate · EACClientToServerMsg|
 |B10B|W043 / R043|0x6|1=T 2=8|associated · Session kick reason and message|
 |B11D|W081 / R081|0x6|1=16 2=S|candidate · CloudsTracesData|
