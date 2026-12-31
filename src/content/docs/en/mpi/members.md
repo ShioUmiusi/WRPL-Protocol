@@ -16,6 +16,10 @@ Unmarked entries use client 2.63.0.50. Entries marked 2.63.0.54 add evidence fro
 
 ## Associated messages
 
+### B001 · Infantry synchronization ring read cursor
+
+2.63.0.54 · The envelope selects a synchronization slot. Field 1 is the u8 read cursor of its 256-entry ring. The consumer uses 0xff for empty and can skip zero at the initial check. This byte is not a Boolean.
+
 ### B040 · Air hit statistics submission
 
 2.63.0.54 · Sender operation air_hit_stat. The generic writer is a stub. The producer writes two 32-bit words per node to a buffer before submission. The formula describes one record only. Count, framing and component meanings remain open.
@@ -64,6 +68,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 #1 selects a member. #2 is a three-component f32 vector distinct from D002. One producer adds the member offset to the input vector for signed states below 12. Copy it directly on receipt without adding the offset twice. Exact use unresolved.
 
+### D00B · Infantry member motion multiplier
+
+#1 selects a member. #2 is stored directly as f32 with unresolved units. It shares the width of D008 but differs in type. In 2.63.0.54 field two multiplies the position integration step. One sender selects a coefficient by member state. Units of metres per second are unconfirmed.
+
 ### D044 · Camera control list slot synchronization
 
 2.63.0.54 · The FlightCameraControl path caches 32-bit list slot #1 and sets a valid flag. Application requires readiness, synchronization enabled and a different current slot. The cache resets to −1. The precise slot type remains open.
@@ -80,6 +88,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · The mask selects a nested stream and u32 mode. Modes 0 through 3 are accepted. Other values return 4. Entries matching decal are removed before mode-dependent conversion or merging and list reconstruction. Individual mode names are unresolved.
 
+### D11B · Kill streak rule flag
+
+2.63.0.54 · Field 1 is a single bit replacing mission setting useKillStreaks. Mission loading gates this setting on gt_versus. The message handler does not reapply that gate. The air raid alarm logic reads the same flag alongside separate state and timing checks.
+
 ### F010 · Leave mission request
 
 2.63.0.54 · The guiMission binding leave_mp_session constructs LeaveMissionClientRequest. There are no additional fields. A receive path reads the envelope index separately. A request does not establish completion.
@@ -91,6 +103,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 ### F04E · Unit death position
 
 2.63.0.54 · Three f32 components supply the death callback position. Subtract surface or water height h from the second component y. Only y − h above 10 can reach the F04D explosion path. Equality and unordered comparisons skip it.
+
+### F071 · In-air rearm request
+
+2.63.0.54 · No extra fields. The sender identifies in-air rearming. Airfield rearming uses F09E. The receiver combines isLimitedAmmo with other local conditions. A request establishes neither completion nor amount.
 
 ### F076 · Logistics action summary trigger
 
@@ -104,6 +120,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · FlightModelWrap__sendSpeakRadio sends one 8-bit argument. The receiver derives an additional condition from unit state. The speech ID table remains unresolved.
 
+### F082 · Unit damage effect parameters
+
+2.63.0.54 · One unitDamage path sends countEffects (signed 32-bit, script default 1), delay (two f32), offset (three f32) and radiusOffset (two f32), in order. doExplosion is a separate local argument. The receiver copies the four fields and requires a positive count to continue generation. The sender time estimate is not another field.
+
 ### F092 · Base destroyed
 
 No additional payload. Set bit 0x10 in the base state.
@@ -115,6 +135,10 @@ No additional payload. Clear bit 0x10 in the base state.
 ### F095 · Base reset
 
 #1 is an 8-bit team number and #2 is the signed 32-bit disableAfter value with unresolved time unit. For a destroyed base the reset path also constructs F094. Reset applies flags = flags & 0xFFD7.
+
+### F096 · Mission waypoint marker removal
+
+2.63.0.54 · The visible=false branch of missionMarkAsWaypoint can remove a matching marker and trigger this notification. The receiver looks up the context object, removes a match and compacts the table. A miss can still queue a callback. No marker name, position or object ID is carried in the additional payload. Other cleanup paths can trigger it.
 
 ### F097 · Capture-state reset
 
@@ -131,6 +155,10 @@ The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies
 ### F0A5 · Artillery target coordinates
 
 #1 contains three f32 coordinates. A missing related object or zero superArtilleryCount ends this path early. F0A6 can contain perturbed coordinates. A gated branch sets nextUseArtilleryTime to f32(clock + interval), adding in double precision. A related superArtilleryCount is decremented only if nonzero. Neither clock nor count is #1.
+
+### F0BF · Race record increment
+
+#1 is a u8 record index, #2 a u16 range selector and #3 an f32 increment. One accepted path computes f32(record value + #3). Skip the call for a missing object or a finite negative #3. Units unresolved. Shares the race record domain with F0EF but updates different members.
 
 ### F0C0 · Personal mission result
 
@@ -152,6 +180,10 @@ Both fields are one bit. After mode and mission checks, add one to #2 to obtain 
 
 No additional payload. After object checks and a matching record, healingCrewPart receives the selected 16-bit part ID, initially 0xFFFF. timeToHealingCrew starts at −1. Base b comes from an indexed table or a fallback. Coefficients u and v share a part row and m comes from the healing object. The formula applies only for b above f32(4e−19). Time unit unresolved.
 
+### F0EF · Race range record sequence
+
+#1 is a u8 record index. #2 is a nested bitstream read in 16-bit increments. Successful reads sign-extend i16 to i32. The receiving object supplies the loop bound. 2.63.0.54 · After a successful −1, fill remaining positions with −1 without further reads. A failed read skips the current position. The record selection domain is shared with F0BF. raceRangeEnable can generate the sequence via setRangeEnabled. Entries cannot be treated as simple enable flags.
+
 ### F0FA · Conditional rewrite of the refueling summary flag
 
 2.63.0.54 · No extra payload. A local flag must already equal one, with additional checks. The handler writes one again. The same flag contributes to the F0F9 condition and F077 bit 2. This path cannot switch zero to one or establish a fuel increment.
@@ -163,6 +195,10 @@ No additional payload. After object checks and a matching record, healingCrewPar
 ### F108 · IR projector switch
 
 #1 requests irProjectorEnabled in one bit, initially false. Unit and availability checks apply. Unchanged values skip notification. One sender inverts the old value, while the receiver assigns the transmitted value.
+
+### F10F · Mission-scoped target designation request
+
+2.63.0.54 · The sender supplies three f32 components. The mission setting hasTeamDesignation selects scope. When enabled, the handler compares teams. Otherwise it applies a nonzero matching group ID check. The vector contains no team ID.
 
 ### F111 · Mission result notification
 
@@ -180,6 +216,10 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 
 2.63.0.54 · Three f32 components x, y and z yield the yaw and pitch checked by turret_aim::getAimAngles(). A direction does not determine range. Aim angles do not establish the current mechanical orientation.
 
+### F115 · Race countdown reset
+
+2.63.0.54 · No extra fields. With a race context, reset a local f32 countdown to 5. Updates subtract the time step and clamp at zero. The specific race rule remains open.
+
 ### F116 · Mission success or failure
 
 #1 is a 32-bit input. This handler maps only 2 to MISSION_STATUS_SUCCESS and all other inputs to MISSION_STATUS_FAIL. A direct enum cast would be incorrect. Skip the update if unchanged.
@@ -191,6 +231,10 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 ### F139 · Ship primary and secondary trigger coupling
 
 #1 assigns arePriSecTriggersCombined, initially false. Notify and store only on change. This flag describes coupling and does not establish firing.
+
+### F143 · Benchmark mode setting
+
+2.63.0.54 · Mission action missionSetBenchmarkMode reads value and sends one bit. The receiver replaces the forceBenchmark setting. This is not a benchmark score.
 
 ### F14D · Periscope enable request
 
@@ -223,6 +267,10 @@ Sign-extend #1 as i8 and accept 0 through 3. fuseModeIndex starts at 0. Skip unc
 ### F161 · Set rearm group flags
 
 2.63.0.54 · After a unit state check the receiver sets all 29 group flags to one. The group count is local. No array of flags travels on the wire.
+
+### F163 · Press-to-rearm hint visibility
+
+2.63.0.54 · One flag bit updates a local byte after unit checks. On change the HUD passes it as isVisible to hint:press_to_rearm. It carries no group index and does not establish that rearming has finished.
 
 ### F164 · Strategy order node insertion without slot prefix
 
@@ -274,10 +322,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 ## Field evidence only
 
-### B001 · Per-sender state byte
-
-2.63.0.54 · Store the u8 in a state slot selected by the envelope sender.
-
 ### B060 · Time-bucket removal in two tables
 
 2.63.0.54 · Read u8 H and u8 T followed by as many u16 entries as the low six bits of H specify. The top two bits select a table. Senders use modes 0 and 1. Removal requires a valid index and a matching timestamp byte. Time t is promoted from f32 to f64. Entity type unresolved.
@@ -314,10 +358,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 2.63.0.54 · The receiver consumes no additional payload. A local condition can advance the pseudorandom state and enqueue a record. The queue record is local.
 
-### D00B · Infantry member float
-
-#1 selects a member. #2 is stored directly as f32 with unresolved units. It shares the width of D008 but differs in type.
-
 ### D03F · Single-bit state replacement
 
 2.63.0.54 · The sender encodes one bit from a source byte. The receiver replaces local state and performs additional checks only on one. This is not a toggle.
@@ -338,17 +378,9 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 
 2.63.0.54 · A u16 handle. This path additionally rejects selectors 1 and 2. A valid object must pass further checks before the context reference and timing state change.
 
-### F096 · Context object deregistration
-
-2.63.0.54 · Sent during cleanup. The receiver looks up the context object, removes a match, compacts the table and adjusts indices. A miss can still queue a callback. No object ID is sent. The registered object type remains unknown.
-
 ### F0A7 · Reference list replacement
 
 2.63.0.54 · Shares the F0C7 u16 handle codec. Under the active-object gate a non-null reference replaces the list with one element.
-
-### F0BF · Three inputs to a related object
-
-#1 is a u8 record index, #2 a u16 range selector and #3 an f32 increment. One accepted path computes f32(record value + #3). Skip the call for a missing object or a finite negative #3. Units unresolved.
 
 ### F0CC · View direction vectors and bounded scalar
 
@@ -358,10 +390,6 @@ One branch adds #2 to a reference vector and subtracts unit position, normalizes
 
 Consume three 96-bit blocks in order. This path uses #1 as three f32 values, copies #2 into an event and does not inspect #3. Requesting deathEffectDamaged requires (flags & 0x18020) == 0x18020 and further state checks. Still consume all of #3.
 
-### F0EF · Record index and signed sequence
-
-#1 is a u8 record index. #2 is a nested bitstream read in 16-bit increments. Successful reads sign-extend i16 to i32. The receiving object supplies the loop bound. 2.63.0.54 · After a successful −1, fill remaining positions with −1 without further reads. A failed read skips the current position. The record selection domain is shared with F0BF.
-
 ### F0FB · Event argument override
 
 A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes from a related record. Argument meaning unresolved.
@@ -369,10 +397,6 @@ A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes f
 ### F0FF · Four-byte state slot
 
 #1 overwrites a 32-bit state slot. It starts at 4 and other paths can write values from 0 through 4. Enum meanings unresolved.
-
-### F115 · Reset a related float
-
-No additional payload. Set an f32 member of a related object to 5.0 if that object exists. Unit and purpose unresolved.
 
 ### F141 · Object-relative spatial query
 
@@ -389,6 +413,10 @@ No additional payload. Set an f32 member of a related object to 5.0 if that obje
 ### F160 · Set object flag by index
 
 2.63.0.54 · A u32 index. Requires an available interface, a resolved object and a successful predicate. The same codec carries a different value type in F16D.
+
+### F162 · Grouped queue record selector
+
+2.63.0.54 · One bit contributes to a grouped queue record after state checks. The record value is eight minus that bit, yielding 8 or 7.
 
 ### F166 · Related object record vector
 
@@ -627,6 +655,44 @@ s = H >> 11
 i = H & 2047
 table = 0 if s < 3 else s if s in (9,10) else None
 if H == 65535: table = None
+```
+
+### D00B
+
+One sender path. m is a member scalar and a and b are local coefficients. Other states only clear the local value on this path.
+
+```text
+if q == 4: x = f32(m * a)
+elif q in (5,6): x = f32(m * b)
+else: x = 0  # no message
+```
+
+### D11B
+
+Mission loading path. The mode supplies a default if gt_versus is absent.
+
+```text
+versus = config.get("gt_versus", 10 <= gameMode <= 13)
+loaded = bool(versus and configuredUseKillStreaks)
+on_message = bool(field1)
+```
+
+### F082
+
+Sender time estimate using f32 for ordinary counts.
+
+```text
+estimate = max(0, (countEffects - 1) * 0.5 * (delay[0] + delay[1]))
+```
+
+### F115
+
+Reset and subsequent finite positive time steps.
+
+```text
+remaining = 5.0
+# each update while positive
+remaining = max(0.0, remaining - dt)
 ```
 
 ### F12A

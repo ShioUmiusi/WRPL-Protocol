@@ -14,14 +14,14 @@
      8
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "发送者状态字节",
-   "en": "Per-sender state byte",
-   "detailZh": "2.63.0.54 · 将 u8 写入信封发送者所选的状态槽。",
-   "detailEn": "2.63.0.54 · Store the u8 in a state slot selected by the envelope sender.",
+   "group": "unit",
+   "zh": "步兵同步环读游标",
+   "en": "Infantry synchronization ring read cursor",
+   "detailZh": "2.63.0.54 · 消息信封选择同步槽。字段 1 是该槽 256 项环形缓冲区的 u8 读游标。消费路径以 0xff 表示空，初始检查也可跳过 0。不得按布尔值解释。",
+   "detailEn": "2.63.0.54 · The envelope selects a synchronization slot. Field 1 is the u8 read cursor of its 256-entry ring. The consumer uses 0xff for empty and can skip zero at the initial check. This byte is not a Boolean.",
    "nativeMembers": []
   },
   {
@@ -1581,14 +1581,14 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "步兵成员浮点值",
-   "en": "Infantry member float",
-   "detailZh": "#1 选择成员。#2 以 f32 原样写入成员状态，单位待核。与 D008 的宽度相同但类型不同。",
-   "detailEn": "#1 selects a member. #2 is stored directly as f32 with unresolved units. It shares the width of D008 but differs in type.",
+   "group": "unit",
+   "zh": "步兵成员运动乘数",
+   "en": "Infantry member motion multiplier",
+   "detailZh": "#1 选择成员。#2 以 f32 原样写入成员状态，单位待核。与 D008 的宽度相同但类型不同。 2.63.0.54 · 第二字段是位置积分使用的运动乘数。第一条发送路径按成员状态选择系数。不能直接标注为米每秒。",
+   "detailEn": "#1 selects a member. #2 is stored directly as f32 with unresolved units. It shares the width of D008 but differs in type. In 2.63.0.54 field two multiplies the position integration step. One sender selects a coefficient by member state. Units of metres per second are unconfirmed.",
    "nativeMembers": []
   },
   {
@@ -2026,9 +2026,15 @@
      1
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "mission",
+   "zh": "连杀奖励规则开关",
+   "en": "Kill streak rule flag",
+   "detailZh": "2.63.0.54 · 字段 1 为一位。接收端直接覆盖任务设置 useKillStreaks。任务加载时该设置还要求 gt_versus 成立。收到消息时不重新计算该条件。空袭警报路径会读取同一标志，另有独立状态和计时检查。",
+   "detailEn": "2.63.0.54 · Field 1 is a single bit replacing mission setting useKillStreaks. Mission loading gates this setting on gt_versus. The message handler does not reapply that gate. The air raid alarm logic reads the same flag alongside separate state and timing checks.",
+   "nativeMembers": []
   },
   {
    "code": "D136",
@@ -2988,9 +2994,15 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "candidate",
+   "status": "associated",
    "alias": "UnitReloadGuns",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "logistics",
+   "zh": "空中重新装填请求",
+   "en": "In-air rearm request",
+   "detailZh": "2.63.0.54 · 无附加字段。发送端明确记录空中装填，机场路径另用 F09E。接收端读取 isLimitedAmmo 并与其他本地条件合并。不能从请求推断完成或弹量。",
+   "detailEn": "2.63.0.54 · No extra fields. The sender identifies in-air rearming. Airfield rearming uses F09E. The receiver combines isLimitedAmmo with other local conditions. A request establishes neither completion nor amount.",
+   "nativeMembers": []
   },
   {
    "code": "F073",
@@ -3215,9 +3227,15 @@
      64
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "单位受损效果参数",
+   "en": "Unit damage effect parameters",
+   "detailZh": "2.63.0.54 · unitDamage 的一条路径按顺序发送 countEffects（有符号 32 位，脚本缺省 1）、delay（两个 f32）、offset（三个 f32）、radiusOffset（两个 f32）。doExplosion 另作本地参数。接收端复制这四项，只有正计数才继续生成。不能把发送端估算时间当作额外字段。",
+   "detailEn": "2.63.0.54 · One unitDamage path sends countEffects (signed 32-bit, script default 1), delay (two f32), offset (three f32) and radiusOffset (two f32), in order. doExplosion is a separate local argument. The receiver copies the four fields and requires a positive count to continue generation. The sender time estimate is not another field.",
+   "nativeMembers": []
   },
   {
    "code": "F08F",
@@ -3399,14 +3417,14 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "上下文对象移出登记表",
-   "en": "Context object deregistration",
-   "detailZh": "2.63.0.54 · 清理路径发送。接收端按上下文对象查表，命中后删除、压缩并更新索引。未命中仍可排入回调。无线上对象 ID。表对应的游戏对象类型未定。",
-   "detailEn": "2.63.0.54 · Sent during cleanup. The receiver looks up the context object, removes a match, compacts the table and adjusts indices. A miss can still queue a callback. No object ID is sent. The registered object type remains unknown.",
+   "group": "mission",
+   "zh": "任务航点标记移除",
+   "en": "Mission waypoint marker removal",
+   "detailZh": "2.63.0.54 · missionMarkAsWaypoint 的 visible=false 分支可清理匹配的航点标记并触发此通知。接收端依据上下文对象查表，命中则删除并压缩，未命中仍可排入回调。标记名称、坐标和对象 ID 均不在附加载荷中。其他清理路径也可触发。",
+   "detailEn": "2.63.0.54 · The visible=false branch of missionMarkAsWaypoint can remove a matching marker and trigger this notification. The receiver looks up the context object, removes a match and compacts the table. A miss can still queue a callback. No marker name, position or object ID is carried in the additional payload. Other cleanup paths can trigger it.",
    "nativeMembers": []
   },
   {
@@ -3982,14 +4000,14 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "关联对象的三个输入",
-   "en": "Three inputs to a related object",
-   "detailZh": "#1 为 u8 记录索引，#2 为 u16 范围号，#3 为 f32 增量。通过检查后计算 f32(记录值 + #3)。关联对象缺失或 #3 为有限负数时跳过调用。单位未定。",
-   "detailEn": "#1 is a u8 record index, #2 a u16 range selector and #3 an f32 increment. One accepted path computes f32(record value + #3). Skip the call for a missing object or a finite negative #3. Units unresolved.",
+   "group": "mission",
+   "zh": "竞速记录增量",
+   "en": "Race record increment",
+   "detailZh": "#1 为 u8 记录索引，#2 为 u16 范围号，#3 为 f32 增量。通过检查后计算 f32(记录值 + #3)。关联对象缺失或 #3 为有限负数时跳过调用。单位未定。 与 F0EF 共用竞速记录域，更新的是其他成员。",
+   "detailEn": "#1 is a u8 record index, #2 a u16 range selector and #3 an f32 increment. One accepted path computes f32(record value + #3). Skip the call for a missing object or a finite negative #3. Units unresolved. Shares the race record domain with F0EF but updates different members.",
    "nativeMembers": []
   },
   {
@@ -4712,14 +4730,14 @@
      "S"
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "记录索引与有符号序列",
-   "en": "Record index and signed sequence",
-   "detailZh": "#1 为 u8 记录索引。#2 为嵌套位流，读取操作每次消费 16 位，成功时将 i16 符号扩展为 i32。接收对象提供循环上限。 2.63.0.54 · 成功读到 −1 后余下位置也填 −1，不再读取。读取失败则跳过当前位置。记录索引与 F0BF 共用选择域。",
-   "detailEn": "#1 is a u8 record index. #2 is a nested bitstream read in 16-bit increments. Successful reads sign-extend i16 to i32. The receiving object supplies the loop bound. 2.63.0.54 · After a successful −1, fill remaining positions with −1 without further reads. A failed read skips the current position. The record selection domain is shared with F0BF.",
+   "group": "mission",
+   "zh": "竞速区段记录序列",
+   "en": "Race range record sequence",
+   "detailZh": "#1 为 u8 记录索引。#2 为嵌套位流，读取操作每次消费 16 位，成功时将 i16 符号扩展为 i32。接收对象提供循环上限。 2.63.0.54 · 成功读到 −1 后余下位置也填 −1，不再读取。读取失败则跳过当前位置。记录索引与 F0BF 共用选择域。 raceRangeEnable 经 setRangeEnabled 路径可生成该序列。不能把数组项直接当作启用布尔值。",
+   "detailEn": "#1 is a u8 record index. #2 is a nested bitstream read in 16-bit increments. Successful reads sign-extend i16 to i32. The receiving object supplies the loop bound. 2.63.0.54 · After a successful −1, fill remaining positions with −1 without further reads. A failed read skips the current position. The record selection domain is shared with F0BF. raceRangeEnable can generate the sequence via setRangeEnabled. Entries cannot be treated as simple enable flags.",
    "nativeMembers": []
   },
   {
@@ -5077,9 +5095,15 @@
      96
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "SquadTargetDesignationRequest",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "受任务范围限制的目标指示请求",
+   "en": "Mission-scoped target designation request",
+   "detailZh": "2.63.0.54 · 发送三个 f32。接收端按任务设置 hasTeamDesignation 选择范围，启用时比较双方队伍，关闭时要求非零分组标识相同。范围由本地任务规则决定，三分量中没有显式队伍编号。",
+   "detailEn": "2.63.0.54 · The sender supplies three f32 components. The mission setting hasTeamDesignation selects scope. When enabled, the handler compares teams. Otherwise it applies a nonzero matching group ID check. The vector contains no team ID.",
+   "nativeMembers": []
   },
   {
    "code": "F111",
@@ -5166,14 +5190,14 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "关联对象浮点值重设",
-   "en": "Reset a related float",
-   "detailZh": "无额外载荷。关联对象存在时将一个 f32 成员设为 5.0。单位及用途未定。",
-   "detailEn": "No additional payload. Set an f32 member of a related object to 5.0 if that object exists. Unit and purpose unresolved.",
+   "group": "mission",
+   "zh": "竞速倒计时重置",
+   "en": "Race countdown reset",
+   "detailZh": "2.63.0.54 · 无附加字段。竞速上下文存在时把本地 f32 倒计时设为 5。更新时减去时间步长，下限为 0。不能由此确定倒计时对应哪一项比赛规则。",
+   "detailEn": "2.63.0.54 · No extra fields. With a race context, reset a local f32 countdown to 5. Updates subtract the time step and clamp at zero. The specific race rule remains open.",
    "nativeMembers": []
   },
   {
@@ -5847,9 +5871,15 @@
      1
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "SetBenchmarkMode",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "mission",
+   "zh": "基准测试模式设置",
+   "en": "Benchmark mode setting",
+   "detailZh": "2.63.0.54 · 任务动作 missionSetBenchmarkMode 读取 value，发送一位。处理器直接覆盖任务设置 forceBenchmark。该值不表示跑分结果。",
+   "detailEn": "2.63.0.54 · Mission action missionSetBenchmarkMode reads value and sends one bit. The receiver replaces the forceBenchmark setting. This is not a benchmark score.",
+   "nativeMembers": []
   },
   {
    "code": "F144",
@@ -6420,7 +6450,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "分组队列记录选择",
+   "en": "Grouped queue record selector",
+   "detailZh": "2.63.0.54 · 一位输入在状态检查后用于分组队列记录。记录值为 8 减去该位，所以只能取 8 或 7。",
+   "detailEn": "2.63.0.54 · One bit contributes to a grouped queue record after state checks. The record value is eight minus that bit, yielding 8 or 7.",
+   "nativeMembers": []
   },
   {
    "code": "F163",
@@ -6434,9 +6470,15 @@
      1
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "按键装填提示的可见性",
+   "en": "Press-to-rearm hint visibility",
+   "detailZh": "2.63.0.54 · 一位标志。单位状态检查通过后更新本地字节。HUD 观察到变化时将其作为 isVisible 交给 hint:press_to_rearm。它没有装填组号，也不表示是否已经补满。",
+   "detailEn": "2.63.0.54 · One flag bit updates a local byte after unit checks. On change the HUD passes it as isVisible to hint:press_to_rearm. It carries no group index and does not establish that rearming has finished.",
+   "nativeMembers": []
   },
   {
    "code": "F164",
