@@ -17,6 +17,8 @@ title: Research fields and counterexamples
 - `F061` has eight-bit field 1 followed by five one-bit fields and zero padding. Repeated records for one object change the first field, so it is not a stable object state. `F070` has widths 8/16/16/16; one aircraft can receive different values in one millisecond, and equal width does not merge it with `F052`.
 - `F07A` has widths 8/8/880 and is addressed to fixed object `0x5802`; its inner 864 bits are all zero. `F07C` has widths 8/72 and the same fixed target; its inner 64 bits are zero. These zero payloads do not establish mission progress, objectives, timer units or text, despite community names.
 
+[Update on the F09F, F159 and F15E consumers and formulas](../mpi/consumers/). The observations below describe the limits of replay evidence alone.
+
 ## 12 · F093 and F09F
 
 - `F093` has widths 16/32/96/128/96/8/1/1. Its 96-bit groups are candidate position, unit-quaternion and velocity triples, but field 1 only partially agrees with kill-report UIDs and field 2 does not bind to ECS EIDs. The complete identity semantics remain open.

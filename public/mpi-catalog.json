@@ -286,9 +286,14 @@
      "V"
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "mission",
+   "zh": "得分与奖励消息",
+   "en": "Score and reward notification",
+   "detailZh": "得分消费者的前五个参数按顺序取 #1 et、#2 messageType、#3 XP、#4 WP、#5 delay。前两项各 8 位，后三项各 32 位。delay 的时间单位和 et 枚举待核。",
+   "detailEn": "The first five score consumer arguments are #1 et, #2 messageType, #3 XP, #4 WP and #5 delay. Widths are 8, 8, 32, 32 and 32 bits. The delay unit and et enum remain open."
   },
   {
    "code": "B040",
@@ -403,9 +408,14 @@
      8
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "replay",
+   "zh": "反射对象变量选择",
+   "en": "Reflection variable selection",
+   "detailZh": "#1（16 位）用于查找反射对象。#2（8 位）为变量选择值。普通值从链表头前进 #2 次，将所选节点的标志按位或 1。0xFE、0xFF 各走专门分支。",
+   "detailEn": "#1 (16 bits) looks up a reflection object. #2 (8 bits) selects a variable. Ordinary values advance #2 links from the head and OR the selected node flags with 1. Values 0xFE and 0xFF take separate paths."
   },
   {
    "code": "B068",
@@ -586,9 +596,14 @@
      8
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "replay",
+   "zh": "飞行模型同步偏差统计",
+   "en": "Flight-model desynchronization statistics",
+   "detailZh": "#1 processed=N，#2 unmatched=U，#3 untestable=T，#4 small=S，#5 large=L，#6 duplicates=D，均为 32 位。此分支要求 N=50 且 U、T、S、L 各不超过 N。输出 U×0.02、T×0.02、S/(N−U−T)、L/(N−U−T)、D/(N−U)。N−U−T 使用无符号 32 位减法。零分母对应结果为 0。#7 在一条构造路径写入 0x46，含义未知。",
+   "detailEn": "#1 processed=N, #2 unmatched=U, #3 untestable=T, #4 small=S, #5 large=L, #6 duplicates=D are 32-bit counts. This branch requires N=50 and each of U,T,S,L ≤ N. Ratios are U×0.02, T×0.02, S/(N−U−T), L/(N−U−T), D/(N−U). N−U−T uses unsigned 32-bit subtraction. A zero denominator gives zero. One producer writes 0x46 to #7. Its meaning is unresolved."
   },
   {
    "code": "B085",
@@ -899,7 +914,7 @@
    "kind": "custom",
    "mask": null,
    "fields": [],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
    "sequence": [
@@ -912,7 +927,12 @@
     32,
     32,
     "S"
-   ]
+   ],
+   "group": "mission",
+   "zh": "主机下发玩家 ES 更新",
+   "en": "Host player ES update",
+   "detailZh": "本地玩家更新路径发布 on_update_es_from_host。脚本使乘员列表失效、重新初始化槽栏并广播 UpdateEsFromHost。无法由此给内层数据逐项命名。",
+   "detailEn": "The local player update path publishes on_update_es_from_host. The script invalidates the crews list, reinitializes slot bars and broadcasts UpdateEsFromHost. Inner field meanings remain open."
   },
   {
    "code": "B0BA",
@@ -1176,9 +1196,14 @@
      8
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "mission",
+   "zh": "移出会话原因和文本",
+   "en": "Session kick reason and message",
+   "detailZh": "#1 message 为文本，空指针回退到空文本。#2 kickReason 为 8 位原因码。原因码枚举尚未对应。",
+   "detailEn": "#1 message supplies text, with an empty fallback for a null pointer. #2 kickReason is an 8-bit reason code. Its enum is unresolved."
   },
   {
    "code": "B11D",
@@ -1297,9 +1322,14 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "步兵目标指定",
+   "en": "Infantry target assignment",
+   "detailZh": "#1 i 是 32 位成员索引，按无符号检查 i < count。#2 为 16 位编码的目标引用，解码后同时赋给该成员的两个目标槽。#3 为随同保存的 32 位值，单位未知。",
+   "detailEn": "#1 i is a 32-bit member index checked as unsigned i < count. The target reference encoded by #2 (16 bits) is resolved and copied to two target slots. #3 is a companion 32-bit value of unknown unit."
   },
   {
    "code": "D006",
@@ -1861,9 +1891,14 @@
    "kind": "stream",
    "mask": null,
    "fields": [],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "飞行模型燃油位流",
+   "en": "Flight-model fuel stream",
+   "detailZh": "燃油读取器检查内层位流未消费的位数。燃油量单位尚未确定。",
+   "detailEn": "The fuel reader checks the inner stream for unread bits. Fuel units remain open."
   },
   {
    "code": "F010",
@@ -2154,9 +2189,14 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "zh": "单位重生",
+   "en": "Unit respawn",
+   "detailZh": "重生日志按顺序使用 #8 spawnBase、#9 spawnArea 和 #2 position。前两项各 32 位，位置由三个 32 位分量组成。其他位的含义不能仅靠宽度确定。",
+   "detailEn": "The respawn diagnostic consumes #8 spawnBase, #9 spawnArea and #2 position in that order. The first two use 32 bits each and the position has three 32-bit components. Width alone cannot identify the remaining fields."
   },
   {
    "code": "F031",
@@ -2565,9 +2605,14 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "mission",
+   "zh": "服务器退出通知",
+   "en": "Server quit notice",
+   "detailZh": "接收分支使用 SERVER_QUIT 通知。",
+   "detailEn": "The receiver uses the SERVER_QUIT notification."
   },
   {
    "code": "F061",
@@ -3151,9 +3196,14 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "本地玩家改装更新",
+   "en": "Local player modification update",
+   "detailZh": "本地分支调用改装更新。",
+   "detailEn": "The local branch invokes a modification update."
   },
   {
    "code": "F09E",
@@ -3186,9 +3236,14 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "logistics",
+   "zh": "弹带装填完成",
+   "en": "Gun belt reload completed",
+   "detailZh": "按有符号 16 位读取 #1 triggerNo 和 #2 gunNo。先验证 0 ≤ triggerNo < 组数，再验证 0 ≤ gunNo < 该组武器数。匹配的武器收到 #3 beltRounds（32 位）后执行 beltRounds ← #3。它是装填后的弹带弹数，不能累加，也不能当作载具总余弹。",
+   "detailEn": "Sign-extend #1 triggerNo and #2 gunNo from 16 bits. Require 0 ≤ triggerNo < group count and 0 ≤ gunNo < guns in that group. A matching gun takes #3 beltRounds (32 bits) by assignment. This is the post-reload belt count. Do not add it or treat it as total vehicle ammunition."
   },
   {
    "code": "F0A0",
@@ -3625,9 +3680,14 @@
      "V"
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "logistics",
+   "zh": "本地玩家弹药初始化",
+   "en": "Local player ammunition initialization",
+   "detailZh": "本地分支进入经济系统的弹药初始化。",
+   "detailEn": "The local branch enters economy ammunition initialization."
   },
   {
    "code": "F0C2",
@@ -4175,9 +4235,14 @@
      384
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "zh": "地面模型变换更新",
+   "en": "Ground-model transform update",
+   "detailZh": "#4 的 384 位作为变换传给地面模型。矩阵排列与轴向仍待核。",
+   "detailEn": "The ground model receives #4 as a 384-bit transform. Matrix ordering and axes remain open."
   },
   {
    "code": "F0E9",
@@ -5097,9 +5162,14 @@
      8
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "damage",
+   "zh": "地面模型毁伤提示的索引与比例",
+   "en": "Ground-model damage notification index and ratio",
+   "detailZh": "掩码 0x0C。#2 index 按有符号 16 位扩展，要求 0 ≤ index < count，查表得到提示所用的部件编码。该发送路径从 u16 值 x 得到 t = float32(x × float32(1/65535))，满值取 1。#3 q = trunc(float32(clamp(t,0,1) × 255))。接收端取 ratio = float32(q / 255)，并传入零值标志。x=32768 时 q=127。F104 和 F118 也调用同一毁伤提示函数，但未传入这个比例。不能把比例直接解释为剩余生命值。",
+   "detailEn": "Mask 0x0C. Sign-extend #2 index from 16 bits and require 0 ≤ index < count before looking up the part code for the notification. This producer takes a u16 x and computes t = float32(x × float32(1/65535)), with full scale set to 1. #3 q = trunc(float32(clamp(t,0,1) × 255)). The receiver uses ratio = float32(q / 255) and a zero flag. For x=32768, q=127. F104 and F118 reach the same damage notification function without this ratio. Remaining health is unproven."
   },
   {
    "code": "F13B",
@@ -5605,9 +5675,14 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "mission",
+   "zh": "任务支援单位重生",
+   "en": "Mission support unit respawn",
+   "detailZh": "#2 是 32 位匹配值。要求本地对应值非零且等于 #2，另有时间门限。#1 为传入重生调用的布尔参数。日志中的 cost 和 score 不能直接当成两个载荷字段。",
+   "detailEn": "#2 is a 32-bit match value. The local value must be nonzero and equal #2, with a separate time gate. #1 is a boolean passed to the respawn call. Logged cost and score do not establish payload fields."
   },
   {
    "code": "F159",
@@ -5629,9 +5704,14 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "damage",
+   "zh": "舰船命中与装甲阻挡事件",
+   "en": "Ship hit and armor-block event",
+   "detailZh": "通过单位与接收条件后，#2 eventKey（32 位）参与命中和装甲阻挡集合的去重。blocked = 阻挡集合的大小。#1 和 #3 在这条 HUD 路径中未用于计算，含义待核。",
+   "detailEn": "After unit and receiver checks, #2 eventKey (32 bits) participates in deduplication of hits and armor blocks. blocked is the cardinality of the block set. This HUD path leaves #1 and #3 unresolved."
   },
   {
    "code": "F15B",
@@ -5676,9 +5756,14 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "damage",
+   "zh": "舰船暴击事件与阵亡乘员增量",
+   "en": "Ship critical event and crew loss delta",
+   "detailZh": "#1 eventKey（32 位）进入命中与暴击分类，按键去重并处理已有穿透分类。#2 crewKilledDelta（32 位）通过单位筛选后独立执行 crewKilled ← crewKilled + #2。事件集合去重不保护这次累加。不要把 #1 当作命中次数。",
+   "detailEn": "#1 eventKey (32 bits) enters hit and critical classification with deduplication and handling of existing penetration events. After the unit filter, #2 crewKilledDelta (32 bits) independently applies crewKilled ← crewKilled + #2. Event deduplication does not guard this addition. #1 is not a hit count."
   },
   {
    "code": "F15F",
