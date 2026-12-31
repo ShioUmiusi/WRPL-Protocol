@@ -27,14 +27,14 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B03D|W095 / R095|0x3fe|1=8 2=8 3=32 4=32 5=32 6=16 7=32 8=32 9=V|associated · Score and reward notification|
 |B040|W001 / R001|stub|—|associated · Air hit statistics submission|
 |B042|W001 / R001|stub|—|associated · Air position statistics submission|
-|B060|W001 / R001|stub|—|unknown|
+|B060|W001 / R001|stub|—|unknown · Time-bucket removal in two tables|
 |B062|W011 / R020|0x2|1=32|candidate · SpectateRequestId|
 |B063|W033 / R033|0x2|1=S|candidate · ControlsConfirmation|
 |B065|W017 / R012|custom|8 → S|candidate · FmwControlsPacket|
 |B066|W018 / R013|custom|8 → 8 → 32 → S|candidate · FmwAuthorityApprovedState|
 |B067|W039 / R039|0x6|1=16 2=8|associated · Reflection variable selection|
 |B068|W061 / R061|0xe|1=32 2=32 3=32|candidate · MissionEvent|
-|B069|W001 / R001|stub|—|unknown|
+|B069|W001 / R001|stub|—|unknown · Indexed table deltas|
 |B06E|W012 / R011|0x6|1=32 2=32|candidate · UnitBulletHitPartCount|
 |B072|W063 / R063|0x1fe|1=32 2=1 3=32 4=32 5=32 6=16 7=32 8=32|associated · Relayed preset voice message|
 |B07B|W066 / R066|0xe|1=8 2=8 3=8|candidate · MissionProgressDataReceived|
@@ -44,7 +44,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B088|W064 / R064|0xfe|1=1 2=32 3=32 4=32 5=16 6=32 7=32|associated · Preset voice message request|
 |B08B|W017 / R012|custom|8 → S|candidate · VehicleControlsPacket|
 |B08C|W018 / R013|custom|8 → 8 → 32 → S|candidate · VehicleAuthorityApprovedState|
-|B08D|W008 / R008|stream|—|unknown|
+|B08D|W008 / R008|stream|—|unknown · Sequence-gated batch|
 |B090|W097 / R097|0x6|1=T 2=32|unknown|
 |B091|W075 / R075|0xe|1=16 2=8 3=8|candidate · AppUnitVersionMismatch|
 |B092|W039 / R039|0x6|1=16 2=8|candidate · AppUnitVersionMatch|
@@ -52,11 +52,11 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B097|W001 / R001|stub|—|candidate · GmDoEscape|
 |B098|W096 / R096|0x1fe|1=32 2=32 3=V 4=32 5=1 6=32 7=1 8=32|associated · Respawn information and slot refresh|
 |B0A2|W001 / R001|stub|—|associated · Request respawn base resynchronization|
-|B0A3|W019 / R014|custom|8 → 32 → S|unknown|
+|B0A3|W019 / R014|custom|8 → 32 → S|unknown · Context and snapshot|
 |B0A8|W008 / R008|stream|—|candidate · UnitDesyncData|
-|B0B4|W001 / R001|stub|—|unknown|
+|B0B4|W001 / R001|stub|—|unknown · Delegated bitstream|
 |B0B7|W038 / R037|custom|32 → 32 → 1 → 32 → 32 → 32 → 32 → 32 → S|associated · Host player ES update|
-|B0BA|W001 / R001|stub|—|unknown|
+|B0BA|W001 / R001|stub|—|unknown · Delegated bitstream|
 |B0C5|W029 / R028|0x6|1=1 2=1|candidate · UnitRequestWinch|
 |B0C6|W079 / R079|0x6|1=16 2=96|unknown|
 |B0CE|W017 / R012|custom|8 → S|candidate · WalkerControlsPacket|
@@ -95,7 +95,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D045|W012 / R011|0x6|1=32 2=32|associated · Set local player number|
 |D046|W114 / R114|0x6|1=16 2=16|associated · Unit weapon reload event|
 |D047|W008 / R008|stream|—|associated · Per-slot aircraft engine state; RPM interpretation is a candidate, exact units undetermined|
-|D048|W001 / R001|stub|—|unknown|
+|D048|W001 / R001|stub|—|unknown · Fixed-stride batch|
 |D04A|W008 / R008|stream|—|hypothesis · Batch synchronization of replay cockpit parameters. Only batched key-value updates are established. The properties remain unidentified.|
 |D079|W046 / R046|0x6|1=32 2=1|associated · Asynchronous unit change notification|
 |D089|W036 / R036|0x6|1=B 2=32|unknown|
@@ -122,7 +122,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F02D|W001 / R001|stub|—|associated · Reflection data batch including player slot records|
 |F02F|W053 / R053|0xe|1=8 2=32 3=96|candidate · UnitRequestRespawn|
 |F030|W100 / R100|0xffe|1=32 2=96 3=128 4=96 5=8 6=1 7=1 8=32 9=32 10=32 11=32|associated · Unit respawn|
-|F031|W092 / R092|0x1e|1=32 2=32 3=1 4=1|unknown|
+|F031|W092 / R092|0x1e|1=32 2=32 3=1 4=1|associated · Damage part state update|
 |F032|W001 / R001|stub|—|candidate · UnitRequestRepair|
 |F033|W001 / R001|stub|—|associated · Repair-related notification|
 |F037|W059 / R059|0x6|1=16 2=16|hypothesis · Unit spotted|
@@ -130,8 +130,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F03B|W060 / R060|0x2|1=V|candidate · HintPlayFromScript|
 |F04B|W001 / R001|stub|—|associated · Unit death event. Death alone does not establish entity destruction.|
 |F04D|W101 / R101|0x3e|1=1 2=32 3=96 4=96 5=96|hypothesis · Unit-triggered explosion|
-|F04E|W055 / R055|0x2|1=96|unknown|
-|F04F|W007 / R007|0xe|1=8 2=8 3=32|unknown · Version in field two|
+|F04E|W055 / R055|0x2|1=96|associated · Unit death position|
+|F04F|W007 / R007|0xe|1=8 2=8 3=32|associated · Damage fragment version check|
 |F050|W001 / R001|stub|—|hypothesis · Vehicle abandonment or bailout response|
 |F052|W094 / R094|0x1e|1=8 2=16 3=16 4=16|unknown · Version, entry index and fixed-point pair|
 |F053|W001 / R001|stub|—|candidate · UnitRequestRearm|
@@ -173,7 +173,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F09B|W008 / R008|stream|—|candidate · DvmUnreliableHpReflectionReply|
 |F09C|W002 / R002|0x1e|1=64 2=V 3=V 4=32|hypothesis · Weapon economy state update|
 |F09D|W098 / R098|0xe|1=64 2=32 3=32|associated · Local player modification update|
-|F09E|W001 / R001|stub|—|unknown|
+|F09E|W001 / R001|stub|—|associated · Airfield rearm request|
 |F09F|W091 / R091|0xe|1=16 2=16 3=32|associated · Gun belt reload completed|
 |F0A0|W011 / R020|0x2|1=32|hypothesis · Unreliable single-shot request|
 |F0A1|W052 / R052|0x6|1=8 2=32|associated · Weapon reload schedule update|
@@ -301,7 +301,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F15E|W012 / R011|0x6|1=32 2=32|associated · Ship critical event and crew loss delta|
 |F15F|W119 / R119|0xe|1=16 2=S 3=16|unknown|
 |F160|W011 / R020|0x2|1=32|unknown|
-|F161|W001 / R001|stub|—|unknown|
+|F161|W001 / R001|stub|—|associated · Set rearm group flags|
 |F162|W028 / R027|0x2|1=1|unknown|
 |F163|W028 / R027|0x2|1=1|unknown|
 |F164|W117 / R117|0x3e|1=1 2=32 3=96 4=32 5=32|associated · Strategy order node insertion without slot prefix|
@@ -314,7 +314,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F16C|W028 / R027|0x2|1=1|associated · Alternative tank control mode|
 |F16D|W011 / R020|0x2|1=32|unknown|
 |F16E|W034 / R034|0x6|1=1 2=64|unknown|
-|F16F|W001 / R001|stub|—|unknown|
+|F16F|W001 / R001|stub|—|associated · Rearm control flag|
 |F170|W025 / R023|0x2|1=8|unknown|
 |F172|W047 / R047|0x2|1=16|associated · Target reference relay|
 |F173|W011 / R020|0x2|1=32|associated · Depth charge explosion depth setting|
@@ -325,5 +325,5 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F179|W001 / R001|stub|—|associated · Radio detection HUD notification|
 |F17A|W066 / R066|0xe|1=8 2=8 3=8|associated · Weapon object cache update|
 |F17B|W052 / R052|0x6|1=8 2=32|associated · Weapon misfire and reload notification path|
-|F17C|W008 / R008|stream|—|unknown|
+|F17C|W008 / R008|stream|—|unknown · Keyed spatial record updates|
 |F17D|W026 / R024|0x1e|1=8 2=1 3=8 4=16|associated · Apply or remove a weapon slot selection record|

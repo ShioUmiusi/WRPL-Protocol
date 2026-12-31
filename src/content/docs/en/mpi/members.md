@@ -4,6 +4,16 @@ title: MPI members and defaults
 
 Unmarked entries use client 2.63.0.50. Entries marked 2.63.0.54 add evidence from that build. Script reference: Datamine 2.63.0.47. Read fields using the [message catalog](../catalog/). Constructor defaults describe a fresh object. Do not reset existing state when a message is absent. Member names come from native registration. Message titles are descriptive.
 
+2.63.0.54 · A stub denotes an empty generic writer. A sender may already have populated the submitted stream or transferred a temporary buffer. For the common nested stream S, read the logical bit length L as unsigned LEB128, align to the next byte boundary and consume `(L + 7) // 8` bytes. Only L bits belong to the inner record.
+
+## 2.63.0.54 · Inner readers
+
+- **D04A** Read a u16 count and process at most 522 pairs of (u16 index, f32 value). Only indices 0 through 521 update the table. Later writes replace earlier values.
+- **D146** Read u8 flags and test bit 0 then bit 1. Each set bit adds two 384-bit blocks and three u8 values. Decode each byte x as `f32(x * (1.0 / 255.0))`. The inner length is `8 + 792 * popcount(flags & 3)` bits. The layout alone does not establish VR use.
+- **D178** The fuel stream starts with u8 n followed by `min(n, 16)` 32-bit words. Units remain unresolved.
+- **D136 / D137** D136 starts with a u8 mode. Zero selects raw records and any nonzero value selects compression. D137 starts directly with compression. Read compressed and original byte lengths in that order as unsigned LEB128. Each must be below 1048576. Require sufficient compressed bytes and exact Zstandard output length. Decompressed D137 starts with a u16 record count.
+
+
 ## Associated messages
 
 ### B040 · Air hit statistics submission
@@ -12,7 +22,7 @@ Unmarked entries use client 2.63.0.50. Entries marked 2.63.0.54 add evidence fro
 
 ### B042 · Air position statistics submission
 
-2.63.0.54 · Sender operation air_pos_stat. Submission depends on a successful preparation step. A nearby timer value of 30.0 is not a confirmed payload field. Internal layout unresolved.
+2.63.0.54 · air_pos_stat submits after successful preparation. Each 20-byte source record supplies u32 a, u16 b and u8 c at offsets 0, 4 and 6. Two u16 words precede 12 bytes copied from offset 8. Each record takes 128 bits. Lost and overlapping bits prevent unique inversion.
 
 ### B072 · Relayed preset voice message
 
@@ -62,6 +72,14 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · The guiMission binding leave_mp_session constructs LeaveMissionClientRequest. There are no additional fields. A receive path reads the envelope index separately. A request does not establish completion.
 
+### F031 · Damage part state update
+
+2.63.0.54 · A zero u32 part key can resolve to body_dm. The second u32 feeds a downstream hash. Old states 2 through 15 skip the update. Two single bits follow. The first selects the new state and the second goes separately to the callback.
+
+### F04E · Unit death position
+
+2.63.0.54 · Three f32 components supply the death callback position. Subtract surface or water height h from the second component y. Only y − h above 10 can reach the F04D explosion path. Equality and unordered comparisons skip it.
+
 ### F07E · Aircraft radio speech request
 
 2.63.0.54 · FlightModelWrap__sendSpeakRadio sends one 8-bit argument. The receiver derives an additional condition from unit state. The speech ID table remains unresolved.
@@ -81,6 +99,10 @@ No additional payload. Clear bit 0x10 in the base state.
 ### F097 · Capture-state reset
 
 The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies state snapshots. These are receiver effects. Do not consume two extra integers.
+
+### F09E · Airfield rearm request
+
+2.63.0.54 · The sender identifies an airfield rearm request. It carries no ammo count and does not establish completion.
 
 ### F0A1 · Weapon reload schedule update
 
@@ -154,6 +176,10 @@ The gated branch sets isElectronicWarfareActive = true and isCapturedByAsm = fal
 
 Sign-extend #1 as i8 and accept 0 through 3. fuseModeIndex starts at 0. Skip unchanged values and cases lacking the required objects. The ship HUD uses shipFuseModeUpdate to update shipState.fuseMode. Individual mode names remain open.
 
+### F161 · Set rearm group flags
+
+2.63.0.54 · After a unit state check the receiver sets all 29 group flags to one. The group count is local. No array of flags travels on the wire.
+
 ### F164 · Strategy order node insertion without slot prefix
 
 2.63.0.54 · Negative slot branch of nodeInsert. #1 flag, #2 order code, #3 position vector, #4 node parameter, #5 sequence. This path clears the flag and uses the sequence before increment. See the order mapping below.
@@ -173,6 +199,10 @@ No additional payload. smokeScreenActived starts false. A gated F130 path sets i
 ### F16C · Alternative tank control mode
 
 #1 assigns isEnableAlternativeTankControl. Its constructor initializes it to true. An equal value skips the write. The initializer does not identify the user preference.
+
+### F16F · Rearm control flag
+
+2.63.0.54 · The sender checks rearm group timing. After a unit state gate the receiver sets a separate flag to one. Cancellation and completion remain unconfirmed.
 
 ### F172 · Target reference relay
 
@@ -196,6 +226,30 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 ## Field evidence only
 
+### B060 · Time-bucket removal in two tables
+
+2.63.0.54 · Read u8 H and u8 T followed by as many u16 entries as the low six bits of H specify. The top two bits select a table. Senders use modes 0 and 1. Removal requires a valid index and a matching timestamp byte. Time t is promoted from f32 to f64. Entity type unresolved.
+
+### B069 · Indexed table deltas
+
+2.63.0.54 · A temporary stream is transferred before submission. The u16 index uses low seven-bit groups first, with continuation in the top bit of each of the first two bytes. The third byte is at most 3 on this path. A set bit clears the entry. A zero bit reads value at the configured width, preserving the old top bit and setting validity. Table domain unresolved.
+
+### B08D · Sequence-gated batch
+
+2.63.0.54 · The inner prefix has 320, 192, 32 and 8 bits, a flag and a conditional seven bits. The cursor resets to reread the same prefix. Two u8 counts are capped at 64 and 3. The tail has 192 bits. A tag can end parsing early. Older or equal sequences do not commit.
+
+### B0A3 · Context and snapshot
+
+2.63.0.54 · A u8 context and u32 snapshot member precede a nested bitstream with fixed and linked data. This dispatch path uses fields one and three.
+
+### B0B4 · Delegated bitstream
+
+2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 1. This is a call argument. It does not establish a wire field. Business purpose unresolved.
+
+### B0BA · Delegated bitstream
+
+2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 0. This is a call argument. It does not establish a wire field. Business purpose unresolved.
+
 ### D006 · Infantry member phase transition
 
 2.63.0.54 · #1 is a member index. When both signed states are at most 11, this path updates both slots using the old state and an internal sequence. Phase labels unresolved.
@@ -207,6 +261,10 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 ### D03F · Companion state for list synchronization
 
 #1 overwrites a one-bit state. One camera update path checks the D044 slot only if this state or a separate internal condition is set. Other uses unresolved.
+
+### D048 · Fixed-stride batch
+
+2.63.0.54 · The count uses up to five low-first seven-bit varuint32 groups. Require a positive count no greater than floor(remainingBits / 192). Each record contains u32, a four-byte gap, f64, u8 and a seven-byte gap. The receiver narrows f64 to f32. Preserve gaps without assuming zeros.
 
 ### F015 · Conditional explosion and damage effects
 
@@ -255,6 +313,10 @@ No additional payload. Set an f32 member of a related object to 5.0 if that obje
 ### F174 · Indexed state relay
 
 2.63.0.54 · #1 is u32. This branch maps 0, 1, 4, 7, 8 and 9 to slots 0 through 5 respectively. A gated relay retains the original value, not the slot. Enum labels unresolved.
+
+### F17C · Keyed spatial record updates
+
+2.63.0.54 · A u8 count precedes records. Each has a u16 key, three 21-bit coordinates, two angles in 24 bits, three s16 values scaled by 0.05, four u16 values scaled by 1, 1e-4, 1e-5 and 1e-5, two bits, two u8 values, one u16, a u8 subcount up to 8 and that many varuint32 values. Later failure does not roll back committed entries. Entity and scalar units unresolved.
 
 ## Calculation rules
 
@@ -357,6 +419,57 @@ Only when both signed states are at most 11. s is the old primary state and seed
 seed = u32(seed + 0x9e3779b9)
 t = u32((seed ^ (seed >> 16)) * 0x21f0aaad)
 nextState = 14 - (t >> 31) if s in (7, 8) else 12
+```
+
+### B042
+
+Source packing.
+
+```text
+w0 = (((a + b) & 0xffffffff) >> 5) & 65535
+w1 = ((c << 12) | b) & 65535
+```
+
+### B060
+
+For valid counts. trunc rounds toward zero.
+
+```text
+H = (mode << 6) | min(count,63)
+T0 = (trunc(t * 47.99999856948857) + 1) & 255
+T1 = (trunc(t / divisor) + 1) & 255  # divisor = f32(1/24) or f32(1/48)
+index = entry & 4095
+expected = (T - (entry >> 12)) & 255
+```
+
+### B069
+
+Value branch.
+
+```text
+new = (old & 0x80000000) | (value & 0x7fffffff)
+```
+
+### F031
+
+Main update branch.
+
+```text
+state = 2 + 2 * field3
+```
+
+### F17C
+
+Angles in radians. Subvalue v maps to an internal word, with a separate conditional top bit.
+
+```text
+coord = (raw - 1048575) * 0.5
+a = (p & 2047) * pi / 2047 * (-1 if p & 0x800000 else 1)
+b = ((p >> 11) & 2047) * pi / 4094 * (-1 if p & 0x400000 else 1)
+if v == 0: w = 0xffffffff
+else:
+    e = floor(log2(((v - 1) >> 7) + 1))
+    w = (v + 127 - 128 * (2 ** e) + (e << 27)) & 0xffffffff
 ```
 
 ### F12A

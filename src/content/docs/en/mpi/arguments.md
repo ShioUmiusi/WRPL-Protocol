@@ -18,6 +18,10 @@ Player results and session statistics are processed subject to local-player and 
 
 #1 supplies a block to the attachable update path, which reads upgradedAttachables, defaultAttachables and attachables. These are configuration keys inside a block, not three MPI fields.
 
+### F04F · Damage fragment version check
+
+2.63.0.54 · The u8 fragment index uses the low byte or a fixed 1. The second u8 must match the unit version before the index is used. The third field narrows a global f64 to f32 and is unused on this route. Lost index bits cannot be recovered.
+
 ### F07F · Target selection and view update
 
 In 2.63.0.54 setNewTarget encodes the target reference as 16-bit #1, with 0xFFFF for null. #2 comes from a direction block and #3 is a sender-side scale. This does not establish radar lock. The following receive rules are from 2.63.0.50. #2 contains three f32 values. For finite v with representable squared norm, reject dot(v,v) < 0.001 and otherwise use v / sqrt(dot(v,v)). Reject NaN for f32 #3 and store clamp(#3,0.5,4.0). Frame and purpose remain open.
@@ -65,10 +69,6 @@ for i = 0 .. n-1
 With E=100 and flags=0x83 the calls receive 98, 99 and 100 with offsets near 0, 0.04125 and 0.0825. Bit 0x10 is passed separately to a later feedback call. Bit 0x40 gates another branch. Offset units remain unresolved. The sequence count alone cannot establish actual hit count.
 
 ## Field evidence only
-
-### F04F · Version in field two
-
-The fourth mismatch diagnostic argument comes from #2. The receiver compares this byte against the current unit version. #1 is a separate byte.
 
 ### F052 · Version, entry index and fixed-point pair
 

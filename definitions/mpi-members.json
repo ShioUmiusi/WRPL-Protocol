@@ -549,8 +549,8 @@
     "group": "unit",
     "zh": "航空位置统计提交",
     "en": "Air position statistics submission",
-    "detailZh": "2.63.0.54 · 发送端操作标签 air_pos_stat。准备函数成功后才提交。附近计时状态的 30.0 不属于已证实的字段。内部布局待核。",
-    "detailEn": "2.63.0.54 · Sender operation air_pos_stat. Submission depends on a successful preparation step. A nearby timer value of 30.0 is not a confirmed payload field. Internal layout unresolved.",
+    "detailZh": "2.63.0.54 · air_pos_stat 准备成功后提交。源记录步长 20 字节。取偏移 0、4、6 的 u32 a、u16 b、u8 c，写两个 u16 后复制偏移 8 起的 12 字节。每条 128 位。低位丢失且位域可能重叠，不能唯一逆推。",
+    "detailEn": "2.63.0.54 · air_pos_stat submits after successful preparation. Each 20-byte source record supplies u32 a, u16 b and u8 c at offsets 0, 4 and 6. Two u16 words precede 12 bytes copied from offset 8. Each record takes 128 bits. Lost and overlapping bits prevent unique inversion.",
     "status": "associated",
     "nativeMembers": []
   },
@@ -597,6 +597,123 @@
     "detailZh": "2.63.0.54 · 负槽分支。#1 标志，#2 节点参数。nodeEdit 在调用插入函数后调用清理函数，并将标志传为零。不能由清理消息单独断定用户执行了编辑。",
     "detailEn": "2.63.0.54 · Negative slot branch. #1 flag, #2 node parameter. nodeEdit calls the cleanup function after the insertion function with the flag clear. Cleanup alone does not identify an edit.",
     "status": "associated",
+    "nativeMembers": []
+  },
+  "B060": {
+    "group": "unknown",
+    "zh": "按时间桶清理两张表",
+    "en": "Time-bucket removal in two tables",
+    "detailZh": "2.63.0.54 · u8 H、u8 T 后读取 H 低六位指定的 u16 项数。H 高两位选择表，已见发送模式 0 和 1。索引有效且记录时间字节匹配才清理。t 为发送端 f32 时间，提升为 f64 运算。表中实体类型待核。",
+    "detailEn": "2.63.0.54 · Read u8 H and u8 T followed by as many u16 entries as the low six bits of H specify. The top two bits select a table. Senders use modes 0 and 1. Removal requires a valid index and a matching timestamp byte. Time t is promoted from f32 to f64. Entity type unresolved.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "B069": {
+    "group": "unknown",
+    "zh": "索引表增量更新",
+    "en": "Indexed table deltas",
+    "detailZh": "2.63.0.54 · 提交前移交临时流。发送索引为 u16，低七位组在前，前两字节各以最高位续接，第三字节最多为 3。随后一位为 1 走清除支，为 0 按配置位宽读取 value，保留旧值最高位并置有效标记。表的业务域待核。",
+    "detailEn": "2.63.0.54 · A temporary stream is transferred before submission. The u16 index uses low seven-bit groups first, with continuation in the top bit of each of the first two bytes. The third byte is at most 3 on this path. A set bit clears the entry. A zero bit reads value at the configured width, preserving the old top bit and setting validity. Table domain unresolved.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "D048": {
+    "group": "unknown",
+    "zh": "定长记录批次",
+    "en": "Fixed-stride batch",
+    "detailZh": "2.63.0.54 · 低七位组在前的 varuint32 计数，最多五字节。计数须为正且不超过剩余位数整除 192。每条 u32、4 字节间隙、f64、u8、7 字节间隙。接收时 f64 转 f32。间隙不能省略或假定全零。",
+    "detailEn": "2.63.0.54 · The count uses up to five low-first seven-bit varuint32 groups. Require a positive count no greater than floor(remainingBits / 192). Each record contains u32, a four-byte gap, f64, u8 and a seven-byte gap. The receiver narrows f64 to f32. Preserve gaps without assuming zeros.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "F031": {
+    "group": "unit",
+    "zh": "损伤部件状态更新",
+    "en": "Damage part state update",
+    "detailZh": "2.63.0.54 · u32 部件键为零时可回退 body_dm。第二个 u32 参与下游哈希。旧状态在 2 至 15 时跳过。随后两个标志各占一位。第一位选择新状态，第二位独立交给回调。",
+    "detailEn": "2.63.0.54 · A zero u32 part key can resolve to body_dm. The second u32 feeds a downstream hash. Old states 2 through 15 skip the update. Two single bits follow. The first selects the new state and the second goes separately to the callback.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F04E": {
+    "group": "unit",
+    "zh": "单位死亡位置",
+    "en": "Unit death position",
+    "detailZh": "2.63.0.54 · 三个 f32 为死亡回调位置。以第二分量 y 减查询到的地表或水面高度 h。仅当 y − h 大于 10 时才可能触发 F04D 爆炸路径，等于 10 或无序比较均跳过。",
+    "detailEn": "2.63.0.54 · Three f32 components supply the death callback position. Subtract surface or water height h from the second component y. Only y − h above 10 can reach the F04D explosion path. Equality and unordered comparisons skip it.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F09E": {
+    "group": "unit",
+    "zh": "机场装填请求",
+    "en": "Airfield rearm request",
+    "detailZh": "2.63.0.54 · 发送日志明确指定机场装填。请求本身不携带弹量，不能据此判定装填完成。",
+    "detailEn": "2.63.0.54 · The sender identifies an airfield rearm request. It carries no ammo count and does not establish completion.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F161": {
+    "group": "unit",
+    "zh": "批量置位装填组",
+    "en": "Set rearm group flags",
+    "detailZh": "2.63.0.54 · 通过单位状态门后将全部 29 组标志置 1。组数来自接收端，线上没有 29 个标志。",
+    "detailEn": "2.63.0.54 · After a unit state check the receiver sets all 29 group flags to one. The group count is local. No array of flags travels on the wire.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "F16F": {
+    "group": "unit",
+    "zh": "装填控制标志",
+    "en": "Rearm control flag",
+    "detailZh": "2.63.0.54 · 发送端检查装填组时间条件。接收端通过单位状态门后置一个独立标志为 1。未确认该标志表示取消或完成。",
+    "detailEn": "2.63.0.54 · The sender checks rearm group timing. After a unit state gate the receiver sets a separate flag to one. Cancellation and completion remain unconfirmed.",
+    "status": "associated",
+    "nativeMembers": []
+  },
+  "B0A3": {
+    "group": "unknown",
+    "zh": "上下文与快照",
+    "en": "Context and snapshot",
+    "detailZh": "2.63.0.54 · u8 上下文、u32 快照成员、嵌套位流。内部含固定部分与链表数据。该分派路径使用第一和第三项。",
+    "detailEn": "2.63.0.54 · A u8 context and u32 snapshot member precede a nested bitstream with fixed and linked data. This dispatch path uses fields one and three.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "B08D": {
+    "group": "unknown",
+    "zh": "序列门控的批次",
+    "en": "Sequence-gated batch",
+    "detailZh": "2.63.0.54 · 内层前导依次为 320、192、32、8 位及一位标志和条件七位。游标复位重读同一前导。两个 u8 计数分别限制到 64、3，尾块 192 位。标签可提前终止，旧序列或相同序列不会提交。",
+    "detailEn": "2.63.0.54 · The inner prefix has 320, 192, 32 and 8 bits, a flag and a conditional seven bits. The cursor resets to reread the same prefix. Two u8 counts are capped at 64 and 3. The tail has 192 bits. A tag can end parsing early. Older or equal sequences do not commit.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "F17C": {
+    "group": "unknown",
+    "zh": "按编号插入或更新空间记录",
+    "en": "Keyed spatial record updates",
+    "detailZh": "2.63.0.54 · u8 条数。每条 u16 键、三个 21 位坐标、24 位双角、三个 s16 各乘 0.05、四个 u16 依次乘 1、1e-4、1e-5、1e-5、两个独立位、两个 u8、一个 u16、u8 子计数（最多 8）及相应数量的 varuint32。后续失败不回滚已提交项。实体和标量单位待核。",
+    "detailEn": "2.63.0.54 · A u8 count precedes records. Each has a u16 key, three 21-bit coordinates, two angles in 24 bits, three s16 values scaled by 0.05, four u16 values scaled by 1, 1e-4, 1e-5 and 1e-5, two bits, two u8 values, one u16, a u8 subcount up to 8 and that many varuint32 values. Later failure does not roll back committed entries. Entity and scalar units unresolved.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "B0B4": {
+    "group": "unknown",
+    "zh": "委托写入位流",
+    "en": "Delegated bitstream",
+    "detailZh": "2.63.0.54 · 发送端把消息及其内嵌流交给共用辅助函数，调用模式为 1。模式是函数参数，不能据此添加线上字段。具体业务待核。",
+    "detailEn": "2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 1. This is a call argument. It does not establish a wire field. Business purpose unresolved.",
+    "status": "unknown",
+    "nativeMembers": []
+  },
+  "B0BA": {
+    "group": "unknown",
+    "zh": "委托写入位流",
+    "en": "Delegated bitstream",
+    "detailZh": "2.63.0.54 · 发送端把消息及其内嵌流交给共用辅助函数，调用模式为 0。模式是函数参数，不能据此添加线上字段。具体业务待核。",
+    "detailEn": "2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 0. This is a call argument. It does not establish a wire field. Business purpose unresolved.",
+    "status": "unknown",
     "nativeMembers": []
   }
 }

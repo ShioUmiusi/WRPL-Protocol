@@ -104,12 +104,12 @@
     "status": "unknown"
   },
   "F04F": {
-    "group": "unknown",
-    "zh": "第二字段为版本",
-    "en": "Version in field two",
-    "detailZh": "失配日志第四个参数由 #2 提供，接收端比较该 8 位值与单位当前版本。#1 是另一个字节。",
-    "detailEn": "The fourth mismatch diagnostic argument comes from #2. The receiver compares this byte against the current unit version. #1 is a separate byte.",
-    "status": "unknown"
+    "group": "unit",
+    "zh": "损伤碎块版本检查",
+    "en": "Damage fragment version check",
+    "detailZh": "2.63.0.54 · u8 碎块索引取低八位或固定为 1。第二个 u8 为单位版本，匹配才使用索引。第三项为全局 f64 转 f32，该接收路径未使用。超过八位的索引无法还原。",
+    "detailEn": "2.63.0.54 · The u8 fragment index uses the low byte or a fixed 1. The second u8 must match the unit version before the index is used. The third field narrows a global f64 to f32 and is unused on this route. Lost index bits cannot be recovered.",
+    "status": "associated"
   },
   "F07F": {
     "group": "unit",
