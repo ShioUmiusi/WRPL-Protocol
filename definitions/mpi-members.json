@@ -697,21 +697,21 @@
     "nativeMembers": []
   },
   "B0B4": {
-    "group": "unknown",
-    "zh": "委托写入位流",
-    "en": "Delegated bitstream",
-    "detailZh": "2.63.0.54 · 发送端把消息及其内嵌流交给共用辅助函数，调用模式为 1。模式是函数参数，不能据此添加线上字段。具体业务待核。 此构建的共用发送路径依次写入 32 位摘要、低七位组在前的无符号长度、文本字节和长度为 5 的 win64 字符串。文本长度前缀取低 16 位，正文按原长度写入。动态键和接收端用途待核。",
-    "detailEn": "2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 1. This is a call argument. It does not establish a wire field. Business purpose unresolved. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.",
-    "status": "unknown",
+    "group": "session",
+    "zh": "客户端模块清单上报",
+    "en": "Client module inventory report",
+    "detailZh": "2.63.0.54 · 发送端把消息及其内嵌流交给共用辅助函数，调用模式为 1。模式是函数参数，不能据此添加线上字段。本路径使用新采集的进程模块清单。 此构建的共用发送路径依次写入 32 位摘要、低七位组在前的无符号长度、文本字节和长度为 5 的 win64 字符串。文本长度前缀取低 16 位，正文按原长度写入。动态键和接收端用途待核。",
+    "detailEn": "2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 1. This is a call argument. It does not establish a wire field. This path uses a fresh process module inventory. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.",
+    "status": "associated",
     "nativeMembers": []
   },
   "B0BA": {
-    "group": "unknown",
-    "zh": "委托写入位流",
-    "en": "Delegated bitstream",
-    "detailZh": "2.63.0.54 · 发送端把消息及其内嵌流交给共用辅助函数，调用模式为 0。模式是函数参数，不能据此添加线上字段。具体业务待核。 此构建的共用发送路径依次写入 32 位摘要、低七位组在前的无符号长度、文本字节和长度为 5 的 win64 字符串。文本长度前缀取低 16 位，正文按原长度写入。动态键和接收端用途待核。",
-    "detailEn": "2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 0. This is a call argument. It does not establish a wire field. Business purpose unresolved. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.",
-    "status": "unknown",
+    "group": "session",
+    "zh": "客户端模块清单基线",
+    "en": "Client module inventory baseline",
+    "detailZh": "2.63.0.54 · 发送端把消息及其内嵌流交给共用辅助函数，调用模式为 0。模式是函数参数，不能据此添加线上字段。本路径使用已准备的模块清单。不能假定与 B0B4 成对出现。 此构建的共用发送路径依次写入 32 位摘要、低七位组在前的无符号长度、文本字节和长度为 5 的 win64 字符串。文本长度前缀取低 16 位，正文按原长度写入。动态键和接收端用途待核。",
+    "detailEn": "2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 0. This is a call argument. It does not establish a wire field. This path uses a previously prepared inventory. Pairing with B0B4 is not guaranteed. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.",
+    "status": "associated",
     "nativeMembers": []
   },
   "F076": {
@@ -778,12 +778,12 @@
     "nativeMembers": []
   },
   "B085": {
-    "group": "unknown",
-    "zh": "带条件的响应请求",
-    "en": "Conditional response request",
-    "detailZh": "2.63.0.54 · 此路径无额外字段。接收端仅在本地标志字节与 4 按位与非零时回发 F050。该关系不足以确定具体玩家操作。",
-    "detailEn": "2.63.0.54 · No additional fields on this path. The receiver returns F050 only when bit 2 of a local flag byte is set. The specific player action remains unresolved.",
-    "status": "unknown",
+    "group": "unit",
+    "zh": "弃机计时器到期通知",
+    "en": "Bailout timer expiry notification",
+    "detailZh": "2.63.0.54 · 此路径无额外字段。接收端仅在本地标志字节与 4 按位与非零时回发 F050。该关系不足以确定具体玩家操作。 一条发送路径检测由 timeToBailOut 和 timeToBailOutDeviation 重装的计时器从正值减至非正值。F050 另有独立发送路径。",
+    "detailEn": "2.63.0.54 · No additional fields on this path. The receiver returns F050 only when bit 2 of a local flag byte is set. The specific player action remains unresolved. One producer detects a positive timer crossing to zero or below. The timer reloads from timeToBailOut and timeToBailOutDeviation. F050 also has independent producers.",
+    "status": "associated",
     "nativeMembers": []
   },
   "B13F": {

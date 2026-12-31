@@ -40,7 +40,7 @@ title: MPI 静态类型目录
 |B07B|W066 / R066|0xe|1=8 2=8 3=8|候选 · MissionProgressDataReceived|
 |B07D|W023 / R021|0x6|1=8 2=8|候选 · MissionProgressTimeDataReceived|
 |B083|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|关联 · 飞行模型同步偏差统计|
-|B085|W001 / R001|stub|—|未知 · 带条件的响应请求|
+|B085|W001 / R001|stub|—|关联 · 弃机计时器到期通知|
 |B088|W064 / R064|0xfe|1=1 2=32 3=32 4=32 5=16 6=32 7=32|关联 · 预设语音指令请求|
 |B08B|W017 / R012|custom|8 → S|候选 · VehicleControlsPacket|
 |B08C|W018 / R013|custom|8 → 8 → 32 → S|候选 · VehicleAuthorityApprovedState|
@@ -54,9 +54,9 @@ title: MPI 静态类型目录
 |B0A2|W001 / R001|stub|—|关联 · 请求重生基地重新同步|
 |B0A3|W019 / R014|custom|8 → 32 → S|未知 · 上下文与快照|
 |B0A8|W008 / R008|stream|—|候选 · UnitDesyncData|
-|B0B4|W001 / R001|stub|—|未知 · 委托写入位流|
+|B0B4|W001 / R001|stub|—|关联 · 客户端模块清单上报|
 |B0B7|W038 / R037|custom|32 → 32 → 1 → 32 → 32 → 32 → 32 → 32 → S|关联 · 主机下发玩家 ES 更新|
-|B0BA|W001 / R001|stub|—|未知 · 委托写入位流|
+|B0BA|W001 / R001|stub|—|关联 · 客户端模块清单基线|
 |B0C5|W029 / R028|0x6|1=1 2=1|候选 · UnitRequestWinch|
 |B0C6|W079 / R079|0x6|1=16 2=96|关联 · 绳索连接对象创建|
 |B0CE|W017 / R012|custom|8 → S|候选 · WalkerControlsPacket|

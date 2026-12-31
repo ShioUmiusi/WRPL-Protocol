@@ -40,7 +40,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B07B|W066 / R066|0xe|1=8 2=8 3=8|candidate · MissionProgressDataReceived|
 |B07D|W023 / R021|0x6|1=8 2=8|candidate · MissionProgressTimeDataReceived|
 |B083|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|associated · Flight-model desynchronization statistics|
-|B085|W001 / R001|stub|—|unknown · Conditional response request|
+|B085|W001 / R001|stub|—|associated · Bailout timer expiry notification|
 |B088|W064 / R064|0xfe|1=1 2=32 3=32 4=32 5=16 6=32 7=32|associated · Preset voice message request|
 |B08B|W017 / R012|custom|8 → S|candidate · VehicleControlsPacket|
 |B08C|W018 / R013|custom|8 → 8 → 32 → S|candidate · VehicleAuthorityApprovedState|
@@ -54,9 +54,9 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B0A2|W001 / R001|stub|—|associated · Request respawn base resynchronization|
 |B0A3|W019 / R014|custom|8 → 32 → S|unknown · Context and snapshot|
 |B0A8|W008 / R008|stream|—|candidate · UnitDesyncData|
-|B0B4|W001 / R001|stub|—|unknown · Delegated bitstream|
+|B0B4|W001 / R001|stub|—|associated · Client module inventory report|
 |B0B7|W038 / R037|custom|32 → 32 → 1 → 32 → 32 → 32 → 32 → 32 → S|associated · Host player ES update|
-|B0BA|W001 / R001|stub|—|unknown · Delegated bitstream|
+|B0BA|W001 / R001|stub|—|associated · Client module inventory baseline|
 |B0C5|W029 / R028|0x6|1=1 2=1|candidate · UnitRequestWinch|
 |B0C6|W079 / R079|0x6|1=16 2=96|associated · Rope connection creation|
 |B0CE|W017 / R012|custom|8 → S|candidate · WalkerControlsPacket|

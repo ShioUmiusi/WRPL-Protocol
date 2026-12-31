@@ -48,6 +48,10 @@ This layout alone does not identify the event represented by F14B.
 
 209 field bits. #1 is a sender index from the incoming envelope widened to 32 bits. #2 through #8 correspond to B088 fields #1 through #7, with the ID processed before relay. The consumer checks mute state and uses voice prompt resources.
 
+### B085 · Bailout timer expiry notification
+
+2.63.0.54 · No additional fields on this path. The receiver returns F050 only when bit 2 of a local flag byte is set. The specific player action remains unresolved. One producer detects a positive timer crossing to zero or below. The timer reloads from timeToBailOut and timeToBailOutDeviation. F050 also has independent producers.
+
 ### B088 · Preset voice message request
 
 177 field bits. #1 is a flag, #2 a category from 1 to 4, #3 a flagged command ID, #4 a selector from 0 to 3, and #5 a 16-bit object handle with 0xFFFF for null. #6 and #7 are 32 bits each. The receiver separates bit 16 of #3 and checks the ID range. See B072.
@@ -59,6 +63,14 @@ This layout alone does not identify the event represented by F14B.
 ### B0A2 · Request respawn base resynchronization
 
 No additional payload. The sender logs a request for respawn base resynchronization and sets a local request flag. The receiving path remains unresolved. This does not prove completion.
+
+### B0B4 · Client module inventory report
+
+2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 1. This is a call argument. It does not establish a wire field. This path uses a fresh process module inventory. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.
+
+### B0BA · Client module inventory baseline
+
+2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 0. This is a call argument. It does not establish a wire field. This path uses a previously prepared inventory. Pairing with B0B4 is not guaranteed. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.
 
 ### B0C6 · Rope connection creation
 
@@ -390,21 +402,9 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 2.63.0.54 · A temporary stream is transferred before submission. The u16 index uses low seven-bit groups first, with continuation in the top bit of each of the first two bytes. The third byte is at most 3 on this path. A set bit clears the entry. A zero bit reads value at the configured width, preserving the old top bit and setting validity. Table domain unresolved.
 
-### B085 · Conditional response request
-
-2.63.0.54 · No additional fields on this path. The receiver returns F050 only when bit 2 of a local flag byte is set. The specific player action remains unresolved.
-
 ### B0A3 · Context and snapshot
 
 2.63.0.54 · A u8 context and u32 snapshot member precede a nested bitstream with fixed and linked data. This dispatch path uses fields one and three.
-
-### B0B4 · Delegated bitstream
-
-2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 1. This is a call argument. It does not establish a wire field. Business purpose unresolved. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.
-
-### B0BA · Delegated bitstream
-
-2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 0. This is a call argument. It does not establish a wire field. Business purpose unresolved. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.
 
 ### B0D0 · Response trigger byte
 
@@ -762,6 +762,15 @@ set_auxiliary = field3
 
 ### B08D
 
+The inner prefix is CommonPhysPartialState. The location holds three f64 position components and four f32 quaternion components. World velocity uses three f64 values, followed by s32 atTick and u8 unitVersion. A flag gates a seven-bit control delta. The prefix occupies 553 or 560 bits. A delta outside 1–127 is omitted and the reader uses the preceding tick.
+
+```text
+delta = atTick - lastAppliedControlsForTick - 1
+present = 1 <= delta <= 127
+# Decode after reading the presence bit
+lastAppliedControlsForTick = atTick - 1 - (read_bits(7) if present else 0)
+```
+
 The first bit selects an implicit single set (0) or an explicit u8 count (1). Each set has bulletsLeft (s16) and bulletsBorn (u16). Read one jettisoned bit and flags (u8). Continue only for extended records. Both set counts are limited to 6. Each scheduledBulletSets entry occupies one byte.
 
 ```text
@@ -787,6 +796,14 @@ if extended:
 q = trunc(float32(clamp(float32(charge), 0, 1) * 255))
 ```
 
+Each entry in the second array occupies 949 bits in the order below, without byte alignment. The five flags do not gate subsequent fields. Item 9 contains three f32 values normalized after a successful record read. Preserve the remaining fields as raw bits.
+
+```text
+widths = [8,32,1,96,1,96,96,64,96,96,64,32,32,1,32,1,32,32,1,32,32,8,32,32]
+L = sqrt(dot(v, v))
+v = v * (1 / L if L > float32(4e-19) else 0)
+```
+
 ### F0CF
 
 With the countdown active, finite values trigger recovery strictly below zero. A state change with available slots emits per-slot updates with the history bit set. The distance test uses the final points of the previous and current geometry. It produces a local result, separate from the transmitted bits.
@@ -799,6 +816,17 @@ transformBit = recovered ^ 1
 # After geometry update
 delta = previousPoint - currentPoint
 changed = dot(delta, delta) > 0.25
+```
+
+### B085
+
+Two reload paths share this calculation. The floating-point sample u lies in [1,2). Both configuration values default to zero. The crossing test applies once execution reaches the timer check. Neither the timer nor the sample occupies payload bits.
+
+```text
+reload = timeToBailOut + (u - 1.5) * timeToBailOutDeviation
+if old > 0:
+    new = float32(old - dt)
+    expired = new <= 0
 ```
 
 ### F12A
