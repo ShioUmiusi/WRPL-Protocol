@@ -20,6 +20,16 @@ Read the little-endian u16 table offset, then the unsigned low-first seven-bit g
 
 For the V codec, the sender computes n = max(stored byte count − 1, 0), excluding the trailing terminator. The prefix encodes the low 16 bits of n in one to three groups, with continuation in the high bit of the first two bytes. The body uses n bytes without the terminator. For a consistent record require n at most 65535. At an unaligned position, continue at the current bit cursor. This is distinct from the byte alignment of nested S streams.
 
+## 2.63.0.54 · Compound references
+
+Read F015 field 2, F117 field 1, F133 field 1, F13C field 1 and F14B field 6 as two consecutive reads, `ref16` then `aux32`. These are descriptive labels. The nominal width is 48 bits. Keep the second word separate even when the first resolves to no object.
+
+* `0xFFFF` resolves to null. Otherwise compute `group = ref16 >> 11` and `index = ref16 & 0x7FF`.
+* Groups 0–2 share one lookup table. Groups 9 and 10 each select a separate table. This resolver returns null for other groups or an out-of-range index. For example, `0x4803` selects group 9, index 3. Retain the original word when the table is unavailable.
+* The reconstruction step takes the resolved object and the second word separately. The meaning of that word remains open. If the first read fails, the native reader still attempts a 32-bit read and skips reconstruction. A decoder should flag the incomplete field.
+
+This layout alone does not identify the event represented by F14B.
+
 ## Associated messages
 
 ### B001 · Infantry synchronization ring read cursor
