@@ -22,7 +22,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B00C|W065 / R065|0xe|1=8 2=8 3=S|candidate · InfTroopSync|
 |B00D|W122 / R122|custom|B → 1 → 1 → B?|associated · Player results processing|
 |B00E|W001 / R001|stub|direct / helper / buffer handoff|candidate · ReplicatedObjectCreate|
-|B013|W056 / R056|0x1e|1=96 2=16 3=16 4=1|candidate · DoFlakExplosion|
+|B013|W056 / R056|0x1e|1=96 2=16 3=16 4=1|associated · Airburst projectile reconstruction|
 |B01D|W083 / R083|0x3ffffe|1=T 2=T 3=B 4=T 5=B 6=8 7=S 8=32 9=32 10=32 11=32 12=1 13=32 14=16 15=1 16=1 17=T 18=T 19=32 20=96 21=32|candidate · SemChangeAircraftRequest|
 |B01E|W084 / R084|0x1e|1=8 2=T 3=T 4=32|associated · Aircraft change result from host|
 |B02C|W046 / R046|0x6|1=32 2=1|associated · Mission time scale and trigger clock|
@@ -86,7 +86,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D00A|W070 / R070|0x6|1=32 2=96|associated · Infantry member reference position|
 |D00B|W012 / R011|0x6|1=32 2=32|associated · Infantry member motion multiplier|
 |D00F|W074 / R074|0x2|1=B|associated · Unit attachable configuration|
-|D01F|W057 / R057|0xe|1=96 2=32 3=32|hypothesis · Flak explosion visual effect|
+|D01F|W057 / R057|0xe|1=96 2=32 3=32|associated · Shell airburst effect|
 |D020|W027 / R025|0x1e|1=32 2=32 3=32 4=32|associated · Linked turret two-component control update|
 |D039|W001 / R001|stub|direct / helper / buffer handoff|associated · Deferred construction data for replicated objects|
 |D03E|W089 / R089|0x1e|1=32 2=96 3=96 4=96|unknown · One 32-bit and three 96-bit fields|
@@ -101,7 +101,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D04A|W008 / R008|stream|—|hypothesis · Batch synchronization of replay cockpit parameters. Only batched key-value updates are established. The properties remain unidentified.|
 |D079|W046 / R046|0x6|1=32 2=1|associated · Asynchronous unit change notification|
 |D089|W036 / R036|0x6|1=B 2=32|associated · Decal list processing mode|
-|D08E|W004 / R004|0x1e|1=32 2=96 3=32 4=96|hypothesis · Explosion visual effect|
+|D08E|W004 / R004|0x1e|1=32 2=96 3=32 4=96|associated · Oriented self-destruction effect|
 |D0AD|W028 / R027|0x2|1=1|hypothesis · Delayed unit status change|
 |D0FE|W033 / R033|0x2|1=S|associated · Hit replay record|
 |D11B|W028 / R027|0x2|1=1|associated · Kill streak rule flag|
@@ -112,9 +112,9 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D178|W008 / R008|stream|—|associated · Flight-model fuel stream|
 |F010|W001 / R001|stub|no write found|associated · Leave mission request|
 |F015|W014 / R019|0x6|1=32 2=48|associated · Conditional explosion and damage effects|
-|F016|W011 / R020|0x2|1=32|hypothesis · Ground explosion smoke effect|
-|F017|W011 / R020|0x2|1=32|hypothesis · Ground explosion fire effect|
-|F018|W001 / R001|stub|no write found|hypothesis · Switch to inactive state|
+|F016|W011 / R020|0x2|1=32|associated · Damage smoke effect|
+|F017|W011 / R020|0x2|1=32|associated · Damage fire effect|
+|F018|W001 / R001|stub|no write found|associated · Simplified ground vehicle kill notification|
 |F01A|W012 / R011|0x6|1=32 2=32|associated · Single-shot trigger group and member selection|
 |F01B|W023 / R021|0x6|1=8 2=8|associated · Ground weapon start fire|
 |F01C|W025 / R023|0x2|1=8|associated · Cease-fire event. Events can repeat, so counting them cannot establish shot counts.|

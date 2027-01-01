@@ -110,9 +110,15 @@
      1
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "DoFlakExplosion",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "空爆弹丸重建",
+   "en": "Airburst projectile reconstruction",
+   "detailZh": "2.63.0.54 · 位置三元组、单位引用 u16、打包索引 u16、弹丸标志一位。解引用后以高字节选火炮，低字节选当前弹药组中的弹丸条目。标志复制到新弹丸，具体用途待定。位置作为创建函数的两个位置参数。高字节按有符号值做边界检查。",
+   "detailEn": "2.63.0.54 · Position triple, u16 unit reference, u16 packed index and a projectile flag. Resolve the unit before selecting the gun with the high byte and a projectile entry in its active ammunition set with the low byte. The flag is copied to the new projectile. Its purpose remains open. The position feeds both creation position arguments. The high byte is signed for bounds checking."
   },
   {
    "code": "B01D",
@@ -1790,9 +1796,15 @@
      32
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "PlayFlakExplosionVisual",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "炮弹空爆特效",
+   "en": "Shell airburst effect",
+   "detailZh": "2.63.0.54 · 字段依次为位置（3 个 f32）、缩放 f32、特效编号 i32。explosionInAir 分支用 shellExplScale 生成缩放，接收端将它放在特效变换的三个对角元素。selfDestructionFx 可配置特效。此分支缺少覆盖项时使用编号 9。",
+   "detailEn": "2.63.0.54 · Fields are position (three f32 values), scale f32 and effect ID i32. The explosionInAir path derives the scale from shellExplScale. The receiver uses it on all three transform diagonal entries. selfDestructionFx can select the effect. The fallback ID for this branch is 9."
   },
   {
    "code": "D020",
@@ -2156,9 +2168,15 @@
      96
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "PlayExplosionVisual",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "定向自毁特效",
+   "en": "Oriented self-destruction effect",
+   "detailZh": "2.63.0.54 · 特效编号 i32、位置三元组、缩放、方向三元组，后七项均为 f32。已核发送分支要求 explosionInAir 关闭、selfDestructionInAir 开启且缩放为正，方向写零。接收端将方向交给基向量计算，未见其读取缩放。缺少特效覆盖项时此分支使用编号 8。",
+   "detailEn": "2.63.0.54 · Effect ID i32, position triple, scale and direction triple (seven f32 components). The traced sender requires explosionInAir off, selfDestructionInAir on and positive scale. It writes a zero direction. The receiver passes direction to a basis routine without loading scale. This branch uses fallback effect ID 8."
   },
   {
    "code": "D0AD",
@@ -2358,9 +2376,15 @@
      32
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "GmGroundExplosionSmokeEffect",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "损伤烟雾特效",
+   "en": "Damage smoke effect",
+   "detailZh": "2.63.0.54 · 部件损伤路径把非负部件索引扩展为 32 位。接收端使用单位变换和 smokeFx（默认 tank_smoke_small），该分支未读取此索引来定位特效。另有发送点固定写零。",
+   "detailEn": "2.63.0.54 · The part damage path widens a nonnegative part index to 32 bits. This receiver uses the unit transform and smokeFx (default tank_smoke_small) without reading the index to place the effect. Another sender writes zero."
   },
   {
    "code": "F017",
@@ -2374,9 +2398,15 @@
      32
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "GmGroundExplosionFireEffect",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "损伤火焰特效",
+   "en": "Damage fire effect",
+   "detailZh": "2.63.0.54 · 部件损伤路径把非负部件索引扩展为 32 位。接收端使用单位变换和 fireFx（默认 tank_fire_big），该分支未读取此索引来定位特效。成功相关路径还会把 timeToFire 配置（默认 −1）复制到计时状态。",
+   "detailEn": "2.63.0.54 · The part damage path widens a nonnegative part index to 32 bits. This receiver uses the unit transform and fireFx (default tank_fire_big) without reading the index to place the effect. A subsequent branch copies timeToFire (default −1) to a timer."
   },
   {
    "code": "F018",
@@ -2385,9 +2415,15 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "GmDoInactive",
    "observedLayout": "empty",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "地面载具简化击毁通知",
+   "en": "Simplified ground vehicle kill notification",
+   "detailZh": "2.63.0.54 · 简化击毁逻辑发出的无额外字段消息。接收端请求单位状态 2 并处理击毁效果。弃车路径也可在本地调用同一处理器。消息本身不编码击毁原因或攻击者。",
+   "detailEn": "2.63.0.54 · The simplified kill path sends no additional fields. The handler requests unit state 2 and processes destruction effects. A local bailout path also calls this handler. The message encodes neither a cause nor an attacker.",
    "payloadEvidence54": [
     "no-write-seen"
    ]

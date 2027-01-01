@@ -36,6 +36,10 @@ This layout alone does not identify the event represented by F14B.
 
 2.63.0.54 · The envelope selects a synchronization slot. Field 1 is the u8 read cursor of its 256-entry ring. The consumer uses 0xff for empty and can skip zero at the initial check. This byte is not a Boolean.
 
+### B013 · Airburst projectile reconstruction
+
+2.63.0.54 · Position triple, u16 unit reference, u16 packed index and a projectile flag. Resolve the unit before selecting the gun with the high byte and a projectile entry in its active ammunition set with the low byte. The flag is copied to the new projectile. Its purpose remains open. The position feeds both creation position arguments. The high byte is signed for bounds checking.
+
 ### B01E · Aircraft change result from host
 
 2.63.0.54 · Field 1 is resultReason u8. Zero means accepted. Only then are selection strings 2 and 3 and a 32-bit value 4 copied into pending state. Nonzero reasons still reach the result handler. String subtypes and the unit of field 4 remain open. The mask controls wire presence.
@@ -196,6 +200,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 #1 selects a member. #2 is stored directly as f32 with unresolved units. It shares the width of D008 but differs in type. In 2.63.0.54 field two multiplies the position integration step. One sender selects a coefficient by member state. Units of metres per second are unconfirmed.
 
+### D01F · Shell airburst effect
+
+2.63.0.54 · Fields are position (three f32 values), scale f32 and effect ID i32. The explosionInAir path derives the scale from shellExplScale. The receiver uses it on all three transform diagonal entries. selfDestructionFx can select the effect. The fallback ID for this branch is 9.
+
 ### D020 · Linked turret two-component control update
 
 2.63.0.54 · Field 1 indexes a turret record. When updates are allowed, fields 2 and 3 replace a pair of f32 controls, then propagate to linked records. A separate update integrates two rates over a step. These components have separate storage from F026/F027 snapshots. Field 4 is zero at one sender and a float argument at another. This receiver does not consume it.
@@ -228,6 +236,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · The mask selects a nested stream and u32 mode. Modes 0 through 3 are accepted. Other values return 4. Entries matching decal are removed before mode-dependent conversion or merging and list reconstruction. Individual mode names are unresolved.
 
+### D08E · Oriented self-destruction effect
+
+2.63.0.54 · Effect ID i32, position triple, scale and direction triple (seven f32 components). The traced sender requires explosionInAir off, selfDestructionInAir on and positive scale. It writes a zero direction. The receiver passes direction to a basis routine without loading scale. This branch uses fallback effect ID 8.
+
 ### D11B · Kill streak rule flag
 
 2.63.0.54 · Field 1 is a single bit replacing mission setting useKillStreaks. Mission loading gates this setting on gt_versus. The message handler does not reapply that gate. The air raid alarm logic reads the same flag alongside separate state and timing checks.
@@ -247,6 +259,18 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 ### F015 · Conditional explosion and damage effects
 
 Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero in #1 can request fullExploded. The nonnegative path can also request deathEffectDamaged if (flags & 0x18008) == 0x18008. Both start false and have additional state gates. In 2.63.0.54 one unitDamage path requires doExplosion and further unit checks. This condition is not a wire field.
+
+### F016 · Damage smoke effect
+
+2.63.0.54 · The part damage path widens a nonnegative part index to 32 bits. This receiver uses the unit transform and smokeFx (default tank_smoke_small) without reading the index to place the effect. Another sender writes zero.
+
+### F017 · Damage fire effect
+
+2.63.0.54 · The part damage path widens a nonnegative part index to 32 bits. This receiver uses the unit transform and fireFx (default tank_fire_big) without reading the index to place the effect. A subsequent branch copies timeToFire (default −1) to a timer.
+
+### F018 · Simplified ground vehicle kill notification
+
+2.63.0.54 · The simplified kill path sends no additional fields. The handler requests unit state 2 and processes destruction effects. A local bailout path also calls this handler. The message encodes neither a cause nor an attacker.
 
 ### F01A · Single-shot trigger group and member selection
 
@@ -2202,6 +2226,33 @@ if client < clientCount and serial == expectedSerial:
         pending[client//32] &= ~(1 << (client%32))
     elif delay[client] < 0:
         delay[client] = 0.0
+```
+
+### D01F
+
+One production path shared with D08E. u is a local 23-bit draw. shellExplScale defaults to 1. Decode the wire scale directly without recreating randomness.
+
+```text
+r = 1 + u  # 0 <= u < 1
+factor = f32(f32(r * 0.20000004768371582) + 0.6999999284744263)
+scale = f32(factor * shellExplScale)
+if scale > 0:
+    if explosionInAir:
+        effectMessage = "D01F"
+    elif selfDestructionInAir:
+        effectMessage = "D08E"
+```
+
+### B013
+
+Index checks also apply after resolving unit and gun type.
+
+```text
+gun = packed >> 8
+if gun >= 128:
+    gun -= 256
+entry = packed & 255
+valid = 0 <= gun < gunCount and entry < entryCount[gun]
 ```
 
 ### F12A
