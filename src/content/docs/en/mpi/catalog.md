@@ -59,7 +59,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B0B4|W001 / R001|stub|delegated|associated · Client module inventory report|
 |B0B7|W038 / R037|custom|32 → 32 → 1 → 32 → 32 → 32 → 32 → 32 → S|associated · Host player ES update|
 |B0BA|W001 / R001|stub|delegated|associated · Client module inventory baseline|
-|B0C5|W029 / R028|0x6|1=1 2=1|candidate · UnitRequestWinch|
+|B0C5|W029 / R028|0x6|1=1 2=1|associated · Winch eligibility and scope|
 |B0C6|W079 / R079|0x6|1=16 2=96|associated · Rope connection creation|
 |B0CE|W017 / R012|custom|8 → S|associated · Walker physics controls|
 |B0D0|W025 / R023|0x2|1=8|unknown · Response trigger byte|
@@ -212,7 +212,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0D7|W072 / R072|0x77e|1=96 2=32 3=8 4=8 5=32 6=8 8=8 9=32 10=32|associated · Hit position indicator and two-object branch|
 |F0D8|W073 / R073|0xe|1=96 2=32 3=8|candidate · HudMarkMapSquare|
 |F0DB|W008 / R008|stream|—|associated · Batch of weapon positions|
-|F0DD|W011 / R020|0x2|1=32|candidate · GmRequestToggleCurWeapon|
+|F0DD|W011 / R020|0x2|1=32|associated · Ground vehicle trigger selection request|
 |F0DF|W009 / R009|0x1e|1=B 2=B 3=32 4=1|associated · Weather and skylight parameter synchronization|
 |F0E0|W001 / R001|stub|no write found|associated · Select crew healing part and update healing time|
 |F0E1|W028 / R027|0x2|1=1|candidate · GmRequestChangeCrew|

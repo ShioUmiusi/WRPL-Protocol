@@ -1171,9 +1171,15 @@
      1
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "UnitRequestWinch",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "允许绞盘牵引及适用范围",
+   "en": "Winch eligibility and scope",
+   "detailZh": "2.63.0.54 · 第一位是请求值，第二位控制是否同时写入扩大范围的标志。普通切换读取 isWinchable 后取反，第二位为零，保留原有 isWinchableAll。另一路径第二位为一。关闭时还会进入清理路径。消息没有牵引目标引用，也不能证明绳索已经连接。",
+   "detailEn": "2.63.0.54 · The first bit is the requested value. The second controls whether to update the wider scope flag as well. A regular toggle inverts isWinchable with bit two clear and preserves isWinchableAll. Another path sets bit two. Disabling also reaches a cleanup path. No tow target is encoded and the message does not establish a rope connection."
   },
   {
    "code": "B0C6",
@@ -1874,6 +1880,8 @@
    "status": "associated",
    "alias": "DeferredReplicatedObjectCreate",
    "observedLayout": "creation",
+   "zh": "延迟复制对象构造数据",
+   "en": "Deferred construction data for replicated objects",
    "payloadEvidence54": [
     "direct",
     "helper",
@@ -2004,7 +2012,9 @@
    ],
    "status": "associated",
    "alias": "ReplayCameraParams",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "zh": "回放镜头参数",
+   "en": "Replay camera parameters"
   },
   {
    "code": "D044",
@@ -2072,7 +2082,9 @@
    ],
    "status": "associated",
    "alias": "UnitReloadGun",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "zh": "单位武器装填事件",
+   "en": "Unit weapon reload event"
   },
   {
    "code": "D047",
@@ -2083,7 +2095,9 @@
    "fields": [],
    "status": "associated",
    "alias": "FmwRpm",
-   "observedLayout": "counted"
+   "observedLayout": "counted",
+   "zh": "航空发动机分槽状态；转速解释为候选，精确单位未定",
+   "en": "Per-slot aircraft engine state; RPM interpretation is a candidate, exact units undetermined"
   },
   {
    "code": "D048",
@@ -2244,7 +2258,9 @@
    ],
    "status": "associated",
    "alias": "ProjectileHitReplay",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "zh": "命中回放记录",
+   "en": "Hit replay record"
   },
   {
    "code": "D11B",
@@ -2542,7 +2558,9 @@
    ],
    "status": "associated",
    "alias": "GmDoStopFire",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "zh": "停火事件（事件可重复，条数不能用于推算射击次数）",
+   "en": "Cease-fire event. Events can repeat, so counting them cannot establish shot counts."
   },
   {
    "code": "F026",
@@ -2626,7 +2644,9 @@
    ],
    "status": "associated",
    "alias": "RunTriggerAction",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "zh": "任务触发动作",
+   "en": "Mission trigger action"
   },
   {
    "code": "F02D",
@@ -2638,6 +2658,8 @@
    "status": "associated",
    "alias": "ReflectionData",
    "observedLayout": "reflection",
+   "zh": "反射数据批次，含玩家槽位记录",
+   "en": "Reflection data batch including player slot records",
    "payloadEvidence54": [
     "helper"
    ]
@@ -2791,6 +2813,8 @@
    "status": "associated",
    "alias": "UnitRepair",
    "observedLayout": "empty",
+   "zh": "维修相关通知",
+   "en": "Repair-related notification",
    "payloadEvidence54": [
     "no-write-seen"
    ]
@@ -2873,6 +2897,8 @@
    "status": "associated",
    "alias": "OnUnitDead",
    "observedLayout": "empty",
+   "zh": "单位死亡事件（死亡通知不等于实体销毁）",
+   "en": "Unit death event. Death alone does not establish entity destruction.",
    "payloadEvidence54": [
     "no-write-seen"
    ]
@@ -3044,6 +3070,8 @@
    "status": "associated",
    "alias": "UnitRearm",
    "observedLayout": "empty",
+   "zh": "单位补给通知",
+   "en": "Unit resupply notification",
    "payloadEvidence54": [
     "no-write-seen"
    ]
@@ -3108,7 +3136,9 @@
    ],
    "status": "associated",
    "alias": "TextCriticalHitReport",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "zh": "暴击战报",
+   "en": "Critical hit report"
   },
   {
    "code": "F058",
@@ -3184,7 +3214,9 @@
    ],
    "status": "associated",
    "alias": "TextKillReport",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "zh": "击毁战报",
+   "en": "Kill report"
   },
   {
    "code": "F05B",
@@ -3218,6 +3250,8 @@
    "status": "associated",
    "alias": "FadeToDebriefing",
    "observedLayout": "empty",
+   "zh": "结算阶段通知",
+   "en": "End-of-match notification",
    "payloadEvidence54": [
     "no-write-seen"
    ]
@@ -3416,7 +3450,9 @@
    "fields": [],
    "status": "associated",
    "alias": "GroundModelPositions",
-   "observedLayout": "bitstream"
+   "observedLayout": "bitstream",
+   "zh": "地面单位批量位置同步",
+   "en": "Batch position synchronization for ground units"
   },
   {
    "code": "F074",
@@ -3427,7 +3463,9 @@
    "fields": [],
    "status": "associated",
    "alias": "GroundModelPositionsServerReplay",
-   "observedLayout": "bitstream"
+   "observedLayout": "bitstream",
+   "zh": "地面单位运动同步变体",
+   "en": "Ground unit movement synchronization variant"
   },
   {
    "code": "F075",
@@ -4197,6 +4235,8 @@
    "status": "associated",
    "alias": "RedundancyReflectionData",
    "observedLayout": "reflection",
+   "zh": "单记录反射同步",
+   "en": "Single-record reflection update",
    "payloadEvidence54": [
     "unresolved"
    ]
@@ -4313,7 +4353,9 @@
    ],
    "status": "associated",
    "alias": "UnitSingleShot",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "zh": "单位单发事件（齐射时仅凭时间无法确定炮管）",
+   "en": "Unit single-shot event. Timing alone cannot identify the barrel during a salvo."
   },
   {
    "code": "F0B2",
@@ -4625,7 +4667,9 @@
    ],
    "status": "associated",
    "alias": "UnitLastEffectiveHit",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "zh": "携带双方空间参考的命中记录",
+   "en": "Hit record with spatial references for both parties"
   },
   {
    "code": "F0C3",
@@ -4649,7 +4693,9 @@
    ],
    "status": "associated",
    "alias": "MessageStartGame",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "zh": "开局参数",
+   "en": "Match initialization parameters"
   },
   {
    "code": "F0C4",
@@ -5040,7 +5086,9 @@
    "fields": [],
    "status": "associated",
    "alias": "ShellsData",
-   "observedLayout": "bitstream"
+   "observedLayout": "bitstream",
+   "zh": "武器位置批次",
+   "en": "Batch of weapon positions"
   },
   {
    "code": "F0DD",
@@ -5054,9 +5102,15 @@
      32
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "GmRequestToggleCurWeapon",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "地面载具扳机组选择请求",
+   "en": "Ground vehicle trigger selection request",
+   "detailZh": "2.63.0.54 · 有符号 32 位请求。接收端只把 −1 到 23 交给类型处理器。已核实的地面实现中，−1 清除选择，其他值按武器集合和当前选择求结果。currentTriggerNo 构造时为 −1，实际结果变化才写入。部分模型的对应方法直接返回。",
+   "detailEn": "2.63.0.54 · Signed 32-bit request. Only −1 through 23 reach the type handler. In the verified ground implementation −1 clears the selection. Other values are evaluated against the weapon collection and existing selection. currentTriggerNo starts at −1 and is written on change. Some model implementations return immediately."
   },
   {
    "code": "F0DF",
@@ -5084,7 +5138,9 @@
    ],
    "status": "associated",
    "alias": "CustomWeatherParams",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "zh": "天气与天光参数同步",
+   "en": "Weather and skylight parameter synchronization"
   },
   {
    "code": "F0E0",
@@ -5271,7 +5327,9 @@
    ],
    "status": "associated",
    "alias": "UnitHitEffects",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "zh": "单位命中效果通知",
+   "en": "Unit hit effect notification"
   },
   {
    "code": "F0EC",
@@ -5287,7 +5345,9 @@
    ],
    "status": "associated",
    "alias": "MissionPlayHint",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "zh": "任务提示显示或隐藏",
+   "en": "Show or hide a mission prompt"
   },
   {
    "code": "F0ED",
@@ -5399,7 +5459,9 @@
     8,
     32,
     "S"
-   ]
+   ],
+   "zh": "对象物理状态（长布局）",
+   "en": "Object physics state (long layout)"
   },
   {
    "code": "F0F8",
@@ -5415,7 +5477,9 @@
     8,
     32,
     "S"
-   ]
+   ],
+   "zh": "对象物理状态（短布局）",
+   "en": "Object physics state (short layout)"
   },
   {
    "code": "F0F9",
@@ -5427,6 +5491,8 @@
    "status": "associated",
    "alias": "UnitRefuel",
    "observedLayout": "empty",
+   "zh": "加油相关通知",
+   "en": "Refueling-related notification",
    "payloadEvidence54": [
     "no-write-seen"
    ]
@@ -6438,7 +6504,9 @@
    ],
    "status": "associated",
    "alias": "UnitOnExplosion",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "zh": "单位相关爆炸通知",
+   "en": "Unit-related explosion notification"
   },
   {
    "code": "F134",
@@ -7133,7 +7201,9 @@
    ],
    "status": "associated",
    "alias": null,
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "zh": "严重毁伤战报",
+   "en": "Severe damage report"
   },
   {
    "code": "F158",

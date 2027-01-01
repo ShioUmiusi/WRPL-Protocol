@@ -144,6 +144,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 0. This is a call argument. It does not establish a wire field. This path uses a previously prepared inventory. Pairing with B0B4 is not guaranteed. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.
 
+### B0C5 · Winch eligibility and scope
+
+2.63.0.54 · The first bit is the requested value. The second controls whether to update the wider scope flag as well. A regular toggle inverts isWinchable with bit two clear and preserves isWinchableAll. Another path sets bit two. Disabling also reaches a cleanup path. No tow target is encoded and the message does not establish a rope connection.
+
 ### B0C6 · Rope connection creation
 
 2.63.0.54 · A u16 object handle with null 0xffff accompanies three f32 values. The accepted path invokes the same constructor as tank.debug_ropes. The connection stores the vector. Distance uses transformed endpoints, so the vector magnitude alone is insufficient. The specific use of the rope remains open.
@@ -551,6 +555,10 @@ Both fields are one bit. After mode and mission checks, add one to #2 to obtain 
 ### F0D7 · Hit position indicator and two-object branch
 
 2.63.0.54 · One producer adds the three components returned by the native unit__invulnerabilityOffset lookup to a unit vector component by component and writes three f32 values in #1. This does not establish a protection toggle. Field 4 selects the indicator jitter range. Field 5 is passed as f32. When field 8 is 7, fields 9 and 10 resolve two objects. The first must pass validity checks. The second may be null. Other types pass the point to the marker handler.
+
+### F0DD · Ground vehicle trigger selection request
+
+2.63.0.54 · Signed 32-bit request. Only −1 through 23 reach the type handler. In the verified ground implementation −1 clears the selection. Other values are evaluated against the weapon collection and existing selection. currentTriggerNo starts at −1 and is written on change. Some model implementations return immediately.
 
 ### F0E0 · Select crew healing part and update healing time
 
@@ -2965,6 +2973,29 @@ Mission outcomes by team
 team1, team2 = (False, False) if clearBoth else (not fail, fail)
 success = (team == 1 and team1) or (team == 2 and team2)
 resultCode = 2 if success else 1
+```
+
+### B0C5
+
+Winch eligibility and scope
+
+```text
+isWinchable = bool(field1)
+if field2:
+    isWinchableAll = bool(field1)
+# if field2 is clear, retain the prior wider flag
+```
+
+### F0DD
+
+Ground vehicle trigger selection request
+
+```text
+request = readI32LE()
+if 0 <= ((request + 1) & 0xffffffff) <= 24:
+    dispatchSelection(request)
+# verified implementation
+# request == -1 clears currentTriggerNo
 ```
 
 ### F12A

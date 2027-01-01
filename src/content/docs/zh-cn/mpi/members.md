@@ -144,6 +144,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 发送端把消息及其内嵌流交给共用辅助函数，调用模式为 0。模式是函数参数，不能据此添加线上字段。本路径使用已准备的模块清单。不能假定与 B0B4 成对出现。 此构建的共用发送路径依次写入 32 位摘要、低七位组在前的无符号长度、文本字节和长度为 5 的 win64 字符串。文本长度前缀取低 16 位，正文按原长度写入。动态键和接收端用途待核。
 
+### B0C5 · 允许绞盘牵引及适用范围
+
+2.63.0.54 · 第一位是请求值，第二位控制是否同时写入扩大范围的标志。普通切换读取 isWinchable 后取反，第二位为零，保留原有 isWinchableAll。另一路径第二位为一。关闭时还会进入清理路径。消息没有牵引目标引用，也不能证明绳索已经连接。
+
 ### B0C6 · 绳索连接对象创建
 
 2.63.0.54 · u16 对象句柄，空值为 0xffff，另有三个 f32。接收端在条件通过后调用与 tank.debug_ropes 共用的创建函数。向量保存在连接对象上。距离由两端变换后的点计算，不能把向量长度直接当作绳长。具体连接用途未定。
@@ -551,6 +555,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F0D7 · 命中位置标记与双对象分支
 
 2.63.0.54 · 一条构造路径将单位三分量值与 unit__invulnerabilityOffset 的查询结果逐分量相加，以三个 f32 写入 #1。该键来自原生查询。没有证据把整个消息解释为开启或关闭保护。 字段 4 选择命中标记随机范围，字段 5 以 f32 传入。字段 8 为 7 时改用字段 9、10 查找两个对象，第一对象须通过有效性检查，第二对象可为空。其他类型将点交给标记处理函数。
+
+### F0DD · 地面载具扳机组选择请求
+
+2.63.0.54 · 有符号 32 位请求。接收端只把 −1 到 23 交给类型处理器。已核实的地面实现中，−1 清除选择，其他值按武器集合和当前选择求结果。currentTriggerNo 构造时为 −1，实际结果变化才写入。部分模型的对应方法直接返回。
 
 ### F0E0 · 选择治疗部位并更新乘员治疗时间
 
@@ -2965,6 +2973,29 @@ normalized = readU8() / 255
 team1, team2 = (False, False) if clearBoth else (not fail, fail)
 success = (team == 1 and team1) or (team == 2 and team2)
 resultCode = 2 if success else 1
+```
+
+### B0C5
+
+允许绞盘牵引及适用范围
+
+```text
+isWinchable = bool(field1)
+if field2:
+    isWinchableAll = bool(field1)
+# if field2 is clear, retain the prior wider flag
+```
+
+### F0DD
+
+地面载具扳机组选择请求
+
+```text
+request = readI32LE()
+if 0 <= ((request + 1) & 0xffffffff) <= 24:
+    dispatchSelection(request)
+# verified implementation
+# request == -1 clears currentTriggerNo
 ```
 
 ### F12A
