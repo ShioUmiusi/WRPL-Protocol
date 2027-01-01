@@ -36,6 +36,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 消息信封选择同步槽。字段 1 是该槽 256 项环形缓冲区的 u8 读游标。消费路径以 0xff 表示空，初始检查也可跳过 0。不得按布尔值解释。
 
+### B01E · 主机换机结果
+
+2.63.0.54 · 字段 1 为 resultReason u8。零表示接受，此时才把字段 2、3 的两段选择文本和字段 4 的 32 位值写入待应用状态。非零仍通知结果处理器。文本子类型与第四项的单位未定。掩码决定实际读取哪些字段。
+
 ### B040 · 航空命中统计提交
 
 2.63.0.54 · 发送端操作标签 air_hit_stat。通用写入器为空桩，但提交前已逐节点向缓冲区写入两个 32 位字。下式只描述单条记录。记录数、边界及各分量名称须另行确认。
@@ -176,6 +180,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 #1 选择成员。#2 以 f32 原样写入成员状态，单位待核。与 D008 的宽度相同但类型不同。 2.63.0.54 · 第二字段是位置积分使用的运动乘数。第一条发送路径按成员状态选择系数。不能直接标注为米每秒。
 
+### D020 · 联动炮塔双分量控制更新
+
+2.63.0.54 · 字段 1 是炮塔记录索引。允许更新时，字段 2、3 的 f32 对直接替换该记录的两个控制分量，再复制到关联项。另一更新路径将两个速率分量乘以步长后累加。两分量与 F026/F027 的覆盖快照分开保存。字段 4 在一个发送点为零，另一个取浮点实参，在此接收路径未用。
+
 ### D03F · 过场动画计时状态
 
 2.63.0.54 · 一位。missionStartCutscene 的一条路径将 duration（缺省 10）写入计时状态。showSmartCutscene 和 missionStopCutscene 也修改同一状态。发送端比较计时值与零，状态变化时可发送。接收端用该位覆盖本地标志，另有视角条件。线上不携带时长。
@@ -227,6 +235,14 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F01A · 单发请求的触发组与成员选择
 
 2.63.0.54 · 两项各 32 位。#1 选择武器触发组。#2 按有符号数解释，−1 表示遍历该组，其他值只处理序号匹配的成员。成员仍有各自的状态检查。组内序号不等于全局实体编号，遍历整组也不保证全部开火。
+
+### F026 · 炮塔轴 0 控制值覆盖
+
+2.63.0.54 · 字段 1 为索引 u32，2 为快照 f32，3 为启用位。发送端在状态变化时保存当前轴值。接收端先检查索引，无论开启或解除都更新快照，开启时额外清零对应的轴状态量。两条消息独立。轴序按存储顺序，角度单位未定。
+
+### F027 · 炮塔轴 1 控制值覆盖
+
+2.63.0.54 · 字段 1 为索引 u32，2 为快照 f32，3 为启用位。发送端在状态变化时保存当前轴值。接收端先检查索引，无论开启或解除都更新快照，开启时额外清零对应的轴状态量。两条消息独立。轴序按存储顺序，角度单位未定。
 
 ### F02F · 单位重生请求
 
@@ -487,6 +503,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F139 · 舰船主副武器扳机联动
 
 #1 直接指定 arePriSecTriggersCombined，初始为假。状态改变才通知并写回。这一位描述联动状态，不表示开火。
+
+### F13D · 地面载具残骸切除随机种子
+
+2.63.0.54 · 字段 1 是击毁效果转交给残骸处理器的 32 位种子。准备分支按低 32 位回绕。下式仅计算首个 [0,1) 样本，不能由种子单独确定切除清单。
 
 ### F13E · 飞机受击拖迹效果
 
@@ -1752,6 +1772,71 @@ withCount = walkerBits + 8  # 569, no alignment
 extraPair = abs(x) >= 2**-23 or abs(y) >= 2**-23 or p or q
 currentBits = 32 + 32 + 8 + 4*96 + 1 + 96*extraVector + 1 + 66*extraPair
 withCount = currentBits + 8  # 466, 532, 562 or 628
+```
+
+### B01E
+
+主机换机结果
+
+```text
+accepted = resultReason == 0
+if accepted:
+    pending = (text2, text3, word4)
+notify(resultReason)
+```
+
+### F13D
+
+地面载具残骸切除随机种子
+
+```text
+state = (seed + 0x9e3779b9) & 0xffffffff
+product = (state ^ (state >> 16)) * 0x21f0aaad
+mixed = (product ^ (product >> 32)) & 0xffffffff
+draw = (mixed >> 9) / 8388608
+```
+
+### F026
+
+炮塔轴 0 控制值覆盖
+
+```text
+axis = 0
+if index < count:
+    saved[index, axis] = snapshot
+    active[index, axis] = enabled
+    if enabled:
+        accumulator[index, axis] = 0
+# During selection, source can refer to a linked record
+effective = saved[source, axis] if active[source, axis] else live[axis]
+```
+
+### F027
+
+炮塔轴 1 控制值覆盖
+
+```text
+axis = 1
+if index < count:
+    saved[index, axis] = snapshot
+    active[index, axis] = enabled
+    if enabled:
+        accumulator[index, axis] = 0
+# During selection, source can refer to a linked record
+effective = saved[source, axis] if active[source, axis] else live[axis]
+```
+
+### D020
+
+联动炮塔双分量控制更新
+
+```text
+if allowed:
+    controls[index] = (f2, f3)
+    for child in linked:
+        controls[child] = (f2, f3)
+# Separate integration step
+nextPair = (a + rateA*step, b + rateB*step)
 ```
 
 ### F12A

@@ -36,6 +36,10 @@ This layout alone does not identify the event represented by F14B.
 
 2.63.0.54 · The envelope selects a synchronization slot. Field 1 is the u8 read cursor of its 256-entry ring. The consumer uses 0xff for empty and can skip zero at the initial check. This byte is not a Boolean.
 
+### B01E · Aircraft change result from host
+
+2.63.0.54 · Field 1 is resultReason u8. Zero means accepted. Only then are selection strings 2 and 3 and a 32-bit value 4 copied into pending state. Nonzero reasons still reach the result handler. String subtypes and the unit of field 4 remain open. The mask controls wire presence.
+
 ### B040 · Air hit statistics submission
 
 2.63.0.54 · Sender operation air_hit_stat. The generic writer is a stub. The producer writes two 32-bit words per node to a buffer before submission. The formula describes one record only. Count, framing and component meanings remain open.
@@ -176,6 +180,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 #1 selects a member. #2 is stored directly as f32 with unresolved units. It shares the width of D008 but differs in type. In 2.63.0.54 field two multiplies the position integration step. One sender selects a coefficient by member state. Units of metres per second are unconfirmed.
 
+### D020 · Linked turret two-component control update
+
+2.63.0.54 · Field 1 indexes a turret record. When updates are allowed, fields 2 and 3 replace a pair of f32 controls, then propagate to linked records. A separate update integrates two rates over a step. These components have separate storage from F026/F027 snapshots. Field 4 is zero at one sender and a float argument at another. This receiver does not consume it.
+
 ### D03F · Cutscene timer state
 
 2.63.0.54 · One bit. A missionStartCutscene path puts duration (default 10) in the timer. showSmartCutscene and missionStopCutscene also modify it. A transition in the comparison with zero can cause transmission. The receiver replaces its flag and applies further view conditions. The duration is not sent.
@@ -227,6 +235,14 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 ### F01A · Single-shot trigger group and member selection
 
 2.63.0.54 · Both fields occupy 32 bits. #1 selects a weapon trigger group. Signed #2 selects traversal of the group at −1 or restricts processing to a matching member ordinal otherwise. Individual state checks still apply. The ordinal is not a global entity ID. Traversal does not guarantee that every member fires.
+
+### F026 · Turret axis 0 override
+
+2.63.0.54 · Field 1 is a u32 index, 2 an f32 snapshot and 3 the enable bit. The sender captures the current axis value on a transition. After an index check, the receiver stores the snapshot on either transition and clears an axis accumulator only when enabled. Axes are independent and numbered by storage order. Angular units remain open.
+
+### F027 · Turret axis 1 override
+
+2.63.0.54 · Field 1 is a u32 index, 2 an f32 snapshot and 3 the enable bit. The sender captures the current axis value on a transition. After an index check, the receiver stores the snapshot on either transition and clears an axis accumulator only when enabled. Axes are independent and numbered by storage order. Angular units remain open.
 
 ### F02F · Unit respawn request
 
@@ -487,6 +503,10 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 ### F139 · Ship primary and secondary trigger coupling
 
 #1 assigns arePriSecTriggersCombined, initially false. Notify and store only on change. This flag describes coupling and does not establish firing.
+
+### F13D · Ground vehicle wreck separation seed
+
+2.63.0.54 · Field 1 carries a 32-bit seed from the kill effect into wreck processing. Preparation wraps the state to 32 bits. The first draw below lies in [0,1). The seed alone does not specify the part list.
 
 ### F13E · Aircraft hit trail effect
 
@@ -1752,6 +1772,71 @@ Rocket controls by projectile index
 extraPair = abs(x) >= 2**-23 or abs(y) >= 2**-23 or p or q
 currentBits = 32 + 32 + 8 + 4*96 + 1 + 96*extraVector + 1 + 66*extraPair
 withCount = currentBits + 8  # 466, 532, 562 or 628
+```
+
+### B01E
+
+Aircraft change result from host
+
+```text
+accepted = resultReason == 0
+if accepted:
+    pending = (text2, text3, word4)
+notify(resultReason)
+```
+
+### F13D
+
+Ground vehicle wreck separation seed
+
+```text
+state = (seed + 0x9e3779b9) & 0xffffffff
+product = (state ^ (state >> 16)) * 0x21f0aaad
+mixed = (product ^ (product >> 32)) & 0xffffffff
+draw = (mixed >> 9) / 8388608
+```
+
+### F026
+
+Turret axis 0 override
+
+```text
+axis = 0
+if index < count:
+    saved[index, axis] = snapshot
+    active[index, axis] = enabled
+    if enabled:
+        accumulator[index, axis] = 0
+# During selection, source can refer to a linked record
+effective = saved[source, axis] if active[source, axis] else live[axis]
+```
+
+### F027
+
+Turret axis 1 override
+
+```text
+axis = 1
+if index < count:
+    saved[index, axis] = snapshot
+    active[index, axis] = enabled
+    if enabled:
+        accumulator[index, axis] = 0
+# During selection, source can refer to a linked record
+effective = saved[source, axis] if active[source, axis] else live[axis]
+```
+
+### D020
+
+Linked turret two-component control update
+
+```text
+if allowed:
+    controls[index] = (f2, f3)
+    for child in linked:
+        controls[child] = (f2, f3)
+# Separate integration step
+nextPair = (a + rateA*step, b + rateB*step)
 ```
 
 ### F12A

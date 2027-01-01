@@ -234,9 +234,15 @@
      32
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "PpChangeAircraftResponse",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "session",
+   "nativeMembers": [],
+   "zh": "主机换机结果",
+   "en": "Aircraft change result from host",
+   "detailZh": "2.63.0.54 · 字段 1 为 resultReason u8。零表示接受，此时才把字段 2、3 的两段选择文本和字段 4 的 32 位值写入待应用状态。非零仍通知结果处理器。文本子类型与第四项的单位未定。掩码决定实际读取哪些字段。",
+   "detailEn": "2.63.0.54 · Field 1 is resultReason u8. Zero means accepted. Only then are selection strings 2 and 3 and a 32-bit value 4 copied into pending state. Nonzero reasons still reach the result handler. String subtypes and the unit of field 4 remain open. The mask controls wire presence."
   },
   {
    "code": "B02C",
@@ -1788,9 +1794,15 @@
      32
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "GmSetGunAngles",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "联动炮塔双分量控制更新",
+   "en": "Linked turret two-component control update",
+   "detailZh": "2.63.0.54 · 字段 1 是炮塔记录索引。允许更新时，字段 2、3 的 f32 对直接替换该记录的两个控制分量，再复制到关联项。另一更新路径将两个速率分量乘以步长后累加。两分量与 F026/F027 的覆盖快照分开保存。字段 4 在一个发送点为零，另一个取浮点实参，在此接收路径未用。",
+   "detailEn": "2.63.0.54 · Field 1 indexes a turret record. When updates are allowed, fields 2 and 3 replace a pair of f32 controls, then propagate to linked records. A separate update integrates two rates over a step. These components have separate storage from F026/F027 snapshots. Field 4 is zero at one sender and a float argument at another. This receiver does not consume it."
   },
   {
    "code": "D039",
@@ -2438,9 +2450,15 @@
      1
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "TurretYawImmobile",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "炮塔轴 0 控制值覆盖",
+   "en": "Turret axis 0 override",
+   "detailZh": "2.63.0.54 · 字段 1 为索引 u32，2 为快照 f32，3 为启用位。发送端在状态变化时保存当前轴值。接收端先检查索引，无论开启或解除都更新快照，开启时额外清零对应的轴状态量。两条消息独立。轴序按存储顺序，角度单位未定。",
+   "detailEn": "2.63.0.54 · Field 1 is a u32 index, 2 an f32 snapshot and 3 the enable bit. The sender captures the current axis value on a transition. After an index check, the receiver stores the snapshot on either transition and clears an axis accumulator only when enabled. Axes are independent and numbered by storage order. Angular units remain open."
   },
   {
    "code": "F027",
@@ -2462,9 +2480,15 @@
      1
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "TurretPitchImmobile",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "炮塔轴 1 控制值覆盖",
+   "en": "Turret axis 1 override",
+   "detailZh": "2.63.0.54 · 字段 1 为索引 u32，2 为快照 f32，3 为启用位。发送端在状态变化时保存当前轴值。接收端先检查索引，无论开启或解除都更新快照，开启时额外清零对应的轴状态量。两条消息独立。轴序按存储顺序，角度单位未定。",
+   "detailEn": "2.63.0.54 · Field 1 is a u32 index, 2 an f32 snapshot and 3 the enable bit. The sender captures the current axis value on a transition. After an index check, the receiver stores the snapshot on either transition and clears an axis accumulator only when enabled. Axes are independent and numbered by storage order. Angular units remain open."
   },
   {
    "code": "F028",
@@ -6162,9 +6186,15 @@
      32
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "GmCutAllWreckedParts",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "地面载具残骸切除随机种子",
+   "en": "Ground vehicle wreck separation seed",
+   "detailZh": "2.63.0.54 · 字段 1 是击毁效果转交给残骸处理器的 32 位种子。准备分支按低 32 位回绕。下式仅计算首个 [0,1) 样本，不能由种子单独确定切除清单。",
+   "detailEn": "2.63.0.54 · Field 1 carries a 32-bit seed from the kill effect into wreck processing. Preparation wraps the state to 32 bits. The first draw below lies in [0,1). The seed alone does not specify the part list."
   },
   {
    "code": "F13E",

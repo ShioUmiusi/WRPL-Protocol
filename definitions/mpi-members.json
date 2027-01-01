@@ -1487,5 +1487,50 @@
     "en": "Rocket controls by projectile index",
     "detailZh": "2.63.0.54 · 外层单位版本 u8、投射物索引 u32、嵌套流。接收端按索引匹配关联的投射物并交给物理控制器。内层先读 32、32、8 和四个 96 位块。第一存在位控制额外 96 位，第二存在位控制两个 f32 和两个布尔位。缺失块分别清零。按线上存在位解码，阈值只用于发送。随后为历史计数 u8。x、y、p、q 为描述性符号，未确定控制轴。",
     "detailEn": "2.63.0.54 · Outer unit version u8, projectile index u32 and nested stream. The receiver matches an associated projectile by index and forwards controls to its physics controller. Read 32, 32, 8 and four 96-bit blocks. The first presence bit adds 96 bits. The second adds two f32 values and two flags. Absent blocks reset to zero. Decode using transmitted bits. Only the sender tests the threshold. A history count u8 follows. Symbols x, y, p and q do not identify axes."
+  },
+  "B01E": {
+    "group": "session",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "主机换机结果",
+    "en": "Aircraft change result from host",
+    "detailZh": "2.63.0.54 · 字段 1 为 resultReason u8。零表示接受，此时才把字段 2、3 的两段选择文本和字段 4 的 32 位值写入待应用状态。非零仍通知结果处理器。文本子类型与第四项的单位未定。掩码决定实际读取哪些字段。",
+    "detailEn": "2.63.0.54 · Field 1 is resultReason u8. Zero means accepted. Only then are selection strings 2 and 3 and a 32-bit value 4 copied into pending state. Nonzero reasons still reach the result handler. String subtypes and the unit of field 4 remain open. The mask controls wire presence."
+  },
+  "F13D": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "地面载具残骸切除随机种子",
+    "en": "Ground vehicle wreck separation seed",
+    "detailZh": "2.63.0.54 · 字段 1 是击毁效果转交给残骸处理器的 32 位种子。准备分支按低 32 位回绕。下式仅计算首个 [0,1) 样本，不能由种子单独确定切除清单。",
+    "detailEn": "2.63.0.54 · Field 1 carries a 32-bit seed from the kill effect into wreck processing. Preparation wraps the state to 32 bits. The first draw below lies in [0,1). The seed alone does not specify the part list."
+  },
+  "F026": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "炮塔轴 0 控制值覆盖",
+    "en": "Turret axis 0 override",
+    "detailZh": "2.63.0.54 · 字段 1 为索引 u32，2 为快照 f32，3 为启用位。发送端在状态变化时保存当前轴值。接收端先检查索引，无论开启或解除都更新快照，开启时额外清零对应的轴状态量。两条消息独立。轴序按存储顺序，角度单位未定。",
+    "detailEn": "2.63.0.54 · Field 1 is a u32 index, 2 an f32 snapshot and 3 the enable bit. The sender captures the current axis value on a transition. After an index check, the receiver stores the snapshot on either transition and clears an axis accumulator only when enabled. Axes are independent and numbered by storage order. Angular units remain open."
+  },
+  "F027": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "炮塔轴 1 控制值覆盖",
+    "en": "Turret axis 1 override",
+    "detailZh": "2.63.0.54 · 字段 1 为索引 u32，2 为快照 f32，3 为启用位。发送端在状态变化时保存当前轴值。接收端先检查索引，无论开启或解除都更新快照，开启时额外清零对应的轴状态量。两条消息独立。轴序按存储顺序，角度单位未定。",
+    "detailEn": "2.63.0.54 · Field 1 is a u32 index, 2 an f32 snapshot and 3 the enable bit. The sender captures the current axis value on a transition. After an index check, the receiver stores the snapshot on either transition and clears an axis accumulator only when enabled. Axes are independent and numbered by storage order. Angular units remain open."
+  },
+  "D020": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "联动炮塔双分量控制更新",
+    "en": "Linked turret two-component control update",
+    "detailZh": "2.63.0.54 · 字段 1 是炮塔记录索引。允许更新时，字段 2、3 的 f32 对直接替换该记录的两个控制分量，再复制到关联项。另一更新路径将两个速率分量乘以步长后累加。两分量与 F026/F027 的覆盖快照分开保存。字段 4 在一个发送点为零，另一个取浮点实参，在此接收路径未用。",
+    "detailEn": "2.63.0.54 · Field 1 indexes a turret record. When updates are allowed, fields 2 and 3 replace a pair of f32 controls, then propagate to linked records. A separate update integrates two rates over a step. These components have separate storage from F026/F027 snapshots. Field 4 is zero at one sender and a float argument at another. This receiver does not consume it."
   }
 }

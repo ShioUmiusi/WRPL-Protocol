@@ -24,7 +24,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B00E|W001 / R001|stub|direct / helper / buffer handoff|candidate · ReplicatedObjectCreate|
 |B013|W056 / R056|0x1e|1=96 2=16 3=16 4=1|candidate · DoFlakExplosion|
 |B01D|W083 / R083|0x3ffffe|1=T 2=T 3=B 4=T 5=B 6=8 7=S 8=32 9=32 10=32 11=32 12=1 13=32 14=16 15=1 16=1 17=T 18=T 19=32 20=96 21=32|candidate · SemChangeAircraftRequest|
-|B01E|W084 / R084|0x1e|1=8 2=T 3=T 4=32|candidate · PpChangeAircraftResponse|
+|B01E|W084 / R084|0x1e|1=8 2=T 3=T 4=32|associated · Aircraft change result from host|
 |B02C|W046 / R046|0x6|1=32 2=1|candidate · SetTimeSpeedEx|
 |B03D|W095 / R095|0x3fe|1=8 2=8 3=32 4=32 5=32 6=16 7=32 8=32 9=V|associated · Score and reward notification|
 |B040|W001 / R001|stub|direct|associated · Air hit statistics submission|
@@ -87,7 +87,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D00B|W012 / R011|0x6|1=32 2=32|associated · Infantry member motion multiplier|
 |D00F|W074 / R074|0x2|1=B|associated · Unit attachable configuration|
 |D01F|W057 / R057|0xe|1=96 2=32 3=32|hypothesis · Flak explosion visual effect|
-|D020|W027 / R025|0x1e|1=32 2=32 3=32 4=32|hypothesis · Set gun angles|
+|D020|W027 / R025|0x1e|1=32 2=32 3=32 4=32|associated · Linked turret two-component control update|
 |D039|W001 / R001|stub|direct / helper / buffer handoff|associated · Deferred construction data for replicated objects|
 |D03E|W089 / R089|0x1e|1=32 2=96 3=96 4=96|unknown · One 32-bit and three 96-bit fields|
 |D03F|W028 / R027|0x2|1=1|associated · Cutscene timer state|
@@ -118,8 +118,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F01A|W012 / R011|0x6|1=32 2=32|associated · Single-shot trigger group and member selection|
 |F01B|W023 / R021|0x6|1=8 2=8|hypothesis · Firing-related state|
 |F01C|W025 / R023|0x2|1=8|associated · Cease-fire event. Events can repeat, so counting them cannot establish shot counts.|
-|F026|W116 / R116|0xe|1=32 2=32 3=1|hypothesis · Restricted turret traverse|
-|F027|W116 / R116|0xe|1=32 2=32 3=1|hypothesis · Restricted turret elevation|
+|F026|W116 / R116|0xe|1=32 2=32 3=1|associated · Turret axis 0 override|
+|F027|W116 / R116|0xe|1=32 2=32 3=1|associated · Turret axis 1 override|
 |F028|W058 / R058|0xe|1=V 2=B 3=S|associated · Mission trigger action|
 |F02D|W001 / R001|stub|helper|associated · Reflection data batch including player slot records|
 |F02F|W053 / R053|0xe|1=8 2=32 3=96|associated · Unit respawn request|
@@ -276,7 +276,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F13A|W013 / R030|0xc|2=16 3=8|associated · Ground-model damage notification index and ratio|
 |F13B|W008 / R008|stream|—|hypothesis · Candidate replay damage data in a nested bitstream|
 |F13C|W103 / R103|0x1e|1=48 2=8 3=8 4=32|associated · Hit feedback and event sequence|
-|F13D|W011 / R020|0x2|1=32|candidate · GmCutAllWreckedParts|
+|F13D|W011 / R020|0x2|1=32|associated · Ground vehicle wreck separation seed|
 |F13E|W093 / R093|0x1e|1=1 2=32 3=32 4=96|associated · Aircraft hit trail effect|
 |F140|W030 / R029|0x6|1=1 2=32|associated · Unit control association release and target selection|
 |F141|W079 / R079|0x6|1=16 2=96|associated · UAV target designation point request|
