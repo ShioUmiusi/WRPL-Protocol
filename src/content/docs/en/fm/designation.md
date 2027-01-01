@@ -59,6 +59,25 @@ The `101431` target record in the current `2.63.0.50` writer and reader adds one
 
 For each trigger number n from 7 to 9, apply `guidanceMask |= 1 << (n - 7)`. A mask of `101` assigns this aircraft designation to the AGM and guided bomb groups. Preserve zero and unknown high bits. The mask alone does not establish which weapons are installed or fired.
 
+## Crosshair and camera producers
+
+These paths were traced in 2.63.0.54. Use `hasDist` to select the payload. The source code alone identifies neither the branch nor an active missile command.
+
+### Two point sources in the flight model
+
+* `CROSSHAIR` (1) stores a ray query result in v6. Outside the direct-camera mode set with override other than 1, it uses the cached aim origin and normalized aim vector. Otherwise it starts with camera translation and the third camera axis. Subsequent view checks may retain that axis or, with the camera-axis test inactive, substitute the aim vector while retaining the camera origin.
+* `CAMERA` (2) can copy an existing three-component point. Another path queries a ray from the cached aim origin along normalized aim. This can share the crosshair inputs. A separate FPV context changes this producer's source to `SHELL_FPV` (9).
+
+The ordinary ray result is `P = O + s·D`, using world origin coordinates O, direction D and the distance s after the query. The initial distance is 30000 metres for the flight model and 20000 metres on the other ordinary path. Missing scene state returns the zero point on this path. A tank shortcut reads a separate cached point. Equal directions can give different P when origins or query results differ or a producer copies a cached point. Point records carry v6 and omit v7. Missing v4 does not place the ray at the world origin.
+
+The crosshair path negates the supplied vehicle velocity for v9, clears selection and uses target ID −1. With a track entry and a nonnegative selection index, the camera path sets selection and uses `v9 = Dₜ·ṙ + r·Ḋₜ`. Dₜ and r denote track direction and range, with dots for their rate terms. Other ordinary camera cases can also use negative vehicle velocity. Track reference and selection are handled separately. Both producers can initially clear hasAimPos before laser postprocessing adds an aim position.
+
+### Pod field of view, mechanical travel and commands
+
+Each `targetingPodFov` angle θ in degrees gives projection scale `1/tan(θ·π/360)` if positive, otherwise −1, also the missing default. For example 6° and 0.5° give about 19.08 and 229.18. These do not directly limit mechanical travel. On the Belgian F-16A OCU the laser designator and infrared tracker share optic2_gun, with mount yaw and pitch each spanning ±90°. One node or contact reference can still yield points sampled at different times.
+
+The client resolves `turretIndex` and `designationTurretIndex` separately, retaining −1 for absent or unresolved indices. `designationFromBody` defaults off. `aimForOperatedShell` defaults off and can short-circuit one weapon selection and aim cache update path. It cannot establish active SACLOS guidance alone. `laserBeamInAimLock` defaults on and participates in camera illumination gating. Read actual v10 separately. Comparing commands also requires the selected designation, trigger group and guidance consumer.
+
 ## Laser beam angle code
 
 `laserBeamMaxAngle` uses a 1-bit presence flag and a u8 code, with −1.0 for absence. For finite positive angles the writer uses `q = clamp(trunc(float32(x × 255)), 0, 255)`, and a nonpositive angle is omitted. A positive angle too small for one step stays present with code 0, for example `0.001 → 0`, which differs from absence. The reader decodes `float32(q × float32(1/255))`, so `0.5 → 127 → about 0.498039`. The angle unit is not established. Interpolation between two positive endpoints is `a + (b − a) × t`. Otherwise `t ≤ 0.5` takes the left endpoint and `t > 0.5` the right one, and a chosen nonpositive endpoint yields −1.

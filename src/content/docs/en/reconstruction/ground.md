@@ -115,6 +115,15 @@ After extracting a position from the reconstructed body, return to the nested un
 
 `turretCount` is read in the unit header, while `hasTurretData` and each `hasData` are separate gates. The decoder uses `ammo` as a count of 16-bit words. It skips the 64-bit turret block instead of decoding two u32 fields. The meanings of `tbyte`, the skipped turret block, `hasPoint4` and the seeker bits are not established.
 
+### CAMERA designation, turrets and SACLOS
+
+On the traced tank CAMERA (2) path, O is the aim origin written to v4 and P is a cached aim point. Compute `D = safeNormalize(P−O)`, returning zero for lengths at or below about 4e−19. One HUD producer writes `base + direction × max(two distance terms)` to P. A weapon transform can supply O through its translation. The near origin and distant aim point determine D. Gun Euler angles alone cannot replace it.
+
+* With a usable range entry, one point path uses `s = r + (v5−t₀)·ṙ` and `v6 = O + D·s`. This interval does not use the seeker's 0.2 second cap. A second available object point path also takes precedence over the direction fallback.
+* The direction fallback writes `v7 = D` and `v9 = (D−Dprev)/Δt`. For |Δt| at or below about 4e−19, v9 is zero. Dprev comes from the client update cache, which a point branch can also refresh. Adjacent replay packets need not be adjacent updates. This path sets v13 only in modes 14, 15 and 24 and uses target ID −1. A clear v13 does not rule out designation.
+
+`staticElevation` is stored as degrees times π/180 separately from mechanical elevation travel. The M3 Bradley TOW has 1.725° static elevation and −19° to 29° local pitch travel. BMP-2 9M113 uses 2.0125° and −5° to 15°. Do not apply static elevation as a fixed v7 correction. Even for SACLOS ammunition, distinguish carrier designation, mechanical axes and actual missile commands. See [designation calculations](../../fm/designation/).
+
 ## Error and recovery boundaries
 
 Errors are contained per packet. Each matching type 4 payload of at least eight bytes is parsed independently. If any read or consistency check throws, the remaining UIDs in that packet are abandoned, but writes already completed before the throw are not rolled back. Each UID's history table is shared across all packets in the replay, so history slots already written (including the current UID's slot written just before the throw) and position samples already emitted are retained. Later packets continue with the same history. The reference decoder counts the error and continues with the next packet. This is reference implementation behavior, not a normative claim about protocol recovery after malformed streams.
