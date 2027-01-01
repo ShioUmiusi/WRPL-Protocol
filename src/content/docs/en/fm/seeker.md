@@ -140,3 +140,25 @@ Client 2.63.0.54 copies the shared radar slot serial into projectile state. Thes
 3. A hit with hasAimPos can supply v4. A miss establishes only that this lookup found no eligible designation. It does not establish projectile destruction, loss of inertial navigation or autonomous acquisition.
 
 For example, serials 37 and 42 refer to the same object with 42 selected. A default lookup holding 37 can still use unselected 37. If only 42 remains, that lookup misses. See [record marking and capacity](../sensors/).
+
+## Track serial in projectile synchronization
+
+Convert ECS index i and generation g into the projectile handle `(i << 10) | g` after checking their 22-bit and 10-bit ranges. Join on the whole handle within the creation and destruction interval. The handle identifies the projectile. The u8 below identifies a carrier track.
+
+These offsets apply to one verified radar layout in 101404. Count from bit zero of each block, excluding the end. Read bits in stream order and each vector as three little-endian f32 values. Check the envelope, length and prefix first.
+
+| Container | Prefix and state | A, B, C | Track serial |
+| --- | --- | --- | --- |
+| Third length-delimited block in rocket+arh_shell creation, 817 bits | First 13 bits equal `1000000011001` | [13,301) | [301,309) |
+| Nested F0DB dynamic rocket record, 607 bits | u8 category 3, state 00 or 11 at [8,10), bit 10 set | [11,299) | [299,307) |
+
+After the variable weapon number, two entity references, flag byte and 99 bytes, read three successive u16 bit lengths each followed by its content rounded up to whole bytes. The F0DB branch requires both positionOnly and flagA clear. After the dynamic u32 and flag bit, read the u16 bit length and that many bits. Preserve the remaining bits. Parse other layouts separately.
+
+The 2.63.0.54 radar projectile writer uses conditional fields. It writes two state bits after the category and an extra 32 bits only for internal state 2. Inertial and shared state flags govern the vectors and optional serial. Do not reuse the historical fixed offsets here.
+
+### Binding, update availability and autonomous tracking
+
+- The saved serial can survive loss of the carrier designation. Look up v14 within the carrier lifetime, preserving duplicates and treating missing samples as unknown.
+- In the current update path a successful datalink lookup sets mask bit 8 and failure writes zero on that branch. This result is stored separately from the two-bit state. A per-update receipt indicator remains unlocated in these payloads.
+- The current initial state is `3 × (1 - lockAfterLaunch)`. A successful tracking path sets state 3 and can clear C. Other paths can also set 3. In historical records, a transition from 00 to 11 with C clearing is a candidate for autonomous tracking. Internal state 4 also exists, so two bits cannot recover every internal state.
+- Bound changes by `(last old sample, first new sample]`. Time carrier designation loss, projectile mode changes and destruction separately.
