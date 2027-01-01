@@ -520,6 +520,10 @@ No additional payload. smokeScreenActived starts false. A gated F130 path sets i
 
 #1 is f32 dcExplosionDepth, initialized to −1. The receiver rejects NaN and stores changed values directly. One adjustment path steps by 5 and wraps between the bounds. Depth units remain open.
 
+### F175 · Seeker tracking transitions
+
+2.63.0.54 · #1 carries a 32-bit tracking value, #2 a signed 16-bit weapon trigger group index and #3 an f32 time value. The receiver maps #2 to a seeker slot and skips negative or out-of-range indices, missing mappings and null objects. The optical implementation clears tracking for an all-ones value. The identifier namespace is unresolved. Do not assume a unit UID.
+
 ### F177 · FPV shell camera control
 
 fpvShellCameraControlEnabled starts false. It takes #1 when the capability check passes and false otherwise. planeShellFPVModeEnabledUpdate uses a separate view-mode comparison. Permission alone does not establish that the view is displayed.
@@ -577,10 +581,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 ### F174 · Indexed state relay
 
 2.63.0.54 · #1 is u32. This branch maps 0, 1, 4, 7, 8 and 9 to slots 0 through 5 respectively. A gated relay retains the original value, not the slot. Enum labels unresolved. 2.63.0.54 · The sender maps k values 0, 1, 4, 7, 8 and 9 to slots 0 through 5. Signed 16-bit entries are scanned, skipping negative or out-of-range indices. The wire retains k.
-
-### F175 · Dispatch by signed index
-
-2.63.0.54 · Fields are u32, an i16 index and f32. With a valid index, valid mapped entry and resolved object, fields one and three are passed to a method. F174 shares the lookup but invokes another method.
 
 ## Calculation rules
 
@@ -1352,6 +1352,22 @@ Field construction from F0FB and the receiver selection predicate.
 group = selected.trigger
 member = -1 if singleShotByTurret else selected.ordinal
 matches = member == -1 or candidate.ordinal == member
+```
+
+### F175
+
+The sender gate requires a state change with one endpoint exactly TRACKING. Other local conditions apply. The receive rule below is specific to the optical seeker. Repeated values and clears preserve the previous timestamp. Other implementations require separate verification.
+
+```text
+transition = (oldState == 0x40) != (newState == 0x40)
+# optical receiver, after mapping field2 to a valid seeker
+if field1 != storedValue:
+    storedValue = field1
+    if field1 == 0xffffffff:
+        state = 0x00
+    else:
+        timestamp = field3
+        state = 0x40
 ```
 
 ### F12A

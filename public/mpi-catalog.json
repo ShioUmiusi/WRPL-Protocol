@@ -7188,14 +7188,14 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "按有符号索引分派参数",
-   "en": "Dispatch by signed index",
-   "detailZh": "2.63.0.54 · 字段依次为 u32、i16 索引和 f32。索引及间接表项有效且目标存在时，将第一和第三字段传给目标方法。与 F174 共用查表层，目标方法不同。",
-   "detailEn": "2.63.0.54 · Fields are u32, an i16 index and f32. With a valid index, valid mapped entry and resolved object, fields one and three are passed to a method. F174 shares the lookup but invokes another method.",
+   "group": "unit",
+   "zh": "导引头跟踪状态切换",
+   "en": "Seeker tracking transitions",
+   "detailZh": "2.63.0.54 · #1 为 32 位跟踪标识值，#2 是有符号 16 位武器触发组索引，#3 是 f32 时间值。接收端以 #2 查映射表再取导引头对象，负索引、越界、无映射或空对象均跳过。光学实现用全一位型清除跟踪，其他标识的命名空间尚未确定。不能直接当作单位 UID。",
+   "detailEn": "2.63.0.54 · #1 carries a 32-bit tracking value, #2 a signed 16-bit weapon trigger group index and #3 an f32 time value. The receiver maps #2 to a seeker slot and skips negative or out-of-range indices, missing mappings and null objects. The optical implementation clears tracking for an all-ones value. The identifier namespace is unresolved. Do not assume a unit UID.",
    "nativeMembers": []
   },
   {

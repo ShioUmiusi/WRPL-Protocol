@@ -520,6 +520,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 #1 为 f32 dcExplosionDepth，构造初始值 −1，接收端拒绝 NaN，变化时按原值写入。发送端的一条调节路径采用步长 5 并在上下限之间循环。未确认深度单位。
 
+### F175 · 导引头跟踪状态切换
+
+2.63.0.54 · #1 为 32 位跟踪标识值，#2 是有符号 16 位武器触发组索引，#3 是 f32 时间值。接收端以 #2 查映射表再取导引头对象，负索引、越界、无映射或空对象均跳过。光学实现用全一位型清除跟踪，其他标识的命名空间尚未确定。不能直接当作单位 UID。
+
 ### F177 · 弹体第一视角相机控制
 
 fpvShellCameraControlEnabled 初始为假。能力检查通过时取 #1，否则强制为假。planeShellFPVModeEnabledUpdate 另由当前视角模式比较产生，不能将控制许可等同于正在显示该视角。
@@ -577,10 +581,6 @@ fpvShellCameraControlEnabled 初始为假。能力检查通过时取 #1，否则
 ### F174 · 索引状态中继
 
 2.63.0.54 · #1 为 u32。该分支依次把 0、1、4、7、8、9 映射至槽 0 至 5。通过额外门限后按原编号中继，槽号不替换 #1。枚举未定。 2.63.0.54 · 发送侧将 k 为 0、1、4、7、8、9 的情形依次映射到槽 0 至 5。扫描有符号 16 位条目，跳过负数和越界项。线上保留原始 k。
-
-### F175 · 按有符号索引分派参数
-
-2.63.0.54 · 字段依次为 u32、i16 索引和 f32。索引及间接表项有效且目标存在时，将第一和第三字段传给目标方法。与 F174 共用查表层，目标方法不同。
 
 ## 计算规则
 
@@ -1352,6 +1352,22 @@ if remaining >= 0:
 group = selected.trigger
 member = -1 if singleShotByTurret else selected.ordinal
 matches = member == -1 or candidate.ordinal == member
+```
+
+### F175
+
+发送端只在状态变化且一端恰为 TRACKING 时通过此门，另有本地条件。接收公式限于光学导引头。相同标识不更新时间，清除也不改写原时间。其他实现需分别核对。
+
+```text
+transition = (oldState == 0x40) != (newState == 0x40)
+# optical receiver, after mapping field2 to a valid seeker
+if field1 != storedValue:
+    storedValue = field1
+    if field1 == 0xffffffff:
+        state = 0x00
+    else:
+        timestamp = field3
+        state = 0x40
 ```
 
 ### F12A
