@@ -314,7 +314,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F169|W028 / R027|0x2|1=1|associated · Ground model crew-hit and update gate|
 |F16A|W088 / R088|0xe|1=32 2=1 3=96|unknown · Reference point and auxiliary state for direction calculation|
 |F16C|W028 / R027|0x2|1=1|associated · Alternative tank control mode|
-|F16D|W011 / R020|0x2|1=32|unknown · Signed scalar and reset|
+|F16D|W011 / R020|0x2|1=32|associated · Ship counter-thrust control and reset|
 |F16E|W034 / R034|0x6|1=1 2=64|associated · Torpedo sight flag and two-component state|
 |F16F|W001 / R001|stub|no write found|associated · Rearm control flag|
 |F170|W025 / R023|0x2|1=8|associated · Reload group schedule reset|

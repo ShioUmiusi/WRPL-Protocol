@@ -859,12 +859,12 @@
     "nativeMembers": []
   },
   "F16D": {
-    "group": "unknown",
-    "zh": "有符号标量与复位",
-    "en": "Signed scalar and reset",
-    "detailZh": "2.63.0.54 · 字段为 f32。发送路径将点积转换为 −1、0 或 1，另有显式归零路径。接收路径拒绝 NaN，保存原值并计算门限标志。接收判定允许无穷值。",
-    "detailEn": "2.63.0.54 · The f32 sender reduces a dot product to −1, 0 or 1, with a separate reset to zero. The receiver rejects NaN, stores the value and computes a threshold flag. Infinity passes that check.",
-    "status": "unknown",
+    "group": "unit",
+    "zh": "舰船反向推进控制与复位",
+    "en": "Ship counter-thrust control and reset",
+    "detailZh": "2.63.0.54 · 字段 1 为 f32。已定位的舰船发送路径按纵向速度投影的反号产生控制值，另有复位路径。接收时拒绝 NaN，无穷值通过该检查。满足本地控制条件时，更新后的值写入 ship_main_engine、ship_port_engine、ship_star_engine 和 submarine_main_engine。不能把它当作实测发动机转速。",
+    "detailEn": "2.63.0.54 · Field 1 is f32. The identified ship producer takes the opposite sign of projected longitudinal speed. A separate path resets it. The receiver rejects NaN. Infinities pass that check. Under local control conditions the updated value feeds ship_main_engine, ship_port_engine, ship_star_engine and submarine_main_engine. This is a control value, not measured RPM.",
+    "status": "associated",
     "nativeMembers": []
   },
   "F141": {
@@ -1069,8 +1069,8 @@
     "group": "unknown",
     "zh": "接收标记和最近一次标志",
     "en": "Receipt marker and latest flag",
-    "detailZh": "2.63.0.54 · 字段 1 为一位。每次处理将接收标记置 1，另一个槽覆盖为当前位。收到 0 不清除接收标记。后续业务消费者待核。",
-    "detailEn": "2.63.0.54 · Field 1 is one bit. Each application sets a receipt marker and replaces a separate slot with the current bit. A zero bit leaves the receipt marker set. Its later use is unresolved.",
+    "detailZh": "2.63.0.54 · 字段 1 为一位。每次处理将接收标记置 1，另一个槽覆盖为当前位。收到 0 不清除接收标记。后续业务消费者待核。接收宿主为 FlightModelWrap。尚无证据将两个本地槽对应到具体发动机或螺旋桨状态。",
+    "detailEn": "2.63.0.54 · Field 1 is one bit. Each application sets a receipt marker and replaces a separate slot with the current bit. A zero bit leaves the receipt marker set. Its later use is unresolved. FlightModelWrap is the receiving object. No specific engine or propeller state has been established for either local slot.",
     "status": "unknown",
     "nativeMembers": []
   },

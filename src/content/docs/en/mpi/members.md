@@ -428,6 +428,10 @@ No additional payload. smokeScreenActived starts false. A gated F130 path sets i
 
 #1 assigns isEnableAlternativeTankControl. Its constructor initializes it to true. An equal value skips the write. The initializer does not identify the user preference.
 
+### F16D · Ship counter-thrust control and reset
+
+2.63.0.54 · Field 1 is f32. The identified ship producer takes the opposite sign of projected longitudinal speed. A separate path resets it. The receiver rejects NaN. Infinities pass that check. Under local control conditions the updated value feeds ship_main_engine, ship_port_engine, ship_star_engine and submarine_main_engine. This is a control value, not measured RPM.
+
 ### F16E · Torpedo sight flag and two-component state
 
 2.63.0.54 · Field 1 is a one-bit flag. Field 2 contains two consecutive f32 values. Three update paths copy the pair from the crosshair / torpedoSight object when enabled. Disabling can leave the previous pair intact. The receiver skips the entire update if either component is NaN. Infinities pass this check. Component meanings and units remain open.
@@ -496,7 +500,7 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 ### F06F · Receipt marker and latest flag
 
-2.63.0.54 · Field 1 is one bit. Each application sets a receipt marker and replaces a separate slot with the current bit. A zero bit leaves the receipt marker set. Its later use is unresolved.
+2.63.0.54 · Field 1 is one bit. Each application sets a receipt marker and replaces a separate slot with the current bit. A zero bit leaves the receipt marker set. Its later use is unresolved. FlightModelWrap is the receiving object. No specific engine or propeller state has been established for either local slot.
 
 ### F0CC · View direction vectors and bounded scalar
 
@@ -529,10 +533,6 @@ A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes f
 ### F16A · Reference point and auxiliary state for direction calculation
 
 #1 is f32 with an initial value of 10 and is output separately. #2 occupies one wire bit expanded into a byte. #3 is a three-f32 reference point on one path. The internal point-selection gate is separate from #2. See the formula below.
-
-### F16D · Signed scalar and reset
-
-2.63.0.54 · The f32 sender reduces a dot product to −1, 0 or 1, with a separate reset to zero. The receiver rejects NaN, stores the value and computes a threshold flag. Infinity passes that check.
 
 ### F174 · Indexed state relay
 
@@ -780,11 +780,18 @@ group[i].C = 0
 
 ### F16D
 
-Sender candidate for finite dot product d and receiver threshold.
+For finite inputs d is the dot product of the forward axis and velocity. Reset writes zero. The receiver stores the raw value. The decay step below is conditional on the local update path. The speed gate uses the current projection. Byte conversion has a separate state gate.
 
 ```text
-candidate = (d > 0) - (d < 0)
+candidate = -1 if d > 0 else 1 if d < 0 else 0
 active = abs(received) >= 2**-23
+v = received
+if decayStep:
+    v = v + (0.2 if v < 0 else -0.2)
+if abs(v) < 0.1 or abs(currentProjection * 3.6) < 1:
+    v = 0
+controlByte = trunc(clamp(128*v + 128, 0, 255))
+# v = -1, 0, +1 -> 0, 128, 255
 ```
 
 ### B0C6
