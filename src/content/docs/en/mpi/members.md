@@ -280,6 +280,10 @@ No additional payload. After object checks and a matching record, healingCrewPar
 
 2.63.0.54 · No extra payload. A local flag must already equal one, with additional checks. The handler writes one again. The same flag contributes to the F0F9 condition and F077 bit 2. This path cannot switch zero to one or establish a fuel increment.
 
+### F0FF · Ship steam effect state
+
+2.63.0.54 · Field 1 is a 32-bit state index. The receiver stores it in the ship steam state. The effect path reads intense, amount and color from shipSteamTypes. The identified send path writes 2. Construction and reset use 4. The table follows configuration order. Independent transmission of every entry is unconfirmed.
+
 ### F100 · Separate engine controls
 
 #1 is a bit copied to the control cache. A change updates isSeparatedEnginesControl. The bit does not select a particular engine.
@@ -493,10 +497,6 @@ One branch adds #2 to a reference vector and subtracts unit position, normalizes
 ### F0FB · Event argument override
 
 A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes from a related record. Argument meaning unresolved.
-
-### F0FF · Four-byte state slot
-
-#1 overwrites a 32-bit state slot. It starts at 4 and other paths can write values from 0 through 4. Enum meanings unresolved.
 
 ### F153 · Client message with unresolved purpose
 
@@ -1067,6 +1067,24 @@ One candidate uses field 3 for segments and 4–7 for color. The last four bytes
 raw = 20 FF 00 00 FF  # hex
 segmentsFirst = (32, FF 00 00 FF)
 colorFirst = (20 FF 00 00, 255)
+```
+
+### F0FF
+
+Use the configuration order for the relevant version. Example values below come from 2.63.0.47. Preserve out-of-range words. The local overheat timer is not a separate wire field.
+
+```text
+index  descr       intense  amount  color
+0      idling      0.1      0.4     (200,200,200,10)
+1      running     0.5      1.0     (250,250,250,50)
+2      changing    2.1      1.0     (255,255,255,250)
+3      repairing   1.2      1.0     (255,255,255,250)
+4      off         0.01     0.01    (245,245,245,0)
+
+if not overheated and timer > shipSteamEmitterOverheatTime:
+    timer = timer * shipSteamEmitterOverheatMul - dt
+    overheated = True
+# Example: timer=2.5, threshold=2, multiplier=3, dt=0.1 -> 7.4
 ```
 
 ### F12A

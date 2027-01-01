@@ -233,7 +233,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0FA|W001 / R001|stub|no write found|associated · Conditional rewrite of the refueling summary flag|
 |F0FB|W028 / R027|0x2|1=1|unknown · Event argument override|
 |F0FD|W028 / R027|0x2|1=1|candidate · UnitRequestChangeShotFreq|
-|F0FF|W011 / R020|0x2|1=32|unknown · Four-byte state slot|
+|F0FF|W011 / R020|0x2|1=32|associated · Ship steam effect state|
 |F100|W028 / R027|0x2|1=1|associated · Separate engine controls|
 |F101|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestRepairWithoutMod|
 |F102|W069 / R069|0x1fe|1=96 2=V 3=8 4=8 5=8 6=8 7=32 8=32|associated · Shot statistics text and associated position|

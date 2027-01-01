@@ -280,6 +280,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 无附加载荷。该路径要求本地标志原本为 1，另有状态条件。通过后重新写 1。同一标志参与 F0F9 条件及 F077 的 bit2。不能靠此消息把 0 变为 1，不能推断燃油增量。
 
+### F0FF · 舰船蒸汽特效状态
+
+2.63.0.54 · 字段 1 为 32 位状态索引。接收端直接写入舰船蒸汽状态，特效路径按索引读取 shipSteamTypes 的 intense、amount、color。已定位的发送路径写 2，构造与重置使用 4。下表来自配置顺序，未证实每一项均会独立发送。
+
 ### F100 · 独立发动机控制开关
 
 #1 为一位，写入控制缓存，并在状态变化时更新 isSeparatedEnginesControl。该位不标识具体发动机。
@@ -493,10 +497,6 @@ fpvShellCameraControlEnabled 初始为假。能力检查通过时取 #1，否则
 ### F0FB · 事件参数覆盖选择
 
 #1 非零时将后续参数设为 −1，否则取关联记录中的值。参数名称待核。
-
-### F0FF · 四字节状态槽
-
-#1 按 32 位覆盖接收对象的状态槽。构造初值 4，其他路径可写 0 至 4。枚举含义待核。
 
 ### F153 · 客户端消息，业务未定
 
@@ -1067,6 +1067,24 @@ displayPoint = field1 + (rx*w, 0, rz*w)  # -1 <= rx, rz < 1
 raw = 20 FF 00 00 FF  # hex
 segmentsFirst = (32, FF 00 00 FF)
 colorFirst = (20 FF 00 00, 255)
+```
+
+### F0FF
+
+按适用版本的配置顺序查表。以下为 2.63.0.47 配置示例。越界值保留原始字。过热计时器属于本地逻辑，未作为独立字段写入。
+
+```text
+index  descr       intense  amount  color
+0      idling      0.1      0.4     (200,200,200,10)
+1      running     0.5      1.0     (250,250,250,50)
+2      changing    2.1      1.0     (255,255,255,250)
+3      repairing   1.2      1.0     (255,255,255,250)
+4      off         0.01     0.01    (245,245,245,0)
+
+if not overheated and timer > shipSteamEmitterOverheatTime:
+    timer = timer * shipSteamEmitterOverheatMul - dt
+    overheated = True
+# Example: timer=2.5, threshold=2, multiplier=3, dt=0.1 -> 7.4
 ```
 
 ### F12A

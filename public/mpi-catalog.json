@@ -5076,14 +5076,14 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": "table",
-   "group": "unknown",
-   "zh": "四字节状态槽",
-   "en": "Four-byte state slot",
-   "detailZh": "#1 按 32 位覆盖接收对象的状态槽。构造初值 4，其他路径可写 0 至 4。枚举含义待核。",
-   "detailEn": "#1 overwrites a 32-bit state slot. It starts at 4 and other paths can write values from 0 through 4. Enum meanings unresolved.",
+   "group": "unit",
+   "zh": "舰船蒸汽特效状态",
+   "en": "Ship steam effect state",
+   "detailZh": "2.63.0.54 · 字段 1 为 32 位状态索引。接收端直接写入舰船蒸汽状态，特效路径按索引读取 shipSteamTypes 的 intense、amount、color。已定位的发送路径写 2，构造与重置使用 4。下表来自配置顺序，未证实每一项均会独立发送。",
+   "detailEn": "2.63.0.54 · Field 1 is a 32-bit state index. The receiver stores it in the ship steam state. The effect path reads intense, amount and color from shipSteamTypes. The identified send path writes 2. Construction and reset use 4. The table follows configuration order. Independent transmission of every entry is unconfirmed.",
    "nativeMembers": []
   },
   {
