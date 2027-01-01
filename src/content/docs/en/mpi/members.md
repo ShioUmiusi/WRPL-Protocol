@@ -148,6 +148,14 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · Unit version u8 precedes a nested stream. An independent bit after four 32-bit words does not gate the next two words. Two bytes, three more 32-bit words and a raw 256-bit block follow. The sender appends a history count byte at bit offset 561, zero for nonnegative queue lengths. Component names remain open.
 
+### B0D3 · Team position marker response
+
+2.63.0.54 · Fields in order are source index u32 widened from the sender envelope byte, kind u32, dispersed position 3×f32 and blink duration f32. This display path accepts only kinds 0 through 7 and omits the index from the stored marker.
+
+### B0D4 · Team position marker request
+
+2.63.0.54 · A u32 kind and three f32 coordinates. One producer uses kind 7 and the unit position. Sender and handler apply distinct cooldown checks. The handler admits kinds 0 through 10. Horizontal dispersion draws for z then x and shifts toward positive values at defaults. See B0D3 for the response.
+
 ### B0DC · Rocket controls by projectile index
 
 2.63.0.54 · Outer unit version u8, projectile index u32 and nested stream. The receiver matches an associated projectile by index and forwards controls to its physics controller. Read 32, 32, 8 and four 96-bit blocks. The first presence bit adds 96 bits. The second adds two f32 values and two flags. Absent blocks reset to zero. Decode using transmitted bits. Only the sender tests the threshold. A history count u8 follows. Symbols x, y, p and q do not identify axes.
@@ -307,6 +315,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 ### F031 · Damage part state update
 
 2.63.0.54 · A zero u32 part key can resolve to body_dm. The second u32 feeds a downstream hash. Old states 2 through 15 skip the update. Two single bits follow. The first selects the new state and the second goes separately to the callback.
+
+### F037 · Local target search timer for a detected unit
+
+2.63.0.54 · Two 16-bit references identify the observing unit and detected unit. With both resolved, a local observer and a clear low state bit on the target refresh its countdown. Two findTarget paths test remaining time for flagged candidates. This gives neither the detection modality nor a guarantee of selection.
 
 ### F03B · Scripted HUD hint
 
@@ -527,6 +539,10 @@ No additional payload. After object checks and a matching record, healingCrewPar
 ### F0F0 · Time fuse distance setting
 
 2.63.0.54 · Field 1 is an f32 distance in metres. For each eligible weapon the current ammunition supplies timeFuseDistanceError (default −1) and timeFuseDistanceOffset (default 0). Negative steps skip the weapon. Zero applies the offset alone. Positive steps use truncation toward zero after adding the offset and half a step and dividing. One PGZ 625 configuration has step 5 and offset −15, so 1003 yields 990. Storage and change notification are separate.
+
+### F0F6 · Scouting preset and outcome
+
+2.63.0.54 · Bit one comes from the scouting preset onlyBinocularUse, default false. It does not report actual binocular use. Bit two is set on success and clear on the verified marker visibility failure path. The first selects a counter. Success with a valid pending reference leads to a unit distance calculation. Other failures can exit earlier.
 
 ### F0FA · Conditional rewrite of the refueling summary flag
 
@@ -2568,6 +2584,59 @@ encode: a = atan2(z,x), e = atan2(y,sqrt(x*x+z*z))
 qa = roundEven(abs(a)/pi*2047)
 qe = roundEven(abs(e)/(pi/2)*2047)
 p = qa + (qe << 11) + ((e < 0) << 22) + ((a > 0) << 23)
+```
+
+### F037
+
+Local target search timer for a detected unit
+
+```text
+if observer == localUnit and (target.stateFlags & 1) == 0:
+    target.remaining = 5.0
+# update
+target.remaining -= dt
+# findTarget
+if (target.searchFlags & 0x20000) and target.remaining <= 0:
+    skipCandidate()
+```
+
+### F0F6
+
+Scouting preset and outcome
+
+```text
+bits = (preset.onlyBinocularUse, success)
+counter[int(bits[0])] += 1
+if success and pending.valid:
+    distance = norm(unit.pos - pending.pos)
+```
+
+### B0D4
+
+Team position marker request
+
+```text
+C = showUpObjToTeamCooldownTime  # default 10
+D = showUpObjDistanceDispersion  # default 20
+sendGate = now > last + C
+handleGate = kind <= 10 and elapsedTicks >= trunc(f32(C * 800))
+def draw(s):
+    s = (s + 0x9e3779b9) & 0xffffffff
+    p = (s ^ (s >> 16)) * 0x21f0aaad
+    return s, (((p ^ (p >> 32)) & 0xffffffff) >> 9) / 8388608
+s, uz = draw(s)
+s, ux = draw(s)
+pos = (f32(x + f32(ux*D)), y, f32(z + f32(uz*D)))
+```
+
+### B0D3
+
+Team position marker response
+
+```text
+duration = showUpObjToTeamIconBlinkTime  # default 5
+if kind <= 7:
+    markers.append((kind, pos, duration))
 ```
 
 ### F12A

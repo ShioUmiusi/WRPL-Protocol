@@ -1940,5 +1940,41 @@
     "en": "Unit hit direction and effect mask",
     "detailZh": "2.63.0.54 · 前三字节合成方向，第四字节为累积效果位。0x01 和 0x02 来自有效命中的两条路径，0x04 来自乘员受击，0x08 来自重型载具部件伤害效果。特定地面载具的接收实现另检查 0x20。掩码可为零，多位可并存。方向不含距离或伤害量。",
     "detailEn": "2.63.0.54 · The first three bytes encode a direction. The fourth accumulates effects. Bits 0x01 and 0x02 arise on two effective-hit paths, 0x04 on crew hits and 0x08 on heavy vehicle part damage effects. A ground vehicle consumer also checks 0x20. Zero and combined masks are possible. Direction contains neither range nor damage magnitude."
+  },
+  "F037": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "探测对象的本地选取计时",
+    "en": "Local target search timer for a detected unit",
+    "detailZh": "2.63.0.54 · 两个 16 位引用依次指向观察单位和探测对象。两者解析成功、观察者匹配本地单位且目标状态低位清零时，刷新目标倒计时。findTarget 对特定标志的候选检查剩余时间。无法据此区分目视、雷达等来源，也不保证最终选中。",
+    "detailEn": "2.63.0.54 · Two 16-bit references identify the observing unit and detected unit. With both resolved, a local observer and a clear low state bit on the target refresh its countdown. Two findTarget paths test remaining time for flagged candidates. This gives neither the detection modality nor a guarantee of selection."
+  },
+  "F0F6": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "侦察预设与结果回执",
+    "en": "Scouting preset and outcome",
+    "detailZh": "2.63.0.54 · 首位来自侦察预设 onlyBinocularUse，默认假，不能证明玩家正在使用望远镜。第二位在成功路径为真，在已核实的标记不可见失败路径为假。接收端按首位区分计数，成功且临时引用有效时计算单位间距离。其他失败可能提前退出。",
+    "detailEn": "2.63.0.54 · Bit one comes from the scouting preset onlyBinocularUse, default false. It does not report actual binocular use. Bit two is set on success and clear on the verified marker visibility failure path. The first selects a counter. Success with a valid pending reference leads to a unit distance calculation. Other failures can exit earlier."
+  },
+  "B0D4": {
+    "group": "team",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "队伍位置标记请求",
+    "en": "Team position marker request",
+    "detailZh": "2.63.0.54 · u32 类别和三分量 f32 位置。已定位的一条发送路径取单位位置并用类别 7。发送与处理分别检查冷却，后者接受类别 0 至 10。水平散布按 z、x 顺序各取一次，默认只向正方向偏移。回复见 B0D3。",
+    "detailEn": "2.63.0.54 · A u32 kind and three f32 coordinates. One producer uses kind 7 and the unit position. Sender and handler apply distinct cooldown checks. The handler admits kinds 0 through 10. Horizontal dispersion draws for z then x and shifts toward positive values at defaults. See B0D3 for the response."
+  },
+  "B0D3": {
+    "group": "team",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "队伍位置标记回复",
+    "en": "Team position marker response",
+    "detailZh": "2.63.0.54 · 依次为来源索引 u32、类别 u32、散布后位置 3×f32 和闪烁时长 f32。来源索引由发送方信封的一字节扩展。此处显示路径只收类别 0 至 7，存储标记时不保留索引。",
+    "detailEn": "2.63.0.54 · Fields in order are source index u32 widened from the sender envelope byte, kind u32, dispersed position 3×f32 and blink duration f32. This display path accepts only kinds 0 through 7 and omits the index from the stored marker."
   }
 }

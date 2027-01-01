@@ -64,8 +64,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B0CE|W017 / R012|custom|8 → S|associated · Walker physics controls|
 |B0D0|W025 / R023|0x2|1=8|unknown · Response trigger byte|
 |B0D1|W040 / R040|0x6|1=8 2=S|candidate · ResponseChallenge|
-|B0D3|W071 / R071|0x1e|1=32 2=32 3=96 4=32|candidate · ShowUpObjToTeamResponse|
-|B0D4|W070 / R070|0x6|1=32 2=96|candidate · ShowUpObjToTeamRequest|
+|B0D3|W071 / R071|0x1e|1=32 2=32 3=96 4=32|associated · Team position marker response|
+|B0D4|W070 / R070|0x6|1=32 2=96|associated · Team position marker request|
 |B0DC|W019 / R014|custom|8 → 32 → S|associated · Rocket controls by projectile index|
 |B0E5|W025 / R023|0x2|1=8|associated · Authority state buffer version acknowledgment|
 |B0F5|W077 / R077|0xe|1=16 2=16 3=96|associated · Scouting request and view direction check|
@@ -127,7 +127,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F031|W092 / R092|0x1e|1=32 2=32 3=1 4=1|associated · Damage part state update|
 |F032|W001 / R001|stub|unresolved|candidate · UnitRequestRepair|
 |F033|W001 / R001|stub|no write found|associated · Repair-related notification|
-|F037|W059 / R059|0x6|1=16 2=16|hypothesis · Unit spotted|
+|F037|W059 / R059|0x6|1=16 2=16|associated · Local target search timer for a detected unit|
 |F038|W001 / R001|stub|direct|candidate · OwnerPlayerViewDirection|
 |F03B|W060 / R060|0x2|1=V|associated · Scripted HUD hint|
 |F04B|W001 / R001|stub|no write found|associated · Unit death event. Death alone does not establish entity destruction.|
@@ -226,7 +226,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0ED|W006 / R006|custom|32 → 8 → 8|associated · Local item pickup notification|
 |F0EF|W040 / R040|0x6|1=8 2=S|associated · Race range record sequence|
 |F0F0|W011 / R020|0x2|1=32|associated · Time fuse distance setting|
-|F0F6|W029 / R028|0x6|1=1 2=1|hypothesis · Scouting result|
+|F0F6|W029 / R028|0x6|1=1 2=1|associated · Scouting preset and outcome|
 |F0F7|W019 / R014|custom|8 → 32 → S|associated · Object physics state (long layout)|
 |F0F8|W019 / R014|custom|8 → 32 → S|associated · Object physics state (short layout)|
 |F0F9|W001 / R001|stub|no write found|associated · Refueling-related notification|

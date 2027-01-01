@@ -148,6 +148,14 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 单位版本 u8 后接嵌套流。四个 32 位字之后的单个位独立占位，后面的两个 32 位字始终存在。再读两个字节、三个 32 位字和 256 位原始块。当前发送路径在第 561 位之后追加历史计数字节，非负队列长度下为零。各分量的物理名称待定。
 
+### B0D3 · 队伍位置标记回复
+
+2.63.0.54 · 依次为来源索引 u32、类别 u32、散布后位置 3×f32 和闪烁时长 f32。来源索引由发送方信封的一字节扩展。此处显示路径只收类别 0 至 7，存储标记时不保留索引。
+
+### B0D4 · 队伍位置标记请求
+
+2.63.0.54 · u32 类别和三分量 f32 位置。已定位的一条发送路径取单位位置并用类别 7。发送与处理分别检查冷却，后者接受类别 0 至 10。水平散布按 z、x 顺序各取一次，默认只向正方向偏移。回复见 B0D3。
+
 ### B0DC · 按投射物索引分派的火箭控制
 
 2.63.0.54 · 外层单位版本 u8、投射物索引 u32、嵌套流。接收端按索引匹配关联的投射物并交给物理控制器。内层先读 32、32、8 和四个 96 位块。第一存在位控制额外 96 位，第二存在位控制两个 f32 和两个布尔位。缺失块分别清零。按线上存在位解码，阈值只用于发送。随后为历史计数 u8。x、y、p、q 为描述性符号，未确定控制轴。
@@ -307,6 +315,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F031 · 损伤部件状态更新
 
 2.63.0.54 · u32 部件键为零时可回退 body_dm。第二个 u32 参与下游哈希。旧状态在 2 至 15 时跳过。随后两个标志各占一位。第一位选择新状态，第二位独立交给回调。
+
+### F037 · 探测对象的本地选取计时
+
+2.63.0.54 · 两个 16 位引用依次指向观察单位和探测对象。两者解析成功、观察者匹配本地单位且目标状态低位清零时，刷新目标倒计时。findTarget 对特定标志的候选检查剩余时间。无法据此区分目视、雷达等来源，也不保证最终选中。
 
 ### F03B · 脚本 HUD 提示
 
@@ -527,6 +539,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F0F0 · 定时引信距离设置
 
 2.63.0.54 · 字段 1 为 f32 距离，单位米。接收端按合格武器的当前弹种读取 timeFuseDistanceError（默认 −1）和 timeFuseDistanceOffset（默认 0）。负步长跳过该武器，零步长只加偏移。正步长先加偏移与半步，再除以步长并向零截断。例：PGZ 625 的一组配置步长 5、偏移 −15，输入 1003 得到 990。实际写回和变化通知分别计算。
+
+### F0F6 · 侦察预设与结果回执
+
+2.63.0.54 · 首位来自侦察预设 onlyBinocularUse，默认假，不能证明玩家正在使用望远镜。第二位在成功路径为真，在已核实的标记不可见失败路径为假。接收端按首位区分计数，成功且临时引用有效时计算单位间距离。其他失败可能提前退出。
 
 ### F0FA · 加油汇总标志的条件重写
 
@@ -2568,6 +2584,59 @@ encode: a = atan2(z,x), e = atan2(y,sqrt(x*x+z*z))
 qa = roundEven(abs(a)/pi*2047)
 qe = roundEven(abs(e)/(pi/2)*2047)
 p = qa + (qe << 11) + ((e < 0) << 22) + ((a > 0) << 23)
+```
+
+### F037
+
+探测对象的本地选取计时
+
+```text
+if observer == localUnit and (target.stateFlags & 1) == 0:
+    target.remaining = 5.0
+# update
+target.remaining -= dt
+# findTarget
+if (target.searchFlags & 0x20000) and target.remaining <= 0:
+    skipCandidate()
+```
+
+### F0F6
+
+侦察预设与结果回执
+
+```text
+bits = (preset.onlyBinocularUse, success)
+counter[int(bits[0])] += 1
+if success and pending.valid:
+    distance = norm(unit.pos - pending.pos)
+```
+
+### B0D4
+
+队伍位置标记请求
+
+```text
+C = showUpObjToTeamCooldownTime  # default 10
+D = showUpObjDistanceDispersion  # default 20
+sendGate = now > last + C
+handleGate = kind <= 10 and elapsedTicks >= trunc(f32(C * 800))
+def draw(s):
+    s = (s + 0x9e3779b9) & 0xffffffff
+    p = (s ^ (s >> 16)) * 0x21f0aaad
+    return s, (((p ^ (p >> 32)) & 0xffffffff) >> 9) / 8388608
+s, uz = draw(s)
+s, ux = draw(s)
+pos = (f32(x + f32(ux*D)), y, f32(z + f32(uz*D)))
+```
+
+### B0D3
+
+队伍位置标记回复
+
+```text
+duration = showUpObjToTeamIconBlinkTime  # default 5
+if kind <= 7:
+    markers.append((kind, pos, duration))
 ```
 
 ### F12A
