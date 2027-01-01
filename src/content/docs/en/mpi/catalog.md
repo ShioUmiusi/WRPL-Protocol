@@ -122,7 +122,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F027|W116 / R116|0xe|1=32 2=32 3=1|hypothesis · Restricted turret elevation|
 |F028|W058 / R058|0xe|1=V 2=B 3=S|associated · Mission trigger action|
 |F02D|W001 / R001|stub|helper|associated · Reflection data batch including player slot records|
-|F02F|W053 / R053|0xe|1=8 2=32 3=96|candidate · UnitRequestRespawn|
+|F02F|W053 / R053|0xe|1=8 2=32 3=96|associated · Unit respawn request|
 |F030|W100 / R100|0xffe|1=32 2=96 3=128 4=96 5=8 6=1 7=1 8=32 9=32 10=32 11=32|associated · Unit respawn|
 |F031|W092 / R092|0x1e|1=32 2=32 3=1 4=1|associated · Damage part state update|
 |F032|W001 / R001|stub|unresolved|candidate · UnitRequestRepair|

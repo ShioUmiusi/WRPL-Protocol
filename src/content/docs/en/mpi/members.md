@@ -180,6 +180,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 
 2.63.0.54 · Both fields occupy 32 bits. #1 selects a weapon trigger group. Signed #2 selects traversal of the group at −1 or restricts processing to a matching member ordinal otherwise. Individual state checks still apply. The ordinal is not a global entity ID. Traversal does not guarantee that every member fires.
 
+### F02F · Unit respawn request
+
+2.63.0.54 · Mask field 1 is base (spawn base selector, i8), 2 is onPlayer (player selector, i32), and 3 is pos (requested position, three consecutive f32 values). One sender path uses −1, −1 and a zero vector. The receiver may substitute local selections. Loading, GUI state and zone checks can prevent respawn. The requested position need not be the final spawn position.
+
 ### F031 · Damage part state update
 
 2.63.0.54 · A zero u32 part key can resolve to body_dm. The second u32 feeds a downstream hash. Old states 2 through 15 skip the update. Two single bits follow. The first selects the new state and the second goes separately to the callback.
@@ -1441,6 +1445,15 @@ Indexed path example. A count of 3 replaces a previous count of 5 with 3.
 ```text
 if slot < slotCount and entry < entryCount(slot):
     ammo[slot][entry] = count
+```
+
+### F02F
+
+Sign-extend base from one byte. A negative onPlayer skips this player index lookup.
+
+```text
+base = rawBase if rawBase < 128 else rawBase - 256
+lookupPlayer = onPlayer >= 0
 ```
 
 ### F12A
