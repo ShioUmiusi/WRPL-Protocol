@@ -102,3 +102,22 @@ Read a mode bit. Zero selects 64, 96 and 96 bits in order, with subsequent scala
 ## MCLOS component quantization
 
 The compressed path encodes each axis as `trunc(float32(clamp(x, −1, 1) × 32767))`. For example, 0.5 encodes as 16383.
+
+## Linking a seeker slot to designations and sensors
+
+These slot updates apply to client 2.63.0.54. Resolve record selection, vector provenance and the serialized identifier separately.
+
+Optical, optical flow, laser and radar scan in array order. Pass one requires v13 and a nonzero `M1 & (1 << v1)`. Only on failure, rescan all records using M2 without requiring v13. Both passes skip unequal nonnegative trigger numbers when both are specified. Take the first eligible record in each pass. There is no ranking by v2. Failure returns source 255 and target 0xffffffff. Ignore any residual UID on failure.
+
+| Category | M1 and M2 | Optional shared byte |
+| --- | --- | --- |
+| Optical | Both use the base source mask plus extra sources when enabled | Supplies v14. Direct point copy requires the base mask and range |
+| Optical flow and laser | Both use the respective configured mask | Supplies literal zero. Do not join it to v14 |
+| Radar | M1 is the configured mask. M2 also applies the mode filter | Supplies v14. Direct point copy requires a valid source and range |
+| MCLOS | Inline passes use 0x64 for CAMERA, SENSOR and RADAR | Stores LOS on success. Its vector block has no shared UID byte |
+
+Radar mode values 1, 2 and all others apply 0xff1f, 0xfeff and 0xff9f respectively on the second pass only. Optical and radar also attempt an object lookup for a non-sentinel v15. Check resolution separately.
+
+The first shared bit enables the block. The second marks vector availability. With both set, read A, B and C followed by a configuration-controlled presence bit and its optional u8. The update checks the tracking branch first (state 0x40 and the corresponding switch enabled). When that branch is inactive and designation copy is allowed, `A = origin + distance × los`, `B = U + v9` and `C = (0,0,0)`, with carrier velocity U. Tracking computes A and B separately and can still carry the designation UID. Equal UIDs do not guarantee equal points. See [designation calculations](../designation/).
+
+Scope the join to one replay, carrier lifetime and FM sample. For optical and radar with a valid designation, match a present shared byte to every explicit v14. Match each valid v15 in full against the u32 [sensor contacts](../sensors/). Read the slot from the low nibble of the status byte. A contact index only gives array order in this sample. A persistent track number remains unresolved. Preserve duplicate matches and stop at missing fields. Older layouts can omit flags. Establish the format independently before decoding. Length or match rate alone cannot select a layout.
