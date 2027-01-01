@@ -100,6 +100,68 @@ hasRange = true
 
 两路先复制到 dir。约束列表为空时保留输入，非空时可能重写方向。采样时间不同也可造成分离。仅在 hasDist=0 时读取 v7，点分支没有 v7。比较原始输入时不要先加 v9 的时间修正。仅凭来源码或方向相近无法判定走了哪一路。
 
+### 头盔指定的镜头模式与输入选择
+
+下表按客户端 2.63.0.54 的 `FlightCameraType` 注册值排列。它描述控制器模式，独立于指定来源和 D043 #6。只在进入本 HELMET 选择器后应用下列规则。模式本身不会启用头盔指定。
+
+| 模式值与原生名称 | 初始输入 |
+|---|---|
+| -1 `UNSET` | 条件选择 |
+| 0 `NONE` | 条件选择 |
+| 1 `TPS` | 条件选择 |
+| 2 `FPS` | 镜头轴 |
+| 3 `LOOSE` | 条件选择 |
+| 4 `TARGET_TPS` | 条件选择 |
+| 5 `TARGET_FPS` | 镜头轴 |
+| 6 `TARGET_TPS_REPLAY` | 条件选择 |
+| 7 `TARGET_TPS_REPLAY_DIARY` | 条件选择 |
+| 8 `TARGET_TPS_REPLAY_NEAR_HERO` | 条件选择 |
+| 9 `TURRET` | 条件选择 |
+| 10 `SPECTATOR` | 条件选择 |
+| 11 `BOMBERVIEW` | 镜头轴 |
+| 12 `VIRTUAL_FPS` | 镜头轴 |
+| 13 `VIRTUAL_TARGET_FPS` | 镜头轴 |
+| 14 `TURRET_FPS` | 镜头轴 |
+| 15 `TURRET_VIRTUAL_FPS` | 镜头轴 |
+| 16 `KILLER` | 条件选择 |
+| 17 `TARGET_TPS_CUTSCENE` | 条件选择 |
+| 18 `FOLLOW_OBJECT` | 条件选择 |
+| 19 `AIM_WEAPON` | 条件选择 |
+| 20 `ARTILLERY_VIEW` | 条件选择 |
+| 21 `DRIVER_MECHANIC_VIEW` | 条件选择 |
+| 22 `XRAY_SHOT` | 条件选择 |
+| 23 `FIXED` | 条件选择 |
+| 24 `COMMANDER_VIEW` | 镜头轴 |
+| 25 `GUN` | 条件选择 |
+| 26 `WORM_EAT` | 条件选择 |
+| 27 `HUMAN` | 条件选择 |
+| 28 `STRATEGY_VIEW` | 条件选择 |
+| 29 `STATIC` | 条件选择 |
+| 30 `PARATROOPER` | 条件选择 |
+| 31 `DEAD_FPS` | 镜头轴 |
+| 32 `RESPAWN` | 条件选择 |
+
+**条件选择**。相机轴判定成立，或覆盖标志为 1 且模式不为 TPS 时，取镜头前向。否则取归一化瞄准向量。TPS 仍可由相机轴判定切换。LOOSE、TURRET、AIM_WEAPON 和 GUN 均走条件选择，FPS、TURRET_FPS 和 TURRET_VIRTUAL_FPS 直接取镜头。自由观察操作与 LOOSE 模式不能互推。
+
+覆盖标志有记忆。在一条输入更新分支中，活动条目类型为 5，或模式为 9、14、15、24、37 时置位。37 未在上表注册。重启控制时清零。仅看当前模式无法还原该标志。
+
+**相机轴判定**。逻辑轴 8、9 为 AXIS_CAMX、AXIS_CAMY，按载具重映射，例如直升机用 76、77。炮塔轴 10、11 和鼠标瞄准轴 17、18 是其他输入。按 X、Y 顺序检查，遇到第一个类型字节为 1 的有效槽就返回其状态，即使状态为零也停止。否则取两个轴读数。索引在 0–162 且对应曲线旁路字节为零时，令 `f(u,c)=sign(u)·|u|^(1+c)`，其余直接取 u。判定为 `|fX+fY| ≥ 2⁻²³`，两轴可能抵消。
+
+**头盔方向修正**。无约束表时原样保留。按序读取载机 `helmetDesignatorZoneN` 三元组 (a,b,c)，单位度，转换为 `(tan(aπ/180), sin(bπ/180), sin(cπ/180))`。首列是插值键，后两列是上下界的有符号分量，先转换再插值。
+
+~~~text
+(x,y,z) = inverse(M) · V
+n = length(V)
+(L,H) = linear_lookup_with_clamped_endpoints(z/x)
+Y = clamp(y, n·L, n·H)
+if Y == y: return M · (x,y,z)
+r = hypot(x,z)
+k = sqrt(n² − Y²) / r  if r > 4e−19 else 0
+return M · (k·x,Y,k·z)
+~~~
+
+M 为该分支提供的局部到世界方向基，V 为初始世界方向。单节点用常值。多节点直接做浮点 z/x，非零数除以零时按有符号无穷取端点，0/0 在首次无序比较时取首项。例如节点 (0,−15,50) 在键 0 将单位向量的局部 Y 限制到约 [−0.258819,0.766044]。无需添加固定安装角。
+
 **方向分支**（`hasDist = 0`）。`v7` 与 `v9` 各为三个小端 binary32 值。V 是随时间叠加到方向上的变化项，其物理来源未确定。若 `v7` 无量纲，公式中 V 按每秒使用。
 
 ```text

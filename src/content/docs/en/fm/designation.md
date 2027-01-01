@@ -100,6 +100,68 @@ One HELMET (`sourceType=3`) producer in 2.63.0.54 selects between two inputs. Th
 
 Both paths copy the input to dir first. An empty constraint list preserves it. A nonempty list can replace it. Sampling times may also differ. Only hasDist=0 carries v7. The point branch omits it. Compare raw directions before applying v9 time compensation. Neither the source code alone nor angular agreement identifies the selected path.
 
+### Camera modes and helmet input selection
+
+The table follows the 2.63.0.54 `FlightCameraType` registration. Controller mode is independent of designation source and D043 #6. Apply these rules only after entering this HELMET selector. A mode alone does not activate helmet designation.
+
+| Mode and native name | Initial input |
+|---|---|
+| -1 `UNSET` | Conditional |
+| 0 `NONE` | Conditional |
+| 1 `TPS` | Conditional |
+| 2 `FPS` | Camera axis |
+| 3 `LOOSE` | Conditional |
+| 4 `TARGET_TPS` | Conditional |
+| 5 `TARGET_FPS` | Camera axis |
+| 6 `TARGET_TPS_REPLAY` | Conditional |
+| 7 `TARGET_TPS_REPLAY_DIARY` | Conditional |
+| 8 `TARGET_TPS_REPLAY_NEAR_HERO` | Conditional |
+| 9 `TURRET` | Conditional |
+| 10 `SPECTATOR` | Conditional |
+| 11 `BOMBERVIEW` | Camera axis |
+| 12 `VIRTUAL_FPS` | Camera axis |
+| 13 `VIRTUAL_TARGET_FPS` | Camera axis |
+| 14 `TURRET_FPS` | Camera axis |
+| 15 `TURRET_VIRTUAL_FPS` | Camera axis |
+| 16 `KILLER` | Conditional |
+| 17 `TARGET_TPS_CUTSCENE` | Conditional |
+| 18 `FOLLOW_OBJECT` | Conditional |
+| 19 `AIM_WEAPON` | Conditional |
+| 20 `ARTILLERY_VIEW` | Conditional |
+| 21 `DRIVER_MECHANIC_VIEW` | Conditional |
+| 22 `XRAY_SHOT` | Conditional |
+| 23 `FIXED` | Conditional |
+| 24 `COMMANDER_VIEW` | Camera axis |
+| 25 `GUN` | Conditional |
+| 26 `WORM_EAT` | Conditional |
+| 27 `HUMAN` | Conditional |
+| 28 `STRATEGY_VIEW` | Conditional |
+| 29 `STATIC` | Conditional |
+| 30 `PARATROOPER` | Conditional |
+| 31 `DEAD_FPS` | Camera axis |
+| 32 `RESPAWN` | Conditional |
+
+**Conditional selection.** Use camera forward when the camera-axis test succeeds or when the override equals 1 outside TPS. Otherwise use normalized aim. TPS still responds to the axis test. LOOSE, TURRET, AIM_WEAPON and GUN are conditional. FPS, TURRET_FPS and TURRET_VIRTUAL_FPS take the camera directly. Free-look input and LOOSE mode do not imply each other.
+
+The override persists. One input-update path sets it for active entry type 5 or modes 9, 14, 15, 24 and 37. The registration above lacks 37. Control restart clears it. Mode alone cannot recover the flag.
+
+**Camera-axis test.** Logical axes 8 and 9 are AXIS_CAMX and AXIS_CAMY. Vehicle remapping includes helicopter axes 76 and 77. Turret axes 10/11 and mouse aim 17/18 are separate. Check X then Y. Return the state of the first valid slot with type byte 1, even if zero. Otherwise read both axes. For indices 0–162 with a zero curve bypass byte, use `f(u,c)=sign(u)·|u|^(1+c)`. Else use u directly. Test `|fX+fY| ≥ 2⁻²³`. Opposite inputs can cancel.
+
+**Helmet correction.** An empty table preserves the input. Read aircraft `helmetDesignatorZoneN` triples (a,b,c) in order, in degrees. Convert each to `(tan(aπ/180), sin(bπ/180), sin(cπ/180))`. The first column is the lookup key. Interpolate the converted lower and upper components.
+
+~~~text
+(x,y,z) = inverse(M) · V
+n = length(V)
+(L,H) = linear_lookup_with_clamped_endpoints(z/x)
+Y = clamp(y, n·L, n·H)
+if Y == y: return M · (x,y,z)
+r = hypot(x,z)
+k = sqrt(n² − Y²) / r  if r > 4e−19 else 0
+return M · (k·x,Y,k·z)
+~~~
+
+M is the supplied local-to-world basis and V the initial world direction. A single node is constant. For multiple nodes use floating-point z/x. Signed infinities select endpoints. For 0/0 the first unordered comparison takes the first node. At key 0 a node (0,−15,50) limits local Y of a unit input to approximately [−0.258819,0.766044]. No fixed installation offset is added.
+
 **Direction branch** (`hasDist = 0`). `v7` and `v9` are three little-endian binary32 values each. V is a term that adds to the direction over time, and its physical origin is not established. If `v7` is dimensionless, the formula uses V per second.
 
 ```text
