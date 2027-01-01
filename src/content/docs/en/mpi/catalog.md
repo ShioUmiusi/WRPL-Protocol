@@ -54,7 +54,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B097|W001 / R001|stub|no write found|candidate · GmDoEscape|
 |B098|W096 / R096|0x1fe|1=32 2=32 3=V 4=32 5=1 6=32 7=1 8=32|associated · Respawn information and slot refresh|
 |B0A2|W001 / R001|stub|no write found|associated · Request respawn base resynchronization|
-|B0A3|W019 / R014|custom|8 → 32 → S|unknown · Context and snapshot|
+|B0A3|W019 / R014|custom|8 → 32 → S|associated · Partial unit physics snapshot|
 |B0A8|W008 / R008|stream|—|candidate · UnitDesyncData|
 |B0B4|W001 / R001|stub|delegated|associated · Client module inventory report|
 |B0B7|W038 / R037|custom|32 → 32 → 1 → 32 → 32 → 32 → 32 → 32 → S|associated · Host player ES update|

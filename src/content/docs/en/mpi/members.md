@@ -76,6 +76,10 @@ This layout alone does not identify the event represented by F14B.
 
 No additional payload. The sender logs a request for respawn base resynchronization and sets a local request flag. The receiving path remains unresolved. This does not prove completion.
 
+### B0A3 · Partial unit physics snapshot
+
+2.63.0.54 · The envelope carries a unit version check byte (u8), a 32-bit copy of atTick and a nested stream with a varint bit length rounded up for byte storage. Its CommonPhysPartialState prefix contains little-endian position (3×f64), orientation quaternion (4×f32), velocity (3×f64), atTick (i32), unitVersion (u8), then a control delta flag and an optional 7-bit delta. Two verified receivers update the cache only on successful decoding and a strictly newer signed inner tick. Continue at the exact bit cursor for derived data.
+
 ### B0B4 · Client module inventory report
 
 2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 1. This is a call argument. It does not establish a wire field. This path uses a fresh process module inventory. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.
@@ -549,10 +553,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 #1 is a key and #2 selects apply or remove. On apply, the upper nibble of #3 is a match value and the lower nibble selects the slot. Convert #4 from u16 to float without scaling. One branch adds the current time base. Removal uses only #1. Still consume #3 and #4 according to the mask.
 
 ## Field evidence only
-
-### B0A3 · Context and snapshot
-
-2.63.0.54 · A u8 context and u32 snapshot member precede a nested bitstream with fixed and linked data. This dispatch path uses fields one and three.
 
 ### B0D0 · Response trigger byte
 
@@ -1398,6 +1398,17 @@ else:
         timer = max(0, f32(timer - step))
         if timer == 0:
             checkUnitAndRequestDetonation()
+```
+
+### B0A3
+
+The delta counts physics ticks. Out-of-range deltas are omitted and decode to the default. The prefix length excludes derived data.
+
+```text
+delta = atTick - lastAppliedControlsForTick - 1
+present = 1 <= delta <= 127
+prefixBits = 553 + 7 * int(present)
+decodedControlTick = atTick - 1 - (delta if present else 0)
 ```
 
 ### F12A

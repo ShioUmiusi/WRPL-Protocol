@@ -670,12 +670,12 @@
     "nativeMembers": []
   },
   "B0A3": {
-    "group": "unknown",
-    "zh": "上下文与快照",
-    "en": "Context and snapshot",
-    "detailZh": "2.63.0.54 · u8 上下文、u32 快照成员、嵌套位流。内部含固定部分与链表数据。该分派路径使用第一和第三项。",
-    "detailEn": "2.63.0.54 · A u8 context and u32 snapshot member precede a nested bitstream with fixed and linked data. This dispatch path uses fields one and three.",
-    "status": "unknown",
+    "group": "unit",
+    "zh": "单位部分物理状态快照",
+    "en": "Partial unit physics snapshot",
+    "detailZh": "2.63.0.54 · 外层依次为单位版本检查字节 u8、atTick 的 32 位副本、以变长整数标明位长的嵌套流（占用字节数向上取整）。CommonPhysPartialState 公共前缀按小端写入位置 3×f64、姿态四元数 4×f32、速度 3×f64、atTick i32、unitVersion u8，随后是控制时差标志和可选的 7 位差值。已核对的两个接收实现用内层 atTick 做有符号比较，仅在解码成功且 tick 严格递增时更新缓存。按实际位游标继续解析派生数据。",
+    "detailEn": "2.63.0.54 · The envelope carries a unit version check byte (u8), a 32-bit copy of atTick and a nested stream with a varint bit length rounded up for byte storage. Its CommonPhysPartialState prefix contains little-endian position (3×f64), orientation quaternion (4×f32), velocity (3×f64), atTick (i32), unitVersion (u8), then a control delta flag and an optional 7-bit delta. Two verified receivers update the cache only on successful decoding and a strictly newer signed inner tick. Continue at the exact bit cursor for derived data.",
+    "status": "associated",
     "nativeMembers": []
   },
   "B08D": {
