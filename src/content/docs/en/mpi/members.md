@@ -658,7 +658,7 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 
 ### F11E · Support unit activation and initial transform
 
-2.63.0.54 · Support aircraft and unmanned ground vehicle start actions can share this message. A verified constructor sets #1=0, #2 to a 32-bit slot selector, #3=−1 and #4=0. Fields #5 and #6 are one bit each. Field #7 holds twelve f32 values. Nonzero #4 selects another handler. With #4 zero and object checks satisfied, #5 can select insertion or removal of a type-4 record. The separate purpose of #6 remains open. No shortcut ID is encoded.
+2.63.0.54 · Support aircraft and unmanned ground vehicle start actions can share this message. A verified constructor sets #1=0, #2 to a 32-bit slot selector, #3=−1 and #4=0. Fields #5 and #6 are one bit each. Field #7 holds twelve f32 values. Nonzero #4 selects another handler. With #4 zero and object checks satisfied, #5 can select insertion or removal of a type-4 record. On the regular path #6 combines with activation for a control switch and feeds F129 field 4. Field 2 indexes support slots. Field 3 indexes catapults, with negative values bypassing the catapult check. No shortcut ID is encoded.
 
 ### F11F · Stealth state request
 
@@ -695,6 +695,10 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 ### F128 · Request extinguishing help
 
 2.63.0.54 · Field 1 references the unit providing help (extinguishAssistant). The wire value is u16 with 0xffff for a null pointer. The receiver resolves the object first. Do not use the wire number directly as a script EID. This sender negates isNeedExtinguishHelp. After eligibility checks the receiver assigns field 2 to that property. A repeated value does not toggle it again.
+
+### F129 · Support unit activation state and catapult
+
+2.63.0.54 · Activation bit, i32 support slot, i32 catapult, switch request bit and f32 support object value. The regular F11E path forwards fields 1, 2, 3 and 6. A negative catapult skips indexed catapult handling. On activation the receiver sets a slot cooldown and separately copies field five under object gates. Its unit is unknown. It is not the slot cooldown input.
 
 ### F12A · Sight distance setting
 
@@ -2833,6 +2837,33 @@ if pending:
 # sender fallback
 if mode == 2 and now > deadline:
     handleService()
+```
+
+### F129
+
+Support unit activation state and catapult
+
+```text
+active, slot, catapult, switchRequest, value = fields
+if 0 <= catapult < catapultCount and slotCount > 0:
+    catapults[catapult].pending = False
+if active and 0 <= slot < slotCount:
+    slots[slot].cooldown = configuredCooldown
+# per-slot update, when enabled
+if cooldown >= 0:
+    cooldown -= dt
+# resolved support object path
+if active and not (support.flagsByte & 4):
+    support.stateValue = value
+```
+
+### F11E
+
+One control-switch condition on the regular path. Player gates and current-object checks also apply.
+
+```text
+requestSwitch = field1 and field6
+responsePrefix = (field1, field2, field3, field6)
 ```
 
 ### F12A

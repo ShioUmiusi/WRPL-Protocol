@@ -37,7 +37,7 @@ title: Research fields and counterexamples
 
 ## 21 · F129, F13A, F13C and F13E
 
-- `F129` has widths 1/32/32/1/32. Its two one-bit fields are flags only as a hypothesis; no field-change evidence proves them change bits.
+- `F129` The support activation and switch bits are distinct. The regular F11E path supplies both. Slot cooldown and the final f32 use separate inputs.
 - `F13A` has widths 16/8 and `F13C` has widths 48/8/8/32; neither contains a one-bit field. Their integer fields do not establish active ECS entity references or bitmask meanings.
 - `F13E` has widths 1/32/32/96. A zero-then-one sequence for field 1 on otherwise identical payloads does not prove a change bit, and field 2 does not directly identify an active ECS entity.
 

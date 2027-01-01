@@ -1251,8 +1251,8 @@
     "nativeMembers": [],
     "zh": "支援单位启动与初始变换",
     "en": "Support unit activation and initial transform",
-    "detailZh": "2.63.0.54 · 支援飞机与无人地面载具等启动入口可共用此消息。已核实的构造路径写 #1=0、#2 为 32 位槽选择值、#3=−1、#4=0、#5 和 #6 各一位、#7 为 12 个 f32。#4 非零走另一路径。#4 为零时，满足对象条件后，#5 可控制追加或移除类型 4 记录。#6 另行传入，具体用途未定。消息不含按键编号。",
-    "detailEn": "2.63.0.54 · Support aircraft and unmanned ground vehicle start actions can share this message. A verified constructor sets #1=0, #2 to a 32-bit slot selector, #3=−1 and #4=0. Fields #5 and #6 are one bit each. Field #7 holds twelve f32 values. Nonzero #4 selects another handler. With #4 zero and object checks satisfied, #5 can select insertion or removal of a type-4 record. The separate purpose of #6 remains open. No shortcut ID is encoded."
+    "detailZh": "2.63.0.54 · 支援飞机与无人地面载具等启动入口可共用此消息。已核实的构造路径写 #1=0、#2 为 32 位槽选择值、#3=−1、#4=0、#5 和 #6 各一位、#7 为 12 个 f32。#4 非零走另一路径。#4 为零时，满足对象条件后，#5 可控制追加或移除类型 4 记录。#6 另行传入，在常规处理分支与启用位共同影响控制对象切换，并传给 F129 的字段 4。字段 2 为支援槽、字段 3 为弹射器索引，负值跳过弹射器检查。消息不含按键编号。",
+    "detailEn": "2.63.0.54 · Support aircraft and unmanned ground vehicle start actions can share this message. A verified constructor sets #1=0, #2 to a 32-bit slot selector, #3=−1 and #4=0. Fields #5 and #6 are one bit each. Field #7 holds twelve f32 values. Nonzero #4 selects another handler. With #4 zero and object checks satisfied, #5 can select insertion or removal of a type-4 record. On the regular path #6 combines with activation for a control switch and feeds F129 field 4. Field 2 indexes support slots. Field 3 indexes catapults, with negative values bypassing the catapult check. No shortcut ID is encoded."
   },
   "F140": {
     "group": "unit",
@@ -2066,5 +2066,14 @@
     "en": "Aircraft service fade trigger",
     "detailZh": "2.63.0.54 · 发送端进入后勤模式 2，设置 5 秒期限。无附加载荷。接收端在本地单位门通过后写入画面过渡参数 0.5 并置待处理位。黑屏达到最大值时先清位，单位条件通过才发 F076。发送端超时可直接进入同一后勤处理器，模式复位后发 F077。0.5 的单位未定。",
     "detailEn": "2.63.0.54 · The sender enters service mode 2 and sets a five-second deadline. No additional payload. A local unit gate allows the receiver to write transition parameter 0.5 and set a pending flag. At maximum blackness the callback clears the flag before checking the unit for F076. A timeout can invoke the same service handler directly. Mode reset precedes F077. The unit of 0.5 is unresolved."
+  },
+  "F129": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "支援单位启用状态与弹射器",
+    "en": "Support unit activation state and catapult",
+    "detailZh": "2.63.0.54 · 一位启用状态、i32 支援槽、i32 弹射器、一位切换请求、f32 支援对象状态值。F11E 常规路径转发字段 1、2、3、6。负弹射器号跳过弹射器索引。启用时接收端按槽写入冷却，另在对象条件满足时复制第五字段。后者的单位未知，不能当作槽冷却时间。",
+    "detailEn": "2.63.0.54 · Activation bit, i32 support slot, i32 catapult, switch request bit and f32 support object value. The regular F11E path forwards fields 1, 2, 3 and 6. A negative catapult skips indexed catapult handling. On activation the receiver sets a slot cooldown and separately copies field five under object gates. Its unit is unknown. It is not the slot cooldown input."
   }
 }

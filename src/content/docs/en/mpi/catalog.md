@@ -264,7 +264,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F126|W030 / R029|0x6|1=1 2=32|associated · Ground weapon lock request|
 |F127|W104 / R104|0x6|1=16 2=1|associated · Prepare to assist extinguishing|
 |F128|W104 / R104|0x6|1=16 2=1|associated · Request extinguishing help|
-|F129|W109 / R109|0x3e|1=1 2=32 3=32 4=1 5=32|hypothesis · Support activation response|
+|F129|W109 / R109|0x3e|1=1 2=32 3=32 4=1 5=32|associated · Support unit activation state and catapult|
 |F12A|W011 / R020|0x2|1=32|associated · Sight distance setting|
 |F12F|W008 / R008|stream|—|candidate · TerraformIntegrityCheckDataResponce|
 |F130|W001 / R001|stub|no write found|associated · Countermeasure trigger and smoke feedback|

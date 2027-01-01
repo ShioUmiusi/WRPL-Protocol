@@ -658,7 +658,7 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 ### F11E · 支援单位启动与初始变换
 
-2.63.0.54 · 支援飞机与无人地面载具等启动入口可共用此消息。已核实的构造路径写 #1=0、#2 为 32 位槽选择值、#3=−1、#4=0、#5 和 #6 各一位、#7 为 12 个 f32。#4 非零走另一路径。#4 为零时，满足对象条件后，#5 可控制追加或移除类型 4 记录。#6 另行传入，具体用途未定。消息不含按键编号。
+2.63.0.54 · 支援飞机与无人地面载具等启动入口可共用此消息。已核实的构造路径写 #1=0、#2 为 32 位槽选择值、#3=−1、#4=0、#5 和 #6 各一位、#7 为 12 个 f32。#4 非零走另一路径。#4 为零时，满足对象条件后，#5 可控制追加或移除类型 4 记录。#6 另行传入，在常规处理分支与启用位共同影响控制对象切换，并传给 F129 的字段 4。字段 2 为支援槽、字段 3 为弹射器索引，负值跳过弹射器检查。消息不含按键编号。
 
 ### F11F · 隐身状态请求
 
@@ -695,6 +695,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F128 · 请求灭火帮助的开关
 
 2.63.0.54 · 字段 1 为协助单位引用 extinguishAssistant，线上 u16，空指针写 0xffff。接收端先查对象，不能把线上编号直接当作脚本 EID。此发送路径取 isNeedExtinguishHelp 的反值。接收端通过资格检查后按字段 2 设置该属性。重复同值不会再次翻转。
+
+### F129 · 支援单位启用状态与弹射器
+
+2.63.0.54 · 一位启用状态、i32 支援槽、i32 弹射器、一位切换请求、f32 支援对象状态值。F11E 常规路径转发字段 1、2、3、6。负弹射器号跳过弹射器索引。启用时接收端按槽写入冷却，另在对象条件满足时复制第五字段。后者的单位未知，不能当作槽冷却时间。
 
 ### F12A · 瞄具距离设置
 
@@ -2833,6 +2837,33 @@ if pending:
 # sender fallback
 if mode == 2 and now > deadline:
     handleService()
+```
+
+### F129
+
+支援单位启用状态与弹射器
+
+```text
+active, slot, catapult, switchRequest, value = fields
+if 0 <= catapult < catapultCount and slotCount > 0:
+    catapults[catapult].pending = False
+if active and 0 <= slot < slotCount:
+    slots[slot].cooldown = configuredCooldown
+# per-slot update, when enabled
+if cooldown >= 0:
+    cooldown -= dt
+# resolved support object path
+if active and not (support.flagsByte & 4):
+    support.stateValue = value
+```
+
+### F11E
+
+常规分支的对象切换条件之一，另有玩家门和当前对象检查。
+
+```text
+requestSwitch = field1 and field6
+responsePrefix = (field1, field2, field3, field6)
 ```
 
 ### F12A
