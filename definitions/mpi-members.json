@@ -1226,5 +1226,23 @@
     "nativeMembers": [],
     "detailZh": "2.63.0.54 · 原生动作 ID_SUBMARINE_ACOUSTIC_COUNTERMEASURES 可提交此空载荷消息。提交后的一条条件分支触发 startSmoke 本地反馈。接收端独立检查对象并处理关联集合。消息没有措施类型字段，不能据此认定产生了可见烟幕。ID_SUBMARINE_ACOUSTIC_DECOY 走 F154。",
     "detailEn": "2.63.0.54 · The native ID_SUBMARINE_ACOUSTIC_COUNTERMEASURES action can submit this empty message. One conditional branch after submission invokes local startSmoke feedback. The receiver independently checks the object and handles its associated collection. No field selects a countermeasure type or proves visible smoke was produced. ID_SUBMARINE_ACOUSTIC_DECOY uses F154."
+  },
+  "B0F5": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "侦察请求与视向校验",
+    "en": "Scouting request and view direction check",
+    "detailZh": "2.63.0.54 · #1 侦察单位引用，#2 候选目标引用，各为 16 位，空引用写 0xFFFF。#3 是三个 f32 组成的视向，发送端的一条路径将单位观察方向归一化。接收端检查侦察能力、计时器、距离和目标状态。收到请求不代表目标已被点亮。",
+    "detailEn": "2.63.0.54 · #1 references the scouting unit and #2 the candidate target. Both use 16 bits with 0xFFFF for null. #3 carries three f32 direction components. One sender normalizes the unit view direction. Receiver checks include scouting ability, timer, range and target state. A request does not establish successful spotting."
+  },
+  "F0D5": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "炮手与舰船近防系统模式",
+    "en": "Gunner and ship CIWS modes",
+    "detailZh": "2.63.0.54 · #1 为 32 位模式值，#2 为分支位。普通炮手路径写 0，接收端用 #1 的低字节更新炮手模式。ID_SHIP_TOGGLE_CIWS 路径写 (4,1)，接收端对近防系统另作检查并更新独立模式。仅凭 #1 等于 4 无法区分两者。",
+    "detailEn": "2.63.0.54 · #1 is a 32-bit mode and #2 selects the branch. The regular gunner path clears #2 and the receiver uses the low byte of #1 for the gunner mode. ID_SHIP_TOGGLE_CIWS sends (4,1). The receiver checks the close-in weapon system separately and updates a distinct mode. A value of 4 alone does not identify the branch."
   }
 }

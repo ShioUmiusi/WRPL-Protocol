@@ -68,7 +68,7 @@ title: MPI 静态类型目录
 |B0D4|W070 / R070|0x6|1=32 2=96|候选 · ShowUpObjToTeamRequest|
 |B0DC|W019 / R014|custom|8 → 32 → S|候选 · RocketControlsPacket|
 |B0E5|W025 / R023|0x2|1=8|候选 · ConfirmAuthorityApprovedState|
-|B0F5|W077 / R077|0xe|1=16 2=16 3=96|候选 · UnitHighlight|
+|B0F5|W077 / R077|0xe|1=16 2=16 3=96|关联 · 侦察请求与视向校验|
 |B106|W042 / R042|0x6|1=S 2=8|未知 · 按模式转交嵌套字节流|
 |B107|W042 / R042|0x6|1=S 2=8|候选 · EACClientToServerMsg|
 |B10B|W043 / R043|0x6|1=T 2=8|关联 · 移出会话原因和文本|
@@ -207,7 +207,7 @@ title: MPI 静态类型目录
 |F0CC|W112 / R112|0xfe|1=128 2=96 3=96 4=16 5=32 6=1 7=E|关联 · 单位观察方向与参考对象状态|
 |F0CF|W124 / R124|0x1e|1=8 2=96 3=1 4=1|关联 · 恢复状态与槽位几何同步|
 |F0D2|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|候选 · OrderResult|
-|F0D5|W046 / R046|0x6|1=32 2=1|候选 · UnitToggleGunners|
+|F0D5|W046 / R046|0x6|1=32 2=1|关联 · 炮手与舰船近防系统模式|
 |F0D6|W024 / R022|0xe|1=8 2=8 3=16|候选 · GmDoStartFireWithDist|
 |F0D7|W072 / R072|0x77e|1=96 2=32 3=8 4=8 5=32 6=8 8=8 9=32 10=32|关联 · 命中位置标记与双对象分支|
 |F0D8|W073 / R073|0xe|1=96 2=32 3=8|候选 · HudMarkMapSquare|

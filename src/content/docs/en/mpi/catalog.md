@@ -68,7 +68,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B0D4|W070 / R070|0x6|1=32 2=96|candidate · ShowUpObjToTeamRequest|
 |B0DC|W019 / R014|custom|8 → 32 → S|candidate · RocketControlsPacket|
 |B0E5|W025 / R023|0x2|1=8|candidate · ConfirmAuthorityApprovedState|
-|B0F5|W077 / R077|0xe|1=16 2=16 3=96|candidate · UnitHighlight|
+|B0F5|W077 / R077|0xe|1=16 2=16 3=96|associated · Scouting request and view direction check|
 |B106|W042 / R042|0x6|1=S 2=8|unknown · Mode-gated nested byte stream|
 |B107|W042 / R042|0x6|1=S 2=8|candidate · EACClientToServerMsg|
 |B10B|W043 / R043|0x6|1=T 2=8|associated · Session kick reason and message|
@@ -207,7 +207,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0CC|W112 / R112|0xfe|1=128 2=96 3=96 4=16 5=32 6=1 7=E|associated · Unit view directions and reference state|
 |F0CF|W124 / R124|0x1e|1=8 2=96 3=1 4=1|associated · Recovery state and per-slot geometry update|
 |F0D2|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|candidate · OrderResult|
-|F0D5|W046 / R046|0x6|1=32 2=1|candidate · UnitToggleGunners|
+|F0D5|W046 / R046|0x6|1=32 2=1|associated · Gunner and ship CIWS modes|
 |F0D6|W024 / R022|0xe|1=8 2=8 3=16|candidate · GmDoStartFireWithDist|
 |F0D7|W072 / R072|0x77e|1=96 2=32 3=8 4=8 5=32 6=8 8=8 9=32 10=32|associated · Hit position indicator and two-object branch|
 |F0D8|W073 / R073|0xe|1=96 2=32 3=8|candidate · HudMarkMapSquare|

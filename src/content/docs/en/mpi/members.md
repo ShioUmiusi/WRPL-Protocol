@@ -88,6 +88,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · A u16 object handle with null 0xffff accompanies three f32 values. The accepted path invokes the same constructor as tank.debug_ropes. The connection stores the vector. Distance uses transformed endpoints, so the vector magnitude alone is insufficient. The specific use of the rope remains open.
 
+### B0F5 · Scouting request and view direction check
+
+2.63.0.54 · #1 references the scouting unit and #2 the candidate target. Both use 16 bits with 0xFFFF for null. #3 carries three f32 direction components. One sender normalizes the unit view direction. Receiver checks include scouting ability, timer, range and target state. A request does not establish successful spotting.
+
 ### B16B · Spatial reference point for direction calculation
 
 2.63.0.54 · Field 1 holds three f32 components. The receiver stores point P before testing the second field. Direction calculations use Δ = P − object position. Field 2 is a separate 32-bit word. A set 0x100 flag in receiver state preserves the previous word. Its reference type is unresolved.
@@ -279,6 +283,10 @@ Both fields are one bit. After mode and mission checks, add one to #2 to obtain 
 ### F0CF · Recovery state and per-slot geometry update
 
 2.63.0.54 · Read a u8 slot, a point of three f32 values, a transform bit and a history-update bit. Reject out-of-range slots. The history bit saves the previous geometry and resets an accumulator. Transform bit 0 selects the geometry solver and 1 selects the direction transform. Both regular refreshes and recovery transitions can send this message. The local timeToRestore countdown is not on the wire.
+
+### F0D5 · Gunner and ship CIWS modes
+
+2.63.0.54 · #1 is a 32-bit mode and #2 selects the branch. The regular gunner path clears #2 and the receiver uses the low byte of #1 for the gunner mode. ID_SHIP_TOGGLE_CIWS sends (4,1). The receiver checks the close-in weapon system separately and updates a distinct mode. A value of 4 alone does not identify the branch.
 
 ### F0D7 · Hit position indicator and two-object branch
 
@@ -1263,6 +1271,30 @@ These gates cover the slot and candidate count only. Identity checks also apply.
 i = signed32(field1)
 slotOK = 0 <= i < min(4, slotCount)
 hasCandidates = slotOK and candidateCount[i] > 0
+```
+
+### B0F5
+
+D is #3 and V is the scouting unit’s stored view direction, also updated by F0CC. This branch uses f32 arithmetic on finite nondegenerate inputs. The strict threshold corresponds to about 10 degrees. This step only selects a direction.
+
+```text
+if dot(D,D) > f32(4e-19) and length(V) > f32(4e-19):
+    c = dot(D,V) * ((1 / length(V)) * (1 / length(D)))
+    if c > 0.9848077297210693:
+        workingDirection = D
+```
+
+### F0D5
+
+Candidate calculation on the regular gunner sender. Current is the current mode byte. Flags, unitType and reset are local inputs. Submission has additional gates.
+
+```text
+n = 2 if (flags & 0x8001) == 0x8001 else 5
+r = (1 if reset else current + 1) % n
+if unitType == 3:
+    mode = 4 if r == 3 else r
+else:
+    mode = 0 if r == 4 else r
 ```
 
 ### F12A
