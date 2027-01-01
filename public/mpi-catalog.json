@@ -6448,14 +6448,14 @@
      "S"
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "索引与嵌套状态流",
-   "en": "Index and nested state stream",
-   "detailZh": "2.63.0.54 · 按字段掩码读取 32 位索引和嵌套流。接收路径检查上界、对象类型和归属，索引 0 至 3 有专用槽。内层首字节参与对象分配。不得把完整字段组合视作固定长度。 一处内部查表直接比较完整 16 位值和表长，不能套用低 11 位索引。解析成功才复制临时记录集合，并向相关对象传播。",
-   "detailEn": "2.63.0.54 · A field mask selects a 32-bit index and a nested stream. The handler checks bounds, type and ownership. Slots 0 through 3 have a dedicated path. The first inner byte contributes to allocation. Do not assume a fixed full-field layout. An internal lookup compares the entire 16-bit value with the table size. Do not mask it to 11 bits. A successful parse copies the temporary records and propagates them to related objects.",
+   "group": "unit",
+   "zh": "指定槽的策略命令队列快照",
+   "en": "Strategy order queue snapshot for a slot",
+   "detailZh": "2.63.0.54 · 字段 1 为 32 位槽号，字段 2 为命令队列。F14F 插入和 F150 清理均可触发快照。已定位的发送路径在四个关联槽中查找匹配对象。接收端核对回指、槽上界和对象归属。槽号不是全局对象编号。",
+   "detailEn": "2.63.0.54 · Field 1 is a 32-bit slot and field 2 carries the order queue. Both F14F insertion and F150 cleanup can trigger a snapshot. The identified producer looks for a matching object among four associated slots. The receiver checks the back-reference, slot bound and ownership. The slot is local to the owner.",
    "nativeMembers": []
   },
   {

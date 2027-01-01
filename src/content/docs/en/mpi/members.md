@@ -376,6 +376,10 @@ After object checks, isPeriscopeEnabled = bool(#1) AND periscopeCanBeEnabled. Bo
 
 2.63.0.54 · The positive-count branch of F151 invokes this sender. No extra payload. The receiver computes geometry from local data. This packet provides no coordinates and does not prove a visible effect.
 
+### F155 · Strategy order queue snapshot for a slot
+
+2.63.0.54 · Field 1 is a 32-bit slot and field 2 carries the order queue. Both F14F insertion and F150 cleanup can trigger a snapshot. The identified producer looks for a matching object among four associated slots. The receiver checks the back-reference, slot bound and ownership. The slot is local to the owner.
+
 ### F156 · Unit damage visual state and offender reference
 
 2.63.0.54 · Mask 0x02 selects one nested stream. A complete nonempty record starts with a u8 group, one branch bit and a 16-bit count. The selector controls an extension before the mandatory common table. Flag a missing selector as truncated even though the native path can fall through to the zero branch. Damage visual updates can produce this stream. Branch 1 can also supply an offender to the owning unit. The reference alone does not establish kill credit.
@@ -509,10 +513,6 @@ A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes f
 ### F154 · Trigger for related-object container maintenance
 
 2.63.0.54 · The verified submission path has no additional payload. The receiver checks identity before maintaining a related container. The index in the neighboring F160 handler does not apply here.
-
-### F155 · Index and nested state stream
-
-2.63.0.54 · A field mask selects a 32-bit index and a nested stream. The handler checks bounds, type and ownership. Slots 0 through 3 have a dedicated path. The first inner byte contributes to allocation. Do not assume a fixed full-field layout. An internal lookup compares the entire 16-bit value with the table size. Do not mask it to 11 bits. A successful parse copies the temporary records and propagates them to related objects.
 
 ### F160 · Set object flag by index
 
@@ -1115,6 +1115,23 @@ if not overheated and timer > shipSteamEmitterOverheatTime:
     timer = timer * shipSteamEmitterOverheatMul - dt
     overheated = True
 # Example: timer=2.5, threshold=2, multiplier=3, dt=0.1 -> 7.4
+```
+
+### F155
+
+Order codes use F14F wire numbering. The sequence takes the low 16 bits of F14F field 7 and is sign-extended on receipt. The sender uses the low 11 bits of an available object identifier or 65535 for null. The receiver bounds-checks the entire 16-bit value without masking it again. The length below excludes the outer length prefix and slot.
+
+```text
+count = read_u8()
+for i in range(count):
+    order = read_u8()
+    sequence = read_i16_le()
+    if order in (0, 2):       # POINT, HUNT
+        point = read_f32x3_le()
+    elif order in (1, 3):     # ATTACK, DEFEND
+        index = read_u16_le()
+    # ORBIT (4), RETURN (5) have no suffix
+bits = 8 + 24*count + 96*pointCount + 16*referenceCount
 ```
 
 ### F12A
