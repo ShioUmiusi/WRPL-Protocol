@@ -1532,5 +1532,32 @@
     "en": "Linked turret two-component control update",
     "detailZh": "2.63.0.54 · 字段 1 是炮塔记录索引。允许更新时，字段 2、3 的 f32 对直接替换该记录的两个控制分量，再复制到关联项。另一更新路径将两个速率分量乘以步长后累加。两分量与 F026/F027 的覆盖快照分开保存。字段 4 在一个发送点为零，另一个取浮点实参，在此接收路径未用。",
     "detailEn": "2.63.0.54 · Field 1 indexes a turret record. When updates are allowed, fields 2 and 3 replace a pair of f32 controls, then propagate to linked records. A separate update integrates two rates over a step. These components have separate storage from F026/F027 snapshots. Field 4 is zero at one sender and a float argument at another. This receiver does not consume it."
+  },
+  "B02C": {
+    "group": "mission",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "任务时间倍率及触发器时基",
+    "en": "Mission time scale and trigger clock",
+    "detailZh": "2.63.0.54 · missionSetTimeSpeed 路径把首个浮点参数 speed 写入字段 1，字段 2 为 realtimeTriggers，缺键默认假。该脚本路径无有效浮点参数时使用零。对有限倍率，接收端在全局禁止位清除且 0 ≤ speed < 10 时保存两项。接近零时，触发器是否使用实时时基会影响暂停处理。例：speed=0.01 且 realtimeTriggers=true 表示模拟以百分之一速运行，触发器使用实时。",
+    "detailEn": "2.63.0.54 · The missionSetTimeSpeed path sends its first float argument speed in field 1 and realtimeTriggers in field 2 (default false). This path falls back to zero without a valid float argument. For finite inputs the receiver stores both values when the global inhibit flag is clear and 0 ≤ speed < 10. Near zero, the clock flag affects trigger pausing. Example: 0.01 and true select one percent simulation speed with real-time triggers."
+  },
+  "B06E": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "损伤部件累计命中数",
+    "en": "Cumulative damage-part hit count",
+    "detailZh": "2.63.0.54 · 字段 1 是部件名称表引用。零先解析 body_dm。接收端查表取得有符号 16 位本地部件索引。字段 2 为 32 位累计值。伤害处理端增加本地计数后发送新值，接收端直接覆盖对应计数。发送端索引无效时可传零。",
+    "detailEn": "2.63.0.54 · Field 1 references a part name. Zero resolves to body_dm first. The receiver maps that reference to a signed 16-bit local part index. Field 2 is the 32-bit total. Damage processing increments a valid counter and sends the result, or sends zero for an invalid local index. Reception replaces the count."
+  },
+  "F131": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "动作栏当前快捷动作",
+    "en": "Current action bar selection",
+    "detailZh": "2.63.0.54 · 字段 1 为 i32。selectActionBarAction 将快捷动作字符串转换为下表编号，未匹配返回 −1。满足载具条件且编号变化时才走该发送分支。接收端直接替换当前选择。选择不代表开火，表也不限制其他来源的值。",
+    "detailEn": "2.63.0.54 · Field 1 is an i32. selectActionBarAction converts shortcut strings using the table below with −1 for no match. This send path checks vehicle eligibility and a changed selection. The receiver directly replaces the current selection. Selection does not imply firing. Other sources may use additional values."
   }
 }

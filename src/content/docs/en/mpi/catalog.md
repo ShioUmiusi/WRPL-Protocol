@@ -25,7 +25,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B013|W056 / R056|0x1e|1=96 2=16 3=16 4=1|candidate · DoFlakExplosion|
 |B01D|W083 / R083|0x3ffffe|1=T 2=T 3=B 4=T 5=B 6=8 7=S 8=32 9=32 10=32 11=32 12=1 13=32 14=16 15=1 16=1 17=T 18=T 19=32 20=96 21=32|candidate · SemChangeAircraftRequest|
 |B01E|W084 / R084|0x1e|1=8 2=T 3=T 4=32|associated · Aircraft change result from host|
-|B02C|W046 / R046|0x6|1=32 2=1|candidate · SetTimeSpeedEx|
+|B02C|W046 / R046|0x6|1=32 2=1|associated · Mission time scale and trigger clock|
 |B03D|W095 / R095|0x3fe|1=8 2=8 3=32 4=32 5=32 6=16 7=32 8=32 9=V|associated · Score and reward notification|
 |B040|W001 / R001|stub|direct|associated · Air hit statistics submission|
 |B042|W001 / R001|stub|helper|associated · Air position statistics submission|
@@ -37,7 +37,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B067|W039 / R039|0x6|1=16 2=8|associated · Reflection variable selection|
 |B068|W061 / R061|0xe|1=32 2=32 3=32|candidate · MissionEvent|
 |B069|W001 / R001|stub|buffer handoff|associated · Unit delta compression packet confirmation and reset|
-|B06E|W012 / R011|0x6|1=32 2=32|candidate · UnitBulletHitPartCount|
+|B06E|W012 / R011|0x6|1=32 2=32|associated · Cumulative damage-part hit count|
 |B072|W063 / R063|0x1fe|1=32 2=1 3=32 4=32 5=32 6=16 7=32 8=32|associated · Relayed preset voice message|
 |B07B|W066 / R066|0xe|1=8 2=8 3=8|candidate · MissionProgressDataReceived|
 |B07D|W023 / R021|0x6|1=8 2=8|candidate · MissionProgressTimeDataReceived|
@@ -268,7 +268,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F12A|W011 / R020|0x2|1=32|associated · Sight distance setting|
 |F12F|W008 / R008|stream|—|candidate · TerraformIntegrityCheckDataResponce|
 |F130|W001 / R001|stub|no write found|associated · Countermeasure trigger and smoke feedback|
-|F131|W011 / R020|0x2|1=32|candidate · UnitChangeCurShortcut|
+|F131|W011 / R020|0x2|1=32|associated · Current action bar selection|
 |F132|W001 / R001|stub|no write found|candidate · ShotFailedApsWorking|
 |F133|W003 / R003|0x1e|1=48 2=1 3=1 4=32|associated · Unit-related explosion notification|
 |F134|W011 / R020|0x2|1=32|associated · Support aircraft change request slot|

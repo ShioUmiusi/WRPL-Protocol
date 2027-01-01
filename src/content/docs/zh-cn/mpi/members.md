@@ -40,6 +40,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 字段 1 为 resultReason u8。零表示接受，此时才把字段 2、3 的两段选择文本和字段 4 的 32 位值写入待应用状态。非零仍通知结果处理器。文本子类型与第四项的单位未定。掩码决定实际读取哪些字段。
 
+### B02C · 任务时间倍率及触发器时基
+
+2.63.0.54 · missionSetTimeSpeed 路径把首个浮点参数 speed 写入字段 1，字段 2 为 realtimeTriggers，缺键默认假。该脚本路径无有效浮点参数时使用零。对有限倍率，接收端在全局禁止位清除且 0 ≤ speed < 10 时保存两项。接近零时，触发器是否使用实时时基会影响暂停处理。例：speed=0.01 且 realtimeTriggers=true 表示模拟以百分之一速运行，触发器使用实时。
+
 ### B040 · 航空命中统计提交
 
 2.63.0.54 · 发送端操作标签 air_hit_stat。通用写入器为空桩，但提交前已逐节点向缓冲区写入两个 32 位字。下式只描述单条记录。记录数、边界及各分量名称须另行确认。
@@ -71,6 +75,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### B069 · 单位差分同步的包号确认与重置
 
 2.63.0.54 · 提交前移交临时流。发送索引为 u16，低七位组在前，前两字节各以最高位续接，第三字节最多为 3。随后一位为 1 走清除支，为 0 按配置位宽读取 value，保留旧值最高位并置有效标记。 按记录索引与发送者选择确认状态。此构建初始化 historyBits = 5、indexBits = 13。控制位 1 清除确认状态，0 读取 13 位 confirmedPacketNo。每项紧接下一项，直到流结束。记录索引和确认包号属于不同空间。
+
+### B06E · 损伤部件累计命中数
+
+2.63.0.54 · 字段 1 是部件名称表引用。零先解析 body_dm。接收端查表取得有符号 16 位本地部件索引。字段 2 为 32 位累计值。伤害处理端增加本地计数后发送新值，接收端直接覆盖对应计数。发送端索引无效时可传零。
 
 ### B072 · 中继的预设语音指令
 
@@ -495,6 +503,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F130 · 对抗措施触发与烟幕反馈
 
 2.63.0.54 · 原生动作 ID_SUBMARINE_ACOUSTIC_COUNTERMEASURES 可提交此空载荷消息。提交后的一条条件分支触发 startSmoke 本地反馈。接收端独立检查对象并处理关联集合。消息没有措施类型字段，不能据此认定产生了可见烟幕。ID_SUBMARINE_ACOUSTIC_DECOY 走 F154。
+
+### F131 · 动作栏当前快捷动作
+
+2.63.0.54 · 字段 1 为 i32。selectActionBarAction 将快捷动作字符串转换为下表编号，未匹配返回 −1。满足载具条件且编号变化时才走该发送分支。接收端直接替换当前选择。选择不代表开火，表也不限制其他来源的值。
 
 ### F134 · 支援飞机切换请求的槽号
 
@@ -1837,6 +1849,45 @@ if allowed:
         controls[child] = (f2, f3)
 # Separate integration step
 nextPair = (a + rateA*step, b + rateB*step)
+```
+
+### B02C
+
+任务时间倍率及触发器时基
+
+```text
+apply = not inhibited and 0 <= speed < 10  # finite f32
+if apply:
+    nearZero = abs(speed) <= 9.999999747378752e-6
+    triggerPause = nearZero and not realtimeTriggers  # enabled pause path
+```
+
+### B06E
+
+损伤部件累计命中数
+
+```text
+key = partRef if partRef else lookup("body_dm")
+if enabled and 0 <= key < len(parts):
+    i = parts[key].localIndex
+    if 0 <= i < len(counts):
+        counts[i] = total
+```
+
+### F131
+
+动作栏当前快捷动作
+
+```text
+actions = [
+    "ID_SHIP_WEAPON_ALL", "ID_SHIP_WEAPON_MINE",
+    "ID_SHIP_WEAPON_TORPEDOES", "ID_SHIP_WEAPON_DEPTH_CHARGE",
+    "ID_FIRE_CANNONS", "ID_FIRE_MGUNS", "ID_BOMBS", "ID_ROCKETS",
+    "ID_WTM_LAUNCH_AIRCRAFT", "ID_WTM_LAUNCH_AIRCRAFT_2",
+    "ID_WTM_LAUNCH_AIRCRAFT_3", "ID_WTM_LAUNCH_AIRCRAFT_4",
+    "ID_WTM_AIRCRAFT_CHANGE", "ID_WTM_AIRCRAFT_RETURN"
+]
+selection = actions.index(name) if name in actions else -1
 ```
 
 ### F12A

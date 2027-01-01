@@ -40,6 +40,10 @@ This layout alone does not identify the event represented by F14B.
 
 2.63.0.54 · Field 1 is resultReason u8. Zero means accepted. Only then are selection strings 2 and 3 and a 32-bit value 4 copied into pending state. Nonzero reasons still reach the result handler. String subtypes and the unit of field 4 remain open. The mask controls wire presence.
 
+### B02C · Mission time scale and trigger clock
+
+2.63.0.54 · The missionSetTimeSpeed path sends its first float argument speed in field 1 and realtimeTriggers in field 2 (default false). This path falls back to zero without a valid float argument. For finite inputs the receiver stores both values when the global inhibit flag is clear and 0 ≤ speed < 10. Near zero, the clock flag affects trigger pausing. Example: 0.01 and true select one percent simulation speed with real-time triggers.
+
 ### B040 · Air hit statistics submission
 
 2.63.0.54 · Sender operation air_hit_stat. The generic writer is a stub. The producer writes two 32-bit words per node to a buffer before submission. The formula describes one record only. Count, framing and component meanings remain open.
@@ -71,6 +75,10 @@ This layout alone does not identify the event represented by F14B.
 ### B069 · Unit delta compression packet confirmation and reset
 
 2.63.0.54 · A temporary stream is transferred before submission. The u16 index uses low seven-bit groups first, with continuation in the top bit of each of the first two bytes. The third byte is at most 3 on this path. A set bit clears the entry. A zero bit reads value at the configured width, preserving the old top bit and setting validity. The record index and sender select the confirmation state. This build initializes historyBits = 5 and indexBits = 13. Control bit 1 resets confirmation. Bit 0 reads a 13-bit confirmedPacketNo. Entries follow one another until the stream ends. The record index and confirmed packet number are distinct.
+
+### B06E · Cumulative damage-part hit count
+
+2.63.0.54 · Field 1 references a part name. Zero resolves to body_dm first. The receiver maps that reference to a signed 16-bit local part index. Field 2 is the 32-bit total. Damage processing increments a valid counter and sends the result, or sends zero for an invalid local index. Reception replaces the count.
 
 ### B072 · Relayed preset voice message
 
@@ -495,6 +503,10 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 ### F130 · Countermeasure trigger and smoke feedback
 
 2.63.0.54 · The native ID_SUBMARINE_ACOUSTIC_COUNTERMEASURES action can submit this empty message. One conditional branch after submission invokes local startSmoke feedback. The receiver independently checks the object and handles its associated collection. No field selects a countermeasure type or proves visible smoke was produced. ID_SUBMARINE_ACOUSTIC_DECOY uses F154.
+
+### F131 · Current action bar selection
+
+2.63.0.54 · Field 1 is an i32. selectActionBarAction converts shortcut strings using the table below with −1 for no match. This send path checks vehicle eligibility and a changed selection. The receiver directly replaces the current selection. Selection does not imply firing. Other sources may use additional values.
 
 ### F134 · Support aircraft change request slot
 
@@ -1837,6 +1849,45 @@ if allowed:
         controls[child] = (f2, f3)
 # Separate integration step
 nextPair = (a + rateA*step, b + rateB*step)
+```
+
+### B02C
+
+Mission time scale and trigger clock
+
+```text
+apply = not inhibited and 0 <= speed < 10  # finite f32
+if apply:
+    nearZero = abs(speed) <= 9.999999747378752e-6
+    triggerPause = nearZero and not realtimeTriggers  # enabled pause path
+```
+
+### B06E
+
+Cumulative damage-part hit count
+
+```text
+key = partRef if partRef else lookup("body_dm")
+if enabled and 0 <= key < len(parts):
+    i = parts[key].localIndex
+    if 0 <= i < len(counts):
+        counts[i] = total
+```
+
+### F131
+
+Current action bar selection
+
+```text
+actions = [
+    "ID_SHIP_WEAPON_ALL", "ID_SHIP_WEAPON_MINE",
+    "ID_SHIP_WEAPON_TORPEDOES", "ID_SHIP_WEAPON_DEPTH_CHARGE",
+    "ID_FIRE_CANNONS", "ID_FIRE_MGUNS", "ID_BOMBS", "ID_ROCKETS",
+    "ID_WTM_LAUNCH_AIRCRAFT", "ID_WTM_LAUNCH_AIRCRAFT_2",
+    "ID_WTM_LAUNCH_AIRCRAFT_3", "ID_WTM_LAUNCH_AIRCRAFT_4",
+    "ID_WTM_AIRCRAFT_CHANGE", "ID_WTM_AIRCRAFT_RETURN"
+]
+selection = actions.index(name) if name in actions else -1
 ```
 
 ### F12A
