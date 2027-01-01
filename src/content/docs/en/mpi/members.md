@@ -404,6 +404,10 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 #1 indexes the weapon table. Check bounds, object presence and type. #2 is the cache key and #3 the result. Reuse only for a matching key other than 255 and a nonzero result. Otherwise recompute. The single 16-bit store copies two bytes. Result labels remain open.
 
+### F17C · Projectile creation batches and bullet property keys
+
+2.63.0.54 · A u8 count precedes records. Each has a u16 key, three 21-bit coordinates, two angles in 24 bits, three s16 values scaled by 0.05, four u16 values scaled by 1, 1e-4, 1e-5 and 1e-5, two bits, two u8 values, one u16, a u8 subcount up to 8 and that many varuint32 values. Later failure does not roll back committed entries. Subentries supply cyclically selected bullet property keys. The periodic consumer feeds the bullet entity creation path. These keys do not identify individual projectiles. The list length is not a shot count.
+
 ### F17D · Apply or remove a weapon slot selection record
 
 #1 is a key and #2 selects apply or remove. On apply, the upper nibble of #3 is a match value and the lower nibble selects the slot. Convert #4 from u16 to float without scaling. One branch adds the current time base. Removal uses only #1. Still consume #3 and #4 according to the mask.
@@ -505,10 +509,6 @@ A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes f
 ### F175 · Dispatch by signed index
 
 2.63.0.54 · Fields are u32, an i16 index and f32. With a valid index, valid mapped entry and resolved object, fields one and three are passed to a method. F174 shares the lookup but invokes another method.
-
-### F17C · Keyed spatial record updates
-
-2.63.0.54 · A u8 count precedes records. Each has a u16 key, three 21-bit coordinates, two angles in 24 bits, three s16 values scaled by 0.05, four u16 values scaled by 1, 1e-4, 1e-5 and 1e-5, two bits, two u8 values, one u16, a u8 subcount up to 8 and that many varuint32 values. Later failure does not roll back committed entries. Entity and scalar units unresolved.
 
 ## Calculation rules
 
@@ -685,6 +685,28 @@ if v == 0: w = 0xffffffff
 else:
     e = floor(log2(((v - 1) >> 7) + 1))
     w = (v + 127 - 128 * (2 ** e) + (e << 27)) & 0xffffffff
+```
+
+Encode the context-resolved property key as a varuint32. The high bit is context-dependent. The index must fit its group. Group 0 index 127 maps to 128, and group 1 index 0 maps to 129.
+
+```text
+if w == 0xffffffff: v = 0
+else:
+    group = (w >> 27) & 15
+    index = w & 0x7ffffff
+    v = (128 << group) + index - 127
+```
+
+The u16 following the two u8 fields drives the pending count. New keys start at one. Existing keys use a wrapping 16-bit difference, replacing differences above 256 with one. The interval uses the second of the four scaled u16 fields. Timing and availability checks limit processing to at most eight iterations per record per pass.
+
+```text
+step = float32(rawInterval * float32(0.0001))
+cap = max(1, trunc(float32(float32(0.3) / max(step, float32(0.0001)))))
+delta = (counter - previousCounter) & 65535
+pending = min(cap, pending + (delta if delta <= 256 else 1))
+# Only for nonempty lists
+slot = cursor % subcount
+cursor = (slot + 1) % subcount
 ```
 
 ### F077

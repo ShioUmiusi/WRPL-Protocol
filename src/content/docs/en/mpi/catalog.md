@@ -12,6 +12,8 @@ Associated, hypothesis and unknown follow the replay index. Candidate aliases ar
 
 Custom rows list widths and codecs in sequence. B? in B00D occurs only when a writer-side mode value equals 4. Its source is unresolved.
 
+**Payload evidence for stub writers (2.63.0.54)**　The field column summarizes pre-submission operations for the matching stub variant. “No write found” covers traced paths only. “Unresolved” means no submission chain was established. Neither label alone proves an empty payload.
+
 [Consumers and formulas](../consumers/) · [Arguments and receiver calculations](../arguments/) · [Members and defaults](../members/)
 
 |ID|Write / read|Mask or branch|Field=bits|Semantic evidence|
@@ -19,28 +21,28 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B001|W025 / R023|0x2|1=8|associated · Infantry synchronization ring read cursor|
 |B00C|W065 / R065|0xe|1=8 2=8 3=S|candidate · InfTroopSync|
 |B00D|W122 / R122|custom|B → 1 → 1 → B?|associated · Player results processing|
-|B00E|W001 / R001|stub|—|candidate · ReplicatedObjectCreate|
+|B00E|W001 / R001|stub|direct / helper / buffer handoff|candidate · ReplicatedObjectCreate|
 |B013|W056 / R056|0x1e|1=96 2=16 3=16 4=1|candidate · DoFlakExplosion|
 |B01D|W083 / R083|0x3ffffe|1=T 2=T 3=B 4=T 5=B 6=8 7=S 8=32 9=32 10=32 11=32 12=1 13=32 14=16 15=1 16=1 17=T 18=T 19=32 20=96 21=32|candidate · SemChangeAircraftRequest|
 |B01E|W084 / R084|0x1e|1=8 2=T 3=T 4=32|candidate · PpChangeAircraftResponse|
 |B02C|W046 / R046|0x6|1=32 2=1|candidate · SetTimeSpeedEx|
 |B03D|W095 / R095|0x3fe|1=8 2=8 3=32 4=32 5=32 6=16 7=32 8=32 9=V|associated · Score and reward notification|
-|B040|W001 / R001|stub|—|associated · Air hit statistics submission|
-|B042|W001 / R001|stub|—|associated · Air position statistics submission|
-|B060|W001 / R001|stub|—|associated · Per-player model sync retry reset|
+|B040|W001 / R001|stub|direct|associated · Air hit statistics submission|
+|B042|W001 / R001|stub|helper|associated · Air position statistics submission|
+|B060|W001 / R001|stub|direct|associated · Per-player model sync retry reset|
 |B062|W011 / R020|0x2|1=32|candidate · SpectateRequestId|
 |B063|W033 / R033|0x2|1=S|candidate · ControlsConfirmation|
 |B065|W017 / R012|custom|8 → S|candidate · FmwControlsPacket|
 |B066|W018 / R013|custom|8 → 8 → 32 → S|candidate · FmwAuthorityApprovedState|
 |B067|W039 / R039|0x6|1=16 2=8|associated · Reflection variable selection|
 |B068|W061 / R061|0xe|1=32 2=32 3=32|candidate · MissionEvent|
-|B069|W001 / R001|stub|—|associated · Unit delta compression packet confirmation and reset|
+|B069|W001 / R001|stub|buffer handoff|associated · Unit delta compression packet confirmation and reset|
 |B06E|W012 / R011|0x6|1=32 2=32|candidate · UnitBulletHitPartCount|
 |B072|W063 / R063|0x1fe|1=32 2=1 3=32 4=32 5=32 6=16 7=32 8=32|associated · Relayed preset voice message|
 |B07B|W066 / R066|0xe|1=8 2=8 3=8|candidate · MissionProgressDataReceived|
 |B07D|W023 / R021|0x6|1=8 2=8|candidate · MissionProgressTimeDataReceived|
 |B083|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|associated · Flight-model desynchronization statistics|
-|B085|W001 / R001|stub|—|associated · Bailout timer expiry notification|
+|B085|W001 / R001|stub|no write found|associated · Bailout timer expiry notification|
 |B088|W064 / R064|0xfe|1=1 2=32 3=32 4=32 5=16 6=32 7=32|associated · Preset voice message request|
 |B08B|W017 / R012|custom|8 → S|candidate · VehicleControlsPacket|
 |B08C|W018 / R013|custom|8 → 8 → 32 → S|candidate · VehicleAuthorityApprovedState|
@@ -49,14 +51,14 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B091|W075 / R075|0xe|1=16 2=8 3=8|candidate · AppUnitVersionMismatch|
 |B092|W039 / R039|0x6|1=16 2=8|candidate · AppUnitVersionMatch|
 |B095|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|candidate · GmDesyncStats|
-|B097|W001 / R001|stub|—|candidate · GmDoEscape|
+|B097|W001 / R001|stub|no write found|candidate · GmDoEscape|
 |B098|W096 / R096|0x1fe|1=32 2=32 3=V 4=32 5=1 6=32 7=1 8=32|associated · Respawn information and slot refresh|
-|B0A2|W001 / R001|stub|—|associated · Request respawn base resynchronization|
+|B0A2|W001 / R001|stub|no write found|associated · Request respawn base resynchronization|
 |B0A3|W019 / R014|custom|8 → 32 → S|unknown · Context and snapshot|
 |B0A8|W008 / R008|stream|—|candidate · UnitDesyncData|
-|B0B4|W001 / R001|stub|—|associated · Client module inventory report|
+|B0B4|W001 / R001|stub|delegated|associated · Client module inventory report|
 |B0B7|W038 / R037|custom|32 → 32 → 1 → 32 → 32 → 32 → 32 → 32 → S|associated · Host player ES update|
-|B0BA|W001 / R001|stub|—|associated · Client module inventory baseline|
+|B0BA|W001 / R001|stub|delegated|associated · Client module inventory baseline|
 |B0C5|W029 / R028|0x6|1=1 2=1|candidate · UnitRequestWinch|
 |B0C6|W079 / R079|0x6|1=16 2=96|associated · Rope connection creation|
 |B0CE|W017 / R012|custom|8 → S|candidate · WalkerControlsPacket|
@@ -71,8 +73,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B107|W042 / R042|0x6|1=S 2=8|candidate · EACClientToServerMsg|
 |B10B|W043 / R043|0x6|1=T 2=8|associated · Session kick reason and message|
 |B11D|W081 / R081|0x6|1=16 2=S|candidate · CloudsTracesData|
-|B12E|W001 / R001|stub|—|candidate · TerraformIntegrityCheckDataRequest|
-|B13F|W001 / R001|stub|—|unknown · Local queue trigger|
+|B12E|W001 / R001|stub|unresolved|candidate · TerraformIntegrityCheckDataRequest|
+|B13F|W001 / R001|stub|no write found|unknown · Local queue trigger|
 |B145|W017 / R012|custom|8 → S|candidate · HumanControlsPacket|
 |B16B|W032 / R032|0x6|1=96 2=32|associated · Spatial reference point for direction calculation|
 |D002|W070 / R070|0x6|1=32 2=96|associated · Infantry member position|
@@ -86,7 +88,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D00F|W074 / R074|0x2|1=B|associated · Unit attachable configuration|
 |D01F|W057 / R057|0xe|1=96 2=32 3=32|hypothesis · Flak explosion visual effect|
 |D020|W027 / R025|0x1e|1=32 2=32 3=32 4=32|hypothesis · Set gun angles|
-|D039|W001 / R001|stub|—|associated · Deferred construction data for replicated objects|
+|D039|W001 / R001|stub|direct / helper / buffer handoff|associated · Deferred construction data for replicated objects|
 |D03E|W089 / R089|0x1e|1=32 2=96 3=96 4=96|unknown|
 |D03F|W028 / R027|0x2|1=1|associated · Cutscene timer state|
 |D041|W090 / R090|0xe|1=16 2=1 3=96|unknown · Signed slot and three-component state|
@@ -95,7 +97,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D045|W012 / R011|0x6|1=32 2=32|associated · Set local player number|
 |D046|W114 / R114|0x6|1=16 2=16|associated · Unit weapon reload event|
 |D047|W008 / R008|stream|—|associated · Per-slot aircraft engine state; RPM interpretation is a candidate, exact units undetermined|
-|D048|W001 / R001|stub|—|unknown · Fixed-stride batch|
+|D048|W001 / R001|stub|direct|unknown · Fixed-stride batch|
 |D04A|W008 / R008|stream|—|hypothesis · Batch synchronization of replay cockpit parameters. Only batched key-value updates are established. The properties remain unidentified.|
 |D079|W046 / R046|0x6|1=32 2=1|associated · Asynchronous unit change notification|
 |D089|W036 / R036|0x6|1=B 2=32|associated · Decal list processing mode|
@@ -103,55 +105,55 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D0AD|W028 / R027|0x2|1=1|hypothesis · Delayed unit status change|
 |D0FE|W033 / R033|0x2|1=S|associated · Hit replay record|
 |D11B|W028 / R027|0x2|1=1|associated · Kill streak rule flag|
-|D136|W001 / R001|stub|—|hypothesis · Candidate deferred reflection data in a prefixed Zstandard block|
-|D137|W001 / R001|stub|—|hypothesis · Candidate unit snapshot in a dual-length Zstandard block|
+|D136|W001 / R001|stub|helper|hypothesis · Candidate deferred reflection data in a prefixed Zstandard block|
+|D137|W001 / R001|stub|helper|hypothesis · Candidate unit snapshot in a dual-length Zstandard block|
 |D146|W008 / R008|stream|—|candidate · ReplayVrHandsState|
 |D171|W047 / R047|0x2|1=16|associated · Current selected target reference|
 |D178|W008 / R008|stream|—|associated · Flight-model fuel stream|
-|F010|W001 / R001|stub|—|associated · Leave mission request|
+|F010|W001 / R001|stub|no write found|associated · Leave mission request|
 |F015|W014 / R019|0x6|1=32 2=48|associated · Conditional explosion and damage effects|
 |F016|W011 / R020|0x2|1=32|hypothesis · Ground explosion smoke effect|
 |F017|W011 / R020|0x2|1=32|hypothesis · Ground explosion fire effect|
-|F018|W001 / R001|stub|—|hypothesis · Switch to inactive state|
+|F018|W001 / R001|stub|no write found|hypothesis · Switch to inactive state|
 |F01A|W012 / R011|0x6|1=32 2=32|hypothesis · Reliable single-shot request|
 |F01B|W023 / R021|0x6|1=8 2=8|hypothesis · Firing-related state|
 |F01C|W025 / R023|0x2|1=8|associated · Cease-fire event. Events can repeat, so counting them cannot establish shot counts.|
 |F026|W116 / R116|0xe|1=32 2=32 3=1|hypothesis · Restricted turret traverse|
 |F027|W116 / R116|0xe|1=32 2=32 3=1|hypothesis · Restricted turret elevation|
 |F028|W058 / R058|0xe|1=V 2=B 3=S|associated · Mission trigger action|
-|F02D|W001 / R001|stub|—|associated · Reflection data batch including player slot records|
+|F02D|W001 / R001|stub|helper|associated · Reflection data batch including player slot records|
 |F02F|W053 / R053|0xe|1=8 2=32 3=96|candidate · UnitRequestRespawn|
 |F030|W100 / R100|0xffe|1=32 2=96 3=128 4=96 5=8 6=1 7=1 8=32 9=32 10=32 11=32|associated · Unit respawn|
 |F031|W092 / R092|0x1e|1=32 2=32 3=1 4=1|associated · Damage part state update|
-|F032|W001 / R001|stub|—|candidate · UnitRequestRepair|
-|F033|W001 / R001|stub|—|associated · Repair-related notification|
+|F032|W001 / R001|stub|unresolved|candidate · UnitRequestRepair|
+|F033|W001 / R001|stub|no write found|associated · Repair-related notification|
 |F037|W059 / R059|0x6|1=16 2=16|hypothesis · Unit spotted|
-|F038|W001 / R001|stub|—|candidate · OwnerPlayerViewDirection|
+|F038|W001 / R001|stub|direct|candidate · OwnerPlayerViewDirection|
 |F03B|W060 / R060|0x2|1=V|candidate · HintPlayFromScript|
-|F04B|W001 / R001|stub|—|associated · Unit death event. Death alone does not establish entity destruction.|
+|F04B|W001 / R001|stub|no write found|associated · Unit death event. Death alone does not establish entity destruction.|
 |F04D|W101 / R101|0x3e|1=1 2=32 3=96 4=96 5=96|hypothesis · Unit-triggered explosion|
 |F04E|W055 / R055|0x2|1=96|associated · Unit death position|
 |F04F|W007 / R007|0xe|1=8 2=8 3=32|associated · Damage fragment version check|
-|F050|W001 / R001|stub|—|hypothesis · Vehicle abandonment or bailout response|
+|F050|W001 / R001|stub|no write found|hypothesis · Vehicle abandonment or bailout response|
 |F052|W094 / R094|0x1e|1=8 2=16 3=16 4=16|unknown · Version, entry index and fixed-point pair|
-|F053|W001 / R001|stub|—|candidate · UnitRequestRearm|
-|F054|W001 / R001|stub|—|associated · Unit resupply notification|
+|F053|W001 / R001|stub|unresolved|candidate · UnitRequestRearm|
+|F054|W001 / R001|stub|no write found|associated · Unit resupply notification|
 |F055|W029 / R028|0x6|1=1 2=1|candidate · MissionFailOrSuccess|
 |F056|W010 / R010|0x7e|1=16 2=32 3=V 4=16 5=8 6=8|associated · Critical hit report|
 |F058|W054 / R054|0x1fffe|1=32 2=V 3=16 4=16 5=32 6=8 7=8 8=1 9=8 10=V 11=32 12=V 13=V 14=V 15=32 16=V|associated · Kill report|
 |F05B|W037 / R038|0x2|1=16|associated · Context object reference used in camera changes|
-|F05D|W001 / R001|stub|—|associated · End-of-match notification|
-|F05E|W001 / R001|stub|—|associated · Server quit notice|
+|F05D|W001 / R001|stub|no write found|associated · End-of-match notification|
+|F05E|W001 / R001|stub|no write found|associated · Server quit notice|
 |F061|W086 / R087|0x7e|1=8 2=1 3=1 4=1 5=1 6=1|associated · Gear-related state and three selectors|
 |F06A|W062 / R062|0x1e|1=V 2=V 3=32 4=1|candidate · DialogMessageAction|
-|F06B|W001 / R001|stub|—|candidate · ResetGroundModelPositionDeltas|
+|F06B|W001 / R001|stub|unresolved|candidate · ResetGroundModelPositionDeltas|
 |F06F|W028 / R027|0x2|1=1|unknown · Receipt marker and latest flag|
 |F070|W094 / R094|0x1e|1=8 2=16 3=16 4=16|unknown · Version, entry index and fixed-point pair|
-|F071|W001 / R001|stub|—|associated · In-air rearm request|
+|F071|W001 / R001|stub|no write found|associated · In-air rearm request|
 |F073|W008 / R008|stream|—|associated · Batch position synchronization for ground units|
 |F074|W008 / R008|stream|—|associated · Ground unit movement synchronization variant|
-|F075|W001 / R001|stub|—|hypothesis · Start of a logistics sequence|
-|F076|W001 / R001|stub|—|associated · Logistics action summary trigger|
+|F075|W001 / R001|stub|no write found|hypothesis · Start of a logistics sequence|
+|F076|W001 / R001|stub|no write found|associated · Logistics action summary trigger|
 |F077|W025 / R023|0x2|1=8|associated · Logistics action mask|
 |F078|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|hypothesis · Streak or award notification|
 |F07A|W065 / R065|0xe|1=8 2=8 3=S|hypothesis · Mission progress data|
@@ -161,34 +163,34 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F082|W016 / R026|0x1e|1=32 2=64 3=96 4=64|associated · Unit damage effect parameters|
 |F08F|W087 / R086|0x1e|1=96 2=128 3=32 4=32|candidate · UnitAttachEffectRelative|
 |F091|W012 / R011|0x6|1=32 2=32|candidate · GmCutPartResponse|
-|F092|W001 / R001|stub|—|associated · Base destroyed|
+|F092|W001 / R001|stub|no write found|associated · Base destroyed|
 |F093|W076 / R076|0x1fe|1=16 2=32 3=96 4=128 5=96 6=8 7=1 8=1|associated · Unit version resynchronization|
-|F093|W001 / R001|stub|—|associated · Unit version resynchronization|
-|F094|W001 / R001|stub|—|associated · Base restored|
+|F093|W001 / R001|stub|no write found|associated · Unit version resynchronization|
+|F094|W001 / R001|stub|no write found|associated · Base restored|
 |F095|W052 / R052|0x6|1=8 2=32|associated · Base reset|
-|F096|W001 / R001|stub|—|associated · Mission waypoint marker removal|
-|F097|W001 / R001|stub|—|associated · Capture-state reset|
+|F096|W001 / R001|stub|no write found|associated · Mission waypoint marker removal|
+|F097|W001 / R001|stub|no write found|associated · Capture-state reset|
 |F099|W008 / R008|stream|—|candidate · PlayLandcrashExplosions|
 |F09A|W008 / R008|stream|—|hypothesis · Hit point synchronization via reflection. The 21-byte variant also occurs on tanks and ships and does not establish a launch or a change in hit points.|
 |F09B|W008 / R008|stream|—|candidate · DvmUnreliableHpReflectionReply|
 |F09C|W002 / R002|0x1e|1=64 2=V 3=V 4=32|hypothesis · Weapon economy state update|
 |F09D|W098 / R098|0xe|1=64 2=32 3=32|associated · Local player modification update|
-|F09E|W001 / R001|stub|—|associated · Airfield rearm request|
+|F09E|W001 / R001|stub|no write found|associated · Airfield rearm request|
 |F09F|W091 / R091|0xe|1=16 2=16 3=32|associated · Gun belt reload completed|
 |F0A0|W011 / R020|0x2|1=32|hypothesis · Unreliable single-shot request|
 |F0A1|W052 / R052|0x6|1=8 2=32|associated · Weapon reload schedule update|
 |F0A5|W055 / R055|0x2|1=96|associated · Artillery target coordinates|
 |F0A6|W113 / R113|0x1e|1=96 2=32 3=32 4=64|hypothesis · Artillery strike at a specified position|
 |F0A7|W047 / R047|0x2|1=16|unknown · Reference list replacement|
-|F0AA|W001 / R001|stub|—|associated · Single-record reflection update|
+|F0AA|W001 / R001|stub|unresolved|associated · Single-record reflection update|
 |F0AB|W008 / R008|stream|—|hypothesis · Decoration detachment|
 |F0AC|W005 / R005|0x7ffe|1=1 2=96 3=32 4=64 5=32 6=32 7=32 8=32 9=32 10=32 11=32 12=32 13=32 14=1|associated · Ground damage and destruction-model creation|
 |F0B1|W066 / R066|0xe|1=8 2=8 3=8|associated · Unit single-shot event. Timing alone cannot identify the barrel during a salvo.|
 |F0B2|W048 / R048|0xfe|1=96 2=96 3=8 4=8 5=8 6=8 7=32|unknown · Two vectors and auxiliary parameters|
 |F0B3|W049 / R049|0x1fe|1=96 2=32 3=8 4=8 5=8 6=8 7=8 8=32|candidate · DebugSphere|
-|F0B6|W001 / R001|stub|—|candidate · SmartCutsceneFinished|
+|F0B6|W001 / R001|stub|no write found|candidate · SmartCutsceneFinished|
 |F0B8|W008 / R008|stream|—|candidate · PlayAreaEffects|
-|F0BB|W001 / R001|stub|—|candidate · UnitRequestDamageModelEvents|
+|F0BB|W001 / R001|stub|unresolved|candidate · UnitRequestDamageModelEvents|
 |F0BC|W111 / R111|0x6|1=16 2=S|hypothesis · Damage model event response|
 |F0BD|W007 / R007|0xe|1=8 2=8 3=32|hypothesis · Ammunition replenishment|
 |F0BF|W121 / R121|0xe|1=8 2=16 3=32|associated · Race record increment|
@@ -212,7 +214,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0DB|W008 / R008|stream|—|associated · Batch of weapon positions|
 |F0DD|W011 / R020|0x2|1=32|candidate · GmRequestToggleCurWeapon|
 |F0DF|W009 / R009|0x1e|1=B 2=B 3=32 4=1|associated · Weather and skylight parameter synchronization|
-|F0E0|W001 / R001|stub|—|associated · Select crew healing part and update healing time|
+|F0E0|W001 / R001|stub|no write found|associated · Select crew healing part and update healing time|
 |F0E1|W028 / R027|0x2|1=1|candidate · GmRequestChangeCrew|
 |F0E2|W029 / R028|0x6|1=1 2=1|candidate · GmRequestRepair|
 |F0E3|W115 / R115|custom|8 → 32 → 32 → S|candidate · RocketAuthorityApprovedState|
@@ -227,8 +229,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0F6|W029 / R028|0x6|1=1 2=1|hypothesis · Scouting result|
 |F0F7|W019 / R014|custom|8 → 32 → S|associated · Object physics state (long layout)|
 |F0F8|W019 / R014|custom|8 → 32 → S|associated · Object physics state (short layout)|
-|F0F9|W001 / R001|stub|—|associated · Refueling-related notification|
-|F0FA|W001 / R001|stub|—|associated · Conditional rewrite of the refueling summary flag|
+|F0F9|W001 / R001|stub|no write found|associated · Refueling-related notification|
+|F0FA|W001 / R001|stub|no write found|associated · Conditional rewrite of the refueling summary flag|
 |F0FB|W028 / R027|0x2|1=1|unknown · Event argument override|
 |F0FD|W028 / R027|0x2|1=1|candidate · UnitRequestChangeShotFreq|
 |F0FF|W011 / R020|0x2|1=32|unknown · Four-byte state slot|
@@ -241,11 +243,11 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F10A|W012 / R011|0x6|1=32 2=32|candidate · UnitChangeNightVision|
 |F10C|W008 / R008|stream|—|candidate · RecreateTorpedoes|
 |F10F|W055 / R055|0x2|1=96|associated · Mission-scoped target designation request|
-|F111|W001 / R001|stub|—|associated · Mission result notification|
-|F112|W001 / R001|stub|—|associated · Activate speed booster|
-|F113|W001 / R001|stub|—|associated · Request turret aim direction by player slot|
+|F111|W001 / R001|stub|unresolved|associated · Mission result notification|
+|F112|W001 / R001|stub|no write found|associated · Activate speed booster|
+|F113|W001 / R001|stub|no write found|associated · Request turret aim direction by player slot|
 |F114|W055 / R055|0x2|1=96|associated · Turret aim direction update|
-|F115|W001 / R001|stub|—|associated · Race countdown reset|
+|F115|W001 / R001|stub|no write found|associated · Race countdown reset|
 |F116|W011 / R020|0x2|1=32|associated · Mission success or failure|
 |F117|W102 / R102|0xe|1=48 2=8 3=32|associated · Hit feedback and event sequence|
 |F118|W080 / R080|0x6|1=16 2=16|hypothesis · Part destruction|
@@ -253,7 +255,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F11A|W008 / R008|stream|—|candidate · ShellsDataServerReplay|
 |F11E|W105 / R105|0xfe|1=1 2=32 3=32 4=8 5=1 6=1 7=384|candidate · UnitRequestSwitchOnSupport|
 |F11F|W028 / R027|0x2|1=1|candidate · GmRequestToggleStealth|
-|F120|W001 / R001|stub|—|candidate · UnitFriendlyFire|
+|F120|W001 / R001|stub|no write found|candidate · UnitFriendlyFire|
 |F121|W070 / R070|0x6|1=32 2=96|hypothesis · Active protection system activation|
 |F122|W008 / R008|stream|—|hypothesis · Terrain height modification|
 |F123|W008 / R008|stream|—|candidate · TerraformData|
@@ -265,9 +267,9 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F129|W109 / R109|0x3e|1=1 2=32 3=32 4=1 5=32|hypothesis · Support activation response|
 |F12A|W011 / R020|0x2|1=32|associated · Sight distance setting|
 |F12F|W008 / R008|stream|—|candidate · TerraformIntegrityCheckDataResponce|
-|F130|W001 / R001|stub|—|candidate · UnitSmokeScreen|
+|F130|W001 / R001|stub|no write found|candidate · UnitSmokeScreen|
 |F131|W011 / R020|0x2|1=32|candidate · UnitChangeCurShortcut|
-|F132|W001 / R001|stub|—|candidate · ShotFailedApsWorking|
+|F132|W001 / R001|stub|no write found|candidate · ShotFailedApsWorking|
 |F133|W003 / R003|0x1e|1=48 2=1 3=1 4=32|associated · Unit-related explosion notification|
 |F134|W011 / R020|0x2|1=32|candidate · UnitRequestChangeSupportPlane|
 |F139|W028 / R027|0x2|1=1|associated · Ship primary and secondary trigger coupling|
@@ -287,34 +289,34 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F14D|W028 / R027|0x2|1=1|associated · Periscope enable request|
 |F14F|W106 / R106|0xfe|1=32 2=1 3=32 4=32 5=96 6=32 7=32|associated · Strategy order node insertion with slot|
 |F150|W107 / R107|0xe|1=32 2=1 3=32|associated · Strategy order node cleanup with slot|
-|F151|W001 / R001|stub|—|associated · Firework use event|
-|F152|W001 / R001|stub|—|associated · Firework sequence follow-up|
+|F151|W001 / R001|stub|no write found|associated · Firework use event|
+|F152|W001 / R001|stub|no write found|associated · Firework sequence follow-up|
 |F153|W082 / R082|0x7e|1=8 2=16 3=16 4=16 5=32 6=1|unknown|
-|F154|W001 / R001|stub|—|unknown · Trigger for related-object container maintenance|
+|F154|W001 / R001|stub|no write found|unknown · Trigger for related-object container maintenance|
 |F155|W108 / R108|0x6|1=32 2=S|unknown · Index and nested state stream|
 |F156|W033 / R033|0x2|1=S|unknown · Two conditional updates in a nested stream|
 |F157|W035 / R035|0x3e|1=16 2=32 3=V 4=16 5=8|associated · Severe damage report|
 |F158|W030 / R029|0x6|1=1 2=32|associated · Mission support unit respawn|
 |F159|W051 / R051|0xe|1=16 2=32 3=32|associated · Ship hit and armor-block event|
-|F15B|W001 / R001|stub|—|associated · Ship electronic warfare state update|
+|F15B|W001 / R001|stub|unresolved|associated · Ship electronic warfare state update|
 |F15D|W025 / R023|0x2|1=8|associated · Fuse mode index|
 |F15E|W012 / R011|0x6|1=32 2=32|associated · Ship critical event and crew loss delta|
 |F15F|W119 / R119|0xe|1=16 2=S 3=16|unknown · Two-reference state stream|
 |F160|W011 / R020|0x2|1=32|unknown · Set object flag by index|
-|F161|W001 / R001|stub|—|associated · Set rearm group flags|
+|F161|W001 / R001|stub|no write found|associated · Set rearm group flags|
 |F162|W028 / R027|0x2|1=1|unknown · Grouped queue record selector|
 |F163|W028 / R027|0x2|1=1|associated · Press-to-rearm hint visibility|
 |F164|W117 / R117|0x3e|1=1 2=32 3=96 4=32 5=32|associated · Strategy order node insertion without slot prefix|
 |F165|W030 / R029|0x6|1=1 2=32|associated · Strategy order node cleanup without slot prefix|
 |F166|W033 / R033|0x2|1=S|unknown · Related object record vector|
 |F167|W028 / R027|0x2|1=1|associated · Strategy mode ship action state|
-|F168|W001 / R001|stub|—|associated · Deactivate smoke screen|
+|F168|W001 / R001|stub|no write found|associated · Deactivate smoke screen|
 |F169|W028 / R027|0x2|1=1|associated · Ground model crew-hit and update gate|
 |F16A|W088 / R088|0xe|1=32 2=1 3=96|unknown · Reference point and auxiliary state for direction calculation|
 |F16C|W028 / R027|0x2|1=1|associated · Alternative tank control mode|
 |F16D|W011 / R020|0x2|1=32|unknown · Signed scalar and reset|
 |F16E|W034 / R034|0x6|1=1 2=64|unknown|
-|F16F|W001 / R001|stub|—|associated · Rearm control flag|
+|F16F|W001 / R001|stub|no write found|associated · Rearm control flag|
 |F170|W025 / R023|0x2|1=8|associated · Reload group schedule reset|
 |F172|W047 / R047|0x2|1=16|associated · Target reference relay|
 |F173|W011 / R020|0x2|1=32|associated · Depth charge explosion depth setting|
@@ -322,8 +324,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F175|W120 / R120|0xe|1=32 2=16 3=32|unknown · Dispatch by signed index|
 |F176|W011 / R020|0x2|1=32|associated · Ship torpedo hit notification|
 |F177|W028 / R027|0x2|1=1|associated · FPV shell camera control|
-|F179|W001 / R001|stub|—|associated · Radio detection HUD notification|
+|F179|W001 / R001|stub|no write found|associated · Radio detection HUD notification|
 |F17A|W066 / R066|0xe|1=8 2=8 3=8|associated · Weapon object cache update|
 |F17B|W052 / R052|0x6|1=8 2=32|associated · Weapon misfire and reload notification path|
-|F17C|W008 / R008|stream|—|unknown · Keyed spatial record updates|
+|F17C|W008 / R008|stream|—|associated · Projectile creation batches and bullet property keys|
 |F17D|W026 / R024|0x1e|1=8 2=1 3=8 4=16|associated · Apply or remove a weapon slot selection record|

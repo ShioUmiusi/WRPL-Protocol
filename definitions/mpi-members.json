@@ -688,12 +688,12 @@
     "nativeMembers": []
   },
   "F17C": {
-    "group": "unknown",
-    "zh": "按编号插入或更新空间记录",
-    "en": "Keyed spatial record updates",
-    "detailZh": "2.63.0.54 · u8 条数。每条 u16 键、三个 21 位坐标、24 位双角、三个 s16 各乘 0.05、四个 u16 依次乘 1、1e-4、1e-5、1e-5、两个独立位、两个 u8、一个 u16、u8 子计数（最多 8）及相应数量的 varuint32。后续失败不回滚已提交项。实体和标量单位待核。",
-    "detailEn": "2.63.0.54 · A u8 count precedes records. Each has a u16 key, three 21-bit coordinates, two angles in 24 bits, three s16 values scaled by 0.05, four u16 values scaled by 1, 1e-4, 1e-5 and 1e-5, two bits, two u8 values, one u16, a u8 subcount up to 8 and that many varuint32 values. Later failure does not roll back committed entries. Entity and scalar units unresolved.",
-    "status": "unknown",
+    "group": "unit",
+    "zh": "弹丸生成批次与属性键序列",
+    "en": "Projectile creation batches and bullet property keys",
+    "detailZh": "2.63.0.54 · u8 条数。每条 u16 键、三个 21 位坐标、24 位双角、三个 s16 各乘 0.05、四个 u16 依次乘 1、1e-4、1e-5、1e-5、两个独立位、两个 u8、一个 u16、u8 子计数（最多 8）及相应数量的 varuint32。后续失败不回滚已提交项。子项是循环选取的弹丸属性键。接收记录经周期处理后进入 bullet 实体创建路径。不能将属性键当作弹丸实体 ID，也不能按子计数直接统计发射次数。",
+    "detailEn": "2.63.0.54 · A u8 count precedes records. Each has a u16 key, three 21-bit coordinates, two angles in 24 bits, three s16 values scaled by 0.05, four u16 values scaled by 1, 1e-4, 1e-5 and 1e-5, two bits, two u8 values, one u16, a u8 subcount up to 8 and that many varuint32 values. Later failure does not roll back committed entries. Subentries supply cyclically selected bullet property keys. The periodic consumer feeds the bullet entity creation path. These keys do not identify individual projectiles. The list length is not a shot count.",
+    "status": "associated",
     "nativeMembers": []
   },
   "B0B4": {

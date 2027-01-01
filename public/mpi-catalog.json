@@ -79,7 +79,12 @@
    "fields": [],
    "status": "candidate",
    "alias": "ReplicatedObjectCreate",
-   "observedLayout": null
+   "observedLayout": null,
+   "payloadEvidence54": [
+    "direct",
+    "helper",
+    "transfer"
+   ]
   },
   {
    "code": "B013",
@@ -321,7 +326,10 @@
    "en": "Air hit statistics submission",
    "detailZh": "2.63.0.54 · 发送端操作标签 air_hit_stat。通用写入器为空桩，但提交前已逐节点向缓冲区写入两个 32 位字。下式只描述单条记录。记录数、边界及各分量名称须另行确认。",
    "detailEn": "2.63.0.54 · Sender operation air_hit_stat. The generic writer is a stub. The producer writes two 32-bit words per node to a buffer before submission. The formula describes one record only. Count, framing and component meanings remain open.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "direct"
+   ]
   },
   {
    "code": "B042",
@@ -338,7 +346,10 @@
    "en": "Air position statistics submission",
    "detailZh": "2.63.0.54 · air_pos_stat 准备成功后提交。源记录步长 20 字节。取偏移 0、4、6 的 u32 a、u16 b、u8 c，写两个 u16 后复制偏移 8 起的 12 字节。每条 128 位。低位丢失且位域可能重叠，不能唯一逆推。",
    "detailEn": "2.63.0.54 · air_pos_stat submits after successful preparation. Each 20-byte source record supplies u32 a, u16 b and u8 c at offsets 0, 4 and 6. Two u16 words precede 12 bytes copied from offset 8. Each record takes 128 bits. Lost and overlapping bits prevent unique inversion.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "helper"
+   ]
   },
   {
    "code": "B060",
@@ -355,7 +366,10 @@
    "en": "Per-player model sync retry reset",
    "detailZh": "2.63.0.54 · u8 H、u8 T 后读取 H 低六位指定的 u16 项数。H 高两位选择表，已见发送模式 0 和 1。索引有效且记录时间字节匹配才清理。t 为发送端 f32 时间，提升为 f64 运算。 模式 0 与远程飞机数据发送路径共用记录表，模式 1 与地面模型数据发送路径共用另一张表。索引和时间标签匹配时，仅将下次重试门限置为 −1、计数清零，保留记录及时间戳。",
    "detailEn": "2.63.0.54 · Read u8 H and u8 T followed by as many u16 entries as the low six bits of H specify. The top two bits select a table. Senders use modes 0 and 1. Removal requires a valid index and a matching timestamp byte. Time t is promoted from f32 to f64. Mode 0 shares a table with remote aircraft updates. Mode 1 shares another with ground model updates. A matching index and time tag disable the retry threshold and zero the counter while retaining the record and timestamp.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "direct"
+   ]
   },
   {
    "code": "B062",
@@ -485,7 +499,10 @@
    "en": "Unit delta compression packet confirmation and reset",
    "detailZh": "2.63.0.54 · 提交前移交临时流。发送索引为 u16，低七位组在前，前两字节各以最高位续接，第三字节最多为 3。随后一位为 1 走清除支，为 0 按配置位宽读取 value，保留旧值最高位并置有效标记。 按记录索引与发送者选择确认状态。此构建初始化 historyBits = 5、indexBits = 13。控制位 1 清除确认状态，0 读取 13 位 confirmedPacketNo。每项紧接下一项，直到流结束。记录索引和确认包号属于不同空间。",
    "detailEn": "2.63.0.54 · A temporary stream is transferred before submission. The u16 index uses low seven-bit groups first, with continuation in the top bit of each of the first two bytes. The third byte is at most 3 on this path. A set bit clears the entry. A zero bit reads value at the configured width, preserving the old top bit and setting validity. The record index and sender select the confirmation state. This build initializes historyBits = 5 and indexBits = 13. Control bit 1 resets confirmation. Bit 0 reads a 13-bit confirmedPacketNo. Entries follow one another until the stream ends. The record index and confirmed packet number are distinct.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "transfer"
+   ]
   },
   {
    "code": "B06E",
@@ -661,7 +678,10 @@
    "en": "Bailout timer expiry notification",
    "detailZh": "2.63.0.54 · 此路径无额外字段。接收端仅在本地标志字节与 4 按位与非零时回发 F050。该关系不足以确定具体玩家操作。 一条发送路径检测由 timeToBailOut 和 timeToBailOutDeviation 重装的计时器从正值减至非正值。F050 另有独立发送路径。",
    "detailEn": "2.63.0.54 · No additional fields on this path. The receiver returns F050 only when bit 2 of a local flag byte is set. The specific player action remains unresolved. One producer detects a positive timer crossing to zero or below. The timer reloads from timeToBailOut and timeToBailOutDeviation. F050 also has independent producers.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "B088",
@@ -877,7 +897,10 @@
    "fields": [],
    "status": "candidate",
    "alias": "GmDoEscape",
-   "observedLayout": null
+   "observedLayout": null,
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "B098",
@@ -943,7 +966,10 @@
    "en": "Request respawn base resynchronization",
    "detailZh": "无额外载荷。发送路径明确记录请求服务器重新同步重生基地，并设置本地请求标志。未恢复接收端，不能由此认定重同步成功。",
    "detailEn": "No additional payload. The sender logs a request for respawn base resynchronization and sets a local request flag. The receiving path remains unresolved. This does not prove completion.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "B0A3",
@@ -993,7 +1019,10 @@
    "en": "Client module inventory report",
    "detailZh": "2.63.0.54 · 发送端把消息及其内嵌流交给共用辅助函数，调用模式为 1。模式是函数参数，不能据此添加线上字段。本路径使用新采集的进程模块清单。 此构建的共用发送路径依次写入 32 位摘要、低七位组在前的无符号长度、文本字节和长度为 5 的 win64 字符串。文本长度前缀取低 16 位，正文按原长度写入。动态键和接收端用途待核。",
    "detailEn": "2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 1. This is a call argument. It does not establish a wire field. This path uses a fresh process module inventory. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "delegated"
+   ]
   },
   {
    "code": "B0B7",
@@ -1037,7 +1066,10 @@
    "en": "Client module inventory baseline",
    "detailZh": "2.63.0.54 · 发送端把消息及其内嵌流交给共用辅助函数，调用模式为 0。模式是函数参数，不能据此添加线上字段。本路径使用已准备的模块清单。不能假定与 B0B4 成对出现。 此构建的共用发送路径依次写入 32 位摘要、低七位组在前的无符号长度、文本字节和长度为 5 的 win64 字符串。文本长度前缀取低 16 位，正文按原长度写入。动态键和接收端用途待核。",
    "detailEn": "2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 0. This is a call argument. It does not establish a wire field. This path uses a previously prepared inventory. Pairing with B0B4 is not guaranteed. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "delegated"
+   ]
   },
   {
    "code": "B0C5",
@@ -1346,7 +1378,10 @@
    "fields": [],
    "status": "candidate",
    "alias": "TerraformIntegrityCheckDataRequest",
-   "observedLayout": null
+   "observedLayout": null,
+   "payloadEvidence54": [
+    "unresolved"
+   ]
   },
   {
    "code": "B13F",
@@ -1363,7 +1398,10 @@
    "en": "Local queue trigger",
    "detailZh": "2.63.0.54 · 接收路径不读取附加载荷。条件通过后推进本地伪随机状态并写入队列。队列记录不属于线上字段。",
    "detailEn": "2.63.0.54 · The receiver consumes no additional payload. A local condition can advance the pseudorandom state and enqueue a record. The queue record is local.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "B145",
@@ -1691,7 +1729,12 @@
    "fields": [],
    "status": "associated",
    "alias": "DeferredReplicatedObjectCreate",
-   "observedLayout": "creation"
+   "observedLayout": "creation",
+   "payloadEvidence54": [
+    "direct",
+    "helper",
+    "transfer"
+   ]
   },
   {
    "code": "D03E",
@@ -1907,7 +1950,10 @@
    "en": "Fixed-stride batch",
    "detailZh": "2.63.0.54 · 低七位组在前的 varuint32 计数，最多五字节。计数须为正且不超过剩余位数整除 192。每条 u32、4 字节间隙、f64、u8、7 字节间隙。接收时 f64 转 f32。间隙不能省略或假定全零。",
    "detailEn": "2.63.0.54 · The count uses up to five low-first seven-bit varuint32 groups. Require a positive count no greater than floor(remainingBits / 192). Each record contains u32, a four-byte gap, f64, u8 and a seven-byte gap. The receiver narrows f64 to f32. Preserve gaps without assuming zeros.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "direct"
+   ]
   },
   {
    "code": "D04A",
@@ -2063,7 +2109,10 @@
    "fields": [],
    "status": "hypothesis",
    "alias": "DeferredReflectionData",
-   "observedLayout": "reflection"
+   "observedLayout": "reflection",
+   "payloadEvidence54": [
+    "helper"
+   ]
   },
   {
    "code": "D137",
@@ -2074,7 +2123,10 @@
    "fields": [],
    "status": "hypothesis",
    "alias": "UnitDataSnapshot",
-   "observedLayout": "zstd"
+   "observedLayout": "zstd",
+   "payloadEvidence54": [
+    "helper"
+   ]
   },
   {
    "code": "D146",
@@ -2140,7 +2192,10 @@
    "en": "Leave mission request",
    "detailZh": "2.63.0.54 · guiMission 的 leave_mp_session 构造 LeaveMissionClientRequest。无额外业务字段。接收路径另取信封索引。发送不代表离会已完成。",
    "detailEn": "2.63.0.54 · The guiMission binding leave_mp_session constructs LeaveMissionClientRequest. There are no additional fields. A receive path reads the envelope index separately. A request does not establish completion.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F015",
@@ -2212,7 +2267,10 @@
    "fields": [],
    "status": "hypothesis",
    "alias": "GmDoInactive",
-   "observedLayout": "empty"
+   "observedLayout": "empty",
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F01A",
@@ -2351,7 +2409,10 @@
    "fields": [],
    "status": "associated",
    "alias": "ReflectionData",
-   "observedLayout": "reflection"
+   "observedLayout": "reflection",
+   "payloadEvidence54": [
+    "helper"
+   ]
   },
   {
    "code": "F02F",
@@ -2481,7 +2542,10 @@
    "fields": [],
    "status": "candidate",
    "alias": "UnitRequestRepair",
-   "observedLayout": null
+   "observedLayout": null,
+   "payloadEvidence54": [
+    "unresolved"
+   ]
   },
   {
    "code": "F033",
@@ -2492,7 +2556,10 @@
    "fields": [],
    "status": "associated",
    "alias": "UnitRepair",
-   "observedLayout": "empty"
+   "observedLayout": "empty",
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F037",
@@ -2523,7 +2590,10 @@
    "fields": [],
    "status": "candidate",
    "alias": "OwnerPlayerViewDirection",
-   "observedLayout": null
+   "observedLayout": null,
+   "payloadEvidence54": [
+    "direct"
+   ]
   },
   {
    "code": "F03B",
@@ -2550,7 +2620,10 @@
    "fields": [],
    "status": "associated",
    "alias": "OnUnitDead",
-   "observedLayout": "empty"
+   "observedLayout": "empty",
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F04D",
@@ -2644,7 +2717,10 @@
    "fields": [],
    "status": "hypothesis",
    "alias": "UnitBailoutResponse",
-   "observedLayout": "empty"
+   "observedLayout": "empty",
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F052",
@@ -2688,7 +2764,10 @@
    "fields": [],
    "status": "candidate",
    "alias": "UnitRequestRearm",
-   "observedLayout": null
+   "observedLayout": null,
+   "payloadEvidence54": [
+    "unresolved"
+   ]
   },
   {
    "code": "F054",
@@ -2699,7 +2778,10 @@
    "fields": [],
    "status": "associated",
    "alias": "UnitRearm",
-   "observedLayout": "empty"
+   "observedLayout": "empty",
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F055",
@@ -2864,7 +2946,10 @@
    "fields": [],
    "status": "associated",
    "alias": "FadeToDebriefing",
-   "observedLayout": "empty"
+   "observedLayout": "empty",
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F05E",
@@ -2880,7 +2965,10 @@
    "zh": "服务器退出通知",
    "en": "Server quit notice",
    "detailZh": "接收分支使用 SERVER_QUIT 通知。",
-   "detailEn": "The receiver uses the SERVER_QUIT notification."
+   "detailEn": "The receiver uses the SERVER_QUIT notification.",
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F061",
@@ -2961,7 +3049,10 @@
    "fields": [],
    "status": "candidate",
    "alias": "ResetGroundModelPositionDeltas",
-   "observedLayout": null
+   "observedLayout": null,
+   "payloadEvidence54": [
+    "unresolved"
+   ]
   },
   {
    "code": "F06F",
@@ -3033,7 +3124,10 @@
    "en": "In-air rearm request",
    "detailZh": "2.63.0.54 · 无附加字段。发送端明确记录空中装填，机场路径另用 F09E。接收端读取 isLimitedAmmo 并与其他本地条件合并。不能从请求推断完成或弹量。",
    "detailEn": "2.63.0.54 · No extra fields. The sender identifies in-air rearming. Airfield rearming uses F09E. The receiver combines isLimitedAmmo with other local conditions. A request establishes neither completion nor amount.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F073",
@@ -3066,7 +3160,10 @@
    "fields": [],
    "status": "hypothesis",
    "alias": null,
-   "observedLayout": "empty"
+   "observedLayout": "empty",
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F076",
@@ -3083,7 +3180,10 @@
    "en": "Logistics action summary trigger",
    "detailZh": "2.63.0.54 · 无附加载荷。单位状态允许且本地模式为 2 时，按本地条件分别发出 F033 维修、F054 补给和 F0F9 加油通知。模式复位后发出 F077 汇总。未通过入口条件时可无响应。",
    "detailEn": "2.63.0.54 · No extra payload. With the unit gate open and local mode 2, separate conditions can emit F033 for repair, F054 for resupply and F0F9 for refueling. A mode reset precedes the F077 summary. Failed entry checks can yield no response.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F077",
@@ -3331,7 +3431,10 @@
    "en": "Base destroyed",
    "detailZh": "无额外载荷。将基地状态中的 0x10 位置一。",
    "detailEn": "No additional payload. Set bit 0x10 in the base state.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F093",
@@ -3396,7 +3499,10 @@
    "zh": "单位版本重新同步",
    "en": "Unit version resynchronization",
    "detailZh": "仅表式分支。#1 为 16 位对象查找键。查找成功后，接收端用 #6 更新单位版本字节。日志中的 uid 从查得的单位状态读取，不能直接用 #1 替代。另一个空写入分支不适用该布局。",
-   "detailEn": "Table variant only. #1 is a 16-bit object lookup key. On successful resolution the receiver assigns #6 to the unit version byte. The logged uid comes from the resolved unit state. The stub writer does not establish the same layout."
+   "detailEn": "Table variant only. #1 is a 16-bit object lookup key. On successful resolution the receiver assigns #6 to the unit version byte. The logged uid comes from the resolved unit state. The stub writer does not establish the same layout.",
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F094",
@@ -3413,7 +3519,10 @@
    "en": "Base restored",
    "detailZh": "无额外载荷。清除基地状态中的 0x10 位。",
    "detailEn": "No additional payload. Clear bit 0x10 in the base state.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F095",
@@ -3456,7 +3565,10 @@
    "en": "Mission waypoint marker removal",
    "detailZh": "2.63.0.54 · missionMarkAsWaypoint 的 visible=false 分支可清理匹配的航点标记并触发此通知。接收端依据上下文对象查表，命中则删除并压缩，未命中仍可排入回调。标记名称、坐标和对象 ID 均不在附加载荷中。其他清理路径也可触发。",
    "detailEn": "2.63.0.54 · The visible=false branch of missionMarkAsWaypoint can remove a matching marker and trigger this notification. The receiver looks up the context object, removes a match and compacts the table. A miss can still queue a callback. No marker name, position or object ID is carried in the additional payload. Other cleanup paths can trigger it.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F097",
@@ -3476,6 +3588,9 @@
    "nativeMembers": [
     "mpTimeX100",
     "conqTeam"
+   ],
+   "payloadEvidence54": [
+    "no-write-seen"
    ]
   },
   {
@@ -3583,7 +3698,10 @@
    "en": "Airfield rearm request",
    "detailZh": "2.63.0.54 · 发送日志明确指定机场装填。请求本身不携带弹量，不能据此判定装填完成。",
    "detailEn": "2.63.0.54 · The sender identifies an airfield rearm request. It carries no ammo count and does not establish completion.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F09F",
@@ -3740,7 +3858,10 @@
    "fields": [],
    "status": "associated",
    "alias": "RedundancyReflectionData",
-   "observedLayout": "reflection"
+   "observedLayout": "reflection",
+   "payloadEvidence54": [
+    "unresolved"
+   ]
   },
   {
    "code": "F0AB",
@@ -3949,7 +4070,10 @@
    "fields": [],
    "status": "candidate",
    "alias": "SmartCutsceneFinished",
-   "observedLayout": null
+   "observedLayout": null,
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F0B8",
@@ -3971,7 +4095,10 @@
    "fields": [],
    "status": "candidate",
    "alias": "UnitRequestDamageModelEvents",
-   "observedLayout": null
+   "observedLayout": null,
+   "payloadEvidence54": [
+    "unresolved"
+   ]
   },
   {
    "code": "F0BC",
@@ -4569,6 +4696,9 @@
    "nativeMembers": [
     "healingCrewPart",
     "timeToHealingCrew"
+   ],
+   "payloadEvidence54": [
+    "no-write-seen"
    ]
   },
   {
@@ -4858,7 +4988,10 @@
    "fields": [],
    "status": "associated",
    "alias": "UnitRefuel",
-   "observedLayout": "empty"
+   "observedLayout": "empty",
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F0FA",
@@ -4875,7 +5008,10 @@
    "en": "Conditional rewrite of the refueling summary flag",
    "detailZh": "2.63.0.54 · 无附加载荷。该路径要求本地标志原本为 1，另有状态条件。通过后重新写 1。同一标志参与 F0F9 条件及 F077 的 bit2。不能靠此消息把 0 变为 1，不能推断燃油增量。",
    "detailEn": "2.63.0.54 · No extra payload. A local flag must already equal one, with additional checks. The handler writes one again. The same flag contributes to the F0F9 condition and F077 bit 2. This path cannot switch zero to one or establish a fuel increment.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F0FB",
@@ -5167,7 +5303,10 @@
    "en": "Mission result notification",
    "detailZh": "无额外载荷。在模式值 7 且任务状态非零等条件下，以常量 4 调用 MissionResult 通知路径。HUD 的 onMissionResult 读取 resultNum。4 来自处理器，不能从流中再读。",
    "detailEn": "No additional payload. With mode value 7, a nonzero mission state and other guards met, the handler calls the MissionResult notification path with constant 4. The HUD onMissionResult consumes resultNum. Do not read 4 from the stream.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "unresolved"
+   ]
   },
   {
    "code": "F112",
@@ -5189,6 +5328,9 @@
     "speedBoosterCount",
     "speedBoosterStartTime",
     "speedBoosterTime"
+   ],
+   "payloadEvidence54": [
+    "no-write-seen"
    ]
   },
   {
@@ -5206,7 +5348,10 @@
    "en": "Request turret aim direction by player slot",
    "detailZh": "2.63.0.54 · 无额外字段。槽号取自消息信封。槽位和单位状态允许时，处理路径可将两点之差归一化并生成 F114。请求不保证有响应。",
    "detailEn": "2.63.0.54 · No extra fields. The envelope supplies a player slot. Subject to slot and unit checks, a handler can normalize a position difference and emit F114. A response is conditional.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F114",
@@ -5245,7 +5390,10 @@
    "en": "Race countdown reset",
    "detailZh": "2.63.0.54 · 无附加字段。竞速上下文存在时把本地 f32 倒计时设为 5。更新时减去时间步长，下限为 0。不能由此确定倒计时对应哪一项比赛规则。",
    "detailEn": "2.63.0.54 · No extra fields. With a race context, reset a local f32 countdown to 5. Updates subtract the time step and clamp at zero. The specific race rule remains open.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F116",
@@ -5410,7 +5558,10 @@
    "fields": [],
    "status": "candidate",
    "alias": "UnitFriendlyFire",
-   "observedLayout": null
+   "observedLayout": null,
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F121",
@@ -5626,7 +5777,10 @@
    "fields": [],
    "status": "candidate",
    "alias": "UnitSmokeScreen",
-   "observedLayout": null
+   "observedLayout": null,
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F131",
@@ -5653,7 +5807,10 @@
    "fields": [],
    "status": "candidate",
    "alias": "ShotFailedApsWorking",
-   "observedLayout": null
+   "observedLayout": null,
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F133",
@@ -6157,7 +6314,10 @@
    "en": "Firework use event",
    "detailZh": "2.63.0.54 · 无附加载荷。接收端按状态选择上下文对象，检查其集合计数。正数路径可触发 F152，带有 used_firework 诊断。没有传输烟花数量或位置，收到事件不保证实际生成效果。",
    "detailEn": "2.63.0.54 · No extra payload. The receiver selects a context object and checks its collection count. A positive count can trigger F152 on a path with a used_firework diagnostic. No firework quantity or position is transmitted. Receipt alone does not establish a visible effect.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F152",
@@ -6174,7 +6334,10 @@
    "en": "Firework sequence follow-up",
    "detailZh": "2.63.0.54 · F151 的正计数分支调用该通知的发送器。无附加载荷。接收路径使用本地数据计算几何量，不能从包内读取三维坐标或认定实际效果已出现。",
    "detailEn": "2.63.0.54 · The positive-count branch of F151 invokes this sender. No extra payload. The receiver computes geometry from local data. This packet provides no coordinates and does not prove a visible effect.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F153",
@@ -6227,7 +6390,10 @@
    "en": "Trigger for related-object container maintenance",
    "detailZh": "2.63.0.54 · 已核实的提交路径没有附加载荷。接收端在身份检查后维护关联容器。相邻的 F160 另有索引字段，不能借用。",
    "detailEn": "2.63.0.54 · The verified submission path has no additional payload. The receiver checks identity before maintaining a related container. The index in the neighboring F160 handler does not apply here.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F155",
@@ -6381,6 +6547,9 @@
    "nativeMembers": [
     "isCapturedByAsm",
     "isElectronicWarfareActive"
+   ],
+   "payloadEvidence54": [
+    "unresolved"
    ]
   },
   {
@@ -6499,7 +6668,10 @@
    "en": "Set rearm group flags",
    "detailZh": "2.63.0.54 · 通过单位状态门后将全部 29 组标志置 1。组数来自接收端，线上没有 29 个标志。",
    "detailEn": "2.63.0.54 · After a unit state check the receiver sets all 29 group flags to one. The group count is local. No array of flags travels on the wire.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F162",
@@ -6670,6 +6842,9 @@
    "detailEn": "No additional payload. smokeScreenActived starts false. A gated F130 path sets it. F168 clears it without notifying again if already false. F030 can also clear it on respawn.",
    "nativeMembers": [
     "smokeScreenActived"
+   ],
+   "payloadEvidence54": [
+    "no-write-seen"
    ]
   },
   {
@@ -6805,7 +6980,10 @@
    "en": "Rearm control flag",
    "detailZh": "2.63.0.54 · 发送端检查装填组时间条件。接收端通过单位状态门后置一个独立标志为 1。未确认该标志表示取消或完成。",
    "detailEn": "2.63.0.54 · The sender checks rearm group timing. After a unit state gate the receiver sets a separate flag to one. Cancellation and completion remain unconfirmed.",
-   "nativeMembers": []
+   "nativeMembers": [],
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F170",
@@ -6986,7 +7164,10 @@
    "zh": "无线电探测界面通知",
    "en": "Radio detection HUD notification",
    "detailZh": "单位标志满足掩码 0x100 且界面对象存在时进入 onRadioDetected 通知路径。该掩码来自单位状态，不能作为消息载荷解析。未确认同名脚本订阅。",
-   "detailEn": "A unit flag masked by 0x100 and an available HUD object gate onRadioDetected. The mask belongs to unit state, not the payload. No matching script subscription was verified."
+   "detailEn": "A unit flag masked by 0x100 and an available HUD object gate onRadioDetected. The mask belongs to unit state, not the payload. No matching script subscription was verified.",
+   "payloadEvidence54": [
+    "no-write-seen"
+   ]
   },
   {
    "code": "F17A",
@@ -7050,14 +7231,14 @@
    "kind": "stream",
    "mask": null,
    "fields": [],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "按编号插入或更新空间记录",
-   "en": "Keyed spatial record updates",
-   "detailZh": "2.63.0.54 · u8 条数。每条 u16 键、三个 21 位坐标、24 位双角、三个 s16 各乘 0.05、四个 u16 依次乘 1、1e-4、1e-5、1e-5、两个独立位、两个 u8、一个 u16、u8 子计数（最多 8）及相应数量的 varuint32。后续失败不回滚已提交项。实体和标量单位待核。",
-   "detailEn": "2.63.0.54 · A u8 count precedes records. Each has a u16 key, three 21-bit coordinates, two angles in 24 bits, three s16 values scaled by 0.05, four u16 values scaled by 1, 1e-4, 1e-5 and 1e-5, two bits, two u8 values, one u16, a u8 subcount up to 8 and that many varuint32 values. Later failure does not roll back committed entries. Entity and scalar units unresolved.",
+   "group": "unit",
+   "zh": "弹丸生成批次与属性键序列",
+   "en": "Projectile creation batches and bullet property keys",
+   "detailZh": "2.63.0.54 · u8 条数。每条 u16 键、三个 21 位坐标、24 位双角、三个 s16 各乘 0.05、四个 u16 依次乘 1、1e-4、1e-5、1e-5、两个独立位、两个 u8、一个 u16、u8 子计数（最多 8）及相应数量的 varuint32。后续失败不回滚已提交项。子项是循环选取的弹丸属性键。接收记录经周期处理后进入 bullet 实体创建路径。不能将属性键当作弹丸实体 ID，也不能按子计数直接统计发射次数。",
+   "detailEn": "2.63.0.54 · A u8 count precedes records. Each has a u16 key, three 21-bit coordinates, two angles in 24 bits, three s16 values scaled by 0.05, four u16 values scaled by 1, 1e-4, 1e-5 and 1e-5, two bits, two u8 values, one u16, a u8 subcount up to 8 and that many varuint32 values. Later failure does not roll back committed entries. Subentries supply cyclically selected bullet property keys. The periodic consumer feeds the bullet entity creation path. These keys do not identify individual projectiles. The list length is not a shot count.",
    "nativeMembers": []
   },
   {
