@@ -63,6 +63,8 @@ Client 2.63.0.50 writes `FE 01` at +2, the ULEB128 encoding of mask 0xFE. Count 
 | #6 | 480 | 1 | Independent camera flag, exact mode unresolved |
 | #7 | 481 | 16, 24 or 32 | Compressed ECS entity reference |
 
+D043 #1 and #5 can each supply a different input to [HELMET designation](../fm/designation/). Compare the camera forward axis and aim using the same owner and update. Neither determines v7 unconditionally.
+
 **Read #7 at bit 481 for either value of #6.** Read two octets in stream order and assemble a little-endian word W. Match the following rows in order. Read extra octets and words at the current bit cursor.
 
 | Condition | EID decoding |

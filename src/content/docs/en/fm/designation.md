@@ -91,6 +91,15 @@ The cross product `V × los` keeps V first. The distance floor is 1, so `los` ca
 
 For the worked example, take X = (0, 0, 0), U = (10, 0, 0), `v3 = 0`, `v6 = (3, 4, 0)`, V = (0, 0, 0), T − `v5` = 1 s and G = 0.2 s. Then dt = 0.2 s, O = (2, 0, 0), R = (3, 4, 0), distance = 5, `los` = (0.6, 0.8, 0) and `point` = (5, 4, 0). The quantization maps +4000 to 32767 and back to +4000, +1 to 8 and back to about 0.9765923, and −1 to −8 and back to about −0.9765923.
 
+### Camera axis, aim and helmet designation
+
+One HELMET (`sourceType=3`) producer in 2.63.0.54 selects between two inputs. These conditions apply only after entering that selector. Controller mode codes are separate from the source enum and D043 #6.
+
+* **Camera input.** Modes 2, 5, 11–15, 24 and 31 take the third camera basis vector Z directly. Other modes also take Z if an additional predicate succeeds or if the override flag equals 1 and the mode differs from 1. D043 #1 encodes the same matrix as a quaternion. For unit (x,y,z,w), `Z = (2(xz+yw), 2(yz−xw), 2(z²+w²)−1)`.
+* **Aim input.** Otherwise take A/|A| when the length exceeds binary32 4e−19, or zero below or at that threshold. One update stores both A=(X,Y,Z) and angles in radians `a=−atan2(Z,X)`, `b=atan2(Y,hypot(X,Z))`. Set a to zero when both |X| and |Z| are below binary32 1e−7. With angle output enabled, D043 #5 emits `(cos(a)cos(b), sin(b), −sin(a)cos(b))`. For the same update, away from degeneracy and the polar guard, this reproduces the normalized input to floating-point precision. The fallback (1,0,0) can also be a real direction.
+
+Both paths copy the input to dir first. An empty constraint list preserves it. A nonempty list can replace it. Sampling times may also differ. Only hasDist=0 carries v7. The point branch omits it. Compare raw directions before applying v9 time compensation. Neither the source code alone nor angular agreement identifies the selected path.
+
 **Direction branch** (`hasDist = 0`). `v7` and `v9` are three little-endian binary32 values each. V is a term that adds to the direction over time, and its physical origin is not established. If `v7` is dimensionless, the formula uses V per second.
 
 ```text
