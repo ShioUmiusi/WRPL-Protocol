@@ -204,7 +204,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0C9|W025 / R023|0x2|1=8|associated · Order request response|
 |F0CA|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestRepairAssist|
 |F0CB|W008 / R008|stream|—|candidate · DvmDamageDataForReferee|
-|F0CC|W112 / R112|0xfe|1=128 2=96 3=96 4=16 5=32 6=1 7=E|unknown · View direction vectors and bounded scalar|
+|F0CC|W112 / R112|0xfe|1=128 2=96 3=96 4=16 5=32 6=1 7=E|associated · Unit view directions and reference state|
 |F0CF|W124 / R124|0x1e|1=8 2=96 3=1 4=1|associated · Recovery state and per-slot geometry update|
 |F0D2|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|candidate · OrderResult|
 |F0D5|W046 / R046|0x6|1=32 2=1|candidate · UnitToggleGunners|
@@ -312,7 +312,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F167|W028 / R027|0x2|1=1|associated · Strategy mode ship action state|
 |F168|W001 / R001|stub|no write found|associated · Deactivate smoke screen|
 |F169|W028 / R027|0x2|1=1|associated · Ground model crew-hit and update gate|
-|F16A|W088 / R088|0xe|1=32 2=1 3=96|unknown · Reference point and auxiliary state for direction calculation|
+|F16A|W088 / R088|0xe|1=32 2=1 3=96|associated · Camera sightline world point and HUD projection|
 |F16C|W028 / R027|0x2|1=1|associated · Alternative tank control mode|
 |F16D|W011 / R020|0x2|1=32|associated · Ship counter-thrust control and reset|
 |F16E|W034 / R034|0x6|1=1 2=64|associated · Torpedo sight flag and two-component state|

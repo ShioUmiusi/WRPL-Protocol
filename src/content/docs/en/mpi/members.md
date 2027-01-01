@@ -272,6 +272,10 @@ Both fields are one bit. After mode and mission checks, add one to #2 to obtain 
 
 #1 is an 8-bit response code. OrderManager reports zero as accepted and nonzero as rejected. Specific rejection reasons remain unresolved.
 
+### F0CC · Unit view directions and reference state
+
+2.63.0.54 · #1 supplies four rotation components for the view direction. When #6 is set, the receiver resolves #7 and attempts a fallback on failure. A clear flag skips both lookups. #7 is distinct from #4. A separate consumer uses the direction and relative offset in object filtering. One branch adds #2 to a reference vector and subtracts unit position, normalizes #3 as a direction, sign-extends #4 as i16 and clamps finite #5 to [0.01,100]. The scalar shares a destination with F07F but the bounds differ. A later view-direction update writes the shared scalar s as u16 using `q = trunc(f32(clamp(s,0.01,100) * f32(655.35)))`. This does not establish the wire width of #5 or any field-of-view unit.
+
 ### F0CF · Recovery state and per-slot geometry update
 
 2.63.0.54 · Read a u8 slot, a point of three f32 values, a transform bit and a history-update bit. Reject out-of-range slots. The history bit saves the previous geometry and resets an accumulator. Transform bit 0 selects the geometry solver and 1 selects the direction transform. Both regular refreshes and recovery transitions can send this message. The local timeToRestore countdown is not on the wire.
@@ -444,6 +448,10 @@ No additional payload. smokeScreenActived starts false. A gated F130 path sets i
 
 2.63.0.54 · Field 1 is one bit. The writer encodes true when the input byte equals 1. The object starts at 1 and a successful read replaces the flag. One update path requires a nonzero flag, global mode byte 1 and a false preceding state check. The crew-hit path also uses this flag in a count adjustment. The native setting name is unresolved.
 
+### F16A · Camera sightline world point and HUD projection
+
+2.63.0.54 · #1 is an independent f32 camera scalar initialized to 10. The verified sender sets the single bit #2. The HUD requires this bit and adds a local offset to the Y component of #3 before projection. #3 is a world point. Rendering uses a separate selector and subtracts the world-space hook position before normalization on the point path. This does not establish a weapon lock.
+
 ### F16C · Alternative tank control mode
 
 #1 assigns isEnableAlternativeTankControl. Its constructor initializes it to true. An equal value skips the write. The initializer does not identify the user preference.
@@ -514,10 +522,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 2.63.0.54 · Field 1 is one bit. Each application sets a receipt marker and replaces a separate slot with the current bit. A zero bit leaves the receipt marker set. Its later use is unresolved. FlightModelWrap is the receiving object. No specific engine or propeller state has been established for either local slot.
 
-### F0CC · View direction vectors and bounded scalar
-
-One branch adds #2 to a reference vector and subtracts unit position, normalizes #3 as a direction, sign-extends #4 as i16 and clamps finite #5 to [0.01,100]. The scalar shares a destination with F07F but the bounds differ. A later view-direction update writes the shared scalar s as u16 using `q = trunc(f32(clamp(s,0.01,100) * f32(655.35)))`. This does not establish the wire width of #5 or any field-of-view unit.
-
 ### F0FB · Event argument override
 
 A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes from a related record. Argument meaning unresolved.
@@ -537,10 +541,6 @@ A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes f
 ### F162 · Grouped queue record selector
 
 2.63.0.54 · One bit contributes to a grouped queue record after state checks. The record value is eight minus that bit, yielding 8 or 7.
-
-### F16A · Reference point and auxiliary state for direction calculation
-
-#1 is f32 with an initial value of 10 and is output separately. #2 occupies one wire bit expanded into a byte. #3 is a three-f32 reference point on one path. The internal point-selection gate is separate from #2. See the formula below.
 
 ### F174 · Indexed state relay
 
@@ -1229,6 +1229,18 @@ Verified point branch. O is the flight model world position narrowed componentwi
 ```text
 R = P - O
 V = ((O - P) + H) * k + H
+```
+
+### F16A
+
+Change gate on one sender path, subject to other conditions. Use f32 for finite inputs. Equality alone does not trigger an update. Two render outputs share a scaled value and the third has a separate floor.
+
+```text
+d = point - previousPoint
+changed = abs(s - previousScalar) > f32(0.1) or (d.z*d.z + d.y*d.y) + d.x*d.x > 1
+hudPoint = (point.x, point.y + hudOffset, point.z)
+outX = outY = s * localScale
+outZ = max(previousZ, localFloor)
 ```
 
 ### F12A
