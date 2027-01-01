@@ -392,6 +392,10 @@ Both fields are one bit. After mode and mission checks, add one to #2 to obtain 
 
 #1 is an 8-bit response code. OrderManager reports zero as accepted and nonzero as rejected. Specific rejection reasons remain unresolved.
 
+### F0CA · Prepare to assist repair
+
+2.63.0.54 · Field 1 references the unit receiving help (repairAssistee). The wire value is u16 with 0xffff for a null pointer. The receiver resolves the object first. Do not use the wire number directly as a script EID. Field 2 is a desired state. After eligibility checks it is compared with the current Boolean state of repairAssistee. A change starts a nonpositive timer at the configured duration. A match cancels a positive timer to −1. The timer is prepareRepairAssisteeTime. Execution is not guaranteed.
+
 ### F0CC · Unit view directions and reference state
 
 2.63.0.54 · #1 supplies four rotation components for the view direction. When #6 is set, the receiver resolves #7 and attempts a fallback on failure. A clear flag skips both lookups. #7 is distinct from #4. A separate consumer uses the direction and relative offset in object filtering. One branch adds #2 to a reference vector and subtracts unit position, normalizes #3 as a direction, sign-extends #4 as i16 and clamps finite #5 to [0.01,100]. The scalar shares a destination with F07F but the bounds differ. A later view-direction update writes the shared scalar s as u16 using `q = trunc(f32(clamp(s,0.01,100) * f32(655.35)))`. This does not establish the wire width of #5 or any field-of-view unit.
@@ -444,6 +448,10 @@ No additional payload. After object checks and a matching record, healingCrewPar
 
 #1 is a bit copied to the control cache. A change updates isSeparatedEnginesControl. The bit does not select a particular engine.
 
+### F101 · Prepare to request repair help
+
+2.63.0.54 · Field 1 references the unit providing help (repairAssistant). The wire value is u16 with 0xffff for a null pointer. The receiver resolves the object first. Do not use the wire number directly as a script EID. Field 2 is a desired state. After eligibility checks it is compared with the current Boolean state of isNeedRepairHelp. A change starts a nonpositive timer at the configured duration. A match cancels a positive timer to −1. The timer is prepareRepairAssistantTime. Execution is not guaranteed.
+
 ### F102 · Shot statistics text and associated position
 
 2.63.0.54 · Sender evidence. A three-component position precedes V text. A producer formats shot count, remaining shots and time left in a burst. It can also format a shorter group label. Four bytes and two 32-bit values follow with unresolved roles. Numbers inside the text are not separate binary fields. Receiver behavior remains unresolved.
@@ -495,6 +503,14 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 ### F124 · Requested dozer blade state
 
 2.63.0.54 · ID_GM_TERRAFORM_TOGGLE sends the inverse of the current Boolean state. Bit #1 requests shovelOn when set and shovelOff when clear. The receiver checks availability, a change of state and cooldown expiry. Repeating the same value does not toggle the blade again.
+
+### F127 · Prepare to assist extinguishing
+
+2.63.0.54 · Field 1 references the unit receiving help (extinguishAssistee). The wire value is u16 with 0xffff for a null pointer. The receiver resolves the object first. Do not use the wire number directly as a script EID. Field 2 is a desired state. After eligibility checks it is compared with the current Boolean state of extinguishAssistee. A change starts a nonpositive timer at the configured duration. A match cancels a positive timer to −1. The timer is prepareExtinguishAssistantTime. Execution is not guaranteed.The timer name contains Assistant even though the reference is to the Assistee.
+
+### F128 · Request extinguishing help
+
+2.63.0.54 · Field 1 references the unit providing help (extinguishAssistant). The wire value is u16 with 0xffff for a null pointer. The receiver resolves the object first. Do not use the wire number directly as a script EID. This sender negates isNeedExtinguishHelp. After eligibility checks the receiver assigns field 2 to that property. A repeated value does not toggle it again.
 
 ### F12A · Sight distance setting
 
@@ -1888,6 +1904,55 @@ actions = [
     "ID_WTM_AIRCRAFT_CHANGE", "ID_WTM_AIRCRAFT_RETURN"
 ]
 selection = actions.index(name) if name in actions else -1
+```
+
+### F0CA
+
+Prepare to assist repair
+
+```text
+current = isResolved(repairAssistee)
+if eligible:
+    if requested != current and timer <= 0:
+        timer = duration
+    elif requested == current and timer > 0:
+        timer = -1
+```
+
+### F127
+
+Prepare to assist extinguishing
+
+```text
+current = isResolved(extinguishAssistee)
+if eligible:
+    if requested != current and timer <= 0:
+        timer = duration
+    elif requested == current and timer > 0:
+        timer = -1
+```
+
+### F101
+
+Prepare to request repair help
+
+```text
+current = isNeedRepairHelp
+if eligible:
+    if requested != current and timer <= 0:
+        timer = duration
+    elif requested == current and timer > 0:
+        timer = -1
+```
+
+### F128
+
+Request extinguishing help
+
+```text
+outgoing = not isNeedExtinguishHelp
+if eligible:
+    isNeedExtinguishHelp = receivedBit
 ```
 
 ### F12A

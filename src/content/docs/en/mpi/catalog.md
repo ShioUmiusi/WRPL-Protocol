@@ -202,7 +202,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0C7|W047 / R047|0x2|1=16|associated · Clear a pending rope connection reference|
 |F0C8|W041 / R041|0x2|1=T|candidate · UseOrderRequest|
 |F0C9|W025 / R023|0x2|1=8|associated · Order request response|
-|F0CA|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestRepairAssist|
+|F0CA|W104 / R104|0x6|1=16 2=1|associated · Prepare to assist repair|
 |F0CB|W008 / R008|stream|—|candidate · DvmDamageDataForReferee|
 |F0CC|W112 / R112|0xfe|1=128 2=96 3=96 4=16 5=32 6=1 7=E|associated · Unit view directions and reference state|
 |F0CF|W124 / R124|0x1e|1=8 2=96 3=1 4=1|associated · Recovery state and per-slot geometry update|
@@ -235,7 +235,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0FD|W028 / R027|0x2|1=1|candidate · UnitRequestChangeShotFreq|
 |F0FF|W011 / R020|0x2|1=32|associated · Ship steam effect state|
 |F100|W028 / R027|0x2|1=1|associated · Separate engine controls|
-|F101|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestRepairWithoutMod|
+|F101|W104 / R104|0x6|1=16 2=1|associated · Prepare to request repair help|
 |F102|W069 / R069|0x1fe|1=96 2=V 3=8 4=8 5=8 6=8 7=32 8=32|associated · Shot statistics text and associated position|
 |F103|W041 / R041|0x2|1=T|candidate · ConsoleUnitCommand|
 |F104|W067 / R067|0x1e|1=16 2=16 3=8 4=8|candidate · TextHitReport|
@@ -262,8 +262,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F124|W028 / R027|0x2|1=1|associated · Requested dozer blade state|
 |F125|W030 / R029|0x6|1=1 2=32|candidate · GmDoWeaponLockOnReliable|
 |F126|W030 / R029|0x6|1=1 2=32|hypothesis · Weapon lock state. The flag can be zero. Receipt alone establishes neither a lock nor whether it concerns a weapon or a sensor.|
-|F127|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestExtinguishAssist|
-|F128|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestExtinguishWithoutMod|
+|F127|W104 / R104|0x6|1=16 2=1|associated · Prepare to assist extinguishing|
+|F128|W104 / R104|0x6|1=16 2=1|associated · Request extinguishing help|
 |F129|W109 / R109|0x3e|1=1 2=32 3=32 4=1 5=32|hypothesis · Support activation response|
 |F12A|W011 / R020|0x2|1=32|associated · Sight distance setting|
 |F12F|W008 / R008|stream|—|candidate · TerraformIntegrityCheckDataResponce|

@@ -202,7 +202,7 @@ title: MPI 静态类型目录
 |F0C7|W047 / R047|0x2|1=16|关联 · 绳索连接待处理引用清除|
 |F0C8|W041 / R041|0x2|1=T|候选 · UseOrderRequest|
 |F0C9|W025 / R023|0x2|1=8|关联 · 指令请求答复|
-|F0CA|W104 / R104|0x6|1=16 2=1|候选 · UnitRequestRepairAssist|
+|F0CA|W104 / R104|0x6|1=16 2=1|关联 · 协助修理的准备请求|
 |F0CB|W008 / R008|stream|—|候选 · DvmDamageDataForReferee|
 |F0CC|W112 / R112|0xfe|1=128 2=96 3=96 4=16 5=32 6=1 7=E|关联 · 单位观察方向与参考对象状态|
 |F0CF|W124 / R124|0x1e|1=8 2=96 3=1 4=1|关联 · 恢复状态与槽位几何同步|
@@ -235,7 +235,7 @@ title: MPI 静态类型目录
 |F0FD|W028 / R027|0x2|1=1|候选 · UnitRequestChangeShotFreq|
 |F0FF|W011 / R020|0x2|1=32|关联 · 舰船蒸汽特效状态|
 |F100|W028 / R027|0x2|1=1|关联 · 独立发动机控制开关|
-|F101|W104 / R104|0x6|1=16 2=1|候选 · UnitRequestRepairWithoutMod|
+|F101|W104 / R104|0x6|1=16 2=1|关联 · 请求修理帮助的准备状态|
 |F102|W069 / R069|0x1fe|1=96 2=V 3=8 4=8 5=8 6=8 7=32 8=32|关联 · 射击统计文本与关联位置|
 |F103|W041 / R041|0x2|1=T|候选 · ConsoleUnitCommand|
 |F104|W067 / R067|0x1e|1=16 2=16 3=8 4=8|候选 · TextHitReport|
@@ -262,8 +262,8 @@ title: MPI 静态类型目录
 |F124|W028 / R027|0x2|1=1|关联 · 推土铲目标状态|
 |F125|W030 / R029|0x6|1=1 2=32|候选 · GmDoWeaponLockOnReliable|
 |F126|W030 / R029|0x6|1=1 2=32|假设 · 武器锁定状态（标志可为零，消息出现不能证明已锁定，也无法区分武器与传感器锁定）|
-|F127|W104 / R104|0x6|1=16 2=1|候选 · UnitRequestExtinguishAssist|
-|F128|W104 / R104|0x6|1=16 2=1|候选 · UnitRequestExtinguishWithoutMod|
+|F127|W104 / R104|0x6|1=16 2=1|关联 · 协助灭火的准备请求|
+|F128|W104 / R104|0x6|1=16 2=1|关联 · 请求灭火帮助的开关|
 |F129|W109 / R109|0x3e|1=1 2=32 3=32 4=1 5=32|假设 · 启用支援响应|
 |F12A|W011 / R020|0x2|1=32|关联 · 瞄具距离设置|
 |F12F|W008 / R008|stream|—|候选 · TerraformIntegrityCheckDataResponce|

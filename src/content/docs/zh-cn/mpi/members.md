@@ -392,6 +392,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 #1 为 8 位答复码。OrderManager 的日志将零解释为接受，非零解释为拒绝。非零细分原因未定。
 
+### F0CA · 协助修理的准备请求
+
+2.63.0.54 · 字段 1 为受助单位引用 repairAssistee，线上 u16，空指针写 0xffff。接收端先查对象，不能把线上编号直接当作脚本 EID。字段 2 是期望状态。通过资格检查后与当前 repairAssistee 的布尔状态比较。不同且准备计时值非正时加载配置时长，相同且计时值为正时取消为 −1。计时属性为 prepareRepairAssisteeTime。请求不保证实际执行。
+
 ### F0CC · 单位观察方向与参考对象状态
 
 2.63.0.54 · #1 四分量旋转输入用于求观察方向。#6 为真时以 #7 解析参考对象，首选解析失败时尝试备用解析。#6 为假时跳过这两次查找。#7 与 #4 分开。另一消费者读取观察方向和相对偏移进行对象筛选。一条接收分支将 #2 加到参考向量后减去单位位置，将 #3 作为方向归一化，将 #4 从 i16 符号扩展，并将有限的 #5 限制到 [0.01,100]。#5 与 F07F 的标量共用落点，但两条消息的限幅不同。在独立的视向更新路径中，共享标量 s 按 `q = trunc(f32(clamp(s,0.01,100) * f32(655.35)))` 写成 u16。此公式仅描述该路径，不能据此认定 #5 的线宽或视场角单位。
@@ -444,6 +448,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 #1 为一位，写入控制缓存，并在状态变化时更新 isSeparatedEnginesControl。该位不标识具体发动机。
 
+### F101 · 请求修理帮助的准备状态
+
+2.63.0.54 · 字段 1 为协助单位引用 repairAssistant，线上 u16，空指针写 0xffff。接收端先查对象，不能把线上编号直接当作脚本 EID。字段 2 是期望状态。通过资格检查后与当前 isNeedRepairHelp 的布尔状态比较。不同且准备计时值非正时加载配置时长，相同且计时值为正时取消为 −1。计时属性为 prepareRepairAssistantTime。请求不保证实际执行。
+
 ### F102 · 射击统计文本与关联位置
 
 2.63.0.54 · 发送侧证据。第一项为三分量位置，第二项为 V 文本。实产路径构造包括射击数、剩余数及连射剩余时间的统计文本，也可构造较短的组标签。随后四个字节和两个 32 位量用途未定。不能把文本中的数值当作独立二进制字段。接收效果未核实。
@@ -495,6 +503,14 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F124 · 推土铲目标状态
 
 2.63.0.54 · ID_GM_TERRAFORM_TOGGLE 发送当前布尔状态的反值。#1 是请求状态，1 对应 shovelOn，0 对应 shovelOff。接收端检查功能是否可用、当前状态是否不同及冷却是否结束。相同值不会再次翻转状态。
+
+### F127 · 协助灭火的准备请求
+
+2.63.0.54 · 字段 1 为受助单位引用 extinguishAssistee，线上 u16，空指针写 0xffff。接收端先查对象，不能把线上编号直接当作脚本 EID。字段 2 是期望状态。通过资格检查后与当前 extinguishAssistee 的布尔状态比较。不同且准备计时值非正时加载配置时长，相同且计时值为正时取消为 −1。计时属性为 prepareExtinguishAssistantTime。请求不保证实际执行。计时器原名含 Assistant，引用目标仍为 Assistee。
+
+### F128 · 请求灭火帮助的开关
+
+2.63.0.54 · 字段 1 为协助单位引用 extinguishAssistant，线上 u16，空指针写 0xffff。接收端先查对象，不能把线上编号直接当作脚本 EID。此发送路径取 isNeedExtinguishHelp 的反值。接收端通过资格检查后按字段 2 设置该属性。重复同值不会再次翻转。
 
 ### F12A · 瞄具距离设置
 
@@ -1888,6 +1904,55 @@ actions = [
     "ID_WTM_AIRCRAFT_CHANGE", "ID_WTM_AIRCRAFT_RETURN"
 ]
 selection = actions.index(name) if name in actions else -1
+```
+
+### F0CA
+
+协助修理的准备请求
+
+```text
+current = isResolved(repairAssistee)
+if eligible:
+    if requested != current and timer <= 0:
+        timer = duration
+    elif requested == current and timer > 0:
+        timer = -1
+```
+
+### F127
+
+协助灭火的准备请求
+
+```text
+current = isResolved(extinguishAssistee)
+if eligible:
+    if requested != current and timer <= 0:
+        timer = duration
+    elif requested == current and timer > 0:
+        timer = -1
+```
+
+### F101
+
+请求修理帮助的准备状态
+
+```text
+current = isNeedRepairHelp
+if eligible:
+    if requested != current and timer <= 0:
+        timer = duration
+    elif requested == current and timer > 0:
+        timer = -1
+```
+
+### F128
+
+请求灭火帮助的开关
+
+```text
+outgoing = not isNeedExtinguishHelp
+if eligible:
+    isNeedExtinguishHelp = receivedBit
 ```
 
 ### F12A

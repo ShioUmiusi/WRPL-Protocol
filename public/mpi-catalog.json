@@ -4557,9 +4557,18 @@
      1
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "UnitRequestRepairAssist",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [
+    "repairAssistee",
+    "prepareRepairAssisteeTime"
+   ],
+   "zh": "协助修理的准备请求",
+   "en": "Prepare to assist repair",
+   "detailZh": "2.63.0.54 · 字段 1 为受助单位引用 repairAssistee，线上 u16，空指针写 0xffff。接收端先查对象，不能把线上编号直接当作脚本 EID。字段 2 是期望状态。通过资格检查后与当前 repairAssistee 的布尔状态比较。不同且准备计时值非正时加载配置时长，相同且计时值为正时取消为 −1。计时属性为 prepareRepairAssisteeTime。请求不保证实际执行。",
+   "detailEn": "2.63.0.54 · Field 1 references the unit receiving help (repairAssistee). The wire value is u16 with 0xffff for a null pointer. The receiver resolves the object first. Do not use the wire number directly as a script EID. Field 2 is a desired state. After eligibility checks it is compared with the current Boolean state of repairAssistee. A change starts a nonpositive timer at the configured duration. A match cancels a positive timer to −1. The timer is prepareRepairAssisteeTime. Execution is not guaranteed."
   },
   {
    "code": "F0CB",
@@ -5314,9 +5323,18 @@
      1
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "UnitRequestRepairWithoutMod",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [
+    "repairAssistant",
+    "prepareRepairAssistantTime"
+   ],
+   "zh": "请求修理帮助的准备状态",
+   "en": "Prepare to request repair help",
+   "detailZh": "2.63.0.54 · 字段 1 为协助单位引用 repairAssistant，线上 u16，空指针写 0xffff。接收端先查对象，不能把线上编号直接当作脚本 EID。字段 2 是期望状态。通过资格检查后与当前 isNeedRepairHelp 的布尔状态比较。不同且准备计时值非正时加载配置时长，相同且计时值为正时取消为 −1。计时属性为 prepareRepairAssistantTime。请求不保证实际执行。",
+   "detailEn": "2.63.0.54 · Field 1 references the unit providing help (repairAssistant). The wire value is u16 with 0xffff for a null pointer. The receiver resolves the object first. Do not use the wire number directly as a script EID. Field 2 is a desired state. After eligibility checks it is compared with the current Boolean state of isNeedRepairHelp. A change starts a nonpositive timer at the configured duration. A match cancels a positive timer to −1. The timer is prepareRepairAssistantTime. Execution is not guaranteed."
   },
   {
    "code": "F102",
@@ -5902,9 +5920,18 @@
      1
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "UnitRequestExtinguishAssist",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [
+    "extinguishAssistee",
+    "prepareExtinguishAssistantTime"
+   ],
+   "zh": "协助灭火的准备请求",
+   "en": "Prepare to assist extinguishing",
+   "detailZh": "2.63.0.54 · 字段 1 为受助单位引用 extinguishAssistee，线上 u16，空指针写 0xffff。接收端先查对象，不能把线上编号直接当作脚本 EID。字段 2 是期望状态。通过资格检查后与当前 extinguishAssistee 的布尔状态比较。不同且准备计时值非正时加载配置时长，相同且计时值为正时取消为 −1。计时属性为 prepareExtinguishAssistantTime。请求不保证实际执行。计时器原名含 Assistant，引用目标仍为 Assistee。",
+   "detailEn": "2.63.0.54 · Field 1 references the unit receiving help (extinguishAssistee). The wire value is u16 with 0xffff for a null pointer. The receiver resolves the object first. Do not use the wire number directly as a script EID. Field 2 is a desired state. After eligibility checks it is compared with the current Boolean state of extinguishAssistee. A change starts a nonpositive timer at the configured duration. A match cancels a positive timer to −1. The timer is prepareExtinguishAssistantTime. Execution is not guaranteed.The timer name contains Assistant even though the reference is to the Assistee."
   },
   {
    "code": "F128",
@@ -5922,9 +5949,18 @@
      1
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "UnitRequestExtinguishWithoutMod",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [
+    "extinguishAssistant",
+    "isNeedExtinguishHelp"
+   ],
+   "zh": "请求灭火帮助的开关",
+   "en": "Request extinguishing help",
+   "detailZh": "2.63.0.54 · 字段 1 为协助单位引用 extinguishAssistant，线上 u16，空指针写 0xffff。接收端先查对象，不能把线上编号直接当作脚本 EID。此发送路径取 isNeedExtinguishHelp 的反值。接收端通过资格检查后按字段 2 设置该属性。重复同值不会再次翻转。",
+   "detailEn": "2.63.0.54 · Field 1 references the unit providing help (extinguishAssistant). The wire value is u16 with 0xffff for a null pointer. The receiver resolves the object first. Do not use the wire number directly as a script EID. This sender negates isNeedExtinguishHelp. After eligibility checks the receiver assigns field 2 to that property. A repeated value does not toggle it again."
   },
   {
    "code": "F129",
