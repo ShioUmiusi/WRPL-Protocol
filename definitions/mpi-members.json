@@ -1433,5 +1433,23 @@
     "en": "Replay VR hand poses",
     "detailZh": "2.63.0.54 · u8 掩码的低两位按槽 0、1 标记两只手。两槽都无效时发送端省略整条消息。按槽顺序为每个有效槽写两个 48 字节姿态块，再写三个归一化 u8。每槽 99 字节。各块坐标系和通道的手指映射未定。接收端维护前后两个样本，更新时间由本地回放时钟加 0.1 得到，消息里没有独立时间戳。",
     "detailEn": "2.63.0.54 · The low two bits of a u8 mask select hand slots 0 and 1. The sender omits the whole message if neither is valid. In slot order, each active hand carries two 48-byte pose blocks followed by three normalized u8 channels, totaling 99 bytes. Pose frames and finger mappings remain unresolved. The receiver keeps previous and current samples and adds 0.1 to the local replay clock for the new sample time. No timestamp is encoded here."
+  },
+  "B08B": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "载具控制输入历史包",
+    "en": "Vehicle control history packet",
+    "detailZh": "2.63.0.54 · 单位版本 u8 后跟嵌套流。在单位类型 3、5 的已核对路径中依次读完整标志 1 位、历史距离 5 位、包号 13 位、变长 u16 字节数，再对齐到字节边界读取数据。包号先读低 8 位，再读高 5 位。完整包直接取原文，差分包要求同单位同版本的历史基线。此布局不能套用到所有 8 → S 消息。",
+    "detailEn": "2.63.0.54 · A unit version byte precedes a nested stream. Verified unit types 3 and 5 read a full flag (1 bit), history distance (5 bits), packet number (13 bits, low byte then upper five), and variable u16 byte count, then align to the next byte for data. Full packets carry raw bytes. Deltas require a history base for this unit and version. Other 8 → S messages may differ."
+  },
+  "B063": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "载具控制历史确认或重置",
+    "en": "Vehicle control history confirmation or reset",
+    "detailZh": "2.63.0.54 · B08B 对应路径的嵌套流首位为 1 时清除确认状态，只有这一位。为 0 时再读 13 位包号，低 8 位在前。确认候选必须仍在历史窗口且槽位有效。没有有效历史时不能凭编号恢复内容。",
+    "detailEn": "2.63.0.54 · In the B08B path, a leading one clears confirmation state and ends the nested stream. A zero precedes a 13-bit packet number, low byte first. A confirmation candidate must still be in the history window with a valid slot. The number alone cannot reconstruct missing history."
   }
 }

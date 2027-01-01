@@ -52,6 +52,10 @@ This layout alone does not identify the event represented by F14B.
 
 2.63.0.54 · One 32-bit request value with distinct zero and nonzero paths. The failure diagnostic obtains unit, player and human status from context. The identifier namespace remains unresolved.
 
+### B063 · Vehicle control history confirmation or reset
+
+2.63.0.54 · In the B08B path, a leading one clears confirmation state and ends the nested stream. A zero precedes a 13-bit packet number, low byte first. A confirmation candidate must still be in the history window with a valid slot. The number alone cannot reconstruct missing history.
+
 ### B066 · Flight model authority-approved state
 
 2.63.0.54 · Unit version u8, buffer version u8, ordering timestamp f32 and nested delta stream, in order. The envelope algorithm is shared with B08C. Time must increase strictly. The top version bit marks a full baseline. B0E5 acknowledges the updated buffer version before further application checks including the unit version. Inner physics data varies by vehicle.
@@ -71,6 +75,10 @@ This layout alone does not identify the event represented by F14B.
 ### B088 · Preset voice message request
 
 177 field bits. #1 is a flag, #2 a category from 1 to 4, #3 a flagged command ID, #4 a selector from 0 to 3, and #5 a 16-bit object handle with 0xFFFF for null. #6 and #7 are 32 bits each. The receiver separates bit 16 of #3 and checks the ID range. See B072.
+
+### B08B · Vehicle control history packet
+
+2.63.0.54 · A unit version byte precedes a nested stream. Verified unit types 3 and 5 read a full flag (1 bit), history distance (5 bits), packet number (13 bits, low byte then upper five), and variable u16 byte count, then align to the next byte for data. Full packets carry raw bytes. Deltas require a history base for this unit and version. Other 8 → S messages may differ.
 
 ### B08C · Vehicle authority-approved state
 
@@ -1652,6 +1660,24 @@ mask = valid0 + 2 * valid1
 bodyBytes = 1 + 99 * (valid0 + valid1) if mask else 0
 q = trunc(f32(clamp(value, 0, 1) * 255))
 value = f32(q / 255)
+```
+
+### B08B / B063
+
+There are 32 history slots with packet numbers modulo 8192. See B066 for RLE0KI and zero-extended XOR. A full packet is sent with zero distance. The confirmation comparison includes equality.
+
+```text
+packet = low8 | (high5 << 8)
+slot = packet & 31
+basePacket = (packet - distance) & 8191
+baseSlot = basePacket & 31
+if full:
+    controls = payload
+elif validBase(basePacket):
+    controls = xorZeroExtended(history[baseSlot], decodeRle0ki(payload))
+else:
+    requestReset()
+acceptAck = validBase(ack) and (not haveAck or ((ack - lastAck) & 8191) < 4096)
 ```
 
 ### F12A

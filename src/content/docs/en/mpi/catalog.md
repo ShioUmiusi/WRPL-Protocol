@@ -31,7 +31,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B042|W001 / R001|stub|helper|associated · Air position statistics submission|
 |B060|W001 / R001|stub|direct|associated · Per-player model sync retry reset|
 |B062|W011 / R020|0x2|1=32|associated · Spectate request|
-|B063|W033 / R033|0x2|1=S|candidate · ControlsConfirmation|
+|B063|W033 / R033|0x2|1=S|associated · Vehicle control history confirmation or reset|
 |B065|W017 / R012|custom|8 → S|candidate · FmwControlsPacket|
 |B066|W018 / R013|custom|8 → 8 → 32 → S|associated · Flight model authority-approved state|
 |B067|W039 / R039|0x6|1=16 2=8|associated · Reflection variable selection|
@@ -44,7 +44,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B083|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|associated · Flight-model desynchronization statistics|
 |B085|W001 / R001|stub|no write found|associated · Bailout timer expiry notification|
 |B088|W064 / R064|0xfe|1=1 2=32 3=32 4=32 5=16 6=32 7=32|associated · Preset voice message request|
-|B08B|W017 / R012|custom|8 → S|candidate · VehicleControlsPacket|
+|B08B|W017 / R012|custom|8 → S|associated · Vehicle control history packet|
 |B08C|W018 / R013|custom|8 → 8 → 32 → S|associated · Vehicle authority-approved state|
 |B08D|W008 / R008|stream|—|associated · Sequenced batch with weapon states|
 |B090|W097 / R097|0x6|1=T 2=32|associated · Named integer property update|
