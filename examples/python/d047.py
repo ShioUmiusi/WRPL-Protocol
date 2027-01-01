@@ -8,7 +8,7 @@ import json
 import sys
 from typing import Any, Sequence
 
-__all__ = ["D047DecodeError", "decode_d047_slots", "main"]
+__all__ = ["D047DecodeError", "decode_d047_slots", "decode_d047_stream", "main"]
 
 
 class D047DecodeError(ValueError):
@@ -19,10 +19,36 @@ class D047DecodeError(ValueError):
         self.code = code
 
 
+def decode_d047_stream(body: bytes | bytearray | memoryview) -> dict[str, Any]:
+    """Read the MPI bit length and all whole little-endian engine slots."""
+    if not isinstance(body, (bytes, bytearray, memoryview)):
+        raise D047DecodeError("type", "expected bytes")
+    data = bytes(body)
+    bits = 0
+    for i in range(5):
+        if i >= len(data):
+            raise D047DecodeError("prefix", "truncated bit length")
+        octet = data[i]
+        bits |= (octet & 127) << (7 * i)
+        if not octet & 128:
+            break
+    else:
+        raise D047DecodeError("prefix", "unterminated bit length")
+    start = i + 1
+    if bits > 0xffffffff or bits % 16:
+        raise D047DecodeError("width", "expected whole 16-bit slots")
+    if start + bits // 8 != len(data):
+        raise D047DecodeError("length", "slot array length mismatch")
+    values = tuple(int.from_bytes(data[j:j+2], "little")
+                   for j in range(start, len(data), 2))
+    return {"bit_length": bits, "prefix_bytes": start,
+            "slot_count": len(values), "slot_raw_values": values}
+
+
 def decode_d047_slots(body: bytes | bytearray | memoryview) -> dict[str, Any]:
     """Decode the bytes immediately after the D047 identifier.
 
-    The preceding entity reference and identifier are outside ``body``. The
+    Legacy single-byte interpretation only. Prefer decode_d047_stream. The
     header's high nibble is the slot count. Its low nibble is preserved
     verbatim because its meaning is unknown. Slot values are returned as raw
     unsigned little-endian 16-bit integers without semantic interpretation.
@@ -68,7 +94,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "body",
         nargs="?",
         help=(
-            "hex bytes starting with the control byte immediately after the "
+            "hex bytes starting with the bit length immediately after the "
             "D047 identifier; omit to read them from standard input"
         ),
     )
@@ -81,7 +107,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
     text = args.body if args.body is not None else sys.stdin.read()
     try:
-        decoded = decode_d047_slots(bytes.fromhex(text))
+        raw = bytes.fromhex(text)
+        decoded = decode_d047_stream(raw)
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

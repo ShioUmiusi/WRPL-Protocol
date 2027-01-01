@@ -84,22 +84,22 @@ partial 仅展开部分内层结构。unsegmented 尚未逐项拆分，不能推
 | D00A 步兵成员参考位置 | table | 2 | 2 | 2 | 2 | 1 | 2 |
 | D00B 步兵成员运动乘数 | table | 2 | 2 | 2 | 2 | 1 | 2 |
 | D00F 单位附加物配置 | table | 1 | 1 | 1 | 1 | 0 | 1 |
-| D01F 炮弹空爆特效 | table | 3 | 0 | 0 | 0 | 0 | 3 |
+| D01F 炮弹空爆特效 | table | 3 | 3 | 3 | 3 | 2 | 3 |
 | D020 联动炮塔双分量控制更新 | table | 4 | 3 | 3 | 3 | 3 | 4 |
 | D039 延迟复制对象构造数据 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | D03E 一组 32 位和三组 96 位 | table | 4 | 0 | 0 | 0 | 0 | 4 |
 | D03F 过场动画计时状态 | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | D041 武器槽瞄准参考点与角度缓存控制 | table | 3 | 3 | 3 | 3 | 2 | 3 |
-| D043 回放镜头参数 | table | 7 | 1 | 2 | 2 | 2 | 7 |
+| D043 回放镜头参数 | table | 7 | 2 | 7 | 7 | 7 | 7 |
 | D044 相机控制列表槽同步 | table | 1 | 1 | 1 | 1 | 0 | 1 |
 | D045 设置本地玩家编号 | table | 2 | 1 | 2 | 2 | 0 | 2 |
 | D046 单位武器装填事件 | table | 2 | 0 | 0 | 0 | 0 | 2 |
 | D047 航空发动机分槽状态；转速解释为候选，精确单位未定 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | D048 飞机碰撞点特效批次 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | D04A 座舱仪表输入快照 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
-| D079 单位异步切换关联通知 | table | 2 | 0 | 1 | 1 | 1 | 2 |
+| D079 单位异步切换关联通知 | table | 2 | 1 | 2 | 2 | 2 | 2 |
 | D089 贴花列表处理模式 | table | 2 | 2 | 2 | 2 | 0 | 2 |
-| D08E 定向自毁特效 | table | 4 | 0 | 0 | 0 | 0 | 4 |
+| D08E 定向自毁特效 | table | 4 | 4 | 4 | 4 | 3 | 4 |
 | D0AD 单位延迟状态同步 | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | D0FE 命中回放记录 | table | 1 | 0 | 0 | 0 | 0 | 1 |
 | D11B 连杀奖励规则开关 | table | 1 | 1 | 1 | 1 | 1 | 1 |
@@ -110,19 +110,19 @@ partial 仅展开部分内层结构。unsegmented 尚未逐项拆分，不能推
 | D178 飞行模型燃油位流 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F010 退出任务请求 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F015 爆炸与损伤效果的条件更新 | table | 2 | 2 | 2 | 2 | 0 | 2 |
-| F016 损伤烟雾特效 | table | 1 | 0 | 0 | 0 | 0 | 1 |
-| F017 损伤火焰特效 | table | 1 | 0 | 0 | 0 | 0 | 1 |
+| F016 损伤烟雾特效 | table | 1 | 1 | 1 | 1 | 0 | 1 |
+| F017 损伤火焰特效 | table | 1 | 1 | 1 | 1 | 0 | 1 |
 | F018 地面载具简化击毁通知 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
-| F01A 单发请求的触发组与成员选择 | table | 2 | 0 | 0 | 0 | 0 | 2 |
-| F01B 地面武器开始射击 | table | 2 | 0 | 0 | 0 | 0 | 2 |
-| F01C 停火事件（事件可重复，条数不能用于推算射击次数） | table | 1 | 0 | 0 | 0 | 0 | 1 |
+| F01A 单发请求的触发组与成员选择 | table | 2 | 2 | 2 | 2 | 1 | 2 |
+| F01B 地面武器开始射击 | table | 2 | 2 | 2 | 2 | 0 | 2 |
+| F01C 停火事件（事件可重复，条数不能用于推算射击次数） | table | 1 | 1 | 1 | 1 | 0 | 1 |
 | F026 炮塔轴 0 控制值覆盖 | table | 3 | 3 | 3 | 3 | 2 | 3 |
 | F027 炮塔轴 1 控制值覆盖 | table | 3 | 3 | 3 | 3 | 2 | 3 |
 | F028 任务触发动作 | table | 3 | 0 | 0 | 0 | 0 | 3 |
 | F02D 反射数据批次，含玩家槽位记录 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F02F 单位重生请求 | table | 3 | 3 | 3 | 3 | 1 | 3 |
 | F030 单位重生 | table | 11 | 3 | 5 | 5 | 3 | 11 |
-| F031 损伤部件状态更新 | table | 4 | 2 | 4 | 4 | 2 | 4 |
+| F031 损伤部件状态更新 | table | 4 | 3 | 4 | 4 | 2 | 4 |
 | F032 ? | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F033 维修相关通知 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F037 探测对象的本地选取计时 | table | 2 | 2 | 2 | 2 | 2 | 2 |
@@ -130,7 +130,7 @@ partial 仅展开部分内层结构。unsegmented 尚未逐项拆分，不能推
 | F03B 脚本 HUD 提示 | table | 1 | 0 | 0 | 0 | 0 | 1 |
 | F04B 单位死亡事件（死亡通知不等于实体销毁） | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F04D 飞机爆炸事件与燃油缩放 | table | 5 | 2 | 5 | 5 | 4 | 5 |
-| F04E 单位死亡位置 | table | 1 | 0 | 0 | 0 | 0 | 1 |
+| F04E 单位死亡位置 | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | F04F 损伤碎块版本检查 | table | 3 | 2 | 3 | 3 | 1 | 3 |
 | F050 单位弃车或跳伞处理 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F052 武器槽水平角与俯仰角 | table | 4 | 4 | 4 | 4 | 3 | 4 |
@@ -175,15 +175,15 @@ partial 仅展开部分内层结构。unsegmented 尚未逐项拆分，不能推
 | F09D 本地玩家改装更新 | table | 3 | 0 | 0 | 0 | 0 | 3 |
 | F09E 机场装填请求 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F09F 弹带装填完成 | table | 3 | 3 | 3 | 3 | 3 | 3 |
-| F0A0 地面武器组单次射击请求 | table | 1 | 0 | 0 | 0 | 0 | 1 |
+| F0A0 地面武器组单次射击请求 | table | 1 | 1 | 1 | 1 | 0 | 1 |
 | F0A1 武器装填计划更新 | table | 2 | 2 | 2 | 2 | 0 | 2 |
 | F0A5 炮兵目标坐标请求 | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | F0A6 指定区域炮击 | table | 4 | 4 | 4 | 4 | 2 | 4 |
 | F0A7 攻击目标列表单项重置 | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | F0AA 单记录反射同步 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F0AB 受损视觉模型节点更新 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
-| F0AC 地面模型毁伤与破坏模型创建 | table | 14 | 0 | 2 | 2 | 2 | 14 |
-| F0B1 单位单发事件（齐射时仅凭时间无法确定炮管） | table | 3 | 0 | 0 | 0 | 0 | 3 |
+| F0AC 地面模型毁伤与破坏模型创建 | table | 14 | 1 | 3 | 3 | 2 | 14 |
+| F0B1 单位单发事件（齐射时仅凭时间无法确定炮管） | table | 3 | 3 | 3 | 3 | 3 | 3 |
 | F0B2 调试绘制线段 | table | 7 | 7 | 7 | 7 | 2 | 7 |
 | F0B3 调试绘制球体 | table | 8 | 3 | 8 | 8 | 2 | 8 |
 | F0B6 过场计时结束与飞行相机更新 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -219,7 +219,7 @@ partial 仅展开部分内层结构。unsegmented 尚未逐项拆分，不能推
 | F0E6 坦克局部冲量与作用点 | table | 2 | 2 | 2 | 2 | 2 | 2 |
 | F0E7 地面模型毁伤效果触发与空间裁切 | table | 3 | 0 | 0 | 0 | 0 | 3 |
 | F0E8 地面模型变换更新 | table | 4 | 0 | 0 | 0 | 0 | 4 |
-| F0E9 单位命中效果通知 | table | 1 | 0 | 0 | 0 | 0 | 1 |
+| F0E9 单位命中效果通知 | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | F0EC 任务提示显示或隐藏 | table | 1 | 0 | 0 | 0 | 0 | 1 |
 | F0ED 拾取物品的本地提示 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F0EF 竞速区段记录序列 | table | 2 | 2 | 2 | 2 | 0 | 2 |
@@ -262,13 +262,13 @@ partial 仅展开部分内层结构。unsegmented 尚未逐项拆分，不能推
 | F126 地面武器锁定请求 | table | 2 | 2 | 2 | 2 | 2 | 2 |
 | F127 协助灭火的准备请求 | table | 2 | 2 | 2 | 2 | 2 | 2 |
 | F128 请求灭火帮助的开关 | table | 2 | 2 | 2 | 2 | 2 | 2 |
-| F129 支援单位启用状态与弹射器 | table | 5 | 0 | 2 | 2 | 2 | 5 |
+| F129 支援单位启用状态与弹射器 | table | 5 | 5 | 5 | 5 | 3 | 5 |
 | F12A 瞄具距离设置 | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | F12F 地形核对位置和双高度网格 | partial | 13 | 12 | 13 | 13 | 0 | 0 |
 | F130 对抗措施触发与烟幕反馈 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F131 动作栏当前快捷动作 | table | 1 | 1 | 1 | 1 | 0 | 1 |
 | F132 主动防护导致射击失败的提示 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
-| F133 单位相关爆炸通知 | table | 4 | 0 | 2 | 2 | 2 | 4 |
+| F133 单位相关爆炸通知 | table | 4 | 1 | 3 | 3 | 3 | 4 |
 | F134 支援飞机切换请求的槽号 | table | 1 | 0 | 0 | 0 | 0 | 1 |
 | F139 舰船主副武器扳机联动 | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | F13A 地面模型毁伤提示的索引与比例 | table | 2 | 2 | 2 | 2 | 2 | 2 |
@@ -278,12 +278,12 @@ partial 仅展开部分内层结构。unsegmented 尚未逐项拆分，不能推
 | F13E 飞机受击拖迹效果 | table | 4 | 4 | 4 | 4 | 3 | 4 |
 | F140 单位控制关联清除与目标选择 | table | 2 | 0 | 1 | 1 | 1 | 2 |
 | F141 无人机目标指示点请求 | table | 2 | 1 | 1 | 1 | 1 | 2 |
-| F142 限时 HUD 与战术地图标记 | table | 3 | 0 | 1 | 1 | 1 | 3 |
+| F142 限时 HUD 与战术地图标记 | table | 3 | 3 | 3 | 3 | 2 | 3 |
 | F143 基准测试模式设置 | table | 1 | 1 | 1 | 1 | 1 | 1 |
-| F144 单位受击方向与效果掩码 | table | 4 | 0 | 0 | 0 | 0 | 4 |
-| F148 任务指定音乐事件 | table | 1 | 0 | 0 | 0 | 0 | 1 |
-| F14B 损伤模型条目状态与效果选择 | table | 6 | 0 | 3 | 3 | 3 | 6 |
-| F14C 舰船部件损伤效果控制 | table | 4 | 0 | 3 | 3 | 3 | 4 |
+| F144 单位受击方向与效果掩码 | table | 4 | 4 | 4 | 4 | 0 | 4 |
+| F148 任务指定音乐事件 | table | 1 | 1 | 1 | 1 | 0 | 1 |
+| F14B 损伤模型条目状态与效果选择 | table | 6 | 3 | 6 | 6 | 5 | 6 |
+| F14C 舰船部件损伤效果控制 | table | 4 | 1 | 4 | 4 | 4 | 4 |
 | F14D 潜望镜启用请求 | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | F14F 策略命令节点插入（指定槽） | table | 7 | 7 | 7 | 7 | 2 | 7 |
 | F150 策略命令节点清理（指定槽） | table | 3 | 3 | 3 | 3 | 1 | 3 |
@@ -365,26 +365,34 @@ B091 与 B092 共用查找键。位集分支按信封槽 s 取字 s >> 5，位�
 - D00A (associated) · `1=memberIndex, 2=referencePosition`
 - D00B (associated) · `1=memberIndex, 2=motionMultiplier`
 - D00F (associated) · `1=attachablesBlock`
+- D01F (associated) · `1=position, 2=scale, 3=effectId`
 - D020 (associated) · `1=turretIndex, 2=control0, 3=control1`
 - D03F (associated) · `1=cutsceneTimerState`
 - D041 (associated) · `1=slot, 2=usePoint, 3=referencePoint`
-- D043 (associated) · `6=?, 7=objectReference`
+- D043 (associated) · `1=?, 2=?, 3=?, 4=?, 5=?, 6=cameraStateBit, 7=objectReference`
 - D044 (associated) · `1=cameraListSlot`
 - D045 (associated) · `1=localPlayer, 2=?`
-- D079 (associated) · `2=?`
+- D079 (associated) · `1=unitKey, 2=?`
 - D089 (associated) · `1=decalBlock, 2=mode`
+- D08E (associated) · `1=effectId, 2=position, 3=scale, 4=direction`
 - D0AD (associated) · `1=delayed`
 - D11B (associated) · `1=useKillStreaks`
 - D171 (associated) · `1=objectReference`
 - F015 (associated) · `1=effectCondition, 2=selector + data`
+- F016 (associated) · `1=partIndex`
+- F017 (associated) · `1=partIndex`
+- F01A (associated) · `1=triggerGroup, 2=memberSelector`
+- F01B (associated) · `1=trigger, 2=groupAndAmmo`
+- F01C (associated) · `1=weaponGroup`
 - F026 (associated) · `1=axisIndex, 2=axisSnapshot, 3=enabled`
 - F027 (associated) · `1=axisIndex, 2=axisSnapshot, 3=enabled`
 - F02F (associated) · `1=base, 2=onPlayer, 3=pos`
 - F030 (associated) · `2=position, 6=?, 7=?, 8=spawnBase, 9=spawnArea`
-- F031 (associated) · `1=partKey, 2=hashInput, 3=?, 4=?`
+- F031 (associated) · `1=partKey, 2=hashInput, 3=stateSelector, 4=?`
 - F037 (associated) · `1=objectReference, 2=objectReference`
 - F038 (associated) · `1=?, 2=?, 3=?, 4=?, 5=?, 6=?, 7=?, 8=direction, 9=flaggedIndex, 10=scalar, 11=present, 12=objectReference, 13=normalized`
 - F04D (associated) · `1=mode, 2=fuelIndex, 3=?, 4=?, 5=?`
+- F04E (associated) · `1=deathPosition`
 - F04F (associated) · `1=fragmentIndex, 2=unitVersion, 3=?`
 - F052 (associated) · `1=unitVersion, 2=slot, 3=azimuth, 4=elevation`
 - F055 (associated) · `1=?, 2=?`
@@ -405,11 +413,13 @@ B091 与 B092 共用查找键。位集分支按信封槽 s 取字 s >> 5，位�
 - F095 (associated) · `1=team, 2=disableAfter`
 - F09C (associated) · `1=economyKey, 2=lookupA, 3=lookupB, 4=quantityDelta`
 - F09F (associated) · `1=triggerNo, 2=gunNo, 3=beltRounds`
+- F0A0 (associated) · `1=trigger`
 - F0A1 (associated) · `1=triggerGroup, 2=reloadTime`
 - F0A5 (associated) · `1=artilleryPoint`
 - F0A6 (associated) · `1=targetCenter, 2=seed, 3=startTime, 4=lookupKey`
 - F0A7 (associated) · `1=objectReference`
-- F0AC (associated) · `1=?, 14=?`
+- F0AC (associated) · `1=?, 12=damageTypeInput, 14=?`
+- F0B1 (associated) · `1=weaponSlot, 2=beltIdx, 3=beltCounterPhase`
 - F0B2 (associated) · `1=p0, 2=p1, 3=color0, 4=color1, 5=color2, 6=color3, 7=displayParam`
 - F0B3 (associated) · `1=center, 2=radius, 3=?, 4=?, 5=?, 6=?, 7=?, 8=displayParam`
 - F0BC (associated) · `1=objectRef, 2=eventStream`
@@ -432,6 +442,7 @@ B091 与 B092 共用查找键。位集分支按信封槽 s 取字 s >> 5，位�
 - F0E2 (associated) · `1=start, 2=withMedkit`
 - F0E3 (associated) · `1=unitVersion, 2=stateScalar, 3=matchKey, 4=stateStream`
 - F0E6 (associated) · `1=localImpulse, 2=localPoint`
+- F0E9 (associated) · `1=hitEffectStream`
 - F0EF (associated) · `1=recordIndex, 2=recordValues`
 - F0F0 (associated) · `1=distanceMeters`
 - F0F6 (associated) · `1=onlyBinocularUse, 2=success`
@@ -459,11 +470,11 @@ B091 与 B092 共用查找键。位集分支按信封槽 s 取字 s >> 5，位�
 - F126 (associated) · `1=lockRequest, 2=weaponTrigger`
 - F127 (associated) · `1=extinguishAssistee, 2=requestedState`
 - F128 (associated) · `1=extinguishAssistant, 2=requestedState`
-- F129 (associated) · `1=?, 4=?`
+- F129 (associated) · `1=enabled, 2=supportSlot, 3=catapult, 4=switchRequested, 5=supportState`
 - F12A (associated) · `1=sightDistance`
 - F12F (associated) · `1=unitPos, 2=transform, 3=width, 4=height, 5=minLevel, 6=minDigLevel, 7=maxLevel, 8=?, 9=zeroHeightCode, 10=minDigHeight, 11=center, 12=radius, 13=spacing`
 - F131 (associated) · `1=actionIndex`
-- F133 (associated) · `2=?, 3=?`
+- F133 (associated) · `1=weaponReferencePair, 2=?, 3=?`
 - F139 (associated) · `1=arePriSecTriggersCombined`
 - F13A (associated) · `2=partIndex, 3=ratio`
 - F13C (associated) · `1=lookupKey + sequenceEnd, 2=feedbackFlags, 3=feedbackParam, 4=?`
@@ -471,10 +482,12 @@ B091 与 B092 共用查找键。位集分支按信封槽 s 取字 s >> 5，位�
 - F13E (associated) · `1=effectSelector, 2=partIndex, 3=durationSeconds, 4=localPoint`
 - F140 (associated) · `1=?`
 - F141 (associated) · `1=objectReference`
-- F142 (associated) · `3=?`
+- F142 (associated) · `1=worldPoint, 2=markerId, 3=markerType`
 - F143 (associated) · `1=forceBenchmark`
-- F14B (associated) · `1=?, 2=?, 3=?`
-- F14C (associated) · `3=?, 4=?, 5=?`
+- F144 (associated) · `1=directionByteA, 2=directionByteB, 3=directionByteC, 4=effectFlags`
+- F148 (associated) · `1=evName`
+- F14B (associated) · `1=?, 2=?, 3=?, 4=damageObjectIndex, 5=damageEntryIndex, 6=entryArgument`
+- F14C (associated) · `1=entryKey, 3=?, 4=?, 5=?`
 - F14D (associated) · `1=periscopeRequest`
 - F14F (associated) · `1=slot, 2=flag, 3=command, 4=extra, 5=position, 6=nodeParam, 7=sequence`
 - F150 (associated) · `1=slot, 2=flag, 3=nodeParam`
@@ -675,9 +688,9 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | D00B #1 | memberIndex | WAP | bits32 → bits32 | — | 00000000 | 入口 · 分支 · 运算 · 写入 |
 | D00B #2 | motionMultiplier | WAP | f32 → f32 | member.motionMultiplier = x | 00000000 | 入口 · 写入 |
 | D00F #1 | attachablesBlock | W | B → B | — | ? | 未读 |
-| D01F #1 | ? | WAP | ? → ? | — | ? | 入口 / 跨函数  / 假设返回值  |
-| D01F #2 | ? | WAP | ? → ? | — | ? | 入口 / 跨函数  / 假设返回值  |
-| D01F #3 | ? | WAP | ? → ? | — | 00000000 | 入口 / 跨函数 分支, 调用现场, 运算 / 假设返回值  |
+| D01F #1 | position | WAP | 3*f32 → 3*f32 | — | ? | 入口 / 跨函数  / 假设返回值  |
+| D01F #2 | scale | WAP | f32 → f32 | — | ? | 入口 / 跨函数  / 假设返回值  |
+| D01F #3 | effectId | WAP | i32 → i32 | — | 00000000 | 入口 / 跨函数 分支, 调用现场, 运算 / 假设返回值  |
 | D020 #1 | turretIndex | WRAP | bits32 → bits32 | — | ? | 入口 · 分支 · 调用现场 · 运算 · 写入 / 跨函数 ✓ 运算, 写入 / 假设返回值 ✓ 运算, 写入 |
 | D020 #2 | control0 | WRAP | f32 → f32 | — | ? | 入口 · 写入 / 跨函数 ✓ 写入 / 假设返回值 ✓ 写入 |
 | D020 #3 | control1 | WRAP | f32 → f32 | — | ? | 入口 · 写入 / 跨函数 ✓ 写入 / 假设返回值 ✓ 写入 |
@@ -690,39 +703,39 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | D041 #1 | slot | WAP | i16 → i16 | — | 0000 | 入口 · 分支 · 运算 · 写入 |
 | D041 #2 | usePoint | W | bit → bit | — | 00 | 入口 · 写入 |
 | D041 #3 | referencePoint | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 入口 · 写入 |
-| D043 #1 | ? | WR | ? → ? | — | ? | 入口 · 写入 |
-| D043 #2 | ? | W | ? → ? | — | ? | 入口 · 写入 |
-| D043 #3 | ? | WR | ? → ? | — | ? | 入口 · 写入 |
-| D043 #4 | ? | W | ? → ? | — | ? | 入口 · 写入 |
-| D043 #5 | ? | W | ? → ? | — | ? | 入口 · 写入 |
-| D043 #6 | ? | W | bit → bit | — | ? | 入口 · 写入 |
-| D043 #7 | objectReference | WR | E → E | — | ? | 入口 · 写入 |
+| D043 #1 | ? | WR | 4*f32 → 4*f32 | camera block fallback (0,0,0,1) | ? | 入口 · 写入 |
+| D043 #2 | ? | W | 3*f32 → 3*f32 | camera block fallback (1,1,1) | ? | 入口 · 写入 |
+| D043 #3 | ? | WR | f32 → f32 | — | ? | 入口 · 写入 |
+| D043 #4 | ? | W | 3*f32 → 3*f32 | camera block fallback (0,0,0) | ? | 入口 · 写入 |
+| D043 #5 | ? | W | 3*f32 → 3*f32 | — | ? | 入口 · 写入 |
+| D043 #6 | cameraStateBit | W | bit → bit | does not gate #7 | ? | 入口 · 写入 |
+| D043 #7 | objectReference | WR | E → E | start at bit 481 for mask 0xFE, consume 16, 24 or 32 bits according to EID tag | ? | 入口 · 写入 |
 | D044 #1 | cameraListSlot | WP | bits32 → bits32 | — | 00000000 | 入口 · 写入 |
 | D045 #1 | localPlayer | WP | i32 → i32 | — | 00000000 | 入口 · 分支 · 调用现场 · 运算 / 跨函数  |
 | D045 #2 | ? | WP | bits32 → bits32 | — | 00000000 | 局部 |
 | D046 #1 | ? | WAP | ? → ? | — | 0000 | 入口 · 分支 |
 | D046 #2 | ? | WAP | ? → ? | — | 0000 | 入口 · 分支 |
-| D079 #1 | ? | WP | ? → ? | — | 00000000 | 无入口 |
+| D079 #1 | unitKey | WP | u32 → u32 | — | 00000000 | 无入口 |
 | D079 #2 | ? | W | bit → bit | — | 00 | 无入口 |
 | D089 #1 | decalBlock | W | B → B | — | ? | 未读 / 假设返回值 分支 |
 | D089 #2 | mode | WA | u32 → u32 | 0 &lt;= mode &lt;= 3 | ? | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 分支, 调用现场, 运算 |
-| D08E #1 | ? | WRAP | ? → ? | — | ? | 局部 / 跨函数 ✓ 分支, 调用现场, 运算 / 假设返回值  |
-| D08E #2 | ? | WAP | ? → ? | — | ? | 入口 / 跨函数 ✓ 调用现场 / 假设返回值 调用现场 |
-| D08E #3 | ? | WRP | ? → ? | — | ? | 未读 |
-| D08E #4 | ? | WP | ? → ? | — | ? | 未读 / 跨函数 ✓ 分支, 调用现场, 运算 / 假设返回值 分支, 调用现场, 运算 |
+| D08E #1 | effectId | WRAP | i32 → i32 | — | ? | 局部 / 跨函数 ✓ 分支, 调用现场, 运算 / 假设返回值  |
+| D08E #2 | position | WAP | 3*f32 → 3*f32 | — | ? | 入口 / 跨函数 ✓ 调用现场 / 假设返回值 调用现场 |
+| D08E #3 | scale | WRP | f32 → f32 | — | ? | 未读 |
+| D08E #4 | direction | WP | 3*f32 → 3*f32 | direction feeds basis construction only when supplied | ? | 未读 / 跨函数 ✓ 分支, 调用现场, 运算 / 假设返回值 分支, 调用现场, 运算 |
 | D0AD #1 | delayed | W | bit → bit | — | 00 | 入口 · 调用现场 |
 | D0FE #1 | ? | W | ? → ? | — | ? | 无入口 |
 | D11B #1 | useKillStreaks | W | bit → bit | — | 00 | 入口 · 写入 |
 | D171 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 分支 · 写入 |
 | F015 #1 | effectCondition | WAP | i32 → i32 | — | ? | 入口 / 跨函数 分支, 调用现场, 运算, 写入 |
 | F015 #2 | selector + data | WAP | 16 + 32 → 16 + 32 | — | ? | 入口 · 写入 / 跨函数 写入 |
-| F016 #1 | ? | WP | ? → ? | — | 00000000 | 未读 |
-| F017 #1 | ? | WP | ? → ? | — | 00000000 | 未读 |
-| F01A #1 | ? | WAP | ? → ? | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
-| F01A #2 | ? | WAP | ? → ? | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
-| F01B #1 | ? | WAP | ? → ? | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
-| F01B #2 | ? | WAP | ? → ? | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
-| F01C #1 | ? | WAP | ? → ? | — | 00 | 入口 · 分支 · 运算 |
+| F016 #1 | partIndex | WP | bits32 → bits32 | — | 00000000 | 未读 |
+| F017 #1 | partIndex | WP | bits32 → bits32 | — | 00000000 | 未读 |
+| F01A #1 | triggerGroup | WAP | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
+| F01A #2 | memberSelector | WAP | i32 → i32 | -1 visits the group, otherwise match the member ordinal | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
+| F01B #1 | trigger | WAP | u8 → u8 | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
+| F01B #2 | groupAndAmmo | WAP | u8 → triggerGroup = q >> 4, ammoGroup = q & 15 | trigger and triggerGroup match · request ammunition group change | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
+| F01C #1 | weaponGroup | WAP | u8 → u8 | — | 00 | 入口 · 分支 · 运算 |
 | F026 #1 | axisIndex | WAP | u32 → u32 | — | 00000000 | 入口 · 分支 · 运算 · 写入 |
 | F026 #2 | axisSnapshot | WAP | f32 → f32 | — | 00000000 | 入口 · 写入 |
 | F026 #3 | enabled | W | bit → bit | — | 00 | 入口 · 分支 · 运算 · 写入 |
@@ -748,7 +761,7 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | F030 #11 | ? | WRAP | ? → ? | — | ? | 局部 |
 | F031 #1 | partKey | WRAP | u32 → u32 | — | 00000000 | 入口 · 调用现场 / 跨函数 分支, 调用现场, 运算, 写入 |
 | F031 #2 | hashInput | WRAP | u32 → u32 | — | 00000000 | 入口 · 调用现场 / 跨函数 调用现场 |
-| F031 #3 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 调用现场 |
+| F031 #3 | stateSelector | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 调用现场 |
 | F031 #4 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 调用现场 |
 | F037 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 分支 |
 | F037 #2 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 局部 |
@@ -758,7 +771,7 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | F04D #3 | ? | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 未读 |
 | F04D #4 | ? | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 未读 |
 | F04D #5 | ? | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 未读 |
-| F04E #1 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 / 跨函数 分支, 调用现场, 运算 / 假设返回值 分支, 调用现场, 运算, 写入 |
+| F04E #1 | deathPosition | WP | 3*f32 → 3*f32 | explosion path requires y - surfaceHeight > 10 | 000000000000000000000000 | 未读 / 跨函数 分支, 调用现场, 运算 / 假设返回值 分支, 调用现场, 运算, 写入 |
 | F04F #1 | fragmentIndex | WAP | index & 255 or constant 1 → u8 | unit version matches | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
 | F04F #2 | unitVersion | WAP | u8 → u8 | — | 00 | 入口 · 分支 · 调用现场 |
 | F04F #3 | ? | WP | f32(globalDouble) → f32 | — | 00000000 | 未读 |
@@ -851,7 +864,7 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | F09F #1 | triggerNo | WAP | i16 → i16 | 0 &lt;= triggerNo &lt; groupCount | 0000 | 入口 · 分支 · 调用现场 · 运算 · 写入 |
 | F09F #2 | gunNo | WAP | i16 → i16 | 0 &lt;= gunNo &lt; gunCount | 0000 | 入口 · 分支 · 调用现场 · 运算 · 写入 |
 | F09F #3 | beltRounds | WAP | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 · 写入 / 跨函数 调用现场, 写入 |
-| F0A0 #1 | ? | WAP | ? → ? | — | 00000000 | 入口 · 分支 · 调用现场 · 运算 |
+| F0A0 #1 | trigger | WAP | i32 → i32 | visit non-null weapons in the trigger group | 00000000 | 入口 · 分支 · 调用现场 · 运算 |
 | F0A1 #1 | triggerGroup | WAP | i8 → i8 | — | 00 | 入口 · 分支 · 写入 |
 | F0A1 #2 | reloadTime | WAP | bits32 → bits32 | — | 00000000 | 入口 · 分支 · 调用现场 · 运算 · 写入 |
 | F0A5 #1 | artilleryPoint | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 局部 / 跨函数 ✓ 分支, 运算 |
@@ -871,12 +884,12 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | F0AC #9 | ? | WRA | ? → ? | — | 00000000 | 局部 / 跨函数  / 假设返回值  |
 | F0AC #10 | ? | WRA | ? → ? | — | 00000000 | 局部 / 跨函数 调用现场 / 假设返回值 调用现场 |
 | F0AC #11 | ? | WRA | ? → ? | — | 00000000 | 局部 / 跨函数 调用现场 / 假设返回值 调用现场 |
-| F0AC #12 | ? | WRAP | ? → ? | — | 00000000 | 入口 · 调用现场 / 跨函数 分支, 调用现场, 运算, 写入 / 假设返回值 ✓ 调用现场 |
+| F0AC #12 | damageTypeInput | WRAP | i32 → -1 if x &lt; 0 else x before validation | — | 00000000 | 入口 · 调用现场 / 跨函数 分支, 调用现场, 运算, 写入 / 假设返回值 ✓ 调用现场 |
 | F0AC #13 | ? | WRA | ? → ? | — | 00000000 | 局部 / 跨函数  / 假设返回值  |
 | F0AC #14 | ? | W | bit → bit | — | 00 | 局部 / 跨函数 分支, 调用现场 / 假设返回值 分支, 调用现场 |
-| F0B1 #1 | ? | WAP | ? → ? | — | 00 | 入口 |
-| F0B1 #2 | ? | WAP | ? → ? | — | 00 | 局部 |
-| F0B1 #3 | ? | WAP | ? → ? | — | 00 | 局部 |
+| F0B1 #1 | weaponSlot | WAP | u8 → u8 | slot &lt; count and weapon present with expected type | 00 | 入口 |
+| F0B1 #2 | beltIdx | WAP | u8 → u8 | beltIdx &lt; beltCount · store selected belt | 00 | 局部 |
+| F0B1 #3 | beltCounterPhase | WAP | u8 → u8 | d = q - old % max(1,period). If d != 0 store (old + d) & 65535 | 00 | 局部 |
 | F0B2 #1 | p0 | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 无入口 |
 | F0B2 #2 | p1 | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 无入口 |
 | F0B2 #3 | color0 | WRP | u8 → u8 | — | 00 | 无入口 |
@@ -967,7 +980,7 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | F0E8 #2 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 |
 | F0E8 #3 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 |
 | F0E8 #4 | ? | WRP | ? → ? | — | 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | 未读 |
-| F0E9 #1 | ? | W | ? → ? | — | ? | 未读 / 跨函数 运算 / 假设返回值 运算 |
+| F0E9 #1 | hitEffectStream | W | S → S | — | ? | 未读 / 跨函数 运算 / 假设返回值 运算 |
 | F0EC #1 | ? | W | ? → ? | — | ? | 未读 / 跨函数 分支, 调用现场, 运算 / 假设返回值 分支, 调用现场, 运算 |
 | F0EF #1 | recordIndex | W | u8 → u8 | — | 00 | 局部 / 假设返回值 调用现场 |
 | F0EF #2 | recordValues | W | S → S | read i16 and sign extend to i32, bounded by local count | ? | 未读 / 跨函数 运算 |
@@ -1019,19 +1032,19 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | F125 #1 | lockRequest | W | bit → bit | if request != (state > 0): pending = !applied | 00 | 入口 · 分支 · 运算 · 写入 |
 | F125 #2 | weaponTrigger | WAP | i32 → i32 | 0 &lt;= slot &lt;= 7 | 00000000 | 入口 · 分支 · 运算 |
 | F126 #1 | lockRequest | W | bit → bit | if request != (state > 0): pending = !applied | 00 | 入口 · 分支 · 运算 · 写入 |
-| F126 #2 | weaponTrigger | WAP | i32 → i32 | 0 &lt;= slot &lt;= 7 | 00000000 | 入口 · 分支 · 运算 |
+| F126 #2 | weaponTrigger | WAP | i32 → i32 | only decode wire trigger for mask & 4, require mapped seeker slot in 0..7 | 00000000 | 入口 · 分支 · 运算 |
 | F127 #1 | extinguishAssistee | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 分支 · 调用现场 |
 | F127 #2 | requestedState | W | bit → bit | — | 00 | 局部 |
 | F128 #1 | extinguishAssistant | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 写入 |
 | F128 #2 | requestedState | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
-| F129 #1 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 |
-| F129 #2 | ? | WRAP | ? → ? | — | 00000000 | 局部 |
-| F129 #3 | ? | WRAP | ? → ? | — | 00000000 | 入口 · 调用现场 |
-| F129 #4 | ? | W | bit → bit | — | 00 | 未读 |
-| F129 #5 | ? | WRAP | ? → ? | — | 00000000 | 局部 |
+| F129 #1 | enabled | W | bit → bit | — | 00 | 入口 · 调用现场 |
+| F129 #2 | supportSlot | WRAP | i32 → i32 | — | 00000000 | 局部 |
+| F129 #3 | catapult | WRAP | i32 → i32 | skip catapult for negative index | 00000000 | 入口 · 调用现场 |
+| F129 #4 | switchRequested | W | bit → bit | — | 00 | 未读 |
+| F129 #5 | supportState | WRAP | f32 → f32 | — | 00000000 | 局部 |
 | F12A #1 | sightDistance | WAP | f32 → f32 | unit valid && !isnan(q) && q != previous | 00000000 | 入口 · 分支 · 调用现场 · 运算 |
 | F131 #1 | actionIndex | WAP | i32 → i32 | — | 00000000 | 入口 · 写入 |
-| F133 #1 | ? | WP | ? → ? | — | ? | 未读 |
+| F133 #1 | weaponReferencePair | WP | u16 + u32 → shortId + weaponKey | — | ? | 未读 |
 | F133 #2 | ? | W | bit → bit | — | ? | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
 | F133 #3 | ? | W | bit → bit | — | ? | 入口 · 调用现场 / 跨函数 ✓ 调用现场, 运算 |
 | F133 #4 | ? | WR | ? → ? | — | ? | 未读 |
@@ -1052,22 +1065,22 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | F140 #2 | ? | WAP | ? → ? | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
 | F141 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 / 假设返回值 ✓ 分支, 调用现场, 运算 |
 | F141 #2 | ? | WAP | ? → ? | — | 000000000000000000000000 | 局部 |
-| F142 #1 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 / 跨函数 ✓ 写入 |
-| F142 #2 | ? | WAP | ? → ? | — | 00000000 | 入口 · 调用现场 / 跨函数 分支, 调用现场, 运算, 写入 |
-| F142 #3 | ? | W | bit → bit | — | 00 | 入口 · 分支 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
+| F142 #1 | worldPoint | WP | 3*f32 → 3*f32 | map uses (x,z), HUD projects (x,y,z) | 000000000000000000000000 | 未读 / 跨函数 ✓ 写入 |
+| F142 #2 | markerId | WAP | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 / 跨函数 分支, 调用现场, 运算, 写入 |
+| F142 #3 | markerType | W | bit → bit | — | 00 | 入口 · 分支 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
 | F143 #1 | forceBenchmark | W | bit → bit | — | 00 | 入口 · 写入 |
-| F144 #1 | ? | WRAP | ? → ? | — | 00 | 入口 / 跨函数 调用现场, 运算 |
-| F144 #2 | ? | WRAP | ? → ? | — | 00 | 入口 / 跨函数 调用现场, 运算 |
-| F144 #3 | ? | WRAP | ? → ? | — | 00 | 入口 / 跨函数 分支, 调用现场, 运算 |
-| F144 #4 | ? | WRAP | ? → ? | — | 00 | 局部 / 跨函数 调用现场 |
-| F148 #1 | ? | WA | ? → ? | — | ? | 局部 |
+| F144 #1 | directionByteA | WRAP | u8 → u8 | — | 00 | 入口 / 跨函数 调用现场, 运算 |
+| F144 #2 | directionByteB | WRAP | u8 → u8 | — | 00 | 入口 / 跨函数 调用现场, 运算 |
+| F144 #3 | directionByteC | WRAP | u8 → u8 | — | 00 | 入口 / 跨函数 分支, 调用现场, 运算 |
+| F144 #4 | effectFlags | WRAP | u8 → accumulated flags, crew hit = (q & 4) != 0 | — | 00 | 局部 / 跨函数 调用现场 |
+| F148 #1 | evName | WA | V → V | — | ? | 局部 |
 | F14B #1 | ? | W | bit → bit | — | ? | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场 |
 | F14B #2 | ? | W | bit → bit | — | ? | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场 |
 | F14B #3 | ? | W | bit → bit | — | ? | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场 |
-| F14B #4 | ? | WRAP | ? → ? | — | ? | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
-| F14B #5 | ? | WRAP | ? → ? | — | ? | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
-| F14B #6 | ? | WP | ? → ? | — | ? | 未读 |
-| F14C #1 | ? | WRAP | ? → ? | — | 00 | 入口 · 分支 · 调用现场 · 运算 |
+| F14B #4 | damageObjectIndex | WRAP | bits32 → bits32 | — | ? | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
+| F14B #5 | damageEntryIndex | WRAP | bits32 → bits32 | — | ? | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
+| F14B #6 | entryArgument | WP | u16 + u32 → ref16 + aux32 | — | ? | 未读 |
+| F14C #1 | entryKey | WRAP | u8 → u8 | — | 00 | 入口 · 分支 · 调用现场 · 运算 |
 | F14C #3 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 写入 |
 | F14C #4 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 写入 |
 | F14C #5 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |

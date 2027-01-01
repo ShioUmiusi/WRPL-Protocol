@@ -27,8 +27,8 @@ For the masked-width-table layout, read its relative offset at `+0` (`u16`) and 
 ## Units and weapons
 
 - `F073` and `F074` share a ground movement reader. The ID alone cannot establish replay origin. `F0DB` batches weapon positions keyed by full EID.
-- `F01B` † carries firing state (group and unknown value, both `u8`). Match `F01C` stop events by entity and group (`u8`). Refreshes and repeated stops make event counts unreliable for counting shots.
-- `F0B1` records a single shot as three `u8` fields. The first may index the weapon configuration, the others are unresolved. Salvo timing alone cannot identify the barrel.
+- `F01B` † carries a trigger byte and packed byte q. The trigger group is `q >> 4` and the requested ammunition group is `q & 15`. A request alone does not confirm a switch. Match `F01C` stop events by entity and weapon group. Repeated notifications cannot count shots.
+- `F0B1` single shot. The three u8 fields select a unit weapon slot, belt index `beltIdx` and counter phase q. Check slot bounds, weapon presence and type, then require `beltIdx < beltCount`. For the selected belt, let C be the old unsigned 16-bit counter and L the signed period parameter. Compute `d = q - C % max(1,L)`. When d is nonzero, store `(C + d) & 65535`. For example, C=5, L=3, q=1 yields 4. The receiver does not reduce q again.
 - `F04B` ‡ has an empty body. It is associated with unit death. Track entity destruction separately.
 
 ## Logistics
@@ -72,6 +72,8 @@ Client 2.63.0.50 writes `FE 01` at +2, the ULEB128 encoding of mask 0xFE. Count 
 | Otherwise | Set `V = W + 65536 * read_u16le()` and compute `(((V >> 2) & 0xfffff) << 10) \| (V >> 22)` using unsigned arithmetic |
 
 EID zero is invalid and can coexist with #6 set. Nonzero references can resolve to entities such as rockets or bombs. The reference alone does not establish an aiming target. Rounding the field end up to a byte gives width-table offsets of 63, 64 and 65 respectively. The current reader and writer support the 32-bit form, which remains unobserved in the checked D043 records.
+
+**Version scope**　For 101163, 101196, 101201 and 101233, field #7 may disagree with the EID tag rule above. Check the layout and width first. Preserve incompatible fields as raw bits without resolving an entity.
 
 ### Reflection inner payloads in `F02D`, `F0AA`, and `D136`
 

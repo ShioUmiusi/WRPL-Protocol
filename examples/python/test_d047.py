@@ -8,10 +8,18 @@ import json
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 
-from d047 import D047DecodeError, decode_d047_slots, main
+from d047 import decode_d047_stream, D047DecodeError, decode_d047_slots, main
 
 
 class DecodeD047Tests(unittest.TestCase):
+    def test_stream_length(self):
+        for n, prefix in [(0, "00"), (2, "20"), (7, "70"), (8, "8001"), (16, "8002")]:
+            raw = bytes.fromhex(prefix) + bytes.fromhex("0900") * n
+            self.assertEqual(decode_d047_stream(raw)["slot_raw_values"], (9,) * n)
+        for b in (b"", bytes([128]), bytes([1, 0]), bytes([16, 0]), bytes(2)):
+            with self.assertRaises(D047DecodeError):
+                decode_d047_stream(b)
+
     def test_two_slots_little_endian(self) -> None:
         decoded = decode_d047_slots(bytes.fromhex("20 39 05 00 00"))
         self.assertEqual(decoded["slot_count"], 2)
@@ -77,8 +85,8 @@ class CommandLineTests(unittest.TestCase):
             {
                 "slot_count": 2,
                 "slot_raw_values": [1337, 0],
-                "low_nibble": 0,
-                "low_nibble_meaning": "unknown",
+                "bit_length": 32,
+                "prefix_bytes": 1,
             },
         )
 
@@ -87,7 +95,7 @@ class CommandLineTests(unittest.TestCase):
         with redirect_stderr(error):
             status = main(["20 01 00"])
         self.assertEqual(status, 2)
-        self.assertIn("requires 5 bytes", error.getvalue())
+        self.assertIn("length mismatch", error.getvalue())
 
 
 if __name__ == "__main__":

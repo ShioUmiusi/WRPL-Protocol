@@ -6,11 +6,11 @@ title: 发动机与转速遥测
 
 `0xD047` 是带实体作用域的 MPI 记录。先把编号前的实体引用解析为 ECS 航空实体。该引用指向飞机，不指向某一台发动机或某一气缸。
 
-编号之后先读控制字节 `b`，再按以下方式解码正文：
+从编号后读取 ULEB128 有效位长 `N`。
 
-1. 令槽位数 `n = b >> 4`。低四位 `b & 0x0F` 应原样保留；其含义未知，在所有已核实的布局中均为零。
-2. 正文长度必须等于 `1 + 2n`。
-3. 读取 `n` 个小端无符号 16 位值。各位置是固定顺序的发动机槽位，并非只列出当前工作的发动机。
+1. 要求 `N % 16 == 0`，槽位数为 `N / 16`。
+2. 总字节数为前缀字节数加 `N / 8`。例如 `80 01` 表示 128 位，后接 8 个槽。旧版单字节读取器只适用于前缀小于 128 的整槽格式。
+3. 按配置顺序读取小端 u16，保留值为零的槽。
 
 `n` 等于被引用飞机的飞行模型配置中顶层 `EngineN` 条目数。槽位限值可由 `EngineN.Main` 读取；若 `EngineN.Type` 指向共享发动机类型，则由 `EngineTypeK.Main` 读取。该计数表示已分配的推进槽位。一个槽位可以在其他槽位非零时仍为零，全零数组也仍属于具有完整槽位数的飞机。不能把非零字段数当作正在运转的发动机数。
 
@@ -21,13 +21,13 @@ title: 发动机与转速遥测
 仓库提供仅依赖标准库的读取器，输入从 `0xD047` 编号之后开始。在 `examples/python` 中可这样导入：
 
 ```python
-from d047 import decode_d047_slots
+from d047 import decode_d047_stream
 
 # 合成字节：两个槽位的原始值为 1337 和 0。
-decoded = decode_d047_slots(bytes.fromhex("20 39 05 00 00"))
+decoded = decode_d047_stream(bytes.fromhex("20 39 05 00 00"))
 print(decoded["slot_count"])       # 2
 print(decoded["slot_raw_values"])  # (1337, 0)
-print(decoded["low_nibble"])       # 0
+print(decoded["bit_length"])       # 32
 ```
 
 畸形正文会抛出 `D047DecodeError`。也可从仓库根目录用命令行读取同一组合成输入：

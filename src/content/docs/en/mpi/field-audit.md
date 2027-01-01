@@ -84,22 +84,22 @@ Partial rows cover selected inner structures. Unsegmented rows do not imply empt
 | D00A Infantry member reference position | table | 2 | 2 | 2 | 2 | 1 | 2 |
 | D00B Infantry member motion multiplier | table | 2 | 2 | 2 | 2 | 1 | 2 |
 | D00F Unit attachable configuration | table | 1 | 1 | 1 | 1 | 0 | 1 |
-| D01F Shell airburst effect | table | 3 | 0 | 0 | 0 | 0 | 3 |
+| D01F Shell airburst effect | table | 3 | 3 | 3 | 3 | 2 | 3 |
 | D020 Linked turret two-component control update | table | 4 | 3 | 3 | 3 | 3 | 4 |
 | D039 Deferred construction data for replicated objects | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | D03E One 32-bit and three 96-bit fields | table | 4 | 0 | 0 | 0 | 0 | 4 |
 | D03F Cutscene timer state | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | D041 Weapon slot aim reference and angle cache control | table | 3 | 3 | 3 | 3 | 2 | 3 |
-| D043 Replay camera parameters | table | 7 | 1 | 2 | 2 | 2 | 7 |
+| D043 Replay camera parameters | table | 7 | 2 | 7 | 7 | 7 | 7 |
 | D044 Camera control list slot synchronization | table | 1 | 1 | 1 | 1 | 0 | 1 |
 | D045 Set local player number | table | 2 | 1 | 2 | 2 | 0 | 2 |
 | D046 Unit weapon reload event | table | 2 | 0 | 0 | 0 | 0 | 2 |
 | D047 Per-slot aircraft engine state; RPM interpretation is a candidate, exact units undetermined | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | D048 Aircraft collision-point effect batch | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | D04A Cockpit instrument input snapshot | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
-| D079 Asynchronous unit change notification | table | 2 | 0 | 1 | 1 | 1 | 2 |
+| D079 Asynchronous unit change notification | table | 2 | 1 | 2 | 2 | 2 | 2 |
 | D089 Decal list processing mode | table | 2 | 2 | 2 | 2 | 0 | 2 |
-| D08E Oriented self-destruction effect | table | 4 | 0 | 0 | 0 | 0 | 4 |
+| D08E Oriented self-destruction effect | table | 4 | 4 | 4 | 4 | 3 | 4 |
 | D0AD Unit delayed-state synchronization | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | D0FE Hit replay record | table | 1 | 0 | 0 | 0 | 0 | 1 |
 | D11B Kill streak rule flag | table | 1 | 1 | 1 | 1 | 1 | 1 |
@@ -110,19 +110,19 @@ Partial rows cover selected inner structures. Unsegmented rows do not imply empt
 | D178 Flight-model fuel stream | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F010 Leave mission request | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F015 Conditional explosion and damage effects | table | 2 | 2 | 2 | 2 | 0 | 2 |
-| F016 Damage smoke effect | table | 1 | 0 | 0 | 0 | 0 | 1 |
-| F017 Damage fire effect | table | 1 | 0 | 0 | 0 | 0 | 1 |
+| F016 Damage smoke effect | table | 1 | 1 | 1 | 1 | 0 | 1 |
+| F017 Damage fire effect | table | 1 | 1 | 1 | 1 | 0 | 1 |
 | F018 Simplified ground vehicle kill notification | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
-| F01A Single-shot trigger group and member selection | table | 2 | 0 | 0 | 0 | 0 | 2 |
-| F01B Ground weapon start fire | table | 2 | 0 | 0 | 0 | 0 | 2 |
-| F01C Cease-fire event. Events can repeat, so counting them cannot establish shot counts. | table | 1 | 0 | 0 | 0 | 0 | 1 |
+| F01A Single-shot trigger group and member selection | table | 2 | 2 | 2 | 2 | 1 | 2 |
+| F01B Ground weapon start fire | table | 2 | 2 | 2 | 2 | 0 | 2 |
+| F01C Cease-fire event. Events can repeat, so counting them cannot establish shot counts. | table | 1 | 1 | 1 | 1 | 0 | 1 |
 | F026 Turret axis 0 override | table | 3 | 3 | 3 | 3 | 2 | 3 |
 | F027 Turret axis 1 override | table | 3 | 3 | 3 | 3 | 2 | 3 |
 | F028 Mission trigger action | table | 3 | 0 | 0 | 0 | 0 | 3 |
 | F02D Reflection data batch including player slot records | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F02F Unit respawn request | table | 3 | 3 | 3 | 3 | 1 | 3 |
 | F030 Unit respawn | table | 11 | 3 | 5 | 5 | 3 | 11 |
-| F031 Damage part state update | table | 4 | 2 | 4 | 4 | 2 | 4 |
+| F031 Damage part state update | table | 4 | 3 | 4 | 4 | 2 | 4 |
 | F032 ? | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F033 Repair-related notification | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F037 Local target search timer for a detected unit | table | 2 | 2 | 2 | 2 | 2 | 2 |
@@ -130,7 +130,7 @@ Partial rows cover selected inner structures. Unsegmented rows do not imply empt
 | F03B Scripted HUD hint | table | 1 | 0 | 0 | 0 | 0 | 1 |
 | F04B Unit death event. Death alone does not establish entity destruction. | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F04D Aircraft explosion event and fuel scaling | table | 5 | 2 | 5 | 5 | 4 | 5 |
-| F04E Unit death position | table | 1 | 0 | 0 | 0 | 0 | 1 |
+| F04E Unit death position | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | F04F Damage fragment version check | table | 3 | 2 | 3 | 3 | 1 | 3 |
 | F050 Unit bailout handling | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F052 Weapon slot azimuth and elevation | table | 4 | 4 | 4 | 4 | 3 | 4 |
@@ -175,15 +175,15 @@ Partial rows cover selected inner structures. Unsegmented rows do not imply empt
 | F09D Local player modification update | table | 3 | 0 | 0 | 0 | 0 | 3 |
 | F09E Airfield rearm request | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F09F Gun belt reload completed | table | 3 | 3 | 3 | 3 | 3 | 3 |
-| F0A0 Single-shot request for a ground weapon group | table | 1 | 0 | 0 | 0 | 0 | 1 |
+| F0A0 Single-shot request for a ground weapon group | table | 1 | 1 | 1 | 1 | 0 | 1 |
 | F0A1 Weapon reload schedule update | table | 2 | 2 | 2 | 2 | 0 | 2 |
 | F0A5 Artillery target coordinates | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | F0A6 Artillery strike at a designated location | table | 4 | 4 | 4 | 4 | 2 | 4 |
 | F0A7 Single-entry attack target reset | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | F0AA Single-record reflection update | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F0AB Damaged visual model node updates | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
-| F0AC Ground damage and destruction-model creation | table | 14 | 0 | 2 | 2 | 2 | 14 |
-| F0B1 Unit single-shot event. Timing alone cannot identify the barrel during a salvo. | table | 3 | 0 | 0 | 0 | 0 | 3 |
+| F0AC Ground damage and destruction-model creation | table | 14 | 1 | 3 | 3 | 2 | 14 |
+| F0B1 Unit single-shot event. Timing alone cannot identify the barrel during a salvo. | table | 3 | 3 | 3 | 3 | 3 | 3 |
 | F0B2 Debug line drawing | table | 7 | 7 | 7 | 7 | 2 | 7 |
 | F0B3 Debug sphere drawing | table | 8 | 3 | 8 | 8 | 2 | 8 |
 | F0B6 Cutscene timer completion and flight camera update | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -219,7 +219,7 @@ Partial rows cover selected inner structures. Unsegmented rows do not imply empt
 | F0E6 Tank local impulse and application point | table | 2 | 2 | 2 | 2 | 2 | 2 |
 | F0E7 Ground model kill effect and spatial clipping | table | 3 | 0 | 0 | 0 | 0 | 3 |
 | F0E8 Ground-model transform update | table | 4 | 0 | 0 | 0 | 0 | 4 |
-| F0E9 Unit hit effect notification | table | 1 | 0 | 0 | 0 | 0 | 1 |
+| F0E9 Unit hit effect notification | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | F0EC Show or hide a mission prompt | table | 1 | 0 | 0 | 0 | 0 | 1 |
 | F0ED Local item pickup notification | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F0EF Race range record sequence | table | 2 | 2 | 2 | 2 | 0 | 2 |
@@ -262,13 +262,13 @@ Partial rows cover selected inner structures. Unsegmented rows do not imply empt
 | F126 Ground weapon lock request | table | 2 | 2 | 2 | 2 | 2 | 2 |
 | F127 Prepare to assist extinguishing | table | 2 | 2 | 2 | 2 | 2 | 2 |
 | F128 Request extinguishing help | table | 2 | 2 | 2 | 2 | 2 | 2 |
-| F129 Support unit activation state and catapult | table | 5 | 0 | 2 | 2 | 2 | 5 |
+| F129 Support unit activation state and catapult | table | 5 | 5 | 5 | 5 | 3 | 5 |
 | F12A Sight distance setting | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | F12F Terrain comparison position and two elevation grids | partial | 13 | 12 | 13 | 13 | 0 | 0 |
 | F130 Countermeasure trigger and smoke feedback | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F131 Current action bar selection | table | 1 | 1 | 1 | 1 | 0 | 1 |
 | F132 Shot failed while active protection was working | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
-| F133 Unit-related explosion notification | table | 4 | 0 | 2 | 2 | 2 | 4 |
+| F133 Unit-related explosion notification | table | 4 | 1 | 3 | 3 | 3 | 4 |
 | F134 Support aircraft change request slot | table | 1 | 0 | 0 | 0 | 0 | 1 |
 | F139 Ship primary and secondary trigger coupling | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | F13A Ground-model damage notification index and ratio | table | 2 | 2 | 2 | 2 | 2 | 2 |
@@ -278,12 +278,12 @@ Partial rows cover selected inner structures. Unsegmented rows do not imply empt
 | F13E Aircraft hit trail effect | table | 4 | 4 | 4 | 4 | 3 | 4 |
 | F140 Unit control association release and target selection | table | 2 | 0 | 1 | 1 | 1 | 2 |
 | F141 UAV target designation point request | table | 2 | 1 | 1 | 1 | 1 | 2 |
-| F142 Timed HUD and tactical map marker | table | 3 | 0 | 1 | 1 | 1 | 3 |
+| F142 Timed HUD and tactical map marker | table | 3 | 3 | 3 | 3 | 2 | 3 |
 | F143 Benchmark mode setting | table | 1 | 1 | 1 | 1 | 1 | 1 |
-| F144 Unit hit direction and effect mask | table | 4 | 0 | 0 | 0 | 0 | 4 |
-| F148 Mission music event selection | table | 1 | 0 | 0 | 0 | 0 | 1 |
-| F14B Damage model entry state and effect selection | table | 6 | 0 | 3 | 3 | 3 | 6 |
-| F14C Ship part damage effect control | table | 4 | 0 | 3 | 3 | 3 | 4 |
+| F144 Unit hit direction and effect mask | table | 4 | 4 | 4 | 4 | 0 | 4 |
+| F148 Mission music event selection | table | 1 | 1 | 1 | 1 | 0 | 1 |
+| F14B Damage model entry state and effect selection | table | 6 | 3 | 6 | 6 | 5 | 6 |
+| F14C Ship part damage effect control | table | 4 | 1 | 4 | 4 | 4 | 4 |
 | F14D Periscope enable request | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | F14F Strategy order node insertion with slot | table | 7 | 7 | 7 | 7 | 2 | 7 |
 | F150 Strategy order node cleanup with slot | table | 3 | 3 | 3 | 3 | 1 | 3 |
@@ -365,26 +365,34 @@ B091 and B092 share a lookup key. The bitset path uses envelope slot s, word s >
 - D00A (associated) · `1=memberIndex, 2=referencePosition`
 - D00B (associated) · `1=memberIndex, 2=motionMultiplier`
 - D00F (associated) · `1=attachablesBlock`
+- D01F (associated) · `1=position, 2=scale, 3=effectId`
 - D020 (associated) · `1=turretIndex, 2=control0, 3=control1`
 - D03F (associated) · `1=cutsceneTimerState`
 - D041 (associated) · `1=slot, 2=usePoint, 3=referencePoint`
-- D043 (associated) · `6=?, 7=objectReference`
+- D043 (associated) · `1=?, 2=?, 3=?, 4=?, 5=?, 6=cameraStateBit, 7=objectReference`
 - D044 (associated) · `1=cameraListSlot`
 - D045 (associated) · `1=localPlayer, 2=?`
-- D079 (associated) · `2=?`
+- D079 (associated) · `1=unitKey, 2=?`
 - D089 (associated) · `1=decalBlock, 2=mode`
+- D08E (associated) · `1=effectId, 2=position, 3=scale, 4=direction`
 - D0AD (associated) · `1=delayed`
 - D11B (associated) · `1=useKillStreaks`
 - D171 (associated) · `1=objectReference`
 - F015 (associated) · `1=effectCondition, 2=selector + data`
+- F016 (associated) · `1=partIndex`
+- F017 (associated) · `1=partIndex`
+- F01A (associated) · `1=triggerGroup, 2=memberSelector`
+- F01B (associated) · `1=trigger, 2=groupAndAmmo`
+- F01C (associated) · `1=weaponGroup`
 - F026 (associated) · `1=axisIndex, 2=axisSnapshot, 3=enabled`
 - F027 (associated) · `1=axisIndex, 2=axisSnapshot, 3=enabled`
 - F02F (associated) · `1=base, 2=onPlayer, 3=pos`
 - F030 (associated) · `2=position, 6=?, 7=?, 8=spawnBase, 9=spawnArea`
-- F031 (associated) · `1=partKey, 2=hashInput, 3=?, 4=?`
+- F031 (associated) · `1=partKey, 2=hashInput, 3=stateSelector, 4=?`
 - F037 (associated) · `1=objectReference, 2=objectReference`
 - F038 (associated) · `1=?, 2=?, 3=?, 4=?, 5=?, 6=?, 7=?, 8=direction, 9=flaggedIndex, 10=scalar, 11=present, 12=objectReference, 13=normalized`
 - F04D (associated) · `1=mode, 2=fuelIndex, 3=?, 4=?, 5=?`
+- F04E (associated) · `1=deathPosition`
 - F04F (associated) · `1=fragmentIndex, 2=unitVersion, 3=?`
 - F052 (associated) · `1=unitVersion, 2=slot, 3=azimuth, 4=elevation`
 - F055 (associated) · `1=?, 2=?`
@@ -405,11 +413,13 @@ B091 and B092 share a lookup key. The bitset path uses envelope slot s, word s >
 - F095 (associated) · `1=team, 2=disableAfter`
 - F09C (associated) · `1=economyKey, 2=lookupA, 3=lookupB, 4=quantityDelta`
 - F09F (associated) · `1=triggerNo, 2=gunNo, 3=beltRounds`
+- F0A0 (associated) · `1=trigger`
 - F0A1 (associated) · `1=triggerGroup, 2=reloadTime`
 - F0A5 (associated) · `1=artilleryPoint`
 - F0A6 (associated) · `1=targetCenter, 2=seed, 3=startTime, 4=lookupKey`
 - F0A7 (associated) · `1=objectReference`
-- F0AC (associated) · `1=?, 14=?`
+- F0AC (associated) · `1=?, 12=damageTypeInput, 14=?`
+- F0B1 (associated) · `1=weaponSlot, 2=beltIdx, 3=beltCounterPhase`
 - F0B2 (associated) · `1=p0, 2=p1, 3=color0, 4=color1, 5=color2, 6=color3, 7=displayParam`
 - F0B3 (associated) · `1=center, 2=radius, 3=?, 4=?, 5=?, 6=?, 7=?, 8=displayParam`
 - F0BC (associated) · `1=objectRef, 2=eventStream`
@@ -432,6 +442,7 @@ B091 and B092 share a lookup key. The bitset path uses envelope slot s, word s >
 - F0E2 (associated) · `1=start, 2=withMedkit`
 - F0E3 (associated) · `1=unitVersion, 2=stateScalar, 3=matchKey, 4=stateStream`
 - F0E6 (associated) · `1=localImpulse, 2=localPoint`
+- F0E9 (associated) · `1=hitEffectStream`
 - F0EF (associated) · `1=recordIndex, 2=recordValues`
 - F0F0 (associated) · `1=distanceMeters`
 - F0F6 (associated) · `1=onlyBinocularUse, 2=success`
@@ -459,11 +470,11 @@ B091 and B092 share a lookup key. The bitset path uses envelope slot s, word s >
 - F126 (associated) · `1=lockRequest, 2=weaponTrigger`
 - F127 (associated) · `1=extinguishAssistee, 2=requestedState`
 - F128 (associated) · `1=extinguishAssistant, 2=requestedState`
-- F129 (associated) · `1=?, 4=?`
+- F129 (associated) · `1=enabled, 2=supportSlot, 3=catapult, 4=switchRequested, 5=supportState`
 - F12A (associated) · `1=sightDistance`
 - F12F (associated) · `1=unitPos, 2=transform, 3=width, 4=height, 5=minLevel, 6=minDigLevel, 7=maxLevel, 8=?, 9=zeroHeightCode, 10=minDigHeight, 11=center, 12=radius, 13=spacing`
 - F131 (associated) · `1=actionIndex`
-- F133 (associated) · `2=?, 3=?`
+- F133 (associated) · `1=weaponReferencePair, 2=?, 3=?`
 - F139 (associated) · `1=arePriSecTriggersCombined`
 - F13A (associated) · `2=partIndex, 3=ratio`
 - F13C (associated) · `1=lookupKey + sequenceEnd, 2=feedbackFlags, 3=feedbackParam, 4=?`
@@ -471,10 +482,12 @@ B091 and B092 share a lookup key. The bitset path uses envelope slot s, word s >
 - F13E (associated) · `1=effectSelector, 2=partIndex, 3=durationSeconds, 4=localPoint`
 - F140 (associated) · `1=?`
 - F141 (associated) · `1=objectReference`
-- F142 (associated) · `3=?`
+- F142 (associated) · `1=worldPoint, 2=markerId, 3=markerType`
 - F143 (associated) · `1=forceBenchmark`
-- F14B (associated) · `1=?, 2=?, 3=?`
-- F14C (associated) · `3=?, 4=?, 5=?`
+- F144 (associated) · `1=directionByteA, 2=directionByteB, 3=directionByteC, 4=effectFlags`
+- F148 (associated) · `1=evName`
+- F14B (associated) · `1=?, 2=?, 3=?, 4=damageObjectIndex, 5=damageEntryIndex, 6=entryArgument`
+- F14C (associated) · `1=entryKey, 3=?, 4=?, 5=?`
 - F14D (associated) · `1=periscopeRequest`
 - F14F (associated) · `1=slot, 2=flag, 3=command, 4=extra, 5=position, 6=nodeParam, 7=sequence`
 - F150 (associated) · `1=slot, 2=flag, 3=nodeParam`
@@ -675,9 +688,9 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | D00B #1 | memberIndex | WAP | bits32 → bits32 | — | 00000000 | dispatch · branch · math · write |
 | D00B #2 | motionMultiplier | WAP | f32 → f32 | member.motionMultiplier = x | 00000000 | dispatch · write |
 | D00F #1 | attachablesBlock | W | B → B | — | ? | unread |
-| D01F #1 | ? | WAP | ? → ? | — | ? | dispatch / cross-call  / assumed return  |
-| D01F #2 | ? | WAP | ? → ? | — | ? | dispatch / cross-call  / assumed return  |
-| D01F #3 | ? | WAP | ? → ? | — | 00000000 | dispatch / cross-call branch, calls, math / assumed return  |
+| D01F #1 | position | WAP | 3*f32 → 3*f32 | — | ? | dispatch / cross-call  / assumed return  |
+| D01F #2 | scale | WAP | f32 → f32 | — | ? | dispatch / cross-call  / assumed return  |
+| D01F #3 | effectId | WAP | i32 → i32 | — | 00000000 | dispatch / cross-call branch, calls, math / assumed return  |
 | D020 #1 | turretIndex | WRAP | bits32 → bits32 | — | ? | dispatch · branch · calls · math · write / cross-call ✓ math, write / assumed return ✓ math, write |
 | D020 #2 | control0 | WRAP | f32 → f32 | — | ? | dispatch · write / cross-call ✓ write / assumed return ✓ write |
 | D020 #3 | control1 | WRAP | f32 → f32 | — | ? | dispatch · write / cross-call ✓ write / assumed return ✓ write |
@@ -690,39 +703,39 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | D041 #1 | slot | WAP | i16 → i16 | — | 0000 | dispatch · branch · math · write |
 | D041 #2 | usePoint | W | bit → bit | — | 00 | dispatch · write |
 | D041 #3 | referencePoint | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | dispatch · write |
-| D043 #1 | ? | WR | ? → ? | — | ? | dispatch · write |
-| D043 #2 | ? | W | ? → ? | — | ? | dispatch · write |
-| D043 #3 | ? | WR | ? → ? | — | ? | dispatch · write |
-| D043 #4 | ? | W | ? → ? | — | ? | dispatch · write |
-| D043 #5 | ? | W | ? → ? | — | ? | dispatch · write |
-| D043 #6 | ? | W | bit → bit | — | ? | dispatch · write |
-| D043 #7 | objectReference | WR | E → E | — | ? | dispatch · write |
+| D043 #1 | ? | WR | 4*f32 → 4*f32 | camera block fallback (0,0,0,1) | ? | dispatch · write |
+| D043 #2 | ? | W | 3*f32 → 3*f32 | camera block fallback (1,1,1) | ? | dispatch · write |
+| D043 #3 | ? | WR | f32 → f32 | — | ? | dispatch · write |
+| D043 #4 | ? | W | 3*f32 → 3*f32 | camera block fallback (0,0,0) | ? | dispatch · write |
+| D043 #5 | ? | W | 3*f32 → 3*f32 | — | ? | dispatch · write |
+| D043 #6 | cameraStateBit | W | bit → bit | does not gate #7 | ? | dispatch · write |
+| D043 #7 | objectReference | WR | E → E | start at bit 481 for mask 0xFE, consume 16, 24 or 32 bits according to EID tag | ? | dispatch · write |
 | D044 #1 | cameraListSlot | WP | bits32 → bits32 | — | 00000000 | dispatch · write |
 | D045 #1 | localPlayer | WP | i32 → i32 | — | 00000000 | dispatch · branch · calls · math / cross-call  |
 | D045 #2 | ? | WP | bits32 → bits32 | — | 00000000 | local |
 | D046 #1 | ? | WAP | ? → ? | — | 0000 | dispatch · branch |
 | D046 #2 | ? | WAP | ? → ? | — | 0000 | dispatch · branch |
-| D079 #1 | ? | WP | ? → ? | — | 00000000 | no entry |
+| D079 #1 | unitKey | WP | u32 → u32 | — | 00000000 | no entry |
 | D079 #2 | ? | W | bit → bit | — | 00 | no entry |
 | D089 #1 | decalBlock | W | B → B | — | ? | unread / assumed return branch |
 | D089 #2 | mode | WA | u32 → u32 | 0 &lt;= mode &lt;= 3 | ? | dispatch · calls / cross-call calls / assumed return branch, calls, math |
-| D08E #1 | ? | WRAP | ? → ? | — | ? | local / cross-call ✓ branch, calls, math / assumed return  |
-| D08E #2 | ? | WAP | ? → ? | — | ? | dispatch / cross-call ✓ calls / assumed return calls |
-| D08E #3 | ? | WRP | ? → ? | — | ? | unread |
-| D08E #4 | ? | WP | ? → ? | — | ? | unread / cross-call ✓ branch, calls, math / assumed return branch, calls, math |
+| D08E #1 | effectId | WRAP | i32 → i32 | — | ? | local / cross-call ✓ branch, calls, math / assumed return  |
+| D08E #2 | position | WAP | 3*f32 → 3*f32 | — | ? | dispatch / cross-call ✓ calls / assumed return calls |
+| D08E #3 | scale | WRP | f32 → f32 | — | ? | unread |
+| D08E #4 | direction | WP | 3*f32 → 3*f32 | direction feeds basis construction only when supplied | ? | unread / cross-call ✓ branch, calls, math / assumed return branch, calls, math |
 | D0AD #1 | delayed | W | bit → bit | — | 00 | dispatch · calls |
 | D0FE #1 | ? | W | ? → ? | — | ? | no entry |
 | D11B #1 | useKillStreaks | W | bit → bit | — | 00 | dispatch · write |
 | D171 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · branch · write |
 | F015 #1 | effectCondition | WAP | i32 → i32 | — | ? | dispatch / cross-call branch, calls, math, write |
 | F015 #2 | selector + data | WAP | 16 + 32 → 16 + 32 | — | ? | dispatch · write / cross-call write |
-| F016 #1 | ? | WP | ? → ? | — | 00000000 | unread |
-| F017 #1 | ? | WP | ? → ? | — | 00000000 | unread |
-| F01A #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · calls / cross-call ✓ branch, calls, math |
-| F01A #2 | ? | WAP | ? → ? | — | 00000000 | dispatch · calls / cross-call ✓ branch, calls, math |
-| F01B #1 | ? | WAP | ? → ? | — | 00 | dispatch · calls / cross-call ✓ branch, calls, math, write |
-| F01B #2 | ? | WAP | ? → ? | — | 00 | dispatch · calls / cross-call ✓ branch, calls, math |
-| F01C #1 | ? | WAP | ? → ? | — | 00 | dispatch · branch · math |
+| F016 #1 | partIndex | WP | bits32 → bits32 | — | 00000000 | unread |
+| F017 #1 | partIndex | WP | bits32 → bits32 | — | 00000000 | unread |
+| F01A #1 | triggerGroup | WAP | bits32 → bits32 | — | 00000000 | dispatch · calls / cross-call ✓ branch, calls, math |
+| F01A #2 | memberSelector | WAP | i32 → i32 | -1 visits the group, otherwise match the member ordinal | 00000000 | dispatch · calls / cross-call ✓ branch, calls, math |
+| F01B #1 | trigger | WAP | u8 → u8 | — | 00 | dispatch · calls / cross-call ✓ branch, calls, math, write |
+| F01B #2 | groupAndAmmo | WAP | u8 → triggerGroup = q >> 4, ammoGroup = q & 15 | trigger and triggerGroup match · request ammunition group change | 00 | dispatch · calls / cross-call ✓ branch, calls, math |
+| F01C #1 | weaponGroup | WAP | u8 → u8 | — | 00 | dispatch · branch · math |
 | F026 #1 | axisIndex | WAP | u32 → u32 | — | 00000000 | dispatch · branch · math · write |
 | F026 #2 | axisSnapshot | WAP | f32 → f32 | — | 00000000 | dispatch · write |
 | F026 #3 | enabled | W | bit → bit | — | 00 | dispatch · branch · math · write |
@@ -748,7 +761,7 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F030 #11 | ? | WRAP | ? → ? | — | ? | local |
 | F031 #1 | partKey | WRAP | u32 → u32 | — | 00000000 | dispatch · calls / cross-call branch, calls, math, write |
 | F031 #2 | hashInput | WRAP | u32 → u32 | — | 00000000 | dispatch · calls / cross-call calls |
-| F031 #3 | ? | W | bit → bit | — | 00 | dispatch · calls / cross-call calls |
+| F031 #3 | stateSelector | W | bit → bit | — | 00 | dispatch · calls / cross-call calls |
 | F031 #4 | ? | W | bit → bit | — | 00 | dispatch · calls / cross-call calls |
 | F037 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · branch |
 | F037 #2 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
@@ -758,7 +771,7 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F04D #3 | ? | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | unread |
 | F04D #4 | ? | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | unread |
 | F04D #5 | ? | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | unread |
-| F04E #1 | ? | WP | ? → ? | — | 000000000000000000000000 | unread / cross-call branch, calls, math / assumed return branch, calls, math, write |
+| F04E #1 | deathPosition | WP | 3*f32 → 3*f32 | explosion path requires y - surfaceHeight > 10 | 000000000000000000000000 | unread / cross-call branch, calls, math / assumed return branch, calls, math, write |
 | F04F #1 | fragmentIndex | WAP | index & 255 or constant 1 → u8 | unit version matches | 00 | dispatch · calls / cross-call ✓ branch, calls, math, write |
 | F04F #2 | unitVersion | WAP | u8 → u8 | — | 00 | dispatch · branch · calls |
 | F04F #3 | ? | WP | f32(globalDouble) → f32 | — | 00000000 | unread |
@@ -851,7 +864,7 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F09F #1 | triggerNo | WAP | i16 → i16 | 0 &lt;= triggerNo &lt; groupCount | 0000 | dispatch · branch · calls · math · write |
 | F09F #2 | gunNo | WAP | i16 → i16 | 0 &lt;= gunNo &lt; gunCount | 0000 | dispatch · branch · calls · math · write |
 | F09F #3 | beltRounds | WAP | bits32 → bits32 | — | 00000000 | dispatch · calls · write / cross-call calls, write |
-| F0A0 #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · branch · calls · math |
+| F0A0 #1 | trigger | WAP | i32 → i32 | visit non-null weapons in the trigger group | 00000000 | dispatch · branch · calls · math |
 | F0A1 #1 | triggerGroup | WAP | i8 → i8 | — | 00 | dispatch · branch · write |
 | F0A1 #2 | reloadTime | WAP | bits32 → bits32 | — | 00000000 | dispatch · branch · calls · math · write |
 | F0A5 #1 | artilleryPoint | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | local / cross-call ✓ branch, math |
@@ -871,12 +884,12 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F0AC #9 | ? | WRA | ? → ? | — | 00000000 | local / cross-call  / assumed return  |
 | F0AC #10 | ? | WRA | ? → ? | — | 00000000 | local / cross-call calls / assumed return calls |
 | F0AC #11 | ? | WRA | ? → ? | — | 00000000 | local / cross-call calls / assumed return calls |
-| F0AC #12 | ? | WRAP | ? → ? | — | 00000000 | dispatch · calls / cross-call branch, calls, math, write / assumed return ✓ calls |
+| F0AC #12 | damageTypeInput | WRAP | i32 → -1 if x &lt; 0 else x before validation | — | 00000000 | dispatch · calls / cross-call branch, calls, math, write / assumed return ✓ calls |
 | F0AC #13 | ? | WRA | ? → ? | — | 00000000 | local / cross-call  / assumed return  |
 | F0AC #14 | ? | W | bit → bit | — | 00 | local / cross-call branch, calls / assumed return branch, calls |
-| F0B1 #1 | ? | WAP | ? → ? | — | 00 | dispatch |
-| F0B1 #2 | ? | WAP | ? → ? | — | 00 | local |
-| F0B1 #3 | ? | WAP | ? → ? | — | 00 | local |
+| F0B1 #1 | weaponSlot | WAP | u8 → u8 | slot &lt; count and weapon present with expected type | 00 | dispatch |
+| F0B1 #2 | beltIdx | WAP | u8 → u8 | beltIdx &lt; beltCount · store selected belt | 00 | local |
+| F0B1 #3 | beltCounterPhase | WAP | u8 → u8 | d = q - old % max(1,period). If d != 0 store (old + d) & 65535 | 00 | local |
 | F0B2 #1 | p0 | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | no entry |
 | F0B2 #2 | p1 | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | no entry |
 | F0B2 #3 | color0 | WRP | u8 → u8 | — | 00 | no entry |
@@ -967,7 +980,7 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F0E8 #2 | ? | WP | ? → ? | — | 000000000000000000000000 | unread |
 | F0E8 #3 | ? | WP | ? → ? | — | 000000000000000000000000 | unread |
 | F0E8 #4 | ? | WRP | ? → ? | — | 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | unread |
-| F0E9 #1 | ? | W | ? → ? | — | ? | unread / cross-call math / assumed return math |
+| F0E9 #1 | hitEffectStream | W | S → S | — | ? | unread / cross-call math / assumed return math |
 | F0EC #1 | ? | W | ? → ? | — | ? | unread / cross-call branch, calls, math / assumed return branch, calls, math |
 | F0EF #1 | recordIndex | W | u8 → u8 | — | 00 | local / assumed return calls |
 | F0EF #2 | recordValues | W | S → S | read i16 and sign extend to i32, bounded by local count | ? | unread / cross-call math |
@@ -1019,19 +1032,19 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F125 #1 | lockRequest | W | bit → bit | if request != (state > 0): pending = !applied | 00 | dispatch · branch · math · write |
 | F125 #2 | weaponTrigger | WAP | i32 → i32 | 0 &lt;= slot &lt;= 7 | 00000000 | dispatch · branch · math |
 | F126 #1 | lockRequest | W | bit → bit | if request != (state > 0): pending = !applied | 00 | dispatch · branch · math · write |
-| F126 #2 | weaponTrigger | WAP | i32 → i32 | 0 &lt;= slot &lt;= 7 | 00000000 | dispatch · branch · math |
+| F126 #2 | weaponTrigger | WAP | i32 → i32 | only decode wire trigger for mask & 4, require mapped seeker slot in 0..7 | 00000000 | dispatch · branch · math |
 | F127 #1 | extinguishAssistee | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · branch · calls |
 | F127 #2 | requestedState | W | bit → bit | — | 00 | local |
 | F128 #1 | extinguishAssistant | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls / cross-call ✓ branch, calls, write |
 | F128 #2 | requestedState | W | bit → bit | — | 00 | dispatch · calls / cross-call ✓ calls |
-| F129 #1 | ? | W | bit → bit | — | 00 | dispatch · calls |
-| F129 #2 | ? | WRAP | ? → ? | — | 00000000 | local |
-| F129 #3 | ? | WRAP | ? → ? | — | 00000000 | dispatch · calls |
-| F129 #4 | ? | W | bit → bit | — | 00 | unread |
-| F129 #5 | ? | WRAP | ? → ? | — | 00000000 | local |
+| F129 #1 | enabled | W | bit → bit | — | 00 | dispatch · calls |
+| F129 #2 | supportSlot | WRAP | i32 → i32 | — | 00000000 | local |
+| F129 #3 | catapult | WRAP | i32 → i32 | skip catapult for negative index | 00000000 | dispatch · calls |
+| F129 #4 | switchRequested | W | bit → bit | — | 00 | unread |
+| F129 #5 | supportState | WRAP | f32 → f32 | — | 00000000 | local |
 | F12A #1 | sightDistance | WAP | f32 → f32 | unit valid && !isnan(q) && q != previous | 00000000 | dispatch · branch · calls · math |
 | F131 #1 | actionIndex | WAP | i32 → i32 | — | 00000000 | dispatch · write |
-| F133 #1 | ? | WP | ? → ? | — | ? | unread |
+| F133 #1 | weaponReferencePair | WP | u16 + u32 → shortId + weaponKey | — | ? | unread |
 | F133 #2 | ? | W | bit → bit | — | ? | dispatch · calls / cross-call ✓ branch, calls, math |
 | F133 #3 | ? | W | bit → bit | — | ? | dispatch · calls / cross-call ✓ calls, math |
 | F133 #4 | ? | WR | ? → ? | — | ? | unread |
@@ -1052,22 +1065,22 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F140 #2 | ? | WAP | ? → ? | — | 00000000 | dispatch · calls / cross-call ✓ calls |
 | F141 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls / cross-call ✓ branch, calls, math / assumed return ✓ branch, calls, math |
 | F141 #2 | ? | WAP | ? → ? | — | 000000000000000000000000 | local |
-| F142 #1 | ? | WP | ? → ? | — | 000000000000000000000000 | unread / cross-call ✓ write |
-| F142 #2 | ? | WAP | ? → ? | — | 00000000 | dispatch · calls / cross-call branch, calls, math, write |
-| F142 #3 | ? | W | bit → bit | — | 00 | dispatch · branch · calls / cross-call ✓ branch, calls, math, write |
+| F142 #1 | worldPoint | WP | 3*f32 → 3*f32 | map uses (x,z), HUD projects (x,y,z) | 000000000000000000000000 | unread / cross-call ✓ write |
+| F142 #2 | markerId | WAP | bits32 → bits32 | — | 00000000 | dispatch · calls / cross-call branch, calls, math, write |
+| F142 #3 | markerType | W | bit → bit | — | 00 | dispatch · branch · calls / cross-call ✓ branch, calls, math, write |
 | F143 #1 | forceBenchmark | W | bit → bit | — | 00 | dispatch · write |
-| F144 #1 | ? | WRAP | ? → ? | — | 00 | dispatch / cross-call calls, math |
-| F144 #2 | ? | WRAP | ? → ? | — | 00 | dispatch / cross-call calls, math |
-| F144 #3 | ? | WRAP | ? → ? | — | 00 | dispatch / cross-call branch, calls, math |
-| F144 #4 | ? | WRAP | ? → ? | — | 00 | local / cross-call calls |
-| F148 #1 | ? | WA | ? → ? | — | ? | local |
+| F144 #1 | directionByteA | WRAP | u8 → u8 | — | 00 | dispatch / cross-call calls, math |
+| F144 #2 | directionByteB | WRAP | u8 → u8 | — | 00 | dispatch / cross-call calls, math |
+| F144 #3 | directionByteC | WRAP | u8 → u8 | — | 00 | dispatch / cross-call branch, calls, math |
+| F144 #4 | effectFlags | WRAP | u8 → accumulated flags, crew hit = (q & 4) != 0 | — | 00 | local / cross-call calls |
+| F148 #1 | evName | WA | V → V | — | ? | local |
 | F14B #1 | ? | W | bit → bit | — | ? | dispatch · calls / cross-call ✓ branch, calls |
 | F14B #2 | ? | W | bit → bit | — | ? | dispatch · calls / cross-call ✓ branch, calls |
 | F14B #3 | ? | W | bit → bit | — | ? | dispatch · calls / cross-call ✓ branch, calls |
-| F14B #4 | ? | WRAP | ? → ? | — | ? | dispatch · calls / cross-call ✓ calls |
-| F14B #5 | ? | WRAP | ? → ? | — | ? | dispatch · calls / cross-call ✓ calls |
-| F14B #6 | ? | WP | ? → ? | — | ? | unread |
-| F14C #1 | ? | WRAP | ? → ? | — | 00 | dispatch · branch · calls · math |
+| F14B #4 | damageObjectIndex | WRAP | bits32 → bits32 | — | ? | dispatch · calls / cross-call ✓ calls |
+| F14B #5 | damageEntryIndex | WRAP | bits32 → bits32 | — | ? | dispatch · calls / cross-call ✓ calls |
+| F14B #6 | entryArgument | WP | u16 + u32 → ref16 + aux32 | — | ? | unread |
+| F14C #1 | entryKey | WRAP | u8 → u8 | — | 00 | dispatch · branch · calls · math |
 | F14C #3 | ? | W | bit → bit | — | 00 | dispatch · calls / cross-call ✓ branch, calls, write |
 | F14C #4 | ? | W | bit → bit | — | 00 | dispatch · calls / cross-call ✓ branch, calls, write |
 | F14C #5 | ? | W | bit → bit | — | 00 | dispatch · calls / cross-call ✓ branch, calls, math, write |
