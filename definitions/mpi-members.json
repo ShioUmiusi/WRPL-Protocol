@@ -1460,5 +1460,32 @@
     "en": "Human control state",
     "detailZh": "2.63.0.54 · 外层单位版本 u8 加嵌套流。流内 23 字节前缀依次为 unitVersion u8、producedAtTick i32、packedState、extendedState、walkPacked（各 u16），以及 wishShootDirPacked、wishLookDirPacked、shootPos（各 u32）。此路径始终写 extendedState。随后有 1 字节历史计数。已核对的计数为零的发送路径还有一种追加 56 字节及另一计数字节的分支。外层单位版本与内层版本分别读取。",
     "detailEn": "2.63.0.54 · An outer unit version byte precedes a nested stream. Its 23-byte prefix carries unitVersion u8, producedAtTick i32, packedState, extendedState, walkPacked (u16 each), then wishShootDirPacked, wishLookDirPacked and shootPos (u32 each). This path always writes extendedState. A history count byte follows. With zero history one observed sender branch appends 56 bytes and another count byte. Read the two version bytes separately."
+  },
+  "B065": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "飞行模型控制输入",
+    "en": "Flight model control input",
+    "detailZh": "2.63.0.54 · 单位版本 u8 后接嵌套流。流首为 u32 标志、两个同宽无符号控制字和一个字节。短格式读取后零扩展。后续分支另计。版本检查未通过时也可能解到临时对象，解码成功不能证明已应用。",
+    "detailEn": "2.63.0.54 · Unit version u8 precedes a nested stream. It begins with u32 flags, two equally wide unsigned control words and one byte. Short words are zero-extended. Further branches follow. A version mismatch can still decode into scratch storage, so decoding alone does not imply application."
+  },
+  "B0CE": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "步行载具物理控制",
+    "en": "Walker physics controls",
+    "detailZh": "2.63.0.54 · 单位版本 u8 后接嵌套流。四个 32 位字之后的单个位独立占位，后面的两个 32 位字始终存在。再读两个字节、三个 32 位字和 256 位原始块。当前发送路径在第 561 位之后追加历史计数字节，非负队列长度下为零。各分量的物理名称待定。",
+    "detailEn": "2.63.0.54 · Unit version u8 precedes a nested stream. An independent bit after four 32-bit words does not gate the next two words. Two bytes, three more 32-bit words and a raw 256-bit block follow. The sender appends a history count byte at bit offset 561, zero for nonnegative queue lengths. Component names remain open."
+  },
+  "B0DC": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "按投射物索引分派的火箭控制",
+    "en": "Rocket controls by projectile index",
+    "detailZh": "2.63.0.54 · 外层单位版本 u8、投射物索引 u32、嵌套流。接收端按索引匹配关联的投射物并交给物理控制器。内层先读 32、32、8 和四个 96 位块。第一存在位控制额外 96 位，第二存在位控制两个 f32 和两个布尔位。缺失块分别清零。按线上存在位解码，阈值只用于发送。随后为历史计数 u8。x、y、p、q 为描述性符号，未确定控制轴。",
+    "detailEn": "2.63.0.54 · Outer unit version u8, projectile index u32 and nested stream. The receiver matches an associated projectile by index and forwards controls to its physics controller. Read 32, 32, 8 and four 96-bit blocks. The first presence bit adds 96 bits. The second adds two f32 values and two flags. Absent blocks reset to zero. Decode using transmitted bits. Only the sender tests the threshold. A history count u8 follows. Symbols x, y, p and q do not identify axes."
   }
 }

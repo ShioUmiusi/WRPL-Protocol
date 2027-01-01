@@ -32,7 +32,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B060|W001 / R001|stub|direct|associated · Per-player model sync retry reset|
 |B062|W011 / R020|0x2|1=32|associated · Spectate request|
 |B063|W033 / R033|0x2|1=S|associated · Vehicle control history confirmation or reset|
-|B065|W017 / R012|custom|8 → S|candidate · FmwControlsPacket|
+|B065|W017 / R012|custom|8 → S|associated · Flight model control input|
 |B066|W018 / R013|custom|8 → 8 → 32 → S|associated · Flight model authority-approved state|
 |B067|W039 / R039|0x6|1=16 2=8|associated · Reflection variable selection|
 |B068|W061 / R061|0xe|1=32 2=32 3=32|candidate · MissionEvent|
@@ -61,12 +61,12 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B0BA|W001 / R001|stub|delegated|associated · Client module inventory baseline|
 |B0C5|W029 / R028|0x6|1=1 2=1|candidate · UnitRequestWinch|
 |B0C6|W079 / R079|0x6|1=16 2=96|associated · Rope connection creation|
-|B0CE|W017 / R012|custom|8 → S|candidate · WalkerControlsPacket|
+|B0CE|W017 / R012|custom|8 → S|associated · Walker physics controls|
 |B0D0|W025 / R023|0x2|1=8|unknown · Response trigger byte|
 |B0D1|W040 / R040|0x6|1=8 2=S|candidate · ResponseChallenge|
 |B0D3|W071 / R071|0x1e|1=32 2=32 3=96 4=32|candidate · ShowUpObjToTeamResponse|
 |B0D4|W070 / R070|0x6|1=32 2=96|candidate · ShowUpObjToTeamRequest|
-|B0DC|W019 / R014|custom|8 → 32 → S|candidate · RocketControlsPacket|
+|B0DC|W019 / R014|custom|8 → 32 → S|associated · Rocket controls by projectile index|
 |B0E5|W025 / R023|0x2|1=8|associated · Authority state buffer version acknowledgment|
 |B0F5|W077 / R077|0xe|1=16 2=16 3=96|associated · Scouting request and view direction check|
 |B106|W042 / R042|0x6|1=S 2=8|unknown · Mode-gated nested byte stream|

@@ -32,7 +32,7 @@ title: MPI 静态类型目录
 |B060|W001 / R001|stub|直接写入|关联 · 按玩家清除模型同步重试计时|
 |B062|W011 / R020|0x2|1=32|关联 · 观战请求|
 |B063|W033 / R033|0x2|1=S|关联 · 载具控制历史确认或重置|
-|B065|W017 / R012|custom|8 → S|候选 · FmwControlsPacket|
+|B065|W017 / R012|custom|8 → S|关联 · 飞行模型控制输入|
 |B066|W018 / R013|custom|8 → 8 → 32 → S|关联 · 飞行模型权威状态|
 |B067|W039 / R039|0x6|1=16 2=8|关联 · 反射对象变量选择|
 |B068|W061 / R061|0xe|1=32 2=32 3=32|候选 · MissionEvent|
@@ -61,12 +61,12 @@ title: MPI 静态类型目录
 |B0BA|W001 / R001|stub|委托写入|关联 · 客户端模块清单基线|
 |B0C5|W029 / R028|0x6|1=1 2=1|候选 · UnitRequestWinch|
 |B0C6|W079 / R079|0x6|1=16 2=96|关联 · 绳索连接对象创建|
-|B0CE|W017 / R012|custom|8 → S|候选 · WalkerControlsPacket|
+|B0CE|W017 / R012|custom|8 → S|关联 · 步行载具物理控制|
 |B0D0|W025 / R023|0x2|1=8|未知 · 响应触发字节|
 |B0D1|W040 / R040|0x6|1=8 2=S|候选 · ResponseChallenge|
 |B0D3|W071 / R071|0x1e|1=32 2=32 3=96 4=32|候选 · ShowUpObjToTeamResponse|
 |B0D4|W070 / R070|0x6|1=32 2=96|候选 · ShowUpObjToTeamRequest|
-|B0DC|W019 / R014|custom|8 → 32 → S|候选 · RocketControlsPacket|
+|B0DC|W019 / R014|custom|8 → 32 → S|关联 · 按投射物索引分派的火箭控制|
 |B0E5|W025 / R023|0x2|1=8|关联 · 权威状态缓冲版本确认|
 |B0F5|W077 / R077|0xe|1=16 2=16 3=96|关联 · 侦察请求与视向校验|
 |B106|W042 / R042|0x6|1=S 2=8|未知 · 按模式转交嵌套字节流|

@@ -56,6 +56,10 @@ This layout alone does not identify the event represented by F14B.
 
 2.63.0.54 · In the B08B path, a leading one clears confirmation state and ends the nested stream. A zero precedes a 13-bit packet number, low byte first. A confirmation candidate must still be in the history window with a valid slot. The number alone cannot reconstruct missing history.
 
+### B065 · Flight model control input
+
+2.63.0.54 · Unit version u8 precedes a nested stream. It begins with u32 flags, two equally wide unsigned control words and one byte. Short words are zero-extended. Further branches follow. A version mismatch can still decode into scratch storage, so decoding alone does not imply application.
+
 ### B066 · Flight model authority-approved state
 
 2.63.0.54 · Unit version u8, buffer version u8, ordering timestamp f32 and nested delta stream, in order. The envelope algorithm is shared with B08C. Time must increase strictly. The top version bit marks a full baseline. B0E5 acknowledges the updated buffer version before further application checks including the unit version. Inner physics data varies by vehicle.
@@ -115,6 +119,14 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 ### B0C6 · Rope connection creation
 
 2.63.0.54 · A u16 object handle with null 0xffff accompanies three f32 values. The accepted path invokes the same constructor as tank.debug_ropes. The connection stores the vector. Distance uses transformed endpoints, so the vector magnitude alone is insufficient. The specific use of the rope remains open.
+
+### B0CE · Walker physics controls
+
+2.63.0.54 · Unit version u8 precedes a nested stream. An independent bit after four 32-bit words does not gate the next two words. Two bytes, three more 32-bit words and a raw 256-bit block follow. The sender appends a history count byte at bit offset 561, zero for nonnegative queue lengths. Component names remain open.
+
+### B0DC · Rocket controls by projectile index
+
+2.63.0.54 · Outer unit version u8, projectile index u32 and nested stream. The receiver matches an associated projectile by index and forwards controls to its physics controller. Read 32, 32, 8 and four 96-bit blocks. The first presence bit adds 96 bits. The second adds two f32 values and two flags. Absent blocks reset to zero. Decode using transmitted bits. Only the sender tests the threshold. A history count u8 follows. Symbols x, y, p and q do not identify axes.
 
 ### B0E5 · Authority state buffer version acknowledgment
 
@@ -1710,6 +1722,36 @@ if z < 0:
     x, y = (1-abs(y)) * signNonnegative(x), (1-abs(x)) * signNonnegative(y)
 direction = normalize((x, y, z))
 # signNonnegative(t) = 1 if t >= 0 else -1
+```
+
+### B065
+
+Flight model control input
+
+```text
+shortPair = (a < 65536 and b < 65536)  # a,b are u32
+assert bool(flags & 0x100) == shortPair  # canonical writer
+width = 16 if flags & 0x100 else 32
+prefixBits = 32 + 2*width + 8
+```
+
+### B0CE
+
+Walker physics controls
+
+```text
+walkerBits = 4*32 + 1 + 2*32 + 2*8 + 3*32 + 256
+withCount = walkerBits + 8  # 569, no alignment
+```
+
+### B0DC
+
+Rocket controls by projectile index
+
+```text
+extraPair = abs(x) >= 2**-23 or abs(y) >= 2**-23 or p or q
+currentBits = 32 + 32 + 8 + 4*96 + 1 + 96*extraVector + 1 + 66*extraPair
+withCount = currentBits + 8  # 466, 532, 562 or 628
 ```
 
 ### F12A
