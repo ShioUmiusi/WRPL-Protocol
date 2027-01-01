@@ -30,6 +30,8 @@ For F13B, only the first N bits are payload. The remaining bits in the final byt
 
 ## D137 local periodicity and its limits
 
+The type 3 and 8 weapon entries use **65 bits** each. A u8 count precedes the entries. Including the u16 type, the record spans `24 + 65 × count` bits. This does not imply a 65-byte record stride.
+
 The local 65-byte periodicity applies only to protocol version 101431 after a D137 envelope has passed the checks above and decompressed to exactly U bytes. It describes repetition inside a decompressed body. The checked evidence comes from one replay and covers neither compressed frames nor F13B payloads, other opcodes or other versions. It gives no evidence that a 65-byte record exists.
 
 **Reproducible check.** Within each decompressed body, compare byte values separated by a fixed distance `s`. Search only `s` from 16 through 128 bytes and choose `s` on one temporal half of the messages. Apply that distance unchanged to the other half, then reverse the halves and repeat. Both directions select 65 bytes. A local equality peak appears at the selected distance, while adjacent distances 64 and 66 bytes do not show it. This procedure reproduces the local repeat in the same replay. It does not establish cross-replay generalization or field semantics.

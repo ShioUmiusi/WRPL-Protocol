@@ -254,7 +254,7 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 ### D137 · Replay per-unit typed snapshot
 
-2.63.0.54 · Decompress directly and read a u16 unit count. Each entry carries a variable slot, a state bit, a u32 bit length, a u16 type and typed data. The length includes the type. State updates unit flag bit 2. Zero also clears bit 24. Skip the body by length on a missing unit or type mismatch. A separate slot table follows the unit list. It stores per-unit delta history used by ground model synchronization. Active slots hold a 13-bit sequence and 32 individual streams, including lengths for empty streams. Slot count is independent of the earlier unit count.
+2.63.0.54 · Decompress directly and read a u16 unit count. Each entry carries a variable slot, a state bit, a u32 bit length, a u16 type and typed data. The length includes the type. State updates unit flag bit 2. Zero also clears bit 24. Skip the body by length on a missing unit or type mismatch. A separate slot table follows the unit list. It stores per-unit delta history used by ground model synchronization. Active slots hold a 13-bit sequence and 32 individual streams, including lengths for empty streams. Slot count is independent of the earlier unit count. In the checked 101431 sequence type 0 carries three aircraft weapon group flags. Types 3 and 8 carry a weapon slot list. Read ground entries in slot order and apply only on matching slot and weapon key. Negative time differences are valid and zero can be a writer default. Do not substitute the loadout trigger enum for the key.
 
 ### D146 · Replay VR hand poses
 
@@ -2400,6 +2400,17 @@ for each slot in ascending order:
         read ceil(validBits / 8) bytes, retain first validBits bits
 sequence = updateCounter & 8191
 example: sequence 8191 selects 31, next sequence 0 selects 0
+
+type 0: recordBits = 24
+u8 groups, bit i = inputActive[i] and anyEligibleWeapon[i], i = 0..2
+type 3 or 8: recordBits = 24 + 65 * count
+u8 count
+repeat count without alignment:
+  u32 weaponKey, bit state, f32 deltaSeconds
+  missing or unsupported weapon: 0xffffffff, 0, 0
+  when timing is exported: deltaSeconds = f32(weaponTime - f32(senderTime))
+  on matching weapon: weaponTime = f32(f32(receiverTime) + deltaSeconds)
+count 3 -> recordBits 219, excluding slot, state and length prefix
 ```
 
 ### F12A

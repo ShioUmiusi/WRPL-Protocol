@@ -254,7 +254,7 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 ### D137 · 回放单位分型快照
 
-2.63.0.54 · 直接解压，读 u16 单位数。每项为变长单位槽、1 位状态、u32 位长、u16 类型和分型内容。位长含类型。状态写回单位标志位 2，清零时另清位 24。类型不符或对象缺失时按长度跳过内容。单位列表后还有独立槽表，不能把余量都当填充。尾表保存地面模型同步使用的单位增量历史，以槽号索引。活跃槽写入 13 位序号及 32 个独立位流，空流也写长度。槽表长度不要求等于前面的单位数。
+2.63.0.54 · 直接解压，读 u16 单位数。每项为变长单位槽、1 位状态、u32 位长、u16 类型和分型内容。位长含类型。状态写回单位标志位 2，清零时另清位 24。类型不符或对象缺失时按长度跳过内容。单位列表后还有独立槽表，不能把余量都当填充。尾表保存地面模型同步使用的单位增量历史，以槽号索引。活跃槽写入 13 位序号及 32 个独立位流，空流也写长度。槽表长度不要求等于前面的单位数。 101431 已核对的类型 0 读取航空武器组三位状态，类型 3 和 8 读取武器槽表。地面记录按槽顺序读取，索引和武器键都匹配才应用。时间差允许为负，零也可能是写端缺省值。键不能直接套用挂载触发器枚举。
 
 ### D146 · 回放 VR 双手姿态
 
@@ -2400,6 +2400,17 @@ for each slot in ascending order:
         read ceil(validBits / 8) bytes, retain first validBits bits
 sequence = updateCounter & 8191
 example: sequence 8191 selects 31, next sequence 0 selects 0
+
+type 0: recordBits = 24
+u8 groups, bit i = inputActive[i] and anyEligibleWeapon[i], i = 0..2
+type 3 or 8: recordBits = 24 + 65 * count
+u8 count
+repeat count without alignment:
+  u32 weaponKey, bit state, f32 deltaSeconds
+  missing or unsupported weapon: 0xffffffff, 0, 0
+  when timing is exported: deltaSeconds = f32(weaponTime - f32(senderTime))
+  on matching weapon: weaponTime = f32(f32(receiverTime) + deltaSeconds)
+count 3 -> recordBits 219, excluding slot, state and length prefix
 ```
 
 ### F12A
