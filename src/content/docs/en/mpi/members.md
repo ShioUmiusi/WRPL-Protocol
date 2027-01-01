@@ -520,9 +520,13 @@ No additional payload. smokeScreenActived starts false. A gated F130 path sets i
 
 #1 is f32 dcExplosionDepth, initialized to −1. The receiver rejects NaN and stores changed values directly. One adjustment path steps by 5 and wraps between the bounds. Depth units remain open.
 
+### F174 · Seeker deactivation by trigger category
+
+2.63.0.54 · Field #1 is a u32 trigger category. Values 0, 1, 4, 7, 8 and 9 correspond to machine guns, cannons, bombs, air-to-ground missiles, air-to-air missiles and guided bombs respectively. This path skips other values. Only groups with valid mapped seekers are processed. An accepted category does not guarantee a seeker exists. Relay preserves the original value.
+
 ### F175 · Seeker tracking transitions
 
-2.63.0.54 · #1 carries a 32-bit tracking value, #2 a signed 16-bit weapon trigger group index and #3 an f32 time value. The receiver maps #2 to a seeker slot and skips negative or out-of-range indices, missing mappings and null objects. The optical implementation clears tracking for an all-ones value. The identifier namespace is unresolved. Do not assume a unit UID.
+2.63.0.54 · #1 carries a 32-bit tracking value, #2 a signed 16-bit weapon trigger group index and #3 an f32 time value. The receiver maps #2 to a seeker slot and skips negative or out-of-range indices, missing mappings and null objects. The optical implementation clears tracking for an all-ones value. The identifier namespace is unresolved. Do not assume a unit UID. Field #2 indexes a group record. F174 selects a list by the trigger category of those records. The two values are not interchangeable.
 
 ### F177 · FPV shell camera control
 
@@ -577,10 +581,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 ### F162 · Grouped queue record selector
 
 2.63.0.54 · One bit contributes to a grouped queue record after state checks. The record value is eight minus that bit, yielding 8 or 7.
-
-### F174 · Indexed state relay
-
-2.63.0.54 · #1 is u32. This branch maps 0, 1, 4, 7, 8 and 9 to slots 0 through 5 respectively. A gated relay retains the original value, not the slot. Enum labels unresolved. 2.63.0.54 · The sender maps k values 0, 1, 4, 7, 8 and 9 to slots 0 through 5. Signed 16-bit entries are scanned, skipping negative or out-of-range indices. The wire retains k.
 
 ## Calculation rules
 
@@ -1368,6 +1368,20 @@ if field1 != storedValue:
     else:
         timestamp = field3
         state = 0x40
+```
+
+### F174
+
+Each valid object receives a deactivation request. The following state rule is optical only. permanentlyActivated defaults to false. Explicit lockMode takes precedence over the lockAfterLaunch fallback. An always-active seeker restores a mode-specific state. Preserve 0x31 as written.
+
+```text
+categoryToSlot = {0:0, 1:1, 4:2, 7:3, 8:4, 9:5}
+fallback = "LOAL" if lockAfterLaunch else "LOBL"
+mode = config.get("lockMode", fallback)
+if not permanentlyActivated:
+    state = 0x00
+else:
+    state = {"LOAL":0x50, "LOAL+LOBL":0x31}.get(mode, 0x30)
 ```
 
 ### F12A

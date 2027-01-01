@@ -508,12 +508,12 @@
     "nativeMembers": []
   },
   "F174": {
-    "group": "unknown",
-    "zh": "索引状态中继",
-    "en": "Indexed state relay",
-    "detailZh": "2.63.0.54 · #1 为 u32。该分支依次把 0、1、4、7、8、9 映射至槽 0 至 5。通过额外门限后按原编号中继，槽号不替换 #1。枚举未定。 2.63.0.54 · 发送侧将 k 为 0、1、4、7、8、9 的情形依次映射到槽 0 至 5。扫描有符号 16 位条目，跳过负数和越界项。线上保留原始 k。",
-    "detailEn": "2.63.0.54 · #1 is u32. This branch maps 0, 1, 4, 7, 8 and 9 to slots 0 through 5 respectively. A gated relay retains the original value, not the slot. Enum labels unresolved. 2.63.0.54 · The sender maps k values 0, 1, 4, 7, 8 and 9 to slots 0 through 5. Signed 16-bit entries are scanned, skipping negative or out-of-range indices. The wire retains k.",
-    "status": "unknown",
+    "group": "unit",
+    "zh": "按触发类别停用导引头",
+    "en": "Seeker deactivation by trigger category",
+    "detailZh": "2.63.0.54 · #1 为 u32 触发类别。0、1、4、7、8、9 分别对应机枪、机炮、炸弹、空地导弹、空空导弹、制导炸弹类别。其余值在此路径跳过。仅处理该类别列表中能映射到有效导引头的组。类别被接受不保证存在导引头。中继保留原值。",
+    "detailEn": "2.63.0.54 · Field #1 is a u32 trigger category. Values 0, 1, 4, 7, 8 and 9 correspond to machine guns, cannons, bombs, air-to-ground missiles, air-to-air missiles and guided bombs respectively. This path skips other values. Only groups with valid mapped seekers are processed. An accepted category does not guarantee a seeker exists. Relay preserves the original value.",
+    "status": "associated",
     "nativeMembers": []
   },
   "D006": {
@@ -1024,8 +1024,8 @@
     "group": "unit",
     "zh": "导引头跟踪状态切换",
     "en": "Seeker tracking transitions",
-    "detailZh": "2.63.0.54 · #1 为 32 位跟踪标识值，#2 是有符号 16 位武器触发组索引，#3 是 f32 时间值。接收端以 #2 查映射表再取导引头对象，负索引、越界、无映射或空对象均跳过。光学实现用全一位型清除跟踪，其他标识的命名空间尚未确定。不能直接当作单位 UID。",
-    "detailEn": "2.63.0.54 · #1 carries a 32-bit tracking value, #2 a signed 16-bit weapon trigger group index and #3 an f32 time value. The receiver maps #2 to a seeker slot and skips negative or out-of-range indices, missing mappings and null objects. The optical implementation clears tracking for an all-ones value. The identifier namespace is unresolved. Do not assume a unit UID.",
+    "detailZh": "2.63.0.54 · #1 为 32 位跟踪标识值，#2 是有符号 16 位武器触发组索引，#3 是 f32 时间值。接收端以 #2 查映射表再取导引头对象，负索引、越界、无映射或空对象均跳过。光学实现用全一位型清除跟踪，其他标识的命名空间尚未确定。不能直接当作单位 UID。 #2 指向组记录，F174 则按组记录的触发类别选择整个列表，二者不能互换。",
+    "detailEn": "2.63.0.54 · #1 carries a 32-bit tracking value, #2 a signed 16-bit weapon trigger group index and #3 an f32 time value. The receiver maps #2 to a seeker slot and skips negative or out-of-range indices, missing mappings and null objects. The optical implementation clears tracking for an all-ones value. The identifier namespace is unresolved. Do not assume a unit UID. Field #2 indexes a group record. F174 selects a list by the trigger category of those records. The two values are not interchangeable.",
     "status": "associated",
     "nativeMembers": []
   },

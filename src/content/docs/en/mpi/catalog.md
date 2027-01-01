@@ -320,7 +320,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F170|W025 / R023|0x2|1=8|associated · Reload group schedule reset|
 |F172|W047 / R047|0x2|1=16|associated · Target reference relay|
 |F173|W011 / R020|0x2|1=32|associated · Depth charge explosion depth setting|
-|F174|W011 / R020|0x2|1=32|unknown · Indexed state relay|
+|F174|W011 / R020|0x2|1=32|associated · Seeker deactivation by trigger category|
 |F175|W120 / R120|0xe|1=32 2=16 3=32|associated · Seeker tracking transitions|
 |F176|W011 / R020|0x2|1=32|associated · Ship torpedo hit notification|
 |F177|W028 / R027|0x2|1=1|associated · FPV shell camera control|
