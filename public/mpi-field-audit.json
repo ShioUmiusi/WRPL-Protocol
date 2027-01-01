@@ -105,6 +105,24 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "write"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -146,6 +164,23 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -1295,6 +1330,28 @@
       "math",
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -1424,6 +1481,23 @@
      "changes": [
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "write"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     }
     }
    }
   ]
@@ -1487,6 +1561,19 @@
       "math",
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -1533,6 +1620,19 @@
       "calls",
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    }
   ]
@@ -1589,6 +1689,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x3fe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -1630,6 +1740,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x3fe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -1671,6 +1791,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x3fe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -1712,6 +1842,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x3fe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -1753,6 +1893,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x3fe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -1794,6 +1944,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x3fe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -2011,6 +2171,18 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -2065,6 +2237,17 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": "S",
+     "mask": "0x2",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -2151,6 +2334,16 @@
       "calls",
       "math"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -2245,6 +2438,18 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -2285,6 +2490,16 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -2325,6 +2540,16 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -2435,6 +2660,16 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -2606,6 +2841,16 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch"
+      ]
+     }
     }
    },
    {
@@ -2645,6 +2890,16 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch"
+      ]
+     }
     }
    },
    {
@@ -2820,6 +3075,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -2863,6 +3128,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -2902,6 +3177,14 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": []
+     }
     }
    }
   ]
@@ -2960,6 +3243,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -3003,6 +3296,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -3717,6 +4020,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": "T",
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -3761,6 +4076,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -3817,6 +4142,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -3857,6 +4198,16 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -3897,6 +4248,18 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -3953,6 +4316,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -3993,6 +4372,17 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -4766,6 +5156,19 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -4810,6 +5213,19 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    }
   ]
@@ -4864,6 +5280,24 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -4908,6 +5342,17 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 96,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -5090,9 +5535,9 @@
     "id": 1,
     "width": 32,
     "wire": "mask & 0x2",
-    "role": null,
-    "encode": null,
-    "decode": null,
+    "role": "sourceIndex",
+    "encode": "u32",
+    "decode": "u32",
     "reference": null,
     "absent": "no destination write in decoded-mask probes",
     "consumerGate": null,
@@ -5129,14 +5574,15 @@
     "id": 2,
     "width": 32,
     "wire": "mask & 0x4",
-    "role": null,
-    "encode": null,
-    "decode": null,
+    "role": "category",
+    "encode": "u32",
+    "decode": "u32",
     "reference": null,
     "absent": "no destination write in decoded-mask probes",
-    "consumerGate": null,
+    "consumerGate": "0 <= category <= 7",
     "observed": null,
     "widthSeen": null,
+    "effect": "cache category, position and duration without source index",
     "identity": "B0D3/W071/R071/2",
     "evidence": {
      "width": 32,
@@ -5166,16 +5612,27 @@
       "calls",
       "math"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     }
     }
    },
    {
     "id": 3,
     "width": 96,
     "wire": "mask & 0x8",
-    "role": null,
-    "encode": null,
-    "decode": null,
-    "reference": null,
+    "role": "scatteredPosition",
+    "encode": "3*f32",
+    "decode": "3*f32",
+    "reference": "none",
     "absent": "no destination write in decoded-mask probes",
     "consumerGate": null,
     "observed": null,
@@ -5210,16 +5667,26 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "write"
+      ]
+     }
     }
    },
    {
     "id": 4,
     "width": 32,
     "wire": "mask & 0x10",
-    "role": null,
-    "encode": null,
-    "decode": null,
-    "reference": null,
+    "role": "blinkDuration",
+    "encode": "f32",
+    "decode": "f32",
+    "reference": "none",
     "absent": "no destination write in decoded-mask probes",
     "consumerGate": null,
     "observed": null,
@@ -5251,6 +5718,17 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     }
     }
    }
   ]
@@ -5308,6 +5786,14 @@
       "branch",
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": []
+     }
     }
    },
    {
@@ -5484,6 +5970,26 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -5523,6 +6029,22 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -5918,6 +6440,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -5960,6 +6492,18 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": "S",
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -6405,6 +6949,17 @@
       "math",
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "math",
+       "write"
+      ]
+     }
     }
    }
   ]
@@ -6465,6 +7020,16 @@
       "calls",
       "math"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "math"
+      ]
+     }
     }
    },
    {
@@ -6508,6 +7073,14 @@
       "math",
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": []
+     }
     }
    }
   ]
@@ -7000,6 +7573,18 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 96,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": []
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": []
+     }
     }
    },
    {
@@ -7045,6 +7630,18 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": []
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": []
+     }
     }
    },
    {
@@ -7090,6 +7687,22 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": []
+     }
     }
    }
   ]
@@ -7160,6 +7773,24 @@
       "math",
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "math",
+       "write"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -7211,6 +7842,22 @@
      "changes": [
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "write"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "write"
+      ]
+     }
     }
    },
    {
@@ -7262,6 +7909,22 @@
      "changes": [
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "write"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "write"
+      ]
+     }
     }
    },
    {
@@ -8247,6 +8910,14 @@
       "calls",
       "math"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": []
+     }
     }
    },
    {
@@ -8594,6 +9265,16 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": "B",
+     "mask": "0x6",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch"
+      ]
+     }
     }
    },
    {
@@ -8637,6 +9318,24 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -8697,6 +9396,22 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": []
+     }
     }
    },
    {
@@ -8747,6 +9462,22 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -8842,6 +9573,26 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -9216,6 +9967,19 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -9269,6 +10033,16 @@
      "changes": [
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 48,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "write"
+      ]
+     }
     }
    }
   ]
@@ -9467,6 +10241,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -9516,6 +10302,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -9580,6 +10378,19 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -9629,6 +10440,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -10095,6 +10918,24 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": "V",
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls",
+       "math"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -10138,6 +10979,27 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": "B",
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -10181,6 +11043,16 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": "S",
+     "mask": "0xe",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -10717,6 +11589,16 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xffe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -10762,6 +11644,14 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xffe",
+     "executed": {
+      "returnPair": false,
+      "changes": []
+     }
     }
    },
    {
@@ -10916,6 +11806,19 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -10965,6 +11868,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -11015,6 +11928,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -11064,6 +11987,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -11747,6 +12680,27 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 96,
+     "mask": "0x2",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    }
   ]
@@ -11811,6 +12765,19 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -12050,6 +13017,19 @@
       "math",
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -12105,6 +13085,17 @@
       "calls",
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -12160,6 +13151,17 @@
       "calls",
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     }
     }
    }
   ]
@@ -12343,6 +13345,26 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x7e",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -12390,6 +13412,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x7e",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -12480,6 +13518,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x7e",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -12528,6 +13582,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x7e",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -12576,6 +13646,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x7e",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -12640,6 +13726,26 @@
       "calls",
       "math"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1fffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -12730,6 +13836,26 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x1fffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -12777,6 +13903,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x1fffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -12824,6 +13966,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1fffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -12873,6 +14031,26 @@
       "calls",
       "math"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x1fffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -12920,6 +14098,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x1fffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -12967,6 +14161,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x1fffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -13014,6 +14224,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x1fffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -13102,6 +14328,18 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1fffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": []
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": []
+     }
     }
    },
    {
@@ -13280,6 +14518,18 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1fffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": []
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": []
+     }
     }
    },
    {
@@ -13475,6 +14725,19 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x7e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -13520,6 +14783,16 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x7e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "write"
+      ]
+     }
     }
    },
    {
@@ -13565,6 +14838,16 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x7e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "write"
+      ]
+     }
     }
    },
    {
@@ -13610,6 +14893,16 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x7e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "write"
+      ]
+     }
     }
    },
    {
@@ -13661,13 +14954,25 @@
       "math",
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x7e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
     "id": 6,
     "width": 1,
     "wire": "mask & 0x40",
-    "role": null,
+    "role": "gearUpdateMode",
     "encode": "bit",
     "decode": "bit",
     "reference": "none",
@@ -13681,6 +14986,7 @@
      "optional": false
     },
     "widthSeen": true,
+    "effect": "post-version state 1: false writes one control slot, true runs three-slot update",
     "identity": "F061/W086/R087/6",
     "evidence": {
      "width": 1,
@@ -13707,6 +15013,18 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x7e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "write"
+      ]
+     }
     }
    }
   ]
@@ -13891,6 +15209,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -14097,6 +15425,19 @@
       "math",
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -14152,6 +15493,17 @@
       "calls",
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -14207,6 +15559,17 @@
       "calls",
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     }
     }
    }
   ]
@@ -14337,6 +15700,18 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x2",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -14403,6 +15778,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -14497,6 +15888,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -14548,6 +15955,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -14599,6 +16022,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -14663,6 +16102,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -14712,6 +16161,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -14757,6 +16216,16 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": "S",
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -14821,6 +16290,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -14866,6 +16345,16 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": "S",
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -14992,6 +16481,7 @@
     "consumerGate": null,
     "observed": null,
     "widthSeen": null,
+    "effect": "finite v: reject dot(v,v) below 0.001, otherwise normalize v",
     "identity": "F07F/W085/R085/2",
     "evidence": {
      "width": 96,
@@ -15022,6 +16512,28 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 96,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -15036,6 +16548,7 @@
     "consumerGate": null,
     "observed": null,
     "widthSeen": null,
+    "effect": "finite x: clamp(x, 0.5, 4.0) after direction validation",
     "identity": "F07F/W085/R085/3",
     "evidence": {
      "width": 32,
@@ -15061,6 +16574,24 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "math"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -15321,6 +16852,14 @@
      "changes": [
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": []
+     }
     }
    },
    {
@@ -15370,6 +16909,18 @@
       "math",
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 128,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -15419,6 +16970,16 @@
       "math",
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -15629,6 +17190,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x1fe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -15864,6 +17441,18 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x1fe",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -16043,6 +17632,18 @@
       "branch",
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -16088,6 +17689,17 @@
      "changes": [
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     }
     }
    }
   ]
@@ -16684,6 +18296,17 @@
       "calls",
       "write"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     }
     }
    }
   ]
@@ -16929,6 +18552,17 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 96,
+     "mask": "0x2",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -17266,6 +18900,25 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x7ffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -17310,6 +18963,24 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 96,
+     "mask": "0x7ffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls",
+       "math"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -17349,6 +19020,28 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -17388,6 +19081,18 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 64,
+     "mask": "0x7ffe",
+     "executed": {
+      "returnPair": false,
+      "changes": []
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": []
+     }
     }
    },
    {
@@ -17427,6 +19132,18 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "executed": {
+      "returnPair": false,
+      "changes": []
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": []
+     }
     }
    },
    {
@@ -17470,6 +19187,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -17509,6 +19242,18 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": []
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": []
+     }
     }
    },
    {
@@ -17548,6 +19293,22 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "math"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "math"
+      ]
+     }
     }
    },
    {
@@ -17587,6 +19348,18 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": []
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": []
+     }
     }
    },
    {
@@ -17626,6 +19399,22 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -17665,6 +19454,22 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -17708,6 +19513,25 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -17747,6 +19571,18 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": []
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": []
+     }
     }
    },
    {
@@ -17786,6 +19622,24 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x7ffe",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -18668,6 +20522,18 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -18711,6 +20577,19 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": "S",
+     "mask": "0x6",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    }
   ]
@@ -18919,6 +20798,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -18962,6 +20851,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -19006,6 +20905,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -19107,6 +21016,17 @@
       "calls",
       "math"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -19303,6 +21223,17 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -19348,6 +21279,18 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": []
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": []
+     }
     }
    },
    {
@@ -19391,6 +21334,26 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": "S",
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -19453,6 +21416,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 64,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -19502,6 +21475,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -20457,6 +22442,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -20542,6 +22543,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -20587,6 +22604,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -20632,6 +22665,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -20686,6 +22735,18 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -20787,6 +22848,19 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -20830,6 +22904,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -20873,6 +22959,17 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -20894,10 +22991,10 @@
     "id": 1,
     "width": 96,
     "wire": "mask & 0x2",
-    "role": null,
-    "encode": null,
-    "decode": null,
-    "reference": null,
+    "role": "markerPoint",
+    "encode": "3*f32",
+    "decode": "3*f32",
+    "reference": "none",
     "absent": "no destination write in decoded-mask probes",
     "consumerGate": null,
     "observed": {
@@ -20908,6 +23005,7 @@
      "optional": false
     },
     "widthSeen": true,
+    "effect": "one producer adds unit__invulnerabilityOffset componentwise",
     "identity": "F0D7/W072/R072/1",
     "evidence": {
      "width": 96,
@@ -20943,6 +23041,19 @@
       "calls",
       "math"
      ]
+    },
+    "crossProbe": {
+     "width": 96,
+     "mask": "0x77e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -20950,8 +23061,8 @@
     "width": 32,
     "wire": "mask & 0x4",
     "role": null,
-    "encode": null,
-    "decode": null,
+    "encode": "bits32",
+    "decode": "bits32",
     "reference": null,
     "absent": "no destination write in decoded-mask probes",
     "consumerGate": null,
@@ -20990,6 +23101,17 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x77e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -20997,8 +23119,8 @@
     "width": 8,
     "wire": "mask & 0x8",
     "role": null,
-    "encode": null,
-    "decode": null,
+    "encode": "u8",
+    "decode": "u8",
     "reference": null,
     "absent": "no destination write in decoded-mask probes",
     "consumerGate": null,
@@ -21037,15 +23159,26 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x77e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     }
     }
    },
    {
     "id": 4,
     "width": 8,
     "wire": "mask & 0x10",
-    "role": null,
-    "encode": null,
-    "decode": null,
+    "role": "rangeSelector",
+    "encode": "u8",
+    "decode": "u8",
     "reference": null,
     "absent": "no destination write in decoded-mask probes",
     "consumerGate": null,
@@ -21085,16 +23218,27 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x77e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     }
     }
    },
    {
     "id": 5,
     "width": 32,
     "wire": "mask & 0x20",
-    "role": null,
-    "encode": null,
-    "decode": null,
-    "reference": null,
+    "role": "markerScalar",
+    "encode": "f32",
+    "decode": "f32",
+    "reference": "none",
     "absent": "no destination write in decoded-mask probes",
     "consumerGate": null,
     "observed": {
@@ -21132,6 +23276,17 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x77e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -21183,9 +23338,9 @@
     "id": 8,
     "width": 8,
     "wire": "mask & 0x100",
-    "role": null,
-    "encode": null,
-    "decode": null,
+    "role": "markerType",
+    "encode": "u8",
+    "decode": "u8",
     "reference": null,
     "absent": "no destination write in decoded-mask probes",
     "consumerGate": null,
@@ -21197,6 +23352,7 @@
      "optional": false
     },
     "widthSeen": true,
+    "effect": "type 7 uses object keys #9 and #10, first object required",
     "identity": "F0D7/W072/R072/8",
     "evidence": {
      "width": 8,
@@ -21224,15 +23380,28 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x77e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
     "id": 9,
     "width": 32,
     "wire": "mask & 0x200",
-    "role": null,
-    "encode": null,
-    "decode": null,
+    "role": "objectKeyA",
+    "encode": "bits32",
+    "decode": "bits32",
     "reference": null,
     "absent": "no destination write in decoded-mask probes",
     "consumerGate": null,
@@ -21271,15 +23440,26 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x77e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     }
     }
    },
    {
     "id": 10,
     "width": 32,
     "wire": "mask & 0x400",
-    "role": null,
-    "encode": null,
-    "decode": null,
+    "role": "objectKeyB",
+    "encode": "bits32",
+    "decode": "bits32",
     "reference": null,
     "absent": "no destination write in decoded-mask probes",
     "consumerGate": null,
@@ -21586,6 +23766,26 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": "B",
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -21632,6 +23832,26 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": "B",
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -21679,6 +23899,24 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls",
+       "math"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -21850,6 +24088,16 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -21889,6 +24137,16 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -22460,6 +24718,22 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": "S",
+     "mask": "0x2",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "math"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -22520,6 +24794,26 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": "B",
+     "mask": "0x2",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -22588,6 +24882,16 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -22628,6 +24932,16 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": "S",
+     "mask": "0x6",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -22691,6 +25005,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -22969,6 +25293,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -23157,6 +25493,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -23200,6 +25548,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -23643,6 +26001,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -23684,6 +26054,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -23725,6 +26105,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -23766,6 +26156,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -24247,6 +26647,17 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 48,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -24296,6 +26707,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -24345,6 +26766,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -24407,6 +26838,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -24454,6 +26897,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -24509,6 +26962,18 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -24850,6 +27315,22 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "branch"
+      ]
+     }
     }
    },
    {
@@ -24930,6 +27411,26 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0xfe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -25050,6 +27551,26 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 384,
+     "mask": "0xfe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -25107,6 +27628,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -25183,6 +27716,19 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -25234,6 +27780,14 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 96,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": []
+     }
     }
    }
   ]
@@ -25316,6 +27870,14 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "executed": {
+      "returnPair": true,
+      "changes": []
+     }
     }
    }
   ]
@@ -25707,6 +28269,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -25750,6 +28324,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -26416,6 +29000,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -26465,6 +29061,17 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -26565,6 +29172,22 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -26747,6 +29370,17 @@
       "calls",
       "math"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0xc",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -26825,6 +29459,17 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 48,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -26874,6 +29519,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -26923,6 +29578,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -26972,6 +29637,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -27031,6 +29706,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     },
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -27095,6 +29786,23 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -27144,6 +29852,23 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -27194,6 +29919,23 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls",
+       "write"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -27245,6 +29987,16 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "write"
+      ]
+     }
     }
    }
   ]
@@ -27352,6 +30104,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -27410,6 +30172,26 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -27519,6 +30301,16 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 96,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "write"
+      ]
+     }
     }
    },
    {
@@ -27566,6 +30358,19 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -27614,6 +30419,19 @@
       "branch",
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    }
   ]
@@ -27732,6 +30550,17 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -27777,6 +30606,17 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -27822,6 +30662,18 @@
      "scope": "dispatch",
      "sharedLoad": true,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -27867,6 +30719,16 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -27986,6 +30848,17 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x7e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -28036,6 +30909,17 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x7e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -28086,6 +30970,17 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x7e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -28135,6 +31030,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x7e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -28184,6 +31089,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x7e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -28345,6 +31260,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x3a",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -28393,6 +31320,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x3a",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "write"
+      ]
+     }
     }
    },
    {
@@ -28441,6 +31380,19 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x3a",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math",
+       "write"
+      ]
+     }
     }
    }
   ]
@@ -28551,6 +31503,26 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -28590,6 +31562,22 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0xfe",
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -28629,6 +31617,22 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -28668,6 +31672,22 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -28752,6 +31772,22 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -28791,6 +31827,22 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -28845,6 +31897,26 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -28884,6 +31956,22 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0xe",
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -28923,6 +32011,22 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -29268,6 +32372,26 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "assumed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -29365,6 +32489,18 @@
      "scope": "gated",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": "S",
+     "mask": "0x2",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -29427,6 +32563,26 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x3e",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {
@@ -29474,6 +32630,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -29564,6 +32736,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x3e",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -29611,6 +32799,22 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x3e",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     },
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -29932,6 +33136,17 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x2",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -30102,6 +33317,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    },
    {
@@ -30194,6 +33419,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -30248,6 +33483,16 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -30319,6 +33564,16 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "calls"
+      ]
+     }
     }
    }
   ]
@@ -31397,6 +34652,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 16,
+     "mask": "0x2",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "write"
+      ]
+     }
     }
    }
   ]
@@ -31460,6 +34727,17 @@
       "calls",
       "math"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "executed": {
+      "returnPair": false,
+      "changes": [
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -31518,6 +34796,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -31769,6 +35059,18 @@
      "scope": "local",
      "sharedLoad": false,
      "changes": []
+    },
+    "crossProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "assumed": {
+      "returnPair": false,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    }
   ]
@@ -32098,6 +35400,18 @@
      "changes": [
       "calls"
      ]
+    },
+    "crossProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "executed": {
+      "returnPair": true,
+      "changes": [
+       "branch",
+       "calls",
+       "math"
+      ]
+     }
     }
    },
    {

@@ -62,7 +62,7 @@ partial 仅展开部分内层结构。unsegmented 尚未逐项拆分，不能推
 | B0CE 步行载具物理控制 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | B0D0 响应触发字节 | table | 1 | 0 | 0 | 0 | 0 | 1 |
 | B0D1 ? | table | 2 | 0 | 0 | 0 | 0 | 2 |
-| B0D3 队伍位置标记回复 | table | 4 | 0 | 0 | 0 | 0 | 4 |
+| B0D3 队伍位置标记回复 | table | 4 | 4 | 4 | 4 | 2 | 4 |
 | B0D4 队伍位置标记请求 | table | 2 | 0 | 0 | 0 | 0 | 2 |
 | B0DC 按投射物索引分派的火箭控制 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | B0E5 权威状态缓冲版本确认 | table | 1 | 1 | 1 | 1 | 0 | 1 |
@@ -142,7 +142,7 @@ partial 仅展开部分内层结构。unsegmented 尚未逐项拆分，不能推
 | F05B 相机切换等路径的上下文对象引用 | table | 1 | 0 | 0 | 0 | 0 | 1 |
 | F05D 结算阶段通知 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F05E 服务器退出通知 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
-| F061 起落架相关状态与三个选择位 | table | 6 | 5 | 6 | 6 | 5 | 6 |
+| F061 起落架相关状态与三个选择位 | table | 6 | 6 | 6 | 6 | 5 | 6 |
 | F06A 任务对话及阵营筛选 | table | 4 | 4 | 4 | 4 | 1 | 4 |
 | F06B ? | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F06F 接收标记和最近一次标志 | table | 1 | 0 | 1 | 1 | 1 | 1 |
@@ -207,7 +207,7 @@ partial 仅展开部分内层结构。unsegmented 尚未逐项拆分，不能推
 | F0D2 订单获胜结果 | table | 5 | 5 | 5 | 5 | 1 | 5 |
 | F0D5 炮手与舰船近防系统模式 | table | 2 | 2 | 2 | 2 | 1 | 2 |
 | F0D6 带路程限制的地面武器开始射击 | table | 3 | 3 | 3 | 3 | 0 | 3 |
-| F0D7 命中位置标记与双对象分支 | table | 9 | 0 | 0 | 0 | 0 | 9 |
+| F0D7 命中位置标记与双对象分支 | table | 9 | 6 | 8 | 8 | 2 | 9 |
 | F0D8 地图格点标量入队 | table | 3 | 3 | 3 | 3 | 3 | 3 |
 | F0DB 武器位置批次 | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F0DD 地面载具扳机组选择请求 | table | 1 | 0 | 0 | 0 | 0 | 1 |
@@ -350,6 +350,7 @@ B091 与 B092 共用查找键。位集分支按信封槽 s 取字 s >> 5，位�
 - B098 (associated) · `3=unitName, 5=?, 7=?`
 - B0C5 (associated) · `1=?, 2=?`
 - B0C6 (associated) · `1=objectReference`
+- B0D3 (associated) · `1=sourceIndex, 2=category, 3=scatteredPosition, 4=blinkDuration`
 - B0E5 (associated) · `1=confirmedVersion`
 - B0F5 (associated) · `1=objectReference, 2=objectReference`
 - B107 (associated) · `1=queueStream, 2=queueTag`
@@ -389,7 +390,7 @@ B091 与 B092 共用查找键。位集分支按信封槽 s 取字 s >> 5，位�
 - F055 (associated) · `1=?, 2=?`
 - F056 (associated) · `1=objectReference, 4=objectReference, 5=burnReport, 6=reportByte`
 - F058 (associated) · `3=objectReference, 4=objectReference, 8=?`
-- F061 (associated) · `1=unitVersion, 2=pairSelectorA, 3=pairSelectorB, 4=pairSelectorC, 5=gearControlBit, 6=?`
+- F061 (associated) · `1=unitVersion, 2=pairSelectorA, 3=pairSelectorB, 4=pairSelectorC, 5=gearControlBit, 6=gearUpdateMode`
 - F06A (associated) · `1=message, 2=speaker, 3=teamIdx, 4=showInGame`
 - F06F (unknown) · `1=?`
 - F070 (associated) · `1=unitVersion, 2=slot, 3=azimuth, 4=elevation`
@@ -424,6 +425,7 @@ B091 与 B092 共用查找键。位集分支按信封槽 s 取字 s >> 5，位�
 - F0D2 (associated) · `1=player, 2=orderId, 3=score, 4=wp, 5=exp`
 - F0D5 (associated) · `1=mode, 2=branch`
 - F0D6 (associated) · `1=trigger, 2=groupPair, 3=distanceLimit`
+- F0D7 (associated) · `1=markerPoint, 2=?, 3=?, 4=rangeSelector, 5=markerScalar, 8=markerType, 9=objectKeyA, 10=objectKeyB`
 - F0D8 (associated) · `1=mapPoint, 2=queuedScalar, 3=exclusionTag`
 - F0DF (associated) · `4=?`
 - F0E1 (associated) · `1=crewTimerRequest`
@@ -518,6 +520,10 @@ B091 与 B092 共用查找键。位集分支按信封槽 s 取字 s >> 5，位�
 
 F056 的第 5 项为零时显示普通重创，非零时选择起火重创。第 6 项原样传递。F061 的第 5 项在单位标志 0x10 置位时写 0.0 或 1.0，否则先写 −1.0，再进入版本处理。F163 仅在 0x100 置位且 0x10 清除时更新装填提示。
 
+**跨函数对照**　crossProbe 在相同合成初态下改变单个字段。executed 继续执行被调用函数，assumed 使用按调用方检查构造的返回值。✓ 表示至少一对对照均返回。差异合并自各路径，可能包含中断前的观察，不能据此认定事件已发送。前面的入口和局部标签保留原始测试范围。
+
+**F061 起落架更新**　单位标志 0x10 清除且版本处理后状态为 1 时，令 b 为第 5 位。第 6 位清除时只写一个槽。置位时，若控制器模式字节不为 1，三个槽均写 1.0。模式为 1 时，取更新函数返回的有效区间 [L,H]。若 L ≤ b ≤ H，令 y=b，否则 y=1−b。三个槽均写 y。有关联对象时，模式 1 下计算 q=clamp(trunc(255y),0,255)，新标志为 q/255 > 0.01。其他模式新标志为真。与旧标志不同时进入状态变化处理。onGearStateChange 属于后续更新路径，单条收件不能证明事件已发出。
+
 ## 字段证据与计算
 
 JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入组，R 是独立读取分支，A 是处理器字段流，P 是提交链上的同偏移写入候选。W/R/A 来自 2.63.0.50，P 来自 2.63.0.54，需匹配整组原语。P 不能单独证明赋值生效。位宽和原始位读写不代表已知物理单位或量化。
@@ -525,8 +531,8 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | 字段 | 用途 | 证据 | 编码 → 解码 | 生效条件或效果 | 初始字节 | 处理路径与差异 |
 |---|---|---|---|---|---|---|
 | B001 #1 | ringReadCursor | WAP | u8 → u8 | — | 00 | 局部 |
-| B00C #1 | firstCursor | WA | u8 → u8 | — | 00 | 入口 · 调用现场 |
-| B00C #2 | secondCursor | WA | u8 → u8 | — | 00 | 入口 · 调用现场 |
+| B00C #1 | firstCursor | WA | u8 → u8 | — | 00 | 入口 · 调用现场 / 跨函数 分支, 调用现场, 写入 / 假设返回值 ✓ 调用现场 |
+| B00C #2 | secondCursor | WA | u8 → u8 | — | 00 | 入口 · 调用现场 / 跨函数 调用现场, 写入 / 假设返回值 ✓ 调用现场 |
 | B00C #3 | syncStream | W | S → S | — | ? | 未读 |
 | B013 #1 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 |
 | B013 #2 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 分支 |
@@ -553,43 +559,43 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | B01D #19 | ? | WR | bits32 → bits32 | — | ? | 无入口 |
 | B01D #20 | ? | W | bits96 → bits96 | — | ? | 无入口 |
 | B01D #21 | ? | WR | bits32 → bits32 | — | ? | 无入口 |
-| B01E #1 | resultReason | WRA | u8 → u8 | accept iff resultReason == 0; notify on rejection too | 00 | 入口 · 分支 · 调用现场 · 运算 · 写入 |
+| B01E #1 | resultReason | WRA | u8 → u8 | accept iff resultReason == 0; notify on rejection too | 00 | 入口 · 分支 · 调用现场 · 运算 · 写入 / 跨函数 分支, 调用现场, 运算, 写入 / 假设返回值 ✓ 分支, 调用现场, 运算, 写入 |
 | B01E #2 | selectionText1 | WRA | T → T | resultReason == 0 | ? | 入口 · 分支 · 调用现场 · 运算 · 写入 |
 | B01E #3 | selectionText2 | WRA | T → T | resultReason == 0 | ? | 入口 · 分支 · 调用现场 · 运算 · 写入 |
-| B01E #4 | selectionValue | WRA | bits32 → bits32 | resultReason == 0 | 00000000 | 入口 · 写入 |
-| B02C #1 | speed | WAP | f32 → f32 | enabled and 0 &lt;= speed &lt; 10 | 00000000 | 入口 · 调用现场 · 运算 · 写入 |
-| B02C #2 | realtimeTriggers | W | bit → bit | — | 00 | 入口 · 调用现场 · 写入 |
-| B03D #1 | ? | WRA | ? → ? | — | 00 | 入口 · 调用现场 |
-| B03D #2 | ? | WRA | ? → ? | — | 00 | 入口 · 调用现场 |
-| B03D #3 | ? | WRA | ? → ? | — | ? | 入口 · 调用现场 |
-| B03D #4 | ? | WRA | ? → ? | — | ? | 入口 · 调用现场 |
-| B03D #5 | ? | WRA | ? → ? | — | ? | 入口 · 调用现场 |
-| B03D #6 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | 入口 · 调用现场 |
+| B01E #4 | selectionValue | WRA | bits32 → bits32 | resultReason == 0 | 00000000 | 入口 · 写入 / 跨函数 写入 / 假设返回值 ✓ 调用现场, 写入 |
+| B02C #1 | speed | WAP | f32 → f32 | enabled and 0 &lt;= speed &lt; 10 | 00000000 | 入口 · 调用现场 · 运算 · 写入 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
+| B02C #2 | realtimeTriggers | W | bit → bit | — | 00 | 入口 · 调用现场 · 写入 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
+| B03D #1 | ? | WRA | ? → ? | — | 00 | 入口 · 调用现场 / 跨函数 调用现场 |
+| B03D #2 | ? | WRA | ? → ? | — | 00 | 入口 · 调用现场 / 跨函数 调用现场 |
+| B03D #3 | ? | WRA | ? → ? | — | ? | 入口 · 调用现场 / 跨函数 调用现场 |
+| B03D #4 | ? | WRA | ? → ? | — | ? | 入口 · 调用现场 / 跨函数 调用现场 |
+| B03D #5 | ? | WRA | ? → ? | — | ? | 入口 · 调用现场 / 跨函数 调用现场 |
+| B03D #6 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | 入口 · 调用现场 / 跨函数 调用现场 |
 | B03D #7 | ? | WRA | ? → ? | — | ? | 入口 · 写入 |
 | B03D #8 | ? | WR | ? → ? | — | ? | 入口 · 写入 |
 | B03D #9 | ? | WR | ? → ? | — | ? | 未读 |
-| B062 #1 | ? | WAP | ? → ? | — | 00000000 | 局部 |
-| B063 #1 | ? | W | ? → ? | — | ? | 未读 |
-| B067 #1 | ? | WAP | ? → ? | — | 0000 | 入口 · 分支 · 调用现场 · 运算 |
+| B062 #1 | ? | WAP | ? → ? | — | 00000000 | 局部 / 假设返回值 ✓ 分支, 调用现场, 运算 |
+| B063 #1 | ? | W | ? → ? | — | ? | 未读 / 跨函数 分支, 运算 |
+| B067 #1 | ? | WAP | ? → ? | — | 0000 | 入口 · 分支 · 调用现场 · 运算 / 假设返回值 ✓ 调用现场 |
 | B067 #2 | ? | WAP | ? → ? | — | 00 | 局部 |
-| B068 #1 | missionEvent | WP | u32 → u32 | unsigned event &lt;= 13 | 00000000 | 局部 |
-| B068 #2 | eventArgA | WP | bits32 → bits32 | — | 00000000 | 局部 |
-| B068 #3 | eventArgB | WP | bits32 → bits32 | — | 00000000 | 局部 |
+| B068 #1 | missionEvent | WP | u32 → u32 | unsigned event &lt;= 13 | 00000000 | 局部 / 跨函数 分支, 调用现场, 运算 |
+| B068 #2 | eventArgA | WP | bits32 → bits32 | — | 00000000 | 局部 / 跨函数 ✓ 调用现场 |
+| B068 #3 | eventArgB | WP | bits32 → bits32 | — | 00000000 | 局部 / 跨函数 ✓ 调用现场 |
 | B06E #1 | ? | WAP | ? → ? | — | 00000000 | 入口 · 分支 · 调用现场 |
-| B06E #2 | ? | WAP | ? → ? | — | 00000000 | 入口 |
+| B06E #2 | ? | WAP | ? → ? | — | 00000000 | 入口 / 跨函数 ✓ 调用现场 |
 | B072 #1 | senderIndex | WRP | bits32 → bits32 | — | 00000000 | 未读 |
 | B072 #2 | flag | W | bit → bit | — | 00 | 未读 |
 | B072 #3 | category | WRP | bits32 → bits32 | — | 00000000 | 未读 |
-| B072 #4 | packedCommand | WRP | bits32 → bits32 | — | 00000000 | 未读 |
-| B072 #5 | selector | WRP | bits32 → bits32 | — | 00000000 | 未读 |
+| B072 #4 | packedCommand | WRP | bits32 → bits32 | — | 00000000 | 未读 / 跨函数 ✓ 分支 |
+| B072 #5 | selector | WRP | bits32 → bits32 | — | 00000000 | 未读 / 跨函数 ✓ 分支 |
 | B072 #6 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 未读 |
 | B072 #7 | ? | WRP | ? → ? | — | 00000000 | 未读 |
 | B072 #8 | ? | WRP | ? → ? | — | 00000000 | 未读 |
-| B07B #1 | ? | WP | ? → ? | — | 00 | 入口 · 调用现场 |
-| B07B #2 | ? | WP | ? → ? | — | 00 | 入口 · 调用现场 |
-| B07B #3 | ? | WP | ? → ? | — | 00 | 入口 |
-| B07D #1 | ? | WP | ? → ? | — | 00 | 入口 · 调用现场 |
-| B07D #2 | ? | WP | ? → ? | — | 00 | 入口 · 调用现场 |
+| B07B #1 | ? | WP | ? → ? | — | 00 | 入口 · 调用现场 / 跨函数 调用现场 |
+| B07B #2 | ? | WP | ? → ? | — | 00 | 入口 · 调用现场 / 跨函数 调用现场 |
+| B07B #3 | ? | WP | ? → ? | — | 00 | 入口 / 跨函数  |
+| B07D #1 | ? | WP | ? → ? | — | 00 | 入口 · 调用现场 / 跨函数 调用现场 |
+| B07D #2 | ? | WP | ? → ? | — | 00 | 入口 · 调用现场 / 跨函数 调用现场 |
 | B083 #1 | ? | WRAP | ? → ? | — | 00000000 | 入口 |
 | B083 #2 | ? | WRAP | ? → ? | — | 00000000 | 局部 |
 | B083 #3 | ? | WRAP | ? → ? | — | 00000000 | 入口 · 分支 |
@@ -604,13 +610,13 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | B088 #5 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 局部 |
 | B088 #6 | ? | WRP | ? → ? | — | 00000000 | 局部 |
 | B088 #7 | ? | WRP | ? → ? | — | 00000000 | 局部 |
-| B090 #1 | ? | WA | ? → ? | — | 0000000000000000 | 入口 · 调用现场 |
-| B090 #2 | ? | WA | ? → ? | — | 00000000 | 入口 · 调用现场 |
-| B091 #1 | unitKey | WP | unitId & 2047 → u16 | lookup succeeds | 0000 | 入口 · 调用现场 |
-| B091 #2 | requiredVersion | WP | u8 → u8 | if mode & 4: tag == #2 | 00 | 局部 |
-| B091 #3 | excludedVersion | WP | u8 → u8 | if mode & 4: tag != #3 | 00 | 局部 |
-| B092 #1 | unitKey | WP | unitId & 2047 → u16 | lookup succeeds | 0000 | 入口 · 调用现场 |
-| B092 #2 | requiredVersion | WP | u8 → u8 | tag == #2 | 00 | 局部 |
+| B090 #1 | ? | WA | ? → ? | — | 0000000000000000 | 入口 · 调用现场 / 跨函数 分支, 调用现场, 运算 |
+| B090 #2 | ? | WA | ? → ? | — | 00000000 | 入口 · 调用现场 / 跨函数 调用现场 |
+| B091 #1 | unitKey | WP | unitId & 2047 → u16 | lookup succeeds | 0000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 / 假设返回值 ✓ 调用现场 |
+| B091 #2 | requiredVersion | WP | u8 → u8 | if mode & 4: tag == #2 | 00 | 局部 / 假设返回值 ✓ 调用现场 |
+| B091 #3 | excludedVersion | WP | u8 → u8 | if mode & 4: tag != #3 | 00 | 局部 / 假设返回值 ✓ 分支, 调用现场, 运算 |
+| B092 #1 | unitKey | WP | unitId & 2047 → u16 | lookup succeeds | 0000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 / 假设返回值 ✓ 调用现场 |
+| B092 #2 | requiredVersion | WP | u8 → u8 | tag == #2 | 00 | 局部 / 假设返回值 ✓ 分支, 调用现场 |
 | B095 #1 | processed | WRAP | u32 → u32 | — | 00000000 | 入口 |
 | B095 #2 | unmatched | WRAP | u32 → u32 | — | 00000000 | 局部 |
 | B095 #3 | untestable | WRAP | u32 → u32 | — | 00000000 | 局部 |
@@ -626,22 +632,22 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | B098 #6 | ? | WR | ? → ? | — | 00000000 | 未读 |
 | B098 #7 | ? | W | bit → bit | — | 00 | 未读 |
 | B098 #8 | ? | WR | ? → ? | — | 00000000 | 未读 |
-| B0C5 #1 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 |
-| B0C5 #2 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 |
-| B0C6 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 局部 |
-| B0C6 #2 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 |
+| B0C5 #1 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 分支, 调用现场, 运算, 写入 |
+| B0C5 #2 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
+| B0C6 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 局部 / 跨函数 分支, 调用现场 / 假设返回值 分支, 调用现场 |
+| B0C6 #2 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 / 跨函数 ✓ 分支, 运算 |
 | B0D0 #1 | ? | W | ? → ? | — | 00 | 未读 |
 | B0D1 #1 | ? | W | ? → ? | — | 00 | 无入口 |
 | B0D1 #2 | ? | W | ? → ? | — | ? | 无入口 |
-| B0D3 #1 | ? | WRP | ? → ? | — | 00000000 | 未读 |
-| B0D3 #2 | ? | WRAP | ? → ? | — | 00000000 | 入口 · 分支 · 调用现场 · 运算 |
-| B0D3 #3 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 |
-| B0D3 #4 | ? | WRAP | ? → ? | — | 00000000 | 入口 · 调用现场 |
-| B0D4 #1 | ? | WAP | ? → ? | — | 00000000 | 入口 · 分支 · 调用现场 |
+| B0D3 #1 | sourceIndex | WRP | u32 → u32 | — | 00000000 | 未读 |
+| B0D3 #2 | category | WRAP | u32 → u32 | 0 &lt;= category &lt;= 7 · cache category, position and duration without source index | 00000000 | 入口 · 分支 · 调用现场 · 运算 / 跨函数 ✓ 调用现场, 写入 |
+| B0D3 #3 | scatteredPosition | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 未读 / 跨函数 ✓ 写入 |
+| B0D3 #4 | blinkDuration | WRAP | f32 → f32 | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场, 写入 |
+| B0D4 #1 | ? | WAP | ? → ? | — | 00000000 | 入口 · 分支 · 调用现场 / 跨函数  |
 | B0D4 #2 | ? | WAP | ? → ? | — | 000000000000000000000000 | 局部 |
 | B0E5 #1 | confirmedVersion | WAP | u8 → u8 | — | 00 | 入口 · 写入 |
-| B0F5 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 |
-| B0F5 #2 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 局部 |
+| B0F5 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 / 假设返回值 ✓ 分支, 调用现场, 运算 |
+| B0F5 #2 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 局部 / 跨函数 调用现场 / 假设返回值 调用现场 |
 | B0F5 #3 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 |
 | B106 #1 | ? | WA | ? → ? | — | ? | 未读 |
 | B106 #2 | ? | WA | ? → ? | — | 00 | 入口 |
@@ -649,8 +655,8 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | B107 #2 | queueTag | W | u8 → u8 | — | 00 | 无入口 |
 | B10B #1 | message | WA | T → T | — | 0000000000000000 | 入口 · 分支 · 调用现场 · 运算 · 写入 |
 | B10B #2 | kickReason | WA | u8 → u8 | — | 00 | 入口 · 写入 |
-| B11D #1 | unitKey | WA | unitId & 2047 → u16 | — | 0000 | 入口 · 调用现场 |
-| B11D #2 | detectionBits | W | S → S | i != j: hi=max(i,j); lo=min(i,j); idx=hi*(hi-1)/2+lo; if in bounds pairs[idx]=1-inputBit[j] | ? | 未读 |
+| B11D #1 | unitKey | WA | unitId & 2047 → u16 | — | 0000 | 入口 · 调用现场 / 跨函数 调用现场 |
+| B11D #2 | detectionBits | W | S → S | i != j: hi=max(i,j); lo=min(i,j); idx=hi*(hi-1)/2+lo; if in bounds pairs[idx]=1-inputBit[j] | ? | 未读 / 跨函数 分支, 调用现场, 运算 |
 | B16B #1 | referencePoint | WAP | 3*f32 → 3*f32 | delta = referencePoint - objectPosition | 000000000000000000000000 | 入口 · 分支 · 运算 · 写入 |
 | B16B #2 | ? | WAP | bits32 → bits32 | (flags & 0x100) == 0 | 00000000 | 入口 · 写入 |
 | D002 #1 | memberIndex | WAP | bits32 → bits32 | — | ? | 入口 |
@@ -658,9 +664,9 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | D005 #1 | memberIndex | WAP | u32 → u32 | unsigned index &lt; count | 00000000 | 入口 |
 | D005 #2 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 局部 |
 | D005 #3 | ? | WAP | bits32 → bits32 | — | 00000000 | 局部 |
-| D006 #1 | ? | WAP | ? → ? | — | 00000000 | 入口 · 分支 · 调用现场 · 运算 · 写入 |
-| D007 #1 | ? | WAP | ? → ? | — | 00000000 | 入口 · 分支 · 调用现场 · 运算 |
-| D007 #2 | ? | W | bit → bit | — | 00 | 入口 · 分支 · 运算 · 写入 |
+| D006 #1 | ? | WAP | ? → ? | — | 00000000 | 入口 · 分支 · 调用现场 · 运算 · 写入 / 跨函数 运算, 写入 |
+| D007 #1 | ? | WAP | ? → ? | — | 00000000 | 入口 · 分支 · 调用现场 · 运算 / 跨函数 运算 |
+| D007 #2 | ? | W | bit → bit | — | 00 | 入口 · 分支 · 运算 · 写入 / 跨函数  |
 | D008 #1 | memberIndex | WAP | bits32 → bits32 | — | 00000000 | 入口 · 分支 · 运算 · 写入 |
 | D008 #2 | stateInput | WAP | i32 → i32 | y = x if old not in (7,8) or x >= 12 else (8 if 4 &lt;= x &lt;= 6 else 7). Clear non-null member link for old in (7,8). Reset group slot if y in (4,5) or (y == 6 and groupFlag). Store y in both slots. | 00000000 | 入口 · 运算 · 写入 |
 | D009 #1 | phaseCode | WAP | i32 → i32 | phase >= 12 permits later cleanup | 00000000 | 入口 · 写入 |
@@ -669,12 +675,12 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | D00B #1 | memberIndex | WAP | bits32 → bits32 | — | 00000000 | 入口 · 分支 · 运算 · 写入 |
 | D00B #2 | motionMultiplier | WAP | f32 → f32 | member.motionMultiplier = x | 00000000 | 入口 · 写入 |
 | D00F #1 | attachablesBlock | W | B → B | — | ? | 未读 |
-| D01F #1 | ? | WAP | ? → ? | — | ? | 入口 |
-| D01F #2 | ? | WAP | ? → ? | — | ? | 入口 |
-| D01F #3 | ? | WAP | ? → ? | — | 00000000 | 入口 |
-| D020 #1 | turretIndex | WRAP | bits32 → bits32 | — | ? | 入口 · 分支 · 调用现场 · 运算 · 写入 |
-| D020 #2 | control0 | WRAP | f32 → f32 | — | ? | 入口 · 写入 |
-| D020 #3 | control1 | WRAP | f32 → f32 | — | ? | 入口 · 写入 |
+| D01F #1 | ? | WAP | ? → ? | — | ? | 入口 / 跨函数  / 假设返回值  |
+| D01F #2 | ? | WAP | ? → ? | — | ? | 入口 / 跨函数  / 假设返回值  |
+| D01F #3 | ? | WAP | ? → ? | — | 00000000 | 入口 / 跨函数 分支, 调用现场, 运算 / 假设返回值  |
+| D020 #1 | turretIndex | WRAP | bits32 → bits32 | — | ? | 入口 · 分支 · 调用现场 · 运算 · 写入 / 跨函数 ✓ 运算, 写入 / 假设返回值 ✓ 运算, 写入 |
+| D020 #2 | control0 | WRAP | f32 → f32 | — | ? | 入口 · 写入 / 跨函数 ✓ 写入 / 假设返回值 ✓ 写入 |
+| D020 #3 | control1 | WRAP | f32 → f32 | — | ? | 入口 · 写入 / 跨函数 ✓ 写入 / 假设返回值 ✓ 写入 |
 | D020 #4 | ? | WRP | ? → ? | — | ? | 未读 |
 | D03E #1 | ? | WR | ? → ? | — | ? | 未读 |
 | D03E #2 | ? | W | ? → ? | — | ? | 未读 |
@@ -692,30 +698,30 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | D043 #6 | ? | W | bit → bit | — | ? | 入口 · 写入 |
 | D043 #7 | objectReference | WR | E → E | — | ? | 入口 · 写入 |
 | D044 #1 | cameraListSlot | WP | bits32 → bits32 | — | 00000000 | 入口 · 写入 |
-| D045 #1 | localPlayer | WP | i32 → i32 | — | 00000000 | 入口 · 分支 · 调用现场 · 运算 |
+| D045 #1 | localPlayer | WP | i32 → i32 | — | 00000000 | 入口 · 分支 · 调用现场 · 运算 / 跨函数  |
 | D045 #2 | ? | WP | bits32 → bits32 | — | 00000000 | 局部 |
 | D046 #1 | ? | WAP | ? → ? | — | 0000 | 入口 · 分支 |
 | D046 #2 | ? | WAP | ? → ? | — | 0000 | 入口 · 分支 |
 | D079 #1 | ? | WP | ? → ? | — | 00000000 | 无入口 |
 | D079 #2 | ? | W | bit → bit | — | 00 | 无入口 |
-| D089 #1 | decalBlock | W | B → B | — | ? | 未读 |
-| D089 #2 | mode | WA | u32 → u32 | 0 &lt;= mode &lt;= 3 | ? | 入口 · 调用现场 |
-| D08E #1 | ? | WRAP | ? → ? | — | ? | 局部 |
-| D08E #2 | ? | WAP | ? → ? | — | ? | 入口 |
+| D089 #1 | decalBlock | W | B → B | — | ? | 未读 / 假设返回值 分支 |
+| D089 #2 | mode | WA | u32 → u32 | 0 &lt;= mode &lt;= 3 | ? | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 分支, 调用现场, 运算 |
+| D08E #1 | ? | WRAP | ? → ? | — | ? | 局部 / 跨函数 ✓ 分支, 调用现场, 运算 / 假设返回值  |
+| D08E #2 | ? | WAP | ? → ? | — | ? | 入口 / 跨函数 ✓ 调用现场 / 假设返回值 调用现场 |
 | D08E #3 | ? | WRP | ? → ? | — | ? | 未读 |
-| D08E #4 | ? | WP | ? → ? | — | ? | 未读 |
+| D08E #4 | ? | WP | ? → ? | — | ? | 未读 / 跨函数 ✓ 分支, 调用现场, 运算 / 假设返回值 分支, 调用现场, 运算 |
 | D0AD #1 | delayed | W | bit → bit | — | 00 | 入口 · 调用现场 |
 | D0FE #1 | ? | W | ? → ? | — | ? | 无入口 |
 | D11B #1 | useKillStreaks | W | bit → bit | — | 00 | 入口 · 写入 |
 | D171 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 分支 · 写入 |
-| F015 #1 | effectCondition | WAP | i32 → i32 | — | ? | 入口 |
-| F015 #2 | selector + data | WAP | 16 + 32 → 16 + 32 | — | ? | 入口 · 写入 |
+| F015 #1 | effectCondition | WAP | i32 → i32 | — | ? | 入口 / 跨函数 分支, 调用现场, 运算, 写入 |
+| F015 #2 | selector + data | WAP | 16 + 32 → 16 + 32 | — | ? | 入口 · 写入 / 跨函数 写入 |
 | F016 #1 | ? | WP | ? → ? | — | 00000000 | 未读 |
 | F017 #1 | ? | WP | ? → ? | — | 00000000 | 未读 |
-| F01A #1 | ? | WAP | ? → ? | — | 00000000 | 入口 · 调用现场 |
-| F01A #2 | ? | WAP | ? → ? | — | 00000000 | 入口 · 调用现场 |
-| F01B #1 | ? | WAP | ? → ? | — | 00 | 入口 · 调用现场 |
-| F01B #2 | ? | WAP | ? → ? | — | 00 | 入口 · 调用现场 |
+| F01A #1 | ? | WAP | ? → ? | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
+| F01A #2 | ? | WAP | ? → ? | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
+| F01B #1 | ? | WAP | ? → ? | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
+| F01B #2 | ? | WAP | ? → ? | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
 | F01C #1 | ? | WAP | ? → ? | — | 00 | 入口 · 分支 · 运算 |
 | F026 #1 | axisIndex | WAP | u32 → u32 | — | 00000000 | 入口 · 分支 · 运算 · 写入 |
 | F026 #2 | axisSnapshot | WAP | f32 → f32 | — | 00000000 | 入口 · 写入 |
@@ -723,9 +729,9 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | F027 #1 | axisIndex | WAP | u32 → u32 | — | 00000000 | 入口 · 分支 · 运算 · 写入 |
 | F027 #2 | axisSnapshot | WAP | f32 → f32 | — | 00000000 | 入口 · 写入 |
 | F027 #3 | enabled | W | bit → bit | — | 00 | 入口 · 分支 · 运算 · 写入 |
-| F028 #1 | ? | WA | ? → ? | — | ? | 局部 |
-| F028 #2 | ? | W | ? → ? | — | ? | 未读 |
-| F028 #3 | ? | W | ? → ? | — | ? | 未读 |
+| F028 #1 | ? | WA | ? → ? | — | ? | 局部 / 跨函数 调用现场, 运算 / 假设返回值 ✓ 调用现场, 运算 |
+| F028 #2 | ? | W | ? → ? | — | ? | 未读 / 跨函数 分支, 调用现场, 运算 / 假设返回值 分支, 调用现场, 运算, 写入 |
+| F028 #3 | ? | W | ? → ? | — | ? | 未读 / 假设返回值 运算 |
 | F02F #1 | base | WAP | i8 → i8 | — | 00 | 局部 |
 | F02F #2 | onPlayer | WAP | i32 → i32 | — | 00000000 | 局部 |
 | F02F #3 | pos | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 局部 |
@@ -736,14 +742,14 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | F030 #5 | ? | WRAP | ? → ? | — | ? | 局部 |
 | F030 #6 | ? | W | bit → bit | — | ? | 局部 |
 | F030 #7 | ? | W | bit → bit | — | ? | 局部 |
-| F030 #8 | spawnBase | WRAP | bits32 → bits32 | — | ? | 局部 |
-| F030 #9 | spawnArea | WRAP | bits32 → bits32 | — | ? | 局部 |
+| F030 #8 | spawnBase | WRAP | bits32 → bits32 | — | ? | 局部 / 跨函数 调用现场 |
+| F030 #9 | spawnArea | WRAP | bits32 → bits32 | — | ? | 局部 / 跨函数  |
 | F030 #10 | ? | WRAP | ? → ? | — | ? | 局部 |
 | F030 #11 | ? | WRAP | ? → ? | — | ? | 局部 |
-| F031 #1 | partKey | WRAP | u32 → u32 | — | 00000000 | 入口 · 调用现场 |
-| F031 #2 | hashInput | WRAP | u32 → u32 | — | 00000000 | 入口 · 调用现场 |
-| F031 #3 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 |
-| F031 #4 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 |
+| F031 #1 | partKey | WRAP | u32 → u32 | — | 00000000 | 入口 · 调用现场 / 跨函数 分支, 调用现场, 运算, 写入 |
+| F031 #2 | hashInput | WRAP | u32 → u32 | — | 00000000 | 入口 · 调用现场 / 跨函数 调用现场 |
+| F031 #3 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 调用现场 |
+| F031 #4 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 调用现场 |
 | F037 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 分支 |
 | F037 #2 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 局部 |
 | F03B #1 | ? | WA | ? → ? | — | ? | 局部 |
@@ -752,89 +758,89 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | F04D #3 | ? | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 未读 |
 | F04D #4 | ? | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 未读 |
 | F04D #5 | ? | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 未读 |
-| F04E #1 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 |
-| F04F #1 | fragmentIndex | WAP | index & 255 or constant 1 → u8 | unit version matches | 00 | 入口 · 调用现场 |
+| F04E #1 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 / 跨函数 分支, 调用现场, 运算 / 假设返回值 分支, 调用现场, 运算, 写入 |
+| F04F #1 | fragmentIndex | WAP | index & 255 or constant 1 → u8 | unit version matches | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
 | F04F #2 | unitVersion | WAP | u8 → u8 | — | 00 | 入口 · 分支 · 调用现场 |
 | F04F #3 | ? | WP | f32(globalDouble) → f32 | — | 00000000 | 未读 |
 | F052 #1 | unitVersion | WRAP | u8 → u8 | — | 00 | 入口 · 分支 · 调用现场 · 运算 · 写入 |
-| F052 #2 | slot | WRAP | u16 → u16 | table && slot &lt; count | 0000 | 入口 · 分支 · 调用现场 · 运算 · 写入 |
-| F052 #3 | azimuth | WRAP | trunc(f32(degrees*64)) → i16(q)/64 degrees | cache signed code; timer=0.5; local selector=0 | 0000 | 入口 · 调用现场 · 写入 |
-| F052 #4 | elevation | WRAP | trunc(f32(degrees*64)) → i16(q)/64 degrees | cache signed code; timer=0.5; local selector=0 | 0000 | 入口 · 调用现场 · 写入 |
+| F052 #2 | slot | WRAP | u16 → u16 | table && slot &lt; count | 0000 | 入口 · 分支 · 调用现场 · 运算 · 写入 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
+| F052 #3 | azimuth | WRAP | trunc(f32(degrees*64)) → i16(q)/64 degrees | cache signed code; timer=0.5; local selector=0 | 0000 | 入口 · 调用现场 · 写入 / 跨函数 ✓ 调用现场, 写入 |
+| F052 #4 | elevation | WRAP | trunc(f32(degrees*64)) → i16(q)/64 degrees | cache signed code; timer=0.5; local selector=0 | 0000 | 入口 · 调用现场 · 写入 / 跨函数 ✓ 调用现场, 写入 |
 | F055 #1 | ? | W | bit → bit | — | 00 | 局部 |
 | F055 #2 | ? | W | bit → bit | — | 00 | 局部 |
-| F056 #1 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 |
-| F056 #2 | ? | WRA | ? → ? | — | 00000000 | 入口 · 调用现场 |
+| F056 #1 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 / 跨函数 分支, 调用现场, 运算 / 假设返回值 分支, 调用现场, 运算 |
+| F056 #2 | ? | WRA | ? → ? | — | 00000000 | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 调用现场 |
 | F056 #3 | ? | WR | ? → ? | — | ? | 未读 |
-| F056 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 |
-| F056 #5 | burnReport | WRA | u8 → u8 | HUD key = burn if x != 0 else crit | 00 | 入口 · 调用现场 |
-| F056 #6 | reportByte | WRA | u8 → u8 | pass byte unchanged to critical hit report | 00 | 入口 · 调用现场 |
-| F058 #1 | ? | WRA | ? → ? | — | ? | 入口 · 分支 · 调用现场 · 运算 |
+| F056 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 调用现场 |
+| F056 #5 | burnReport | WRA | u8 → u8 | HUD key = burn if x != 0 else crit | 00 | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 调用现场 |
+| F056 #6 | reportByte | WRA | u8 → u8 | pass byte unchanged to critical hit report | 00 | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 调用现场 |
+| F058 #1 | ? | WRA | ? → ? | — | ? | 入口 · 分支 · 调用现场 · 运算 / 跨函数 分支, 调用现场, 运算 / 假设返回值 分支, 调用现场, 运算 |
 | F058 #2 | ? | WRA | ? → ? | — | ? | 局部 |
-| F058 #3 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | 入口 · 调用现场 |
-| F058 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | 入口 · 调用现场 |
-| F058 #5 | ? | WRA | ? → ? | — | ? | 入口 · 调用现场 |
-| F058 #6 | ? | WRA | ? → ? | — | ? | 入口 · 分支 · 调用现场 · 运算 |
-| F058 #7 | ? | WRA | ? → ? | — | ? | 入口 · 调用现场 |
-| F058 #8 | ? | W | bit → bit | — | ? | 入口 · 调用现场 |
-| F058 #9 | ? | WRA | ? → ? | — | ? | 入口 · 调用现场 |
+| F058 #3 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | 入口 · 调用现场 / 跨函数 分支, 调用现场, 运算 / 假设返回值 分支, 调用现场, 运算 |
+| F058 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 调用现场 |
+| F058 #5 | ? | WRA | ? → ? | — | ? | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 调用现场 |
+| F058 #6 | ? | WRA | ? → ? | — | ? | 入口 · 分支 · 调用现场 · 运算 / 跨函数 分支, 调用现场, 运算 / 假设返回值 分支, 调用现场, 运算 |
+| F058 #7 | ? | WRA | ? → ? | — | ? | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 调用现场 |
+| F058 #8 | ? | W | bit → bit | — | ? | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 调用现场 |
+| F058 #9 | ? | WRA | ? → ? | — | ? | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 调用现场 |
 | F058 #10 | ? | WRA | ? → ? | — | ? | 局部 |
-| F058 #11 | ? | WRA | ? → ? | — | ? | 入口 |
+| F058 #11 | ? | WRA | ? → ? | — | ? | 入口 / 跨函数  / 假设返回值  |
 | F058 #12 | ? | WRA | ? → ? | — | ? | 未读 |
 | F058 #13 | ? | WRA | ? → ? | — | ? | 局部 |
 | F058 #14 | ? | WRA | ? → ? | — | ? | 局部 |
-| F058 #15 | ? | WRA | ? → ? | — | ? | 入口 |
+| F058 #15 | ? | WRA | ? → ? | — | ? | 入口 / 跨函数  / 假设返回值  |
 | F058 #16 | ? | WRA | ? → ? | — | ? | 局部 |
 | F05B #1 | ? | WAP | ? → ? | — | 0000 | 入口 · 分支 · 运算 |
-| F061 #1 | unitVersion | WRAP | u8 → u8 | — | 00 | 入口 · 调用现场 |
-| F061 #2 | pairSelectorA | W | bit → bit | — | 00 | 入口 |
-| F061 #3 | pairSelectorB | W | bit → bit | — | 00 | 入口 |
-| F061 #4 | pairSelectorC | W | bit → bit | — | 00 | 入口 |
-| F061 #5 | gearControlBit | W | bit → bit | initial gear control = float(bit) if (unitFlags & 0x10) else -1.0 before version processing | 00 | 入口 · 分支 · 运算 · 写入 |
-| F061 #6 | ? | W | bit → bit | — | 00 | 入口 |
+| F061 #1 | unitVersion | WRAP | u8 → u8 | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
+| F061 #2 | pairSelectorA | W | bit → bit | — | 00 | 入口 / 跨函数 ✓ 写入 |
+| F061 #3 | pairSelectorB | W | bit → bit | — | 00 | 入口 / 跨函数 ✓ 写入 |
+| F061 #4 | pairSelectorC | W | bit → bit | — | 00 | 入口 / 跨函数 ✓ 写入 |
+| F061 #5 | gearControlBit | W | bit → bit | initial gear control = float(bit) if (unitFlags & 0x10) else -1.0 before version processing | 00 | 入口 · 分支 · 运算 · 写入 / 跨函数 ✓ 分支, 运算, 写入 |
+| F061 #6 | gearUpdateMode | W | bit → bit | post-version state 1: false writes one control slot, true runs three-slot update | 00 | 入口 / 跨函数 ✓ 分支, 调用现场, 写入 |
 | F06A #1 | message | WRA | V → V | — | ? | 局部 |
 | F06A #2 | speaker | WRA | V → V | — | ? | 局部 |
 | F06A #3 | teamIdx | WRA | bits32 → bits32 | teamIdx == 0 &#124;&#124; teamIdx == localTeam | 00000000 | 入口 · 分支 · 调用现场 · 运算 |
-| F06A #4 | showInGame | W | bit → bit | — | 00 | 入口 · 调用现场 |
+| F06A #4 | showInGame | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 调用现场 |
 | F06F #1 | ? | W | bit → bit | received=1; latest=(input==1) | 00 | 入口 · 分支 · 写入 |
 | F070 #1 | unitVersion | WRAP | u8 → u8 | — | 00 | 入口 · 分支 · 调用现场 · 运算 · 写入 |
-| F070 #2 | slot | WRAP | u16 → u16 | table && slot &lt; count | 0000 | 入口 · 分支 · 调用现场 · 运算 · 写入 |
-| F070 #3 | azimuth | WRAP | trunc(f32(degrees*64)) → i16(q)/64 degrees | cache signed code; timer=0.5; local selector=1 | 0000 | 入口 · 调用现场 · 写入 |
-| F070 #4 | elevation | WRAP | trunc(f32(degrees*64)) → i16(q)/64 degrees | cache signed code; timer=0.5; local selector=1 | 0000 | 入口 · 调用现场 · 写入 |
-| F077 #1 | actionFlags | WAP | u8 → repair=q&1; resupply=(q>>1)&1; refuel=(q>>2)&1 | — | 00 | 局部 |
-| F078 #1 | playerId | WRA | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 |
+| F070 #2 | slot | WRAP | u16 → u16 | table && slot &lt; count | 0000 | 入口 · 分支 · 调用现场 · 运算 · 写入 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
+| F070 #3 | azimuth | WRAP | trunc(f32(degrees*64)) → i16(q)/64 degrees | cache signed code; timer=0.5; local selector=1 | 0000 | 入口 · 调用现场 · 写入 / 跨函数 ✓ 调用现场, 写入 |
+| F070 #4 | elevation | WRAP | trunc(f32(degrees*64)) → i16(q)/64 degrees | cache signed code; timer=0.5; local selector=1 | 0000 | 入口 · 调用现场 · 写入 / 跨函数 ✓ 调用现场, 写入 |
+| F077 #1 | actionFlags | WAP | u8 → repair=q&1; resupply=(q>>1)&1; refuel=(q>>2)&1 | — | 00 | 局部 / 跨函数 ✓ 分支, 调用现场, 运算 |
+| F078 #1 | playerId | WRA | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 / 假设返回值 ✓ 调用现场 |
 | F078 #2 | unlockKey | WR | V → V | — | ? | 未读 |
-| F078 #3 | stage | WRA | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 |
-| F078 #4 | wp | WRA | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 |
-| F078 #5 | exp | WRA | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 |
-| F07A #1 | updateSequence | WA | u8 → u8 | — | 00 | 入口 · 调用现场 |
-| F07A #2 | team | WA | u8 → u8 | — | 00 | 入口 · 调用现场 |
-| F07A #3 | innerStream | W | S → S | — | ? | 未读 |
-| F07C #1 | updateSequence | WA | u8 → u8 | — | 00 | 入口 · 调用现场 |
-| F07C #2 | timers | W | S → S | — | ? | 未读 |
+| F078 #3 | stage | WRA | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 / 假设返回值 ✓ 调用现场 |
+| F078 #4 | wp | WRA | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 / 假设返回值 ✓ 调用现场 |
+| F078 #5 | exp | WRA | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 / 假设返回值 ✓ 调用现场 |
+| F07A #1 | updateSequence | WA | u8 → u8 | — | 00 | 入口 · 调用现场 / 跨函数 调用现场 |
+| F07A #2 | team | WA | u8 → u8 | — | 00 | 入口 · 调用现场 / 跨函数 调用现场 |
+| F07A #3 | innerStream | W | S → S | — | ? | 未读 / 跨函数 运算 |
+| F07C #1 | updateSequence | WA | u8 → u8 | — | 00 | 入口 · 调用现场 / 跨函数 调用现场 |
+| F07C #2 | timers | W | S → S | — | ? | 未读 / 跨函数 运算 |
 | F07E #1 | ? | WAP | ? → ? | — | 00 | 入口 · 调用现场 |
 | F07F #1 | targetRef | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | 局部 |
-| F07F #2 | direction | WAP | 3*f32 → 3*f32 | — | ? | 局部 |
-| F07F #3 | scale | WAP | f32 → f32 | — | 00000000 | 局部 |
+| F07F #2 | direction | WAP | 3*f32 → 3*f32 | finite v: reject dot(v,v) below 0.001, otherwise normalize v | ? | 局部 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 / 假设返回值 ✓ 分支, 调用现场, 运算, 写入 |
+| F07F #3 | scale | WAP | f32 → f32 | finite x: clamp(x, 0.5, 4.0) after direction validation | 00000000 | 局部 / 跨函数 ✓ 分支, 运算 / 假设返回值 ✓ 分支, 运算 |
 | F082 #1 | countEffects | WRAP | i32 → i32 | — | 00000000 | 入口 · 分支 · 运算 · 写入 |
 | F082 #2 | delay | WRAP | 2*f32 → 2*f32 | — | 0000000000000000 | 入口 · 写入 |
 | F082 #3 | offset | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 入口 · 写入 |
 | F082 #4 | radiusOffset | WRAP | 2*f32 → 2*f32 | — | 0000000000000000 | 入口 · 写入 |
-| F08F #1 | translation | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 入口 · 写入 |
-| F08F #2 | rotation | WRAP | 4*f32 → 4*f32 | allZero => identity | 00000000000000000000000000000000 | 入口 · 分支 · 调用现场 · 运算 · 写入 |
-| F08F #3 | registrationIndex | WRAP | i32 → i32 | index >= 0 | 00000000 | 入口 · 分支 · 调用现场 · 运算 · 写入 |
+| F08F #1 | translation | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 入口 · 写入 / 跨函数  |
+| F08F #2 | rotation | WRAP | 4*f32 → 4*f32 | allZero => identity | 00000000000000000000000000000000 | 入口 · 分支 · 调用现场 · 运算 · 写入 / 跨函数 分支, 调用现场, 运算 |
+| F08F #3 | registrationIndex | WRAP | i32 → i32 | index >= 0 | 00000000 | 入口 · 分支 · 调用现场 · 运算 · 写入 / 跨函数 调用现场 |
 | F08F #4 | ? | WRP | 1.0f on observed sender → ? | — | 00000000 | 未读 |
 | F091 #1 | ? | W | ? → ? | — | 00000000 | 未读 |
 | F091 #2 | ? | W | ? → ? | — | 00000000 | 未读 |
-| F093 #1 | objectKey | WRAP | u16 → u16 | — | 0000 | 入口 · 调用现场 |
+| F093 #1 | objectKey | WRAP | u16 → u16 | — | 0000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 / 假设返回值 ✓ 调用现场 |
 | F093 #2 | ? | WRP | ? → ? | — | 00000000 | 未读 |
 | F093 #3 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 |
 | F093 #4 | ? | WR | ? → ? | — | 00000000000000000000000000000000 | 未读 |
 | F093 #5 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 |
-| F093 #6 | unitVersion | WRP | u8 → u8 | — | 00 | 未读 |
+| F093 #6 | unitVersion | WRP | u8 → u8 | — | 00 | 未读 / 假设返回值 分支, 调用现场, 运算 |
 | F093 #7 | ? | W | bit → bit | — | 00 | 未读 |
 | F093 #8 | ? | W | bit → bit | — | 00 | 未读 |
-| F095 #1 | team | WP | u8 → u8 | — | 00 | 入口 · 分支 · 写入 |
-| F095 #2 | disableAfter | WP | i32 → i32 | — | 00000000 | 入口 · 写入 |
+| F095 #1 | team | WP | u8 → u8 | — | 00 | 入口 · 分支 · 写入 / 跨函数 分支, 调用现场, 写入 |
+| F095 #2 | disableAfter | WP | i32 → i32 | — | 00000000 | 入口 · 写入 / 跨函数 调用现场, 写入 |
 | F09C #1 | economyKey | WRA | bits64 → bits64 | — | 0000000000000000 | 入口 · 分支 · 调用现场 |
 | F09C #2 | lookupA | WR | V: byte count 7/7/2 low groups first, no NUL → read byte count then exactly count bytes | — | ? | 未读 |
 | F09C #3 | lookupB | WR | V: byte count 7/7/2 low groups first, no NUL → read byte count then exactly count bytes | — | ? | 未读 |
@@ -844,30 +850,30 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | F09D #3 | ? | W | ? → ? | — | ? | 未读 |
 | F09F #1 | triggerNo | WAP | i16 → i16 | 0 &lt;= triggerNo &lt; groupCount | 0000 | 入口 · 分支 · 调用现场 · 运算 · 写入 |
 | F09F #2 | gunNo | WAP | i16 → i16 | 0 &lt;= gunNo &lt; gunCount | 0000 | 入口 · 分支 · 调用现场 · 运算 · 写入 |
-| F09F #3 | beltRounds | WAP | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 · 写入 |
+| F09F #3 | beltRounds | WAP | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 · 写入 / 跨函数 调用现场, 写入 |
 | F0A0 #1 | ? | WAP | ? → ? | — | 00000000 | 入口 · 分支 · 调用现场 · 运算 |
 | F0A1 #1 | triggerGroup | WAP | i8 → i8 | — | 00 | 入口 · 分支 · 写入 |
 | F0A1 #2 | reloadTime | WAP | bits32 → bits32 | — | 00000000 | 入口 · 分支 · 调用现场 · 运算 · 写入 |
-| F0A5 #1 | artilleryPoint | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 局部 |
+| F0A5 #1 | artilleryPoint | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 局部 / 跨函数 ✓ 分支, 运算 |
 | F0A6 #1 | targetCenter | WAP | 3*f32 → 3*f32 | — | ? | 局部 |
 | F0A6 #2 | seed | WRAP | bits32 → bits32 | — | ? | 局部 |
 | F0A6 #3 | startTime | WRAP | f32 → f32 | — | ? | 局部 |
 | F0A6 #4 | lookupKey | WRAP | bits64 → bits64 | — | 0000000000000000 | 局部 |
 | F0A7 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 局部 |
-| F0AC #1 | ? | W | bit → bit | — | 00 | 局部 |
-| F0AC #2 | ? | W | ? → ? | — | 000000000000000000000000 | 未读 |
-| F0AC #3 | ? | WRAP | ? → ? | — | 00000000 | 局部 |
-| F0AC #4 | ? | WRA | ? → ? | — | 0000000000000000 | 入口 |
-| F0AC #5 | ? | WRA | ? → ? | — | 00000000 | 入口 |
-| F0AC #6 | ? | WRA | ? → ? | — | 00000000 | 入口 · 调用现场 |
-| F0AC #7 | ? | WRA | ? → ? | — | 00000000 | 局部 |
-| F0AC #8 | ? | WRA | ? → ? | — | 00000000 | 局部 |
-| F0AC #9 | ? | WRA | ? → ? | — | 00000000 | 局部 |
-| F0AC #10 | ? | WRA | ? → ? | — | 00000000 | 局部 |
-| F0AC #11 | ? | WRA | ? → ? | — | 00000000 | 局部 |
-| F0AC #12 | ? | WRAP | ? → ? | — | 00000000 | 入口 · 调用现场 |
-| F0AC #13 | ? | WRA | ? → ? | — | 00000000 | 局部 |
-| F0AC #14 | ? | W | bit → bit | — | 00 | 局部 |
+| F0AC #1 | ? | W | bit → bit | — | 00 | 局部 / 跨函数 调用现场 / 假设返回值 分支, 调用现场, 运算, 写入 |
+| F0AC #2 | ? | W | ? → ? | — | 000000000000000000000000 | 未读 / 跨函数 调用现场, 运算 / 假设返回值 调用现场, 运算 |
+| F0AC #3 | ? | WRAP | ? → ? | — | 00000000 | 局部 / 跨函数 分支, 调用现场, 运算, 写入 / 假设返回值 分支, 调用现场, 运算, 写入 |
+| F0AC #4 | ? | WRA | ? → ? | — | 0000000000000000 | 入口 / 跨函数  / 假设返回值 ✓  |
+| F0AC #5 | ? | WRA | ? → ? | — | 00000000 | 入口 / 跨函数  / 假设返回值 ✓  |
+| F0AC #6 | ? | WRA | ? → ? | — | 00000000 | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 ✓ 调用现场 |
+| F0AC #7 | ? | WRA | ? → ? | — | 00000000 | 局部 / 跨函数  / 假设返回值  |
+| F0AC #8 | ? | WRA | ? → ? | — | 00000000 | 局部 / 跨函数 运算 / 假设返回值 运算 |
+| F0AC #9 | ? | WRA | ? → ? | — | 00000000 | 局部 / 跨函数  / 假设返回值  |
+| F0AC #10 | ? | WRA | ? → ? | — | 00000000 | 局部 / 跨函数 调用现场 / 假设返回值 调用现场 |
+| F0AC #11 | ? | WRA | ? → ? | — | 00000000 | 局部 / 跨函数 调用现场 / 假设返回值 调用现场 |
+| F0AC #12 | ? | WRAP | ? → ? | — | 00000000 | 入口 · 调用现场 / 跨函数 分支, 调用现场, 运算, 写入 / 假设返回值 ✓ 调用现场 |
+| F0AC #13 | ? | WRA | ? → ? | — | 00000000 | 局部 / 跨函数  / 假设返回值  |
+| F0AC #14 | ? | W | bit → bit | — | 00 | 局部 / 跨函数 分支, 调用现场 / 假设返回值 分支, 调用现场 |
 | F0B1 #1 | ? | WAP | ? → ? | — | 00 | 入口 |
 | F0B1 #2 | ? | WAP | ? → ? | — | 00 | 局部 |
 | F0B1 #3 | ? | WAP | ? → ? | — | 00 | 局部 |
@@ -886,24 +892,24 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | F0B3 #6 | ? | WR | u8 → u8 | — | 00 | 无入口 |
 | F0B3 #7 | ? | WRP | u8 → u8 | — | 00 | 无入口 |
 | F0B3 #8 | displayParam | WRP | bits32 → bits32 | — | cdcccc3d | 无入口 |
-| F0BC #1 | objectRef | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 局部 |
-| F0BC #2 | eventStream | W | S → S | — | ? | 未读 |
+| F0BC #1 | objectRef | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 局部 / 假设返回值 分支, 调用现场, 运算 |
+| F0BC #2 | eventStream | W | S → S | — | ? | 未读 / 假设返回值 分支, 调用现场, 运算, 写入 |
 | F0BD #1 | weaponSlot | WAP | u8 → u8 | — | 00 | 入口 |
 | F0BD #2 | ammoIndex | WAP | u8 → u8 | — | 00 | 局部 |
 | F0BD #3 | ammoCount | WAP | bits32 → bits32 | — | 00000000 | 局部 |
-| F0BF #1 | recordIndex | WP | u8 → u8 | — | 00 | 入口 · 调用现场 |
-| F0BF #2 | rangeId | WP | u16 → u16 | — | 0000 | 入口 · 调用现场 |
-| F0BF #3 | delta | WP | f32 → f32 | f32(previous+delta) | 00000000 | 入口 · 调用现场 |
+| F0BF #1 | recordIndex | WP | u8 → u8 | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
+| F0BF #2 | rangeId | WP | u16 → u16 | — | 0000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
+| F0BF #3 | delta | WP | f32 → f32 | f32(previous+delta) | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
 | F0C0 #1 | missionResultPath | W | bit → bit | — | 00 | 入口 · 分支 · 调用现场 · 运算 |
-| F0C0 #2 | resultBit | W | bit → bit | result=q+1 | 00 | 入口 · 调用现场 · 运算 |
+| F0C0 #2 | resultBit | W | bit → bit | result=q+1 | 00 | 入口 · 调用现场 · 运算 / 跨函数 调用现场, 运算 |
 | F0C1 #1 | ? | WA | ? → ? | — | 0000000000000000 | 入口 · 分支 · 调用现场 · 运算 |
 | F0C1 #2 | ? | WA | ? → ? | — | ? | 局部 |
 | F0C1 #3 | ? | WA | ? → ? | — | ? | 局部 |
-| F0C2 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 局部 |
-| F0C2 #2 | ? | WA | ? → ? | — | 00000000 | 入口 |
-| F0C2 #3 | ? | W | ? → ? | — | ? | 未读 |
-| F0C3 #1 | ? | WA | ? → ? | — | 0000000000000000 | 入口 · 调用现场 |
-| F0C3 #2 | ? | WA | ? → ? | — | 00 | 入口 · 调用现场 |
+| F0C2 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 局部 / 假设返回值 ✓ 分支, 调用现场 |
+| F0C2 #2 | ? | WA | ? → ? | — | 00000000 | 入口 / 跨函数  / 假设返回值 ✓  |
+| F0C2 #3 | ? | W | ? → ? | — | ? | 未读 / 跨函数 分支, 调用现场, 运算 / 假设返回值 分支, 调用现场, 运算 |
+| F0C3 #1 | ? | WA | ? → ? | — | 0000000000000000 | 入口 · 调用现场 / 跨函数 调用现场 |
+| F0C3 #2 | ? | WA | ? → ? | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
 | F0C3 #3 | ? | W | ? → ? | — | ? | 未读 |
 | F0C4 #1 | ? | WP | ? → ? | — | 00 | 局部 |
 | F0C7 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 分支 · 运算 · 写入 |
@@ -922,36 +928,36 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | F0CF #2 | point | W | 3*f32 → 3*f32 | — | 000000000000000000000000 | 未读 |
 | F0CF #3 | transform | W | bit → bit | — | 00 | 局部 |
 | F0CF #4 | updateHistory | W | bit → bit | — | 00 | 局部 |
-| F0D2 #1 | player | WRA | i32 → i32 | on_order_result_received: player -> playerId | 00000000 | 入口 · 调用现场 |
+| F0D2 #1 | player | WRA | i32 → i32 | on_order_result_received: player -> playerId | 00000000 | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 调用现场 |
 | F0D2 #2 | orderId | WR | V → V | — | ? | 未读 |
-| F0D2 #3 | score | WRA | f32 → f32 | on_order_result_received: param -> score | 00000000 | 入口 · 调用现场 |
-| F0D2 #4 | wp | WRA | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 |
-| F0D2 #5 | exp | WRA | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 |
-| F0D5 #1 | mode | WAP | bits32 → bits32 | — | 00000000 | 局部 |
+| F0D2 #3 | score | WRA | f32 → f32 | on_order_result_received: param -> score | 00000000 | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 调用现场 |
+| F0D2 #4 | wp | WRA | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 调用现场 |
+| F0D2 #5 | exp | WRA | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 调用现场 |
+| F0D5 #1 | mode | WAP | bits32 → bits32 | — | 00000000 | 局部 / 跨函数 ✓ 分支, 调用现场, 运算 |
 | F0D5 #2 | branch | W | bit → bit | — | 00 | 入口 · 分支 · 调用现场 · 运算 |
-| F0D6 #1 | trigger | WAP | u8 → u8 | — | 00 | 入口 · 调用现场 |
-| F0D6 #2 | groupPair | WAP | u8 → triggerGroup=q>>4, ammoGroup=q&15 | — | 00 | 入口 · 调用现场 |
-| F0D6 #3 | distanceLimit | WAP | u16 → f32(u16(q)) meters | — | 0000 | 入口 · 调用现场 |
-| F0D7 #1 | ? | WAP | ? → ? | — | 000000000000000000000000 | 入口 · 分支 · 调用现场 · 运算 |
-| F0D7 #2 | ? | WRAP | ? → ? | — | 00000000 | 入口 · 调用现场 |
-| F0D7 #3 | ? | WRAP | ? → ? | — | 00 | 入口 · 调用现场 |
-| F0D7 #4 | ? | WRAP | ? → ? | — | 00 | 入口 · 调用现场 |
-| F0D7 #5 | ? | WRAP | ? → ? | — | 00000000 | 入口 · 调用现场 |
+| F0D6 #1 | trigger | WAP | u8 → u8 | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
+| F0D6 #2 | groupPair | WAP | u8 → triggerGroup=q>>4, ammoGroup=q&15 | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
+| F0D6 #3 | distanceLimit | WAP | u16 → f32(u16(q)) meters | — | 0000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场, 运算 |
+| F0D7 #1 | markerPoint | WAP | 3*f32 → 3*f32 | one producer adds unit__invulnerabilityOffset componentwise | 000000000000000000000000 | 入口 · 分支 · 调用现场 · 运算 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
+| F0D7 #2 | ? | WRAP | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场, 写入 |
+| F0D7 #3 | ? | WRAP | u8 → u8 | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 调用现场, 写入 |
+| F0D7 #4 | rangeSelector | WRAP | u8 → u8 | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 调用现场, 写入 |
+| F0D7 #5 | markerScalar | WRAP | f32 → f32 | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场, 写入 |
 | F0D7 #6 | ? | WRP | ? → ? | — | 00 | 未读 |
-| F0D7 #8 | ? | WRAP | ? → ? | — | 00 | 入口 · 调用现场 |
-| F0D7 #9 | ? | WRAP | ? → ? | — | 00000000 | 入口 · 调用现场 |
-| F0D7 #10 | ? | WRAP | ? → ? | — | 00000000 | 局部 |
+| F0D7 #8 | markerType | WRAP | u8 → u8 | type 7 uses object keys #9 and #10, first object required | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
+| F0D7 #9 | objectKeyA | WRAP | bits32 → bits32 | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场, 写入 |
+| F0D7 #10 | objectKeyB | WRAP | bits32 → bits32 | — | 00000000 | 局部 |
 | F0D8 #1 | mapPoint | W | 3*f32 → 3*f32 | mapReady && dx != 0 && dz != 0 => project; else origin | 000000000000000000000000 | 未读 |
 | F0D8 #2 | queuedScalar | WA | f32 → f32 | — | 00000000 | 局部 |
 | F0D8 #3 | exclusionTag | WA | u8 → u8 | tag != localTag | 00 | 局部 |
 | F0DD #1 | ? | WAP | ? → ? | — | 00000000 | 入口 · 分支 |
-| F0DF #1 | ? | WRA | ? → ? | — | ? | 局部 |
-| F0DF #2 | ? | WR | ? → ? | — | ? | 未读 |
-| F0DF #3 | ? | WRA | ? → ? | — | ? | 入口 · 调用现场 |
+| F0DF #1 | ? | WRA | ? → ? | — | ? | 局部 / 跨函数 分支, 调用现场, 运算 / 假设返回值 分支, 调用现场, 运算 |
+| F0DF #2 | ? | WR | ? → ? | — | ? | 未读 / 跨函数 分支, 调用现场, 运算 / 假设返回值 分支, 调用现场, 运算 |
+| F0DF #3 | ? | WRA | ? → ? | — | ? | 入口 · 调用现场 / 跨函数 调用现场, 运算 / 假设返回值 调用现场, 运算 |
 | F0DF #4 | ? | W | bit → bit | — | ? | 入口 · 分支 · 调用现场 · 运算 |
 | F0E1 #1 | crewTimerRequest | W | bit → bit | — | 00 | 局部 |
-| F0E2 #1 | start | W | bit → bit | — | 00 | 未读 |
-| F0E2 #2 | withMedkit | W | bit → bit | — | 00 | 未读 |
+| F0E2 #1 | start | W | bit → bit | — | 00 | 未读 / 跨函数 调用现场 |
+| F0E2 #2 | withMedkit | W | bit → bit | — | 00 | 未读 / 跨函数 调用现场 |
 | F0E6 #1 | localImpulse | WP | 3*f32 → 3*f32 | worldImpulse = R * J | 000000000000000000000000 | 未读 |
 | F0E6 #2 | localPoint | WP | 3*f32 → 3*f32 | worldPoint = R * p + t before geometry processing | 000000000000000000000000 | 未读 |
 | F0E7 #1 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 |
@@ -961,19 +967,19 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | F0E8 #2 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 |
 | F0E8 #3 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 |
 | F0E8 #4 | ? | WRP | ? → ? | — | 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | 未读 |
-| F0E9 #1 | ? | W | ? → ? | — | ? | 未读 |
-| F0EC #1 | ? | W | ? → ? | — | ? | 未读 |
-| F0EF #1 | recordIndex | W | u8 → u8 | — | 00 | 局部 |
-| F0EF #2 | recordValues | W | S → S | read i16 and sign extend to i32, bounded by local count | ? | 未读 |
-| F0F0 #1 | distanceMeters | WAP | f32 → f32 | step &lt; 0: skip; d=f32(distance+offset); step == 0: d; else f32(trunc(f32(f32(d+f32(step*0.5))/step))*step) | 00000000 | 入口 · 调用现场 |
+| F0E9 #1 | ? | W | ? → ? | — | ? | 未读 / 跨函数 运算 / 假设返回值 运算 |
+| F0EC #1 | ? | W | ? → ? | — | ? | 未读 / 跨函数 分支, 调用现场, 运算 / 假设返回值 分支, 调用现场, 运算 |
+| F0EF #1 | recordIndex | W | u8 → u8 | — | 00 | 局部 / 假设返回值 调用现场 |
+| F0EF #2 | recordValues | W | S → S | read i16 and sign extend to i32, bounded by local count | ? | 未读 / 跨函数 运算 |
+| F0F0 #1 | distanceMeters | WAP | f32 → f32 | step &lt; 0: skip; d=f32(distance+offset); step == 0: d; else f32(trunc(f32(f32(d+f32(step*0.5))/step))*step) | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
 | F0F6 #1 | onlyBinocularUse | W | bit → bit | — | 00 | 入口 · 分支 |
 | F0F6 #2 | success | W | bit → bit | — | 00 | 局部 |
 | F0FB #1 | singleShotByTurret | W | bit → bit | — | 00 | 入口 |
-| F0FD #1 | isAlternativeShotFreq | W | bit → bit | — | 00 | 入口 · 调用现场 |
+| F0FD #1 | isAlternativeShotFreq | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 分支, 调用现场, 运算 |
 | F0FF #1 | steamState | WP | bits32 → bits32 | — | 00000000 | 入口 · 写入 |
 | F100 #1 | isSeparatedEnginesControl | W | bit → bit | — | 00 | 入口 · 分支 · 调用现场 · 写入 |
-| F101 #1 | repairAssistant | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 |
-| F101 #2 | requestedState | W | bit → bit | — | 00 | 入口 · 调用现场 |
+| F101 #1 | repairAssistant | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 写入 |
+| F101 #2 | requestedState | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
 | F102 #1 | ? | W | ? → ? | — | 000000000000000000000000 | 无入口 |
 | F102 #2 | ? | WR | ? → ? | — | ? | 无入口 |
 | F102 #3 | ? | WR | ? → ? | — | 00 | 无入口 |
@@ -983,41 +989,41 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | F102 #7 | ? | WR | ? → ? | — | 00000000 | 无入口 |
 | F102 #8 | ? | WR | ? → ? | — | 00000000 | 无入口 |
 | F103 #1 | consoleText | WA | T → T | local console setting · null pointer -> empty string | 0000000000000000 | 局部 |
-| F104 #1 | unitRef | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 |
-| F104 #2 | partNameIndex | WRAP | i16 → i16 | — | 0000 | 入口 · 调用现场 |
-| F104 #3 | level | WRAP | u8 → u8 | — | 00 | 入口 · 调用现场 |
-| F104 #4 | source | WRAP | u8 → u8 | — | 00 | 入口 · 调用现场 |
+| F104 #1 | unitRef | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
+| F104 #2 | partNameIndex | WRAP | i16 → i16 | — | 0000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
+| F104 #3 | level | WRAP | u8 → u8 | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
+| F104 #4 | source | WRAP | u8 → u8 | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
 | F108 #1 | irProjectorEnabled | W | bit → bit | — | 00 | 入口 · 分支 · 调用现场 |
 | F10A #1 | requestedMode | WAP | i32 → i32 | — | 00000000 | 入口 · 分支 · 调用现场 · 运算 |
 | F10A #2 | previousMode | WAP | i32 → i32 | — | 00000000 | 入口 |
 | F10F #1 | designation | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 局部 |
 | F114 #1 | aimDirection | WP | 3*f32 → 3*f32 | radians: yaw=0 if max(abs(x),abs(z)) &lt; f32(1e-7) else -atan2(z,x); pitch=atan2(y,sqrt(x*x+z*z)) | 000000000000000000000000 | 入口 · 分支 · 调用现场 · 运算 · 写入 |
 | F116 #1 | statusInput | WP | bits32 → bits32 | SUCCESS if value == 2 else FAIL | 00000000 | 入口 |
-| F117 #1 | lookupKey + sequenceEnd | WP | 16 + 32 → 16 + 32 | — | ? | 未读 |
-| F117 #2 | feedbackFlags | WA | u8 → u8 | — | ? | 入口 · 调用现场 |
-| F117 #3 | ? | WA | f32 → f32 | — | ? | 入口 · 调用现场 |
-| F118 #1 | unitRef | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 |
-| F118 #2 | partNameIndex | WAP | i16 → i16 | — | 0000 | 入口 · 调用现场 |
-| F119 #1 | opticsRequest | W | bit → bit | — | 00 | 未读 |
+| F117 #1 | lookupKey + sequenceEnd | WP | 16 + 32 → 16 + 32 | — | ? | 未读 / 跨函数 分支, 运算 |
+| F117 #2 | feedbackFlags | WA | u8 → u8 | — | ? | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
+| F117 #3 | ? | WA | f32 → f32 | — | ? | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
+| F118 #1 | unitRef | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
+| F118 #2 | partNameIndex | WAP | i16 → i16 | — | 0000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
+| F119 #1 | opticsRequest | W | bit → bit | — | 00 | 未读 / 跨函数 分支, 调用现场, 运算 |
 | F11E #1 | ? | W | bit → bit | — | 00 | 局部 |
-| F11E #2 | slotSelector | WRAP | bits32 → bits32 | — | 00000000 | 局部 |
+| F11E #2 | slotSelector | WRAP | bits32 → bits32 | — | 00000000 | 局部 / 跨函数 ✓ 分支 / 假设返回值 ✓ 分支 |
 | F11E #3 | ? | WRAP | i32 → i32 | — | 00000000 | 局部 |
-| F11E #4 | branch | WRAP | u8 → u8 | — | 00 | 局部 |
+| F11E #4 | branch | WRAP | u8 → u8 | — | 00 | 局部 / 跨函数 ✓ 分支, 调用现场, 运算 / 假设返回值 ✓ 分支, 调用现场, 运算 |
 | F11E #5 | ? | W | bit → bit | — | 00 | 局部 |
 | F11E #6 | ? | W | bit → bit | — | 00 | 局部 |
-| F11E #7 | ? | WRP | 12*f32 → 12*f32 | — | 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | 未读 |
-| F11F #1 | stealthEnabled | W | bit → bit | — | 00 | 入口 · 调用现场 |
-| F121 #1 | protectionIndex | WAP | i32 → i32 | — | 00000000 | 入口 · 调用现场 |
-| F121 #2 | worldPoint | WP | 3*f32 → 3*f32 | direction from unit to worldPoint | 000000000000000000000000 | 未读 |
-| F124 #1 | shovelRequest | W | bit → bit | — | 00 | 入口 |
+| F11E #7 | ? | WRP | 12*f32 → 12*f32 | — | 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | 未读 / 跨函数 ✓ 分支, 调用现场, 运算 / 假设返回值 ✓ 分支, 调用现场, 运算 |
+| F11F #1 | stealthEnabled | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
+| F121 #1 | protectionIndex | WAP | i32 → i32 | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
+| F121 #2 | worldPoint | WP | 3*f32 → 3*f32 | direction from unit to worldPoint | 000000000000000000000000 | 未读 / 跨函数 ✓  |
+| F124 #1 | shovelRequest | W | bit → bit | — | 00 | 入口 / 跨函数 ✓  |
 | F125 #1 | lockRequest | W | bit → bit | if request != (state > 0): pending = !applied | 00 | 入口 · 分支 · 运算 · 写入 |
 | F125 #2 | weaponTrigger | WAP | i32 → i32 | 0 &lt;= slot &lt;= 7 | 00000000 | 入口 · 分支 · 运算 |
 | F126 #1 | lockRequest | W | bit → bit | if request != (state > 0): pending = !applied | 00 | 入口 · 分支 · 运算 · 写入 |
 | F126 #2 | weaponTrigger | WAP | i32 → i32 | 0 &lt;= slot &lt;= 7 | 00000000 | 入口 · 分支 · 运算 |
 | F127 #1 | extinguishAssistee | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 分支 · 调用现场 |
 | F127 #2 | requestedState | W | bit → bit | — | 00 | 局部 |
-| F128 #1 | extinguishAssistant | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 |
-| F128 #2 | requestedState | W | bit → bit | — | 00 | 入口 · 调用现场 |
+| F128 #1 | extinguishAssistant | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 写入 |
+| F128 #2 | requestedState | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
 | F129 #1 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 |
 | F129 #2 | ? | WRAP | ? → ? | — | 00000000 | 局部 |
 | F129 #3 | ? | WRAP | ? → ? | — | 00000000 | 入口 · 调用现场 |
@@ -1026,83 +1032,83 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | F12A #1 | sightDistance | WAP | f32 → f32 | unit valid && !isnan(q) && q != previous | 00000000 | 入口 · 分支 · 调用现场 · 运算 |
 | F131 #1 | actionIndex | WAP | i32 → i32 | — | 00000000 | 入口 · 写入 |
 | F133 #1 | ? | WP | ? → ? | — | ? | 未读 |
-| F133 #2 | ? | W | bit → bit | — | ? | 入口 · 调用现场 |
-| F133 #3 | ? | W | bit → bit | — | ? | 入口 · 调用现场 |
+| F133 #2 | ? | W | bit → bit | — | ? | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
+| F133 #3 | ? | W | bit → bit | — | ? | 入口 · 调用现场 / 跨函数 ✓ 调用现场, 运算 |
 | F133 #4 | ? | WR | ? → ? | — | ? | 未读 |
-| F134 #1 | ? | WAP | ? → ? | — | 00000000 | 局部 |
+| F134 #1 | ? | WAP | ? → ? | — | 00000000 | 局部 / 跨函数 ✓ 调用现场 / 假设返回值 ✓ 调用现场 |
 | F139 #1 | arePriSecTriggersCombined | W | bit → bit | — | 00 | 入口 · 分支 · 调用现场 |
 | F13A #2 | partIndex | WAP | i16 → i16 | 0 &lt;= index &lt; count | 0000 | 入口 · 分支 · 调用现场 · 运算 |
-| F13A #3 | ratio | WAP | trunc(f32(clamp(t,0,1)*255)) → f32(q/255) | — | 00 | 入口 · 调用现场 · 运算 |
-| F13C #1 | lookupKey + sequenceEnd | WP | 16 + 32 → 16 + 32 | — | ? | 未读 |
-| F13C #2 | feedbackFlags | WRA | u8 → u8 | — | ? | 入口 · 调用现场 |
-| F13C #3 | feedbackParam | WRA | u8 → u8 | — | ? | 入口 · 调用现场 |
-| F13C #4 | ? | WRA | f32 → f32 | — | ? | 入口 · 调用现场 |
-| F13D #1 | wreckSeed | WAP | u32 → u32 | s=(seed+0x9e3779b9)&0xffffffff; p=(s^(s>>16))*0x21f0aaad; first=(((p^(p>>32))&0xffffffff)>>9)/8388608 | 00000000 | 入口 · 调用现场 |
-| F13E #1 | effectSelector | W | bit → bit | — | 00 | 入口 · 调用现场 |
-| F13E #2 | partIndex | WRAP | i32(i16(index)) → i32 | — | 00000000 | 入口 · 调用现场 |
-| F13E #3 | durationSeconds | WRAP | f32 → f32 | regular queue: remaining -= frameTime | 00000000 | 入口 · 调用现场 |
-| F13E #4 | localPoint | WP | 3*f32 → 3*f32 | world = objectTransform(localPoint) | 000000000000000000000000 | 未读 |
+| F13A #3 | ratio | WAP | trunc(f32(clamp(t,0,1)*255)) → f32(q/255) | — | 00 | 入口 · 调用现场 · 运算 / 跨函数 ✓ 调用现场, 运算 |
+| F13C #1 | lookupKey + sequenceEnd | WP | 16 + 32 → 16 + 32 | — | ? | 未读 / 跨函数 分支, 运算 |
+| F13C #2 | feedbackFlags | WRA | u8 → u8 | — | ? | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
+| F13C #3 | feedbackParam | WRA | u8 → u8 | — | ? | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
+| F13C #4 | ? | WRA | f32 → f32 | — | ? | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
+| F13D #1 | wreckSeed | WAP | u32 → u32 | s=(seed+0x9e3779b9)&0xffffffff; p=(s^(s>>16))*0x21f0aaad; first=(((p^(p>>32))&0xffffffff)>>9)/8388608 | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 / 假设返回值 调用现场 |
+| F13E #1 | effectSelector | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 调用现场, 写入 / 假设返回值 ✓ 调用现场 |
+| F13E #2 | partIndex | WRAP | i32(i16(index)) → i32 | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场, 写入 / 假设返回值 ✓ 调用现场 |
+| F13E #3 | durationSeconds | WRAP | f32 → f32 | regular queue: remaining -= frameTime | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场, 写入 / 假设返回值 ✓ 调用现场 |
+| F13E #4 | localPoint | WP | 3*f32 → 3*f32 | world = objectTransform(localPoint) | 000000000000000000000000 | 未读 / 跨函数 ✓ 写入 |
 | F140 #1 | ? | W | bit → bit | — | 00 | 入口 · 分支 · 调用现场 · 运算 |
-| F140 #2 | ? | WAP | ? → ? | — | 00000000 | 入口 · 调用现场 |
-| F141 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 |
+| F140 #2 | ? | WAP | ? → ? | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
+| F141 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 / 假设返回值 ✓ 分支, 调用现场, 运算 |
 | F141 #2 | ? | WAP | ? → ? | — | 000000000000000000000000 | 局部 |
-| F142 #1 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 |
-| F142 #2 | ? | WAP | ? → ? | — | 00000000 | 入口 · 调用现场 |
-| F142 #3 | ? | W | bit → bit | — | 00 | 入口 · 分支 · 调用现场 |
+| F142 #1 | ? | WP | ? → ? | — | 000000000000000000000000 | 未读 / 跨函数 ✓ 写入 |
+| F142 #2 | ? | WAP | ? → ? | — | 00000000 | 入口 · 调用现场 / 跨函数 分支, 调用现场, 运算, 写入 |
+| F142 #3 | ? | W | bit → bit | — | 00 | 入口 · 分支 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
 | F143 #1 | forceBenchmark | W | bit → bit | — | 00 | 入口 · 写入 |
-| F144 #1 | ? | WRAP | ? → ? | — | 00 | 入口 |
-| F144 #2 | ? | WRAP | ? → ? | — | 00 | 入口 |
-| F144 #3 | ? | WRAP | ? → ? | — | 00 | 入口 |
-| F144 #4 | ? | WRAP | ? → ? | — | 00 | 局部 |
+| F144 #1 | ? | WRAP | ? → ? | — | 00 | 入口 / 跨函数 调用现场, 运算 |
+| F144 #2 | ? | WRAP | ? → ? | — | 00 | 入口 / 跨函数 调用现场, 运算 |
+| F144 #3 | ? | WRAP | ? → ? | — | 00 | 入口 / 跨函数 分支, 调用现场, 运算 |
+| F144 #4 | ? | WRAP | ? → ? | — | 00 | 局部 / 跨函数 调用现场 |
 | F148 #1 | ? | WA | ? → ? | — | ? | 局部 |
-| F14B #1 | ? | W | bit → bit | — | ? | 入口 · 调用现场 |
-| F14B #2 | ? | W | bit → bit | — | ? | 入口 · 调用现场 |
-| F14B #3 | ? | W | bit → bit | — | ? | 入口 · 调用现场 |
-| F14B #4 | ? | WRAP | ? → ? | — | ? | 入口 · 调用现场 |
-| F14B #5 | ? | WRAP | ? → ? | — | ? | 入口 · 调用现场 |
+| F14B #1 | ? | W | bit → bit | — | ? | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场 |
+| F14B #2 | ? | W | bit → bit | — | ? | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场 |
+| F14B #3 | ? | W | bit → bit | — | ? | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场 |
+| F14B #4 | ? | WRAP | ? → ? | — | ? | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
+| F14B #5 | ? | WRAP | ? → ? | — | ? | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
 | F14B #6 | ? | WP | ? → ? | — | ? | 未读 |
 | F14C #1 | ? | WRAP | ? → ? | — | 00 | 入口 · 分支 · 调用现场 · 运算 |
-| F14C #3 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 |
-| F14C #4 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 |
-| F14C #5 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 |
+| F14C #3 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 写入 |
+| F14C #4 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 写入 |
+| F14C #5 | ? | W | bit → bit | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算, 写入 |
 | F14D #1 | periscopeRequest | W | bit → bit | q && periscopeCanBeEnabled | 00 | 局部 |
-| F14F #1 | slot | WRAP | bits32 → bits32 | — | 00000000 | 局部 |
-| F14F #2 | flag | W | bit → bit | — | 00 | 局部 |
-| F14F #3 | command | WRAP | bits32 → bits32 | — | 00000000 | 局部 |
-| F14F #4 | extra | WRAP | bits32 → bits32 | — | 00000000 | 局部 |
+| F14F #1 | slot | WRAP | bits32 → bits32 | — | 00000000 | 局部 / 跨函数 ✓ 分支, 调用现场, 运算 / 假设返回值 ✓ 分支, 调用现场, 运算 |
+| F14F #2 | flag | W | bit → bit | — | 00 | 局部 / 跨函数 ✓ 调用现场 / 假设返回值 ✓ 调用现场 |
+| F14F #3 | command | WRAP | bits32 → bits32 | — | 00000000 | 局部 / 跨函数 ✓ 调用现场 / 假设返回值 ✓ 调用现场 |
+| F14F #4 | extra | WRAP | bits32 → bits32 | — | 00000000 | 局部 / 跨函数 ✓ 调用现场 / 假设返回值 ✓ 调用现场 |
 | F14F #5 | position | WP | 3*f32 → 3*f32 | valid slot: y=slot.y | 000000000000000000000000 | 未读 |
-| F14F #6 | nodeParam | WRAP | bits32 → bits32 | — | 00000000 | 局部 |
-| F14F #7 | sequence | WRAP | bits32 → bits32 | — | 00000000 | 局部 |
-| F150 #1 | slot | WAP | bits32 → bits32 | — | 00000000 | 局部 |
-| F150 #2 | flag | W | bit → bit | — | 00 | 局部 |
-| F150 #3 | nodeParam | WAP | bits32 → bits32 | — | 00000000 | 局部 |
+| F14F #6 | nodeParam | WRAP | bits32 → bits32 | — | 00000000 | 局部 / 跨函数 ✓ 调用现场 / 假设返回值 ✓ 调用现场 |
+| F14F #7 | sequence | WRAP | bits32 → bits32 | — | 00000000 | 局部 / 跨函数 ✓ 调用现场 / 假设返回值 ✓ 调用现场 |
+| F150 #1 | slot | WAP | bits32 → bits32 | — | 00000000 | 局部 / 跨函数 ✓ 分支, 调用现场, 运算 / 假设返回值 ✓ 分支, 调用现场, 运算 |
+| F150 #2 | flag | W | bit → bit | — | 00 | 局部 / 跨函数 ✓ 调用现场 / 假设返回值 ✓ 调用现场 |
+| F150 #3 | nodeParam | WAP | bits32 → bits32 | — | 00000000 | 局部 / 跨函数 ✓ 调用现场 / 假设返回值 ✓ 调用现场 |
 | F153 #1 | ? | WR | ? → ? | — | 00 | 无入口 |
 | F153 #2 | ? | WR | ? → ? | — | 0000 | 无入口 |
 | F153 #3 | ? | WR | ? → ? | — | 0000 | 无入口 |
 | F153 #4 | ? | WR | ? → ? | — | 0000 | 无入口 |
 | F153 #5 | ? | WR | ? → ? | — | 00000000 | 无入口 |
 | F153 #6 | ? | W | bit → bit | — | 00 | 无入口 |
-| F155 #1 | slot | WA | bits32 → bits32 | — | 00000000 | 局部 |
+| F155 #1 | slot | WA | bits32 → bits32 | — | 00000000 | 局部 / 跨函数 ✓ 分支, 调用现场, 运算 / 假设返回值 ✓ 分支, 调用现场, 运算 |
 | F155 #2 | commandQueue | W | S → S | — | ? | 未读 |
-| F156 #1 | groupStream | W | S → S | — | ? | 未读 |
-| F157 #1 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 |
-| F157 #2 | ? | WRA | ? → ? | — | 00000000 | 入口 · 调用现场 |
+| F156 #1 | groupStream | W | S → S | — | ? | 未读 / 跨函数 分支, 调用现场, 运算 |
+| F157 #1 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 / 跨函数 分支, 调用现场, 运算 / 假设返回值 分支, 调用现场, 运算 |
+| F157 #2 | ? | WRA | ? → ? | — | 00000000 | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 调用现场 |
 | F157 #3 | ? | WR | ? → ? | — | ? | 未读 |
-| F157 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 |
-| F157 #5 | ? | WRA | ? → ? | — | 00 | 入口 · 调用现场 |
+| F157 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 调用现场 |
+| F157 #5 | ? | WRA | ? → ? | — | 00 | 入口 · 调用现场 / 跨函数 调用现场 / 假设返回值 调用现场 |
 | F158 #1 | respawnFlag | W | bit → bit | — | 00 | 局部 |
 | F158 #2 | matchValue | WAP | bits32 → bits32 | local != 0 and local == matchValue and timeGate | 00000000 | 入口 · 分支 · 调用现场 · 运算 |
 | F159 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 未读 |
 | F159 #2 | eventKey | WAP | bits32 → bits32 | blocked = size(blockSet) after deduplication | 00000000 | 局部 |
 | F159 #3 | ? | WP | ? → ? | — | 00000000 | 未读 |
-| F15D #1 | fuseModeIndex | WAP | i8 → i8 | 0 &lt;= q &lt;= 3 | 00 | 入口 · 调用现场 |
+| F15D #1 | fuseModeIndex | WAP | i8 → i8 | 0 &lt;= q &lt;= 3 | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场 |
 | F15E #1 | eventKey | WAP | bits32 → bits32 | — | 00000000 | 局部 |
 | F15E #2 | crewKilledDelta | WAP | bits32 → bits32 | crewKilled += delta independently of event deduplication | 00000000 | 局部 |
-| F15F #1 | objectRefA | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 |
+| F15F #1 | objectRefA | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 / 跨函数 调用现场 |
 | F15F #2 | innerStream | W | S → S | — | ? | 未读 |
-| F15F #3 | objectRefB | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 |
-| F160 #1 | ? | WA | ? → ? | — | 00000000 | 局部 |
-| F162 #1 | ricochetSelector | W | bit → bit | 0: nonpenetration; 1: ricochet | 00 | 入口 · 调用现场 |
+| F15F #3 | objectRefB | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 / 跨函数 调用现场 |
+| F160 #1 | ? | WA | ? → ? | — | 00000000 | 局部 / 假设返回值 调用现场 |
+| F162 #1 | ricochetSelector | W | bit → bit | 0: nonpenetration; 1: ricochet | 00 | 入口 · 调用现场 / 跨函数 ✓ 调用现场 |
 | F163 #1 | hintVisibility | W | bit → bit | (unitFlags & 0x110) == 0x100 · store visibility bit for press_to_rearm | 00 | 入口 · 写入 |
 | F164 #1 | flag | W | bit → bit | — | 00 | 局部 |
 | F164 #2 | command | WRAP | bits32 → bits32 | — | 00000000 | 局部 |
@@ -1122,20 +1128,20 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | F16E #1 | enabled | W | bit → bit | — | 00 | 入口 · 写入 |
 | F16E #2 | sightPair | WAP | 2*f32 → 2*f32 | — | 0000000000000000 | 入口 · 分支 · 运算 · 写入 |
 | F170 #1 | groupIndex | WAP | i8 → i8 | — | 00 | 入口 · 分支 · 运算 · 写入 |
-| F172 #1 | objectRef | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 |
-| F173 #1 | dcExplosionDepth | WAP | f32 → f32 | !isnan(q) && q != previous | 00000000 | 入口 · 分支 · 调用现场 · 运算 |
-| F174 #1 | triggerCategory | WAP | u32 → u32 | — | 00000000 | 入口 · 调用现场 |
+| F172 #1 | objectRef | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 写入 |
+| F173 #1 | dcExplosionDepth | WAP | f32 → f32 | !isnan(q) && q != previous | 00000000 | 入口 · 分支 · 调用现场 · 运算 / 跨函数 调用现场, 运算 |
+| F174 #1 | triggerCategory | WAP | u32 → u32 | — | 00000000 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
 | F175 #1 | trackingId | WAP | bits32 → bits32 | — | 00000000 | 入口 |
 | F175 #2 | triggerGroup | WAP | i16 → i16 | index >= 0 && inRange && mapped && seeker | 0000 | 入口 · 分支 · 运算 |
 | F175 #3 | time | WAP | f32 → f32 | — | 00000000 | 入口 |
 | F176 #1 | hintSelector | WAP | bits32 → bits32 | — | 00000000 | 入口 · 分支 · 调用现场 |
-| F177 #1 | fpvShellCameraControlEnabled | W | bit → bit | capable && q | 00 | 局部 |
+| F177 #1 | fpvShellCameraControlEnabled | W | bit → bit | capable && q | 00 | 局部 / 假设返回值 分支, 调用现场, 运算 |
 | F17A #1 | weaponIndex | WAP | u8 → u8 | — | 00 | 入口 |
 | F17A #2 | cacheKey | WAP | u8 → u8 | — | 00 | 局部 |
 | F17A #3 | result | WP | u8 → u8 | — | 00 | 未读 |
 | F17B #1 | weaponIndex | WAP | u8 → u8 | — | 00 | 入口 |
 | F17B #2 | addend | WAP | f32 → f32 | — | 00000000 | 局部 |
-| F17D #1 | key | WRA | u8 → u8 | — | 00 | 入口 · 调用现场 |
+| F17D #1 | key | WRA | u8 → u8 | — | 00 | 入口 · 调用现场 / 跨函数 ✓ 分支, 调用现场, 运算 |
 | F17D #2 | apply | W | bit → bit | — | 00 | 入口 · 分支 · 调用现场 |
 | F17D #3 | matchAndSlot | WRA | u8 → match=q>>4, slot=q&15 | apply | 00 | 局部 |
 | F17D #4 | timeCode | WRA | u16 → f32(u16(q)) | apply | 0000 | 局部 |

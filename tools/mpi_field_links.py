@@ -226,3 +226,12 @@ def apply(entries,facts,nested):
  update('F056',6,effect='pass byte unchanged to critical hit report')
  update('F061',5,role='gearControlBit',effect='initial gear control = float(bit) if (unitFlags & 0x10) else -1.0 before version processing')
  update('F163',1,consumerGate='(unitFlags & 0x110) == 0x100',effect='store visibility bit for press_to_rearm')
+ # Cross-function probes
+ bind('B0D3','u32:sourceIndex u32:category v3:scatteredPosition f32:blinkDuration')
+ update('B0D3',2,consumerGate='0 <= category <= 7',effect='cache category, position and duration without source index')
+ bind('F0D7','v3:markerPoint w32:? u8:? u8:rangeSelector f32:markerScalar - u8:markerType w32:objectKeyA w32:objectKeyB')
+ update('F0D7',1,effect='one producer adds unit__invulnerabilityOffset componentwise')
+ update('F0D7',8,effect='type 7 uses object keys #9 and #10, first object required')
+ update('F061',6,role='gearUpdateMode',effect='post-version state 1: false writes one control slot, true runs three-slot update')
+ update('F07F',2,effect='finite v: reject dot(v,v) below 0.001, otherwise normalize v')
+ update('F07F',3,effect='finite x: clamp(x, 0.5, 4.0) after direction validation')

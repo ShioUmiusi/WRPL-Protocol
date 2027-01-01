@@ -62,7 +62,7 @@ Partial rows cover selected inner structures. Unsegmented rows do not imply empt
 | B0CE Walker physics controls | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | B0D0 Response trigger byte | table | 1 | 0 | 0 | 0 | 0 | 1 |
 | B0D1 ? | table | 2 | 0 | 0 | 0 | 0 | 2 |
-| B0D3 Team position marker response | table | 4 | 0 | 0 | 0 | 0 | 4 |
+| B0D3 Team position marker response | table | 4 | 4 | 4 | 4 | 2 | 4 |
 | B0D4 Team position marker request | table | 2 | 0 | 0 | 0 | 0 | 2 |
 | B0DC Rocket controls by projectile index | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | B0E5 Authority state buffer version acknowledgment | table | 1 | 1 | 1 | 1 | 0 | 1 |
@@ -142,7 +142,7 @@ Partial rows cover selected inner structures. Unsegmented rows do not imply empt
 | F05B Context object reference used in camera changes | table | 1 | 0 | 0 | 0 | 0 | 1 |
 | F05D End-of-match notification | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F05E Server quit notice | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
-| F061 Gear-related state and three selectors | table | 6 | 5 | 6 | 6 | 5 | 6 |
+| F061 Gear-related state and three selectors | table | 6 | 6 | 6 | 6 | 5 | 6 |
 | F06A Mission dialogue and team filter | table | 4 | 4 | 4 | 4 | 1 | 4 |
 | F06B ? | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F06F Receipt marker and latest flag | table | 1 | 0 | 1 | 1 | 1 | 1 |
@@ -207,7 +207,7 @@ Partial rows cover selected inner structures. Unsegmented rows do not imply empt
 | F0D2 Order winner result | table | 5 | 5 | 5 | 5 | 1 | 5 |
 | F0D5 Gunner and ship CIWS modes | table | 2 | 2 | 2 | 2 | 1 | 2 |
 | F0D6 Ground weapon start fire with a travel limit | table | 3 | 3 | 3 | 3 | 0 | 3 |
-| F0D7 Hit position indicator and two-object branch | table | 9 | 0 | 0 | 0 | 0 | 9 |
+| F0D7 Hit position indicator and two-object branch | table | 9 | 6 | 8 | 8 | 2 | 9 |
 | F0D8 Map cell scalar enqueue | table | 3 | 3 | 3 | 3 | 3 | 3 |
 | F0DB Batch of weapon positions | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F0DD Ground vehicle trigger selection request | table | 1 | 0 | 0 | 0 | 0 | 1 |
@@ -350,6 +350,7 @@ B091 and B092 share a lookup key. The bitset path uses envelope slot s, word s >
 - B098 (associated) · `3=unitName, 5=?, 7=?`
 - B0C5 (associated) · `1=?, 2=?`
 - B0C6 (associated) · `1=objectReference`
+- B0D3 (associated) · `1=sourceIndex, 2=category, 3=scatteredPosition, 4=blinkDuration`
 - B0E5 (associated) · `1=confirmedVersion`
 - B0F5 (associated) · `1=objectReference, 2=objectReference`
 - B107 (associated) · `1=queueStream, 2=queueTag`
@@ -389,7 +390,7 @@ B091 and B092 share a lookup key. The bitset path uses envelope slot s, word s >
 - F055 (associated) · `1=?, 2=?`
 - F056 (associated) · `1=objectReference, 4=objectReference, 5=burnReport, 6=reportByte`
 - F058 (associated) · `3=objectReference, 4=objectReference, 8=?`
-- F061 (associated) · `1=unitVersion, 2=pairSelectorA, 3=pairSelectorB, 4=pairSelectorC, 5=gearControlBit, 6=?`
+- F061 (associated) · `1=unitVersion, 2=pairSelectorA, 3=pairSelectorB, 4=pairSelectorC, 5=gearControlBit, 6=gearUpdateMode`
 - F06A (associated) · `1=message, 2=speaker, 3=teamIdx, 4=showInGame`
 - F06F (unknown) · `1=?`
 - F070 (associated) · `1=unitVersion, 2=slot, 3=azimuth, 4=elevation`
@@ -424,6 +425,7 @@ B091 and B092 share a lookup key. The bitset path uses envelope slot s, word s >
 - F0D2 (associated) · `1=player, 2=orderId, 3=score, 4=wp, 5=exp`
 - F0D5 (associated) · `1=mode, 2=branch`
 - F0D6 (associated) · `1=trigger, 2=groupPair, 3=distanceLimit`
+- F0D7 (associated) · `1=markerPoint, 2=?, 3=?, 4=rangeSelector, 5=markerScalar, 8=markerType, 9=objectKeyA, 10=objectKeyB`
 - F0D8 (associated) · `1=mapPoint, 2=queuedScalar, 3=exclusionTag`
 - F0DF (associated) · `4=?`
 - F0E1 (associated) · `1=crewTimerRequest`
@@ -518,6 +520,10 @@ The table uses stateProbe. Comparisons and null references guide fixture generat
 
 F056 #5 selects a regular critical hit at zero and a burn report otherwise. #6 passes through unchanged. F061 #5 stores 0.0 or 1.0 with unit flag 0x10 set. Otherwise the handler stores −1.0 before version processing. F163 updates the rearm hint only with 0x100 set and 0x10 clear.
 
+**Cross-call comparison**　crossProbe varies one field at fixed initial state. executed follows the callee. assumed supplies a return value inferred from caller checks. ✓ means at least one pair returned. Changes are pooled across paths and may precede an interruption. They do not establish event delivery. Earlier labels describe the original probes.
+
+**F061 gear update**　With unit flag 0x10 clear and post-version state 1, let b be field #5. A clear #6 writes one slot. A set #6 writes 1.0 to three slots when the controller mode byte differs from 1. In mode 1 use the effective bounds [L,H] from the bounds helper. Set y=b inside the inclusive interval and y=1−b outside. Store y in three slots. With a linked object, mode 1 computes q=clamp(trunc(255y),0,255) and the new flag is q/255 > 0.01. Other modes use true. A flag transition enters change handling. The later onGearStateChange path does not imply delivery on receipt.
+
 ## Field evidence and calculations
 
 JSON keys combine ID, writer, reader and field number. W denotes a write group, R a direct reader case, A a handler trace and P a candidate store on a submit path. W/R/A use 2.63.0.50. P uses 2.63.0.54 and requires matching primitive signatures. P alone cannot establish the reaching value. Raw bit transfers do not establish units or quantization.
@@ -525,8 +531,8 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | Field | Role | Evidence | Encode → decode | Gate or effect | Initial bytes | Probe and differences |
 |---|---|---|---|---|---|---|
 | B001 #1 | ringReadCursor | WAP | u8 → u8 | — | 00 | local |
-| B00C #1 | firstCursor | WA | u8 → u8 | — | 00 | dispatch · calls |
-| B00C #2 | secondCursor | WA | u8 → u8 | — | 00 | dispatch · calls |
+| B00C #1 | firstCursor | WA | u8 → u8 | — | 00 | dispatch · calls / cross-call branch, calls, write / assumed return ✓ calls |
+| B00C #2 | secondCursor | WA | u8 → u8 | — | 00 | dispatch · calls / cross-call calls, write / assumed return ✓ calls |
 | B00C #3 | syncStream | W | S → S | — | ? | unread |
 | B013 #1 | ? | WP | ? → ? | — | 000000000000000000000000 | unread |
 | B013 #2 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · branch |
@@ -553,43 +559,43 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | B01D #19 | ? | WR | bits32 → bits32 | — | ? | no entry |
 | B01D #20 | ? | W | bits96 → bits96 | — | ? | no entry |
 | B01D #21 | ? | WR | bits32 → bits32 | — | ? | no entry |
-| B01E #1 | resultReason | WRA | u8 → u8 | accept iff resultReason == 0; notify on rejection too | 00 | dispatch · branch · calls · math · write |
+| B01E #1 | resultReason | WRA | u8 → u8 | accept iff resultReason == 0; notify on rejection too | 00 | dispatch · branch · calls · math · write / cross-call branch, calls, math, write / assumed return ✓ branch, calls, math, write |
 | B01E #2 | selectionText1 | WRA | T → T | resultReason == 0 | ? | dispatch · branch · calls · math · write |
 | B01E #3 | selectionText2 | WRA | T → T | resultReason == 0 | ? | dispatch · branch · calls · math · write |
-| B01E #4 | selectionValue | WRA | bits32 → bits32 | resultReason == 0 | 00000000 | dispatch · write |
-| B02C #1 | speed | WAP | f32 → f32 | enabled and 0 &lt;= speed &lt; 10 | 00000000 | dispatch · calls · math · write |
-| B02C #2 | realtimeTriggers | W | bit → bit | — | 00 | dispatch · calls · write |
-| B03D #1 | ? | WRA | ? → ? | — | 00 | dispatch · calls |
-| B03D #2 | ? | WRA | ? → ? | — | 00 | dispatch · calls |
-| B03D #3 | ? | WRA | ? → ? | — | ? | dispatch · calls |
-| B03D #4 | ? | WRA | ? → ? | — | ? | dispatch · calls |
-| B03D #5 | ? | WRA | ? → ? | — | ? | dispatch · calls |
-| B03D #6 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | dispatch · calls |
+| B01E #4 | selectionValue | WRA | bits32 → bits32 | resultReason == 0 | 00000000 | dispatch · write / cross-call write / assumed return ✓ calls, write |
+| B02C #1 | speed | WAP | f32 → f32 | enabled and 0 &lt;= speed &lt; 10 | 00000000 | dispatch · calls · math · write / cross-call ✓ branch, calls, math, write |
+| B02C #2 | realtimeTriggers | W | bit → bit | — | 00 | dispatch · calls · write / cross-call ✓ branch, calls, math, write |
+| B03D #1 | ? | WRA | ? → ? | — | 00 | dispatch · calls / cross-call calls |
+| B03D #2 | ? | WRA | ? → ? | — | 00 | dispatch · calls / cross-call calls |
+| B03D #3 | ? | WRA | ? → ? | — | ? | dispatch · calls / cross-call calls |
+| B03D #4 | ? | WRA | ? → ? | — | ? | dispatch · calls / cross-call calls |
+| B03D #5 | ? | WRA | ? → ? | — | ? | dispatch · calls / cross-call calls |
+| B03D #6 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | dispatch · calls / cross-call calls |
 | B03D #7 | ? | WRA | ? → ? | — | ? | dispatch · write |
 | B03D #8 | ? | WR | ? → ? | — | ? | dispatch · write |
 | B03D #9 | ? | WR | ? → ? | — | ? | unread |
-| B062 #1 | ? | WAP | ? → ? | — | 00000000 | local |
-| B063 #1 | ? | W | ? → ? | — | ? | unread |
-| B067 #1 | ? | WAP | ? → ? | — | 0000 | dispatch · branch · calls · math |
+| B062 #1 | ? | WAP | ? → ? | — | 00000000 | local / assumed return ✓ branch, calls, math |
+| B063 #1 | ? | W | ? → ? | — | ? | unread / cross-call branch, math |
+| B067 #1 | ? | WAP | ? → ? | — | 0000 | dispatch · branch · calls · math / assumed return ✓ calls |
 | B067 #2 | ? | WAP | ? → ? | — | 00 | local |
-| B068 #1 | missionEvent | WP | u32 → u32 | unsigned event &lt;= 13 | 00000000 | local |
-| B068 #2 | eventArgA | WP | bits32 → bits32 | — | 00000000 | local |
-| B068 #3 | eventArgB | WP | bits32 → bits32 | — | 00000000 | local |
+| B068 #1 | missionEvent | WP | u32 → u32 | unsigned event &lt;= 13 | 00000000 | local / cross-call branch, calls, math |
+| B068 #2 | eventArgA | WP | bits32 → bits32 | — | 00000000 | local / cross-call ✓ calls |
+| B068 #3 | eventArgB | WP | bits32 → bits32 | — | 00000000 | local / cross-call ✓ calls |
 | B06E #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · branch · calls |
-| B06E #2 | ? | WAP | ? → ? | — | 00000000 | dispatch |
+| B06E #2 | ? | WAP | ? → ? | — | 00000000 | dispatch / cross-call ✓ calls |
 | B072 #1 | senderIndex | WRP | bits32 → bits32 | — | 00000000 | unread |
 | B072 #2 | flag | W | bit → bit | — | 00 | unread |
 | B072 #3 | category | WRP | bits32 → bits32 | — | 00000000 | unread |
-| B072 #4 | packedCommand | WRP | bits32 → bits32 | — | 00000000 | unread |
-| B072 #5 | selector | WRP | bits32 → bits32 | — | 00000000 | unread |
+| B072 #4 | packedCommand | WRP | bits32 → bits32 | — | 00000000 | unread / cross-call ✓ branch |
+| B072 #5 | selector | WRP | bits32 → bits32 | — | 00000000 | unread / cross-call ✓ branch |
 | B072 #6 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | unread |
 | B072 #7 | ? | WRP | ? → ? | — | 00000000 | unread |
 | B072 #8 | ? | WRP | ? → ? | — | 00000000 | unread |
-| B07B #1 | ? | WP | ? → ? | — | 00 | dispatch · calls |
-| B07B #2 | ? | WP | ? → ? | — | 00 | dispatch · calls |
-| B07B #3 | ? | WP | ? → ? | — | 00 | dispatch |
-| B07D #1 | ? | WP | ? → ? | — | 00 | dispatch · calls |
-| B07D #2 | ? | WP | ? → ? | — | 00 | dispatch · calls |
+| B07B #1 | ? | WP | ? → ? | — | 00 | dispatch · calls / cross-call calls |
+| B07B #2 | ? | WP | ? → ? | — | 00 | dispatch · calls / cross-call calls |
+| B07B #3 | ? | WP | ? → ? | — | 00 | dispatch / cross-call  |
+| B07D #1 | ? | WP | ? → ? | — | 00 | dispatch · calls / cross-call calls |
+| B07D #2 | ? | WP | ? → ? | — | 00 | dispatch · calls / cross-call calls |
 | B083 #1 | ? | WRAP | ? → ? | — | 00000000 | dispatch |
 | B083 #2 | ? | WRAP | ? → ? | — | 00000000 | local |
 | B083 #3 | ? | WRAP | ? → ? | — | 00000000 | dispatch · branch |
@@ -604,13 +610,13 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | B088 #5 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
 | B088 #6 | ? | WRP | ? → ? | — | 00000000 | local |
 | B088 #7 | ? | WRP | ? → ? | — | 00000000 | local |
-| B090 #1 | ? | WA | ? → ? | — | 0000000000000000 | dispatch · calls |
-| B090 #2 | ? | WA | ? → ? | — | 00000000 | dispatch · calls |
-| B091 #1 | unitKey | WP | unitId & 2047 → u16 | lookup succeeds | 0000 | dispatch · calls |
-| B091 #2 | requiredVersion | WP | u8 → u8 | if mode & 4: tag == #2 | 00 | local |
-| B091 #3 | excludedVersion | WP | u8 → u8 | if mode & 4: tag != #3 | 00 | local |
-| B092 #1 | unitKey | WP | unitId & 2047 → u16 | lookup succeeds | 0000 | dispatch · calls |
-| B092 #2 | requiredVersion | WP | u8 → u8 | tag == #2 | 00 | local |
+| B090 #1 | ? | WA | ? → ? | — | 0000000000000000 | dispatch · calls / cross-call branch, calls, math |
+| B090 #2 | ? | WA | ? → ? | — | 00000000 | dispatch · calls / cross-call calls |
+| B091 #1 | unitKey | WP | unitId & 2047 → u16 | lookup succeeds | 0000 | dispatch · calls / cross-call ✓ calls / assumed return ✓ calls |
+| B091 #2 | requiredVersion | WP | u8 → u8 | if mode & 4: tag == #2 | 00 | local / assumed return ✓ calls |
+| B091 #3 | excludedVersion | WP | u8 → u8 | if mode & 4: tag != #3 | 00 | local / assumed return ✓ branch, calls, math |
+| B092 #1 | unitKey | WP | unitId & 2047 → u16 | lookup succeeds | 0000 | dispatch · calls / cross-call ✓ calls / assumed return ✓ calls |
+| B092 #2 | requiredVersion | WP | u8 → u8 | tag == #2 | 00 | local / assumed return ✓ branch, calls |
 | B095 #1 | processed | WRAP | u32 → u32 | — | 00000000 | dispatch |
 | B095 #2 | unmatched | WRAP | u32 → u32 | — | 00000000 | local |
 | B095 #3 | untestable | WRAP | u32 → u32 | — | 00000000 | local |
@@ -626,22 +632,22 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | B098 #6 | ? | WR | ? → ? | — | 00000000 | unread |
 | B098 #7 | ? | W | bit → bit | — | 00 | unread |
 | B098 #8 | ? | WR | ? → ? | — | 00000000 | unread |
-| B0C5 #1 | ? | W | bit → bit | — | 00 | dispatch · calls |
-| B0C5 #2 | ? | W | bit → bit | — | 00 | dispatch · calls |
-| B0C6 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
-| B0C6 #2 | ? | WP | ? → ? | — | 000000000000000000000000 | unread |
+| B0C5 #1 | ? | W | bit → bit | — | 00 | dispatch · calls / cross-call branch, calls, math, write |
+| B0C5 #2 | ? | W | bit → bit | — | 00 | dispatch · calls / cross-call ✓ branch, calls, math, write |
+| B0C6 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local / cross-call branch, calls / assumed return branch, calls |
+| B0C6 #2 | ? | WP | ? → ? | — | 000000000000000000000000 | unread / cross-call ✓ branch, math |
 | B0D0 #1 | ? | W | ? → ? | — | 00 | unread |
 | B0D1 #1 | ? | W | ? → ? | — | 00 | no entry |
 | B0D1 #2 | ? | W | ? → ? | — | ? | no entry |
-| B0D3 #1 | ? | WRP | ? → ? | — | 00000000 | unread |
-| B0D3 #2 | ? | WRAP | ? → ? | — | 00000000 | dispatch · branch · calls · math |
-| B0D3 #3 | ? | WP | ? → ? | — | 000000000000000000000000 | unread |
-| B0D3 #4 | ? | WRAP | ? → ? | — | 00000000 | dispatch · calls |
-| B0D4 #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · branch · calls |
+| B0D3 #1 | sourceIndex | WRP | u32 → u32 | — | 00000000 | unread |
+| B0D3 #2 | category | WRAP | u32 → u32 | 0 &lt;= category &lt;= 7 · cache category, position and duration without source index | 00000000 | dispatch · branch · calls · math / cross-call ✓ calls, write |
+| B0D3 #3 | scatteredPosition | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | unread / cross-call ✓ write |
+| B0D3 #4 | blinkDuration | WRAP | f32 → f32 | — | 00000000 | dispatch · calls / cross-call ✓ calls, write |
+| B0D4 #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · branch · calls / cross-call  |
 | B0D4 #2 | ? | WAP | ? → ? | — | 000000000000000000000000 | local |
 | B0E5 #1 | confirmedVersion | WAP | u8 → u8 | — | 00 | dispatch · write |
-| B0F5 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
-| B0F5 #2 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
+| B0F5 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls / cross-call ✓ branch, calls, math / assumed return ✓ branch, calls, math |
+| B0F5 #2 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local / cross-call calls / assumed return calls |
 | B0F5 #3 | ? | WP | ? → ? | — | 000000000000000000000000 | unread |
 | B106 #1 | ? | WA | ? → ? | — | ? | unread |
 | B106 #2 | ? | WA | ? → ? | — | 00 | dispatch |
@@ -649,8 +655,8 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | B107 #2 | queueTag | W | u8 → u8 | — | 00 | no entry |
 | B10B #1 | message | WA | T → T | — | 0000000000000000 | dispatch · branch · calls · math · write |
 | B10B #2 | kickReason | WA | u8 → u8 | — | 00 | dispatch · write |
-| B11D #1 | unitKey | WA | unitId & 2047 → u16 | — | 0000 | dispatch · calls |
-| B11D #2 | detectionBits | W | S → S | i != j: hi=max(i,j); lo=min(i,j); idx=hi*(hi-1)/2+lo; if in bounds pairs[idx]=1-inputBit[j] | ? | unread |
+| B11D #1 | unitKey | WA | unitId & 2047 → u16 | — | 0000 | dispatch · calls / cross-call calls |
+| B11D #2 | detectionBits | W | S → S | i != j: hi=max(i,j); lo=min(i,j); idx=hi*(hi-1)/2+lo; if in bounds pairs[idx]=1-inputBit[j] | ? | unread / cross-call branch, calls, math |
 | B16B #1 | referencePoint | WAP | 3*f32 → 3*f32 | delta = referencePoint - objectPosition | 000000000000000000000000 | dispatch · branch · math · write |
 | B16B #2 | ? | WAP | bits32 → bits32 | (flags & 0x100) == 0 | 00000000 | dispatch · write |
 | D002 #1 | memberIndex | WAP | bits32 → bits32 | — | ? | dispatch |
@@ -658,9 +664,9 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | D005 #1 | memberIndex | WAP | u32 → u32 | unsigned index &lt; count | 00000000 | dispatch |
 | D005 #2 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
 | D005 #3 | ? | WAP | bits32 → bits32 | — | 00000000 | local |
-| D006 #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · branch · calls · math · write |
-| D007 #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · branch · calls · math |
-| D007 #2 | ? | W | bit → bit | — | 00 | dispatch · branch · math · write |
+| D006 #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · branch · calls · math · write / cross-call math, write |
+| D007 #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · branch · calls · math / cross-call math |
+| D007 #2 | ? | W | bit → bit | — | 00 | dispatch · branch · math · write / cross-call  |
 | D008 #1 | memberIndex | WAP | bits32 → bits32 | — | 00000000 | dispatch · branch · math · write |
 | D008 #2 | stateInput | WAP | i32 → i32 | y = x if old not in (7,8) or x >= 12 else (8 if 4 &lt;= x &lt;= 6 else 7). Clear non-null member link for old in (7,8). Reset group slot if y in (4,5) or (y == 6 and groupFlag). Store y in both slots. | 00000000 | dispatch · math · write |
 | D009 #1 | phaseCode | WAP | i32 → i32 | phase >= 12 permits later cleanup | 00000000 | dispatch · write |
@@ -669,12 +675,12 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | D00B #1 | memberIndex | WAP | bits32 → bits32 | — | 00000000 | dispatch · branch · math · write |
 | D00B #2 | motionMultiplier | WAP | f32 → f32 | member.motionMultiplier = x | 00000000 | dispatch · write |
 | D00F #1 | attachablesBlock | W | B → B | — | ? | unread |
-| D01F #1 | ? | WAP | ? → ? | — | ? | dispatch |
-| D01F #2 | ? | WAP | ? → ? | — | ? | dispatch |
-| D01F #3 | ? | WAP | ? → ? | — | 00000000 | dispatch |
-| D020 #1 | turretIndex | WRAP | bits32 → bits32 | — | ? | dispatch · branch · calls · math · write |
-| D020 #2 | control0 | WRAP | f32 → f32 | — | ? | dispatch · write |
-| D020 #3 | control1 | WRAP | f32 → f32 | — | ? | dispatch · write |
+| D01F #1 | ? | WAP | ? → ? | — | ? | dispatch / cross-call  / assumed return  |
+| D01F #2 | ? | WAP | ? → ? | — | ? | dispatch / cross-call  / assumed return  |
+| D01F #3 | ? | WAP | ? → ? | — | 00000000 | dispatch / cross-call branch, calls, math / assumed return  |
+| D020 #1 | turretIndex | WRAP | bits32 → bits32 | — | ? | dispatch · branch · calls · math · write / cross-call ✓ math, write / assumed return ✓ math, write |
+| D020 #2 | control0 | WRAP | f32 → f32 | — | ? | dispatch · write / cross-call ✓ write / assumed return ✓ write |
+| D020 #3 | control1 | WRAP | f32 → f32 | — | ? | dispatch · write / cross-call ✓ write / assumed return ✓ write |
 | D020 #4 | ? | WRP | ? → ? | — | ? | unread |
 | D03E #1 | ? | WR | ? → ? | — | ? | unread |
 | D03E #2 | ? | W | ? → ? | — | ? | unread |
@@ -692,30 +698,30 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | D043 #6 | ? | W | bit → bit | — | ? | dispatch · write |
 | D043 #7 | objectReference | WR | E → E | — | ? | dispatch · write |
 | D044 #1 | cameraListSlot | WP | bits32 → bits32 | — | 00000000 | dispatch · write |
-| D045 #1 | localPlayer | WP | i32 → i32 | — | 00000000 | dispatch · branch · calls · math |
+| D045 #1 | localPlayer | WP | i32 → i32 | — | 00000000 | dispatch · branch · calls · math / cross-call  |
 | D045 #2 | ? | WP | bits32 → bits32 | — | 00000000 | local |
 | D046 #1 | ? | WAP | ? → ? | — | 0000 | dispatch · branch |
 | D046 #2 | ? | WAP | ? → ? | — | 0000 | dispatch · branch |
 | D079 #1 | ? | WP | ? → ? | — | 00000000 | no entry |
 | D079 #2 | ? | W | bit → bit | — | 00 | no entry |
-| D089 #1 | decalBlock | W | B → B | — | ? | unread |
-| D089 #2 | mode | WA | u32 → u32 | 0 &lt;= mode &lt;= 3 | ? | dispatch · calls |
-| D08E #1 | ? | WRAP | ? → ? | — | ? | local |
-| D08E #2 | ? | WAP | ? → ? | — | ? | dispatch |
+| D089 #1 | decalBlock | W | B → B | — | ? | unread / assumed return branch |
+| D089 #2 | mode | WA | u32 → u32 | 0 &lt;= mode &lt;= 3 | ? | dispatch · calls / cross-call calls / assumed return branch, calls, math |
+| D08E #1 | ? | WRAP | ? → ? | — | ? | local / cross-call ✓ branch, calls, math / assumed return  |
+| D08E #2 | ? | WAP | ? → ? | — | ? | dispatch / cross-call ✓ calls / assumed return calls |
 | D08E #3 | ? | WRP | ? → ? | — | ? | unread |
-| D08E #4 | ? | WP | ? → ? | — | ? | unread |
+| D08E #4 | ? | WP | ? → ? | — | ? | unread / cross-call ✓ branch, calls, math / assumed return branch, calls, math |
 | D0AD #1 | delayed | W | bit → bit | — | 00 | dispatch · calls |
 | D0FE #1 | ? | W | ? → ? | — | ? | no entry |
 | D11B #1 | useKillStreaks | W | bit → bit | — | 00 | dispatch · write |
 | D171 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · branch · write |
-| F015 #1 | effectCondition | WAP | i32 → i32 | — | ? | dispatch |
-| F015 #2 | selector + data | WAP | 16 + 32 → 16 + 32 | — | ? | dispatch · write |
+| F015 #1 | effectCondition | WAP | i32 → i32 | — | ? | dispatch / cross-call branch, calls, math, write |
+| F015 #2 | selector + data | WAP | 16 + 32 → 16 + 32 | — | ? | dispatch · write / cross-call write |
 | F016 #1 | ? | WP | ? → ? | — | 00000000 | unread |
 | F017 #1 | ? | WP | ? → ? | — | 00000000 | unread |
-| F01A #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · calls |
-| F01A #2 | ? | WAP | ? → ? | — | 00000000 | dispatch · calls |
-| F01B #1 | ? | WAP | ? → ? | — | 00 | dispatch · calls |
-| F01B #2 | ? | WAP | ? → ? | — | 00 | dispatch · calls |
+| F01A #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · calls / cross-call ✓ branch, calls, math |
+| F01A #2 | ? | WAP | ? → ? | — | 00000000 | dispatch · calls / cross-call ✓ branch, calls, math |
+| F01B #1 | ? | WAP | ? → ? | — | 00 | dispatch · calls / cross-call ✓ branch, calls, math, write |
+| F01B #2 | ? | WAP | ? → ? | — | 00 | dispatch · calls / cross-call ✓ branch, calls, math |
 | F01C #1 | ? | WAP | ? → ? | — | 00 | dispatch · branch · math |
 | F026 #1 | axisIndex | WAP | u32 → u32 | — | 00000000 | dispatch · branch · math · write |
 | F026 #2 | axisSnapshot | WAP | f32 → f32 | — | 00000000 | dispatch · write |
@@ -723,9 +729,9 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F027 #1 | axisIndex | WAP | u32 → u32 | — | 00000000 | dispatch · branch · math · write |
 | F027 #2 | axisSnapshot | WAP | f32 → f32 | — | 00000000 | dispatch · write |
 | F027 #3 | enabled | W | bit → bit | — | 00 | dispatch · branch · math · write |
-| F028 #1 | ? | WA | ? → ? | — | ? | local |
-| F028 #2 | ? | W | ? → ? | — | ? | unread |
-| F028 #3 | ? | W | ? → ? | — | ? | unread |
+| F028 #1 | ? | WA | ? → ? | — | ? | local / cross-call calls, math / assumed return ✓ calls, math |
+| F028 #2 | ? | W | ? → ? | — | ? | unread / cross-call branch, calls, math / assumed return branch, calls, math, write |
+| F028 #3 | ? | W | ? → ? | — | ? | unread / assumed return math |
 | F02F #1 | base | WAP | i8 → i8 | — | 00 | local |
 | F02F #2 | onPlayer | WAP | i32 → i32 | — | 00000000 | local |
 | F02F #3 | pos | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | local |
@@ -736,14 +742,14 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F030 #5 | ? | WRAP | ? → ? | — | ? | local |
 | F030 #6 | ? | W | bit → bit | — | ? | local |
 | F030 #7 | ? | W | bit → bit | — | ? | local |
-| F030 #8 | spawnBase | WRAP | bits32 → bits32 | — | ? | local |
-| F030 #9 | spawnArea | WRAP | bits32 → bits32 | — | ? | local |
+| F030 #8 | spawnBase | WRAP | bits32 → bits32 | — | ? | local / cross-call calls |
+| F030 #9 | spawnArea | WRAP | bits32 → bits32 | — | ? | local / cross-call  |
 | F030 #10 | ? | WRAP | ? → ? | — | ? | local |
 | F030 #11 | ? | WRAP | ? → ? | — | ? | local |
-| F031 #1 | partKey | WRAP | u32 → u32 | — | 00000000 | dispatch · calls |
-| F031 #2 | hashInput | WRAP | u32 → u32 | — | 00000000 | dispatch · calls |
-| F031 #3 | ? | W | bit → bit | — | 00 | dispatch · calls |
-| F031 #4 | ? | W | bit → bit | — | 00 | dispatch · calls |
+| F031 #1 | partKey | WRAP | u32 → u32 | — | 00000000 | dispatch · calls / cross-call branch, calls, math, write |
+| F031 #2 | hashInput | WRAP | u32 → u32 | — | 00000000 | dispatch · calls / cross-call calls |
+| F031 #3 | ? | W | bit → bit | — | 00 | dispatch · calls / cross-call calls |
+| F031 #4 | ? | W | bit → bit | — | 00 | dispatch · calls / cross-call calls |
 | F037 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · branch |
 | F037 #2 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
 | F03B #1 | ? | WA | ? → ? | — | ? | local |
@@ -752,89 +758,89 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F04D #3 | ? | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | unread |
 | F04D #4 | ? | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | unread |
 | F04D #5 | ? | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | unread |
-| F04E #1 | ? | WP | ? → ? | — | 000000000000000000000000 | unread |
-| F04F #1 | fragmentIndex | WAP | index & 255 or constant 1 → u8 | unit version matches | 00 | dispatch · calls |
+| F04E #1 | ? | WP | ? → ? | — | 000000000000000000000000 | unread / cross-call branch, calls, math / assumed return branch, calls, math, write |
+| F04F #1 | fragmentIndex | WAP | index & 255 or constant 1 → u8 | unit version matches | 00 | dispatch · calls / cross-call ✓ branch, calls, math, write |
 | F04F #2 | unitVersion | WAP | u8 → u8 | — | 00 | dispatch · branch · calls |
 | F04F #3 | ? | WP | f32(globalDouble) → f32 | — | 00000000 | unread |
 | F052 #1 | unitVersion | WRAP | u8 → u8 | — | 00 | dispatch · branch · calls · math · write |
-| F052 #2 | slot | WRAP | u16 → u16 | table && slot &lt; count | 0000 | dispatch · branch · calls · math · write |
-| F052 #3 | azimuth | WRAP | trunc(f32(degrees*64)) → i16(q)/64 degrees | cache signed code; timer=0.5; local selector=0 | 0000 | dispatch · calls · write |
-| F052 #4 | elevation | WRAP | trunc(f32(degrees*64)) → i16(q)/64 degrees | cache signed code; timer=0.5; local selector=0 | 0000 | dispatch · calls · write |
+| F052 #2 | slot | WRAP | u16 → u16 | table && slot &lt; count | 0000 | dispatch · branch · calls · math · write / cross-call ✓ branch, calls, math, write |
+| F052 #3 | azimuth | WRAP | trunc(f32(degrees*64)) → i16(q)/64 degrees | cache signed code; timer=0.5; local selector=0 | 0000 | dispatch · calls · write / cross-call ✓ calls, write |
+| F052 #4 | elevation | WRAP | trunc(f32(degrees*64)) → i16(q)/64 degrees | cache signed code; timer=0.5; local selector=0 | 0000 | dispatch · calls · write / cross-call ✓ calls, write |
 | F055 #1 | ? | W | bit → bit | — | 00 | local |
 | F055 #2 | ? | W | bit → bit | — | 00 | local |
-| F056 #1 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
-| F056 #2 | ? | WRA | ? → ? | — | 00000000 | dispatch · calls |
+| F056 #1 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls / cross-call branch, calls, math / assumed return branch, calls, math |
+| F056 #2 | ? | WRA | ? → ? | — | 00000000 | dispatch · calls / cross-call calls / assumed return calls |
 | F056 #3 | ? | WR | ? → ? | — | ? | unread |
-| F056 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
-| F056 #5 | burnReport | WRA | u8 → u8 | HUD key = burn if x != 0 else crit | 00 | dispatch · calls |
-| F056 #6 | reportByte | WRA | u8 → u8 | pass byte unchanged to critical hit report | 00 | dispatch · calls |
-| F058 #1 | ? | WRA | ? → ? | — | ? | dispatch · branch · calls · math |
+| F056 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls / cross-call calls / assumed return calls |
+| F056 #5 | burnReport | WRA | u8 → u8 | HUD key = burn if x != 0 else crit | 00 | dispatch · calls / cross-call calls / assumed return calls |
+| F056 #6 | reportByte | WRA | u8 → u8 | pass byte unchanged to critical hit report | 00 | dispatch · calls / cross-call calls / assumed return calls |
+| F058 #1 | ? | WRA | ? → ? | — | ? | dispatch · branch · calls · math / cross-call branch, calls, math / assumed return branch, calls, math |
 | F058 #2 | ? | WRA | ? → ? | — | ? | local |
-| F058 #3 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | dispatch · calls |
-| F058 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | dispatch · calls |
-| F058 #5 | ? | WRA | ? → ? | — | ? | dispatch · calls |
-| F058 #6 | ? | WRA | ? → ? | — | ? | dispatch · branch · calls · math |
-| F058 #7 | ? | WRA | ? → ? | — | ? | dispatch · calls |
-| F058 #8 | ? | W | bit → bit | — | ? | dispatch · calls |
-| F058 #9 | ? | WRA | ? → ? | — | ? | dispatch · calls |
+| F058 #3 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | dispatch · calls / cross-call branch, calls, math / assumed return branch, calls, math |
+| F058 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | dispatch · calls / cross-call calls / assumed return calls |
+| F058 #5 | ? | WRA | ? → ? | — | ? | dispatch · calls / cross-call calls / assumed return calls |
+| F058 #6 | ? | WRA | ? → ? | — | ? | dispatch · branch · calls · math / cross-call branch, calls, math / assumed return branch, calls, math |
+| F058 #7 | ? | WRA | ? → ? | — | ? | dispatch · calls / cross-call calls / assumed return calls |
+| F058 #8 | ? | W | bit → bit | — | ? | dispatch · calls / cross-call calls / assumed return calls |
+| F058 #9 | ? | WRA | ? → ? | — | ? | dispatch · calls / cross-call calls / assumed return calls |
 | F058 #10 | ? | WRA | ? → ? | — | ? | local |
-| F058 #11 | ? | WRA | ? → ? | — | ? | dispatch |
+| F058 #11 | ? | WRA | ? → ? | — | ? | dispatch / cross-call  / assumed return  |
 | F058 #12 | ? | WRA | ? → ? | — | ? | unread |
 | F058 #13 | ? | WRA | ? → ? | — | ? | local |
 | F058 #14 | ? | WRA | ? → ? | — | ? | local |
-| F058 #15 | ? | WRA | ? → ? | — | ? | dispatch |
+| F058 #15 | ? | WRA | ? → ? | — | ? | dispatch / cross-call  / assumed return  |
 | F058 #16 | ? | WRA | ? → ? | — | ? | local |
 | F05B #1 | ? | WAP | ? → ? | — | 0000 | dispatch · branch · math |
-| F061 #1 | unitVersion | WRAP | u8 → u8 | — | 00 | dispatch · calls |
-| F061 #2 | pairSelectorA | W | bit → bit | — | 00 | dispatch |
-| F061 #3 | pairSelectorB | W | bit → bit | — | 00 | dispatch |
-| F061 #4 | pairSelectorC | W | bit → bit | — | 00 | dispatch |
-| F061 #5 | gearControlBit | W | bit → bit | initial gear control = float(bit) if (unitFlags & 0x10) else -1.0 before version processing | 00 | dispatch · branch · math · write |
-| F061 #6 | ? | W | bit → bit | — | 00 | dispatch |
+| F061 #1 | unitVersion | WRAP | u8 → u8 | — | 00 | dispatch · calls / cross-call ✓ branch, calls, math, write |
+| F061 #2 | pairSelectorA | W | bit → bit | — | 00 | dispatch / cross-call ✓ write |
+| F061 #3 | pairSelectorB | W | bit → bit | — | 00 | dispatch / cross-call ✓ write |
+| F061 #4 | pairSelectorC | W | bit → bit | — | 00 | dispatch / cross-call ✓ write |
+| F061 #5 | gearControlBit | W | bit → bit | initial gear control = float(bit) if (unitFlags & 0x10) else -1.0 before version processing | 00 | dispatch · branch · math · write / cross-call ✓ branch, math, write |
+| F061 #6 | gearUpdateMode | W | bit → bit | post-version state 1: false writes one control slot, true runs three-slot update | 00 | dispatch / cross-call ✓ branch, calls, write |
 | F06A #1 | message | WRA | V → V | — | ? | local |
 | F06A #2 | speaker | WRA | V → V | — | ? | local |
 | F06A #3 | teamIdx | WRA | bits32 → bits32 | teamIdx == 0 &#124;&#124; teamIdx == localTeam | 00000000 | dispatch · branch · calls · math |
-| F06A #4 | showInGame | W | bit → bit | — | 00 | dispatch · calls |
+| F06A #4 | showInGame | W | bit → bit | — | 00 | dispatch · calls / cross-call calls |
 | F06F #1 | ? | W | bit → bit | received=1; latest=(input==1) | 00 | dispatch · branch · write |
 | F070 #1 | unitVersion | WRAP | u8 → u8 | — | 00 | dispatch · branch · calls · math · write |
-| F070 #2 | slot | WRAP | u16 → u16 | table && slot &lt; count | 0000 | dispatch · branch · calls · math · write |
-| F070 #3 | azimuth | WRAP | trunc(f32(degrees*64)) → i16(q)/64 degrees | cache signed code; timer=0.5; local selector=1 | 0000 | dispatch · calls · write |
-| F070 #4 | elevation | WRAP | trunc(f32(degrees*64)) → i16(q)/64 degrees | cache signed code; timer=0.5; local selector=1 | 0000 | dispatch · calls · write |
-| F077 #1 | actionFlags | WAP | u8 → repair=q&1; resupply=(q>>1)&1; refuel=(q>>2)&1 | — | 00 | local |
-| F078 #1 | playerId | WRA | bits32 → bits32 | — | 00000000 | dispatch · calls |
+| F070 #2 | slot | WRAP | u16 → u16 | table && slot &lt; count | 0000 | dispatch · branch · calls · math · write / cross-call ✓ branch, calls, math, write |
+| F070 #3 | azimuth | WRAP | trunc(f32(degrees*64)) → i16(q)/64 degrees | cache signed code; timer=0.5; local selector=1 | 0000 | dispatch · calls · write / cross-call ✓ calls, write |
+| F070 #4 | elevation | WRAP | trunc(f32(degrees*64)) → i16(q)/64 degrees | cache signed code; timer=0.5; local selector=1 | 0000 | dispatch · calls · write / cross-call ✓ calls, write |
+| F077 #1 | actionFlags | WAP | u8 → repair=q&1; resupply=(q>>1)&1; refuel=(q>>2)&1 | — | 00 | local / cross-call ✓ branch, calls, math |
+| F078 #1 | playerId | WRA | bits32 → bits32 | — | 00000000 | dispatch · calls / cross-call ✓ calls / assumed return ✓ calls |
 | F078 #2 | unlockKey | WR | V → V | — | ? | unread |
-| F078 #3 | stage | WRA | bits32 → bits32 | — | 00000000 | dispatch · calls |
-| F078 #4 | wp | WRA | bits32 → bits32 | — | 00000000 | dispatch · calls |
-| F078 #5 | exp | WRA | bits32 → bits32 | — | 00000000 | dispatch · calls |
-| F07A #1 | updateSequence | WA | u8 → u8 | — | 00 | dispatch · calls |
-| F07A #2 | team | WA | u8 → u8 | — | 00 | dispatch · calls |
-| F07A #3 | innerStream | W | S → S | — | ? | unread |
-| F07C #1 | updateSequence | WA | u8 → u8 | — | 00 | dispatch · calls |
-| F07C #2 | timers | W | S → S | — | ? | unread |
+| F078 #3 | stage | WRA | bits32 → bits32 | — | 00000000 | dispatch · calls / cross-call ✓ calls / assumed return ✓ calls |
+| F078 #4 | wp | WRA | bits32 → bits32 | — | 00000000 | dispatch · calls / cross-call ✓ calls / assumed return ✓ calls |
+| F078 #5 | exp | WRA | bits32 → bits32 | — | 00000000 | dispatch · calls / cross-call ✓ calls / assumed return ✓ calls |
+| F07A #1 | updateSequence | WA | u8 → u8 | — | 00 | dispatch · calls / cross-call calls |
+| F07A #2 | team | WA | u8 → u8 | — | 00 | dispatch · calls / cross-call calls |
+| F07A #3 | innerStream | W | S → S | — | ? | unread / cross-call math |
+| F07C #1 | updateSequence | WA | u8 → u8 | — | 00 | dispatch · calls / cross-call calls |
+| F07C #2 | timers | W | S → S | — | ? | unread / cross-call math |
 | F07E #1 | ? | WAP | ? → ? | — | 00 | dispatch · calls |
 | F07F #1 | targetRef | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | local |
-| F07F #2 | direction | WAP | 3*f32 → 3*f32 | — | ? | local |
-| F07F #3 | scale | WAP | f32 → f32 | — | 00000000 | local |
+| F07F #2 | direction | WAP | 3*f32 → 3*f32 | finite v: reject dot(v,v) below 0.001, otherwise normalize v | ? | local / cross-call ✓ branch, calls, math, write / assumed return ✓ branch, calls, math, write |
+| F07F #3 | scale | WAP | f32 → f32 | finite x: clamp(x, 0.5, 4.0) after direction validation | 00000000 | local / cross-call ✓ branch, math / assumed return ✓ branch, math |
 | F082 #1 | countEffects | WRAP | i32 → i32 | — | 00000000 | dispatch · branch · math · write |
 | F082 #2 | delay | WRAP | 2*f32 → 2*f32 | — | 0000000000000000 | dispatch · write |
 | F082 #3 | offset | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | dispatch · write |
 | F082 #4 | radiusOffset | WRAP | 2*f32 → 2*f32 | — | 0000000000000000 | dispatch · write |
-| F08F #1 | translation | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | dispatch · write |
-| F08F #2 | rotation | WRAP | 4*f32 → 4*f32 | allZero => identity | 00000000000000000000000000000000 | dispatch · branch · calls · math · write |
-| F08F #3 | registrationIndex | WRAP | i32 → i32 | index >= 0 | 00000000 | dispatch · branch · calls · math · write |
+| F08F #1 | translation | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | dispatch · write / cross-call  |
+| F08F #2 | rotation | WRAP | 4*f32 → 4*f32 | allZero => identity | 00000000000000000000000000000000 | dispatch · branch · calls · math · write / cross-call branch, calls, math |
+| F08F #3 | registrationIndex | WRAP | i32 → i32 | index >= 0 | 00000000 | dispatch · branch · calls · math · write / cross-call calls |
 | F08F #4 | ? | WRP | 1.0f on observed sender → ? | — | 00000000 | unread |
 | F091 #1 | ? | W | ? → ? | — | 00000000 | unread |
 | F091 #2 | ? | W | ? → ? | — | 00000000 | unread |
-| F093 #1 | objectKey | WRAP | u16 → u16 | — | 0000 | dispatch · calls |
+| F093 #1 | objectKey | WRAP | u16 → u16 | — | 0000 | dispatch · calls / cross-call ✓ calls / assumed return ✓ calls |
 | F093 #2 | ? | WRP | ? → ? | — | 00000000 | unread |
 | F093 #3 | ? | WP | ? → ? | — | 000000000000000000000000 | unread |
 | F093 #4 | ? | WR | ? → ? | — | 00000000000000000000000000000000 | unread |
 | F093 #5 | ? | WP | ? → ? | — | 000000000000000000000000 | unread |
-| F093 #6 | unitVersion | WRP | u8 → u8 | — | 00 | unread |
+| F093 #6 | unitVersion | WRP | u8 → u8 | — | 00 | unread / assumed return branch, calls, math |
 | F093 #7 | ? | W | bit → bit | — | 00 | unread |
 | F093 #8 | ? | W | bit → bit | — | 00 | unread |
-| F095 #1 | team | WP | u8 → u8 | — | 00 | dispatch · branch · write |
-| F095 #2 | disableAfter | WP | i32 → i32 | — | 00000000 | dispatch · write |
+| F095 #1 | team | WP | u8 → u8 | — | 00 | dispatch · branch · write / cross-call branch, calls, write |
+| F095 #2 | disableAfter | WP | i32 → i32 | — | 00000000 | dispatch · write / cross-call calls, write |
 | F09C #1 | economyKey | WRA | bits64 → bits64 | — | 0000000000000000 | dispatch · branch · calls |
 | F09C #2 | lookupA | WR | V: byte count 7/7/2 low groups first, no NUL → read byte count then exactly count bytes | — | ? | unread |
 | F09C #3 | lookupB | WR | V: byte count 7/7/2 low groups first, no NUL → read byte count then exactly count bytes | — | ? | unread |
@@ -844,30 +850,30 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F09D #3 | ? | W | ? → ? | — | ? | unread |
 | F09F #1 | triggerNo | WAP | i16 → i16 | 0 &lt;= triggerNo &lt; groupCount | 0000 | dispatch · branch · calls · math · write |
 | F09F #2 | gunNo | WAP | i16 → i16 | 0 &lt;= gunNo &lt; gunCount | 0000 | dispatch · branch · calls · math · write |
-| F09F #3 | beltRounds | WAP | bits32 → bits32 | — | 00000000 | dispatch · calls · write |
+| F09F #3 | beltRounds | WAP | bits32 → bits32 | — | 00000000 | dispatch · calls · write / cross-call calls, write |
 | F0A0 #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · branch · calls · math |
 | F0A1 #1 | triggerGroup | WAP | i8 → i8 | — | 00 | dispatch · branch · write |
 | F0A1 #2 | reloadTime | WAP | bits32 → bits32 | — | 00000000 | dispatch · branch · calls · math · write |
-| F0A5 #1 | artilleryPoint | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | local |
+| F0A5 #1 | artilleryPoint | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | local / cross-call ✓ branch, math |
 | F0A6 #1 | targetCenter | WAP | 3*f32 → 3*f32 | — | ? | local |
 | F0A6 #2 | seed | WRAP | bits32 → bits32 | — | ? | local |
 | F0A6 #3 | startTime | WRAP | f32 → f32 | — | ? | local |
 | F0A6 #4 | lookupKey | WRAP | bits64 → bits64 | — | 0000000000000000 | local |
 | F0A7 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
-| F0AC #1 | ? | W | bit → bit | — | 00 | local |
-| F0AC #2 | ? | W | ? → ? | — | 000000000000000000000000 | unread |
-| F0AC #3 | ? | WRAP | ? → ? | — | 00000000 | local |
-| F0AC #4 | ? | WRA | ? → ? | — | 0000000000000000 | dispatch |
-| F0AC #5 | ? | WRA | ? → ? | — | 00000000 | dispatch |
-| F0AC #6 | ? | WRA | ? → ? | — | 00000000 | dispatch · calls |
-| F0AC #7 | ? | WRA | ? → ? | — | 00000000 | local |
-| F0AC #8 | ? | WRA | ? → ? | — | 00000000 | local |
-| F0AC #9 | ? | WRA | ? → ? | — | 00000000 | local |
-| F0AC #10 | ? | WRA | ? → ? | — | 00000000 | local |
-| F0AC #11 | ? | WRA | ? → ? | — | 00000000 | local |
-| F0AC #12 | ? | WRAP | ? → ? | — | 00000000 | dispatch · calls |
-| F0AC #13 | ? | WRA | ? → ? | — | 00000000 | local |
-| F0AC #14 | ? | W | bit → bit | — | 00 | local |
+| F0AC #1 | ? | W | bit → bit | — | 00 | local / cross-call calls / assumed return branch, calls, math, write |
+| F0AC #2 | ? | W | ? → ? | — | 000000000000000000000000 | unread / cross-call calls, math / assumed return calls, math |
+| F0AC #3 | ? | WRAP | ? → ? | — | 00000000 | local / cross-call branch, calls, math, write / assumed return branch, calls, math, write |
+| F0AC #4 | ? | WRA | ? → ? | — | 0000000000000000 | dispatch / cross-call  / assumed return ✓  |
+| F0AC #5 | ? | WRA | ? → ? | — | 00000000 | dispatch / cross-call  / assumed return ✓  |
+| F0AC #6 | ? | WRA | ? → ? | — | 00000000 | dispatch · calls / cross-call calls / assumed return ✓ calls |
+| F0AC #7 | ? | WRA | ? → ? | — | 00000000 | local / cross-call  / assumed return  |
+| F0AC #8 | ? | WRA | ? → ? | — | 00000000 | local / cross-call math / assumed return math |
+| F0AC #9 | ? | WRA | ? → ? | — | 00000000 | local / cross-call  / assumed return  |
+| F0AC #10 | ? | WRA | ? → ? | — | 00000000 | local / cross-call calls / assumed return calls |
+| F0AC #11 | ? | WRA | ? → ? | — | 00000000 | local / cross-call calls / assumed return calls |
+| F0AC #12 | ? | WRAP | ? → ? | — | 00000000 | dispatch · calls / cross-call branch, calls, math, write / assumed return ✓ calls |
+| F0AC #13 | ? | WRA | ? → ? | — | 00000000 | local / cross-call  / assumed return  |
+| F0AC #14 | ? | W | bit → bit | — | 00 | local / cross-call branch, calls / assumed return branch, calls |
 | F0B1 #1 | ? | WAP | ? → ? | — | 00 | dispatch |
 | F0B1 #2 | ? | WAP | ? → ? | — | 00 | local |
 | F0B1 #3 | ? | WAP | ? → ? | — | 00 | local |
@@ -886,24 +892,24 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F0B3 #6 | ? | WR | u8 → u8 | — | 00 | no entry |
 | F0B3 #7 | ? | WRP | u8 → u8 | — | 00 | no entry |
 | F0B3 #8 | displayParam | WRP | bits32 → bits32 | — | cdcccc3d | no entry |
-| F0BC #1 | objectRef | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
-| F0BC #2 | eventStream | W | S → S | — | ? | unread |
+| F0BC #1 | objectRef | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local / assumed return branch, calls, math |
+| F0BC #2 | eventStream | W | S → S | — | ? | unread / assumed return branch, calls, math, write |
 | F0BD #1 | weaponSlot | WAP | u8 → u8 | — | 00 | dispatch |
 | F0BD #2 | ammoIndex | WAP | u8 → u8 | — | 00 | local |
 | F0BD #3 | ammoCount | WAP | bits32 → bits32 | — | 00000000 | local |
-| F0BF #1 | recordIndex | WP | u8 → u8 | — | 00 | dispatch · calls |
-| F0BF #2 | rangeId | WP | u16 → u16 | — | 0000 | dispatch · calls |
-| F0BF #3 | delta | WP | f32 → f32 | f32(previous+delta) | 00000000 | dispatch · calls |
+| F0BF #1 | recordIndex | WP | u8 → u8 | — | 00 | dispatch · calls / cross-call ✓ calls |
+| F0BF #2 | rangeId | WP | u16 → u16 | — | 0000 | dispatch · calls / cross-call ✓ calls |
+| F0BF #3 | delta | WP | f32 → f32 | f32(previous+delta) | 00000000 | dispatch · calls / cross-call ✓ calls |
 | F0C0 #1 | missionResultPath | W | bit → bit | — | 00 | dispatch · branch · calls · math |
-| F0C0 #2 | resultBit | W | bit → bit | result=q+1 | 00 | dispatch · calls · math |
+| F0C0 #2 | resultBit | W | bit → bit | result=q+1 | 00 | dispatch · calls · math / cross-call calls, math |
 | F0C1 #1 | ? | WA | ? → ? | — | 0000000000000000 | dispatch · branch · calls · math |
 | F0C1 #2 | ? | WA | ? → ? | — | ? | local |
 | F0C1 #3 | ? | WA | ? → ? | — | ? | local |
-| F0C2 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
-| F0C2 #2 | ? | WA | ? → ? | — | 00000000 | dispatch |
-| F0C2 #3 | ? | W | ? → ? | — | ? | unread |
-| F0C3 #1 | ? | WA | ? → ? | — | 0000000000000000 | dispatch · calls |
-| F0C3 #2 | ? | WA | ? → ? | — | 00 | dispatch · calls |
+| F0C2 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local / assumed return ✓ branch, calls |
+| F0C2 #2 | ? | WA | ? → ? | — | 00000000 | dispatch / cross-call  / assumed return ✓  |
+| F0C2 #3 | ? | W | ? → ? | — | ? | unread / cross-call branch, calls, math / assumed return branch, calls, math |
+| F0C3 #1 | ? | WA | ? → ? | — | 0000000000000000 | dispatch · calls / cross-call calls |
+| F0C3 #2 | ? | WA | ? → ? | — | 00 | dispatch · calls / cross-call ✓ branch, calls, math |
 | F0C3 #3 | ? | W | ? → ? | — | ? | unread |
 | F0C4 #1 | ? | WP | ? → ? | — | 00 | local |
 | F0C7 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · branch · math · write |
@@ -922,36 +928,36 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F0CF #2 | point | W | 3*f32 → 3*f32 | — | 000000000000000000000000 | unread |
 | F0CF #3 | transform | W | bit → bit | — | 00 | local |
 | F0CF #4 | updateHistory | W | bit → bit | — | 00 | local |
-| F0D2 #1 | player | WRA | i32 → i32 | on_order_result_received: player -> playerId | 00000000 | dispatch · calls |
+| F0D2 #1 | player | WRA | i32 → i32 | on_order_result_received: player -> playerId | 00000000 | dispatch · calls / cross-call calls / assumed return calls |
 | F0D2 #2 | orderId | WR | V → V | — | ? | unread |
-| F0D2 #3 | score | WRA | f32 → f32 | on_order_result_received: param -> score | 00000000 | dispatch · calls |
-| F0D2 #4 | wp | WRA | bits32 → bits32 | — | 00000000 | dispatch · calls |
-| F0D2 #5 | exp | WRA | bits32 → bits32 | — | 00000000 | dispatch · calls |
-| F0D5 #1 | mode | WAP | bits32 → bits32 | — | 00000000 | local |
+| F0D2 #3 | score | WRA | f32 → f32 | on_order_result_received: param -> score | 00000000 | dispatch · calls / cross-call calls / assumed return calls |
+| F0D2 #4 | wp | WRA | bits32 → bits32 | — | 00000000 | dispatch · calls / cross-call calls / assumed return calls |
+| F0D2 #5 | exp | WRA | bits32 → bits32 | — | 00000000 | dispatch · calls / cross-call calls / assumed return calls |
+| F0D5 #1 | mode | WAP | bits32 → bits32 | — | 00000000 | local / cross-call ✓ branch, calls, math |
 | F0D5 #2 | branch | W | bit → bit | — | 00 | dispatch · branch · calls · math |
-| F0D6 #1 | trigger | WAP | u8 → u8 | — | 00 | dispatch · calls |
-| F0D6 #2 | groupPair | WAP | u8 → triggerGroup=q>>4, ammoGroup=q&15 | — | 00 | dispatch · calls |
-| F0D6 #3 | distanceLimit | WAP | u16 → f32(u16(q)) meters | — | 0000 | dispatch · calls |
-| F0D7 #1 | ? | WAP | ? → ? | — | 000000000000000000000000 | dispatch · branch · calls · math |
-| F0D7 #2 | ? | WRAP | ? → ? | — | 00000000 | dispatch · calls |
-| F0D7 #3 | ? | WRAP | ? → ? | — | 00 | dispatch · calls |
-| F0D7 #4 | ? | WRAP | ? → ? | — | 00 | dispatch · calls |
-| F0D7 #5 | ? | WRAP | ? → ? | — | 00000000 | dispatch · calls |
+| F0D6 #1 | trigger | WAP | u8 → u8 | — | 00 | dispatch · calls / cross-call ✓ branch, calls, math, write |
+| F0D6 #2 | groupPair | WAP | u8 → triggerGroup=q>>4, ammoGroup=q&15 | — | 00 | dispatch · calls / cross-call ✓ branch, calls, math |
+| F0D6 #3 | distanceLimit | WAP | u16 → f32(u16(q)) meters | — | 0000 | dispatch · calls / cross-call ✓ calls, math |
+| F0D7 #1 | markerPoint | WAP | 3*f32 → 3*f32 | one producer adds unit__invulnerabilityOffset componentwise | 000000000000000000000000 | dispatch · branch · calls · math / cross-call ✓ branch, calls, math, write |
+| F0D7 #2 | ? | WRAP | bits32 → bits32 | — | 00000000 | dispatch · calls / cross-call ✓ calls, write |
+| F0D7 #3 | ? | WRAP | u8 → u8 | — | 00 | dispatch · calls / cross-call ✓ calls, write |
+| F0D7 #4 | rangeSelector | WRAP | u8 → u8 | — | 00 | dispatch · calls / cross-call ✓ calls, write |
+| F0D7 #5 | markerScalar | WRAP | f32 → f32 | — | 00000000 | dispatch · calls / cross-call ✓ calls, write |
 | F0D7 #6 | ? | WRP | ? → ? | — | 00 | unread |
-| F0D7 #8 | ? | WRAP | ? → ? | — | 00 | dispatch · calls |
-| F0D7 #9 | ? | WRAP | ? → ? | — | 00000000 | dispatch · calls |
-| F0D7 #10 | ? | WRAP | ? → ? | — | 00000000 | local |
+| F0D7 #8 | markerType | WRAP | u8 → u8 | type 7 uses object keys #9 and #10, first object required | 00 | dispatch · calls / cross-call ✓ branch, calls, math, write |
+| F0D7 #9 | objectKeyA | WRAP | bits32 → bits32 | — | 00000000 | dispatch · calls / cross-call ✓ calls, write |
+| F0D7 #10 | objectKeyB | WRAP | bits32 → bits32 | — | 00000000 | local |
 | F0D8 #1 | mapPoint | W | 3*f32 → 3*f32 | mapReady && dx != 0 && dz != 0 => project; else origin | 000000000000000000000000 | unread |
 | F0D8 #2 | queuedScalar | WA | f32 → f32 | — | 00000000 | local |
 | F0D8 #3 | exclusionTag | WA | u8 → u8 | tag != localTag | 00 | local |
 | F0DD #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · branch |
-| F0DF #1 | ? | WRA | ? → ? | — | ? | local |
-| F0DF #2 | ? | WR | ? → ? | — | ? | unread |
-| F0DF #3 | ? | WRA | ? → ? | — | ? | dispatch · calls |
+| F0DF #1 | ? | WRA | ? → ? | — | ? | local / cross-call branch, calls, math / assumed return branch, calls, math |
+| F0DF #2 | ? | WR | ? → ? | — | ? | unread / cross-call branch, calls, math / assumed return branch, calls, math |
+| F0DF #3 | ? | WRA | ? → ? | — | ? | dispatch · calls / cross-call calls, math / assumed return calls, math |
 | F0DF #4 | ? | W | bit → bit | — | ? | dispatch · branch · calls · math |
 | F0E1 #1 | crewTimerRequest | W | bit → bit | — | 00 | local |
-| F0E2 #1 | start | W | bit → bit | — | 00 | unread |
-| F0E2 #2 | withMedkit | W | bit → bit | — | 00 | unread |
+| F0E2 #1 | start | W | bit → bit | — | 00 | unread / cross-call calls |
+| F0E2 #2 | withMedkit | W | bit → bit | — | 00 | unread / cross-call calls |
 | F0E6 #1 | localImpulse | WP | 3*f32 → 3*f32 | worldImpulse = R * J | 000000000000000000000000 | unread |
 | F0E6 #2 | localPoint | WP | 3*f32 → 3*f32 | worldPoint = R * p + t before geometry processing | 000000000000000000000000 | unread |
 | F0E7 #1 | ? | WP | ? → ? | — | 000000000000000000000000 | unread |
@@ -961,19 +967,19 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F0E8 #2 | ? | WP | ? → ? | — | 000000000000000000000000 | unread |
 | F0E8 #3 | ? | WP | ? → ? | — | 000000000000000000000000 | unread |
 | F0E8 #4 | ? | WRP | ? → ? | — | 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | unread |
-| F0E9 #1 | ? | W | ? → ? | — | ? | unread |
-| F0EC #1 | ? | W | ? → ? | — | ? | unread |
-| F0EF #1 | recordIndex | W | u8 → u8 | — | 00 | local |
-| F0EF #2 | recordValues | W | S → S | read i16 and sign extend to i32, bounded by local count | ? | unread |
-| F0F0 #1 | distanceMeters | WAP | f32 → f32 | step &lt; 0: skip; d=f32(distance+offset); step == 0: d; else f32(trunc(f32(f32(d+f32(step*0.5))/step))*step) | 00000000 | dispatch · calls |
+| F0E9 #1 | ? | W | ? → ? | — | ? | unread / cross-call math / assumed return math |
+| F0EC #1 | ? | W | ? → ? | — | ? | unread / cross-call branch, calls, math / assumed return branch, calls, math |
+| F0EF #1 | recordIndex | W | u8 → u8 | — | 00 | local / assumed return calls |
+| F0EF #2 | recordValues | W | S → S | read i16 and sign extend to i32, bounded by local count | ? | unread / cross-call math |
+| F0F0 #1 | distanceMeters | WAP | f32 → f32 | step &lt; 0: skip; d=f32(distance+offset); step == 0: d; else f32(trunc(f32(f32(d+f32(step*0.5))/step))*step) | 00000000 | dispatch · calls / cross-call ✓ calls |
 | F0F6 #1 | onlyBinocularUse | W | bit → bit | — | 00 | dispatch · branch |
 | F0F6 #2 | success | W | bit → bit | — | 00 | local |
 | F0FB #1 | singleShotByTurret | W | bit → bit | — | 00 | dispatch |
-| F0FD #1 | isAlternativeShotFreq | W | bit → bit | — | 00 | dispatch · calls |
+| F0FD #1 | isAlternativeShotFreq | W | bit → bit | — | 00 | dispatch · calls / cross-call branch, calls, math |
 | F0FF #1 | steamState | WP | bits32 → bits32 | — | 00000000 | dispatch · write |
 | F100 #1 | isSeparatedEnginesControl | W | bit → bit | — | 00 | dispatch · branch · calls · write |
-| F101 #1 | repairAssistant | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
-| F101 #2 | requestedState | W | bit → bit | — | 00 | dispatch · calls |
+| F101 #1 | repairAssistant | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls / cross-call ✓ branch, calls, write |
+| F101 #2 | requestedState | W | bit → bit | — | 00 | dispatch · calls / cross-call ✓ calls |
 | F102 #1 | ? | W | ? → ? | — | 000000000000000000000000 | no entry |
 | F102 #2 | ? | WR | ? → ? | — | ? | no entry |
 | F102 #3 | ? | WR | ? → ? | — | 00 | no entry |
@@ -983,41 +989,41 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F102 #7 | ? | WR | ? → ? | — | 00000000 | no entry |
 | F102 #8 | ? | WR | ? → ? | — | 00000000 | no entry |
 | F103 #1 | consoleText | WA | T → T | local console setting · null pointer -> empty string | 0000000000000000 | local |
-| F104 #1 | unitRef | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
-| F104 #2 | partNameIndex | WRAP | i16 → i16 | — | 0000 | dispatch · calls |
-| F104 #3 | level | WRAP | u8 → u8 | — | 00 | dispatch · calls |
-| F104 #4 | source | WRAP | u8 → u8 | — | 00 | dispatch · calls |
+| F104 #1 | unitRef | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls / cross-call ✓ branch, calls, math |
+| F104 #2 | partNameIndex | WRAP | i16 → i16 | — | 0000 | dispatch · calls / cross-call ✓ calls |
+| F104 #3 | level | WRAP | u8 → u8 | — | 00 | dispatch · calls / cross-call ✓ calls |
+| F104 #4 | source | WRAP | u8 → u8 | — | 00 | dispatch · calls / cross-call ✓ calls |
 | F108 #1 | irProjectorEnabled | W | bit → bit | — | 00 | dispatch · branch · calls |
 | F10A #1 | requestedMode | WAP | i32 → i32 | — | 00000000 | dispatch · branch · calls · math |
 | F10A #2 | previousMode | WAP | i32 → i32 | — | 00000000 | dispatch |
 | F10F #1 | designation | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | local |
 | F114 #1 | aimDirection | WP | 3*f32 → 3*f32 | radians: yaw=0 if max(abs(x),abs(z)) &lt; f32(1e-7) else -atan2(z,x); pitch=atan2(y,sqrt(x*x+z*z)) | 000000000000000000000000 | dispatch · branch · calls · math · write |
 | F116 #1 | statusInput | WP | bits32 → bits32 | SUCCESS if value == 2 else FAIL | 00000000 | dispatch |
-| F117 #1 | lookupKey + sequenceEnd | WP | 16 + 32 → 16 + 32 | — | ? | unread |
-| F117 #2 | feedbackFlags | WA | u8 → u8 | — | ? | dispatch · calls |
-| F117 #3 | ? | WA | f32 → f32 | — | ? | dispatch · calls |
-| F118 #1 | unitRef | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
-| F118 #2 | partNameIndex | WAP | i16 → i16 | — | 0000 | dispatch · calls |
-| F119 #1 | opticsRequest | W | bit → bit | — | 00 | unread |
+| F117 #1 | lookupKey + sequenceEnd | WP | 16 + 32 → 16 + 32 | — | ? | unread / cross-call branch, math |
+| F117 #2 | feedbackFlags | WA | u8 → u8 | — | ? | dispatch · calls / cross-call ✓ calls |
+| F117 #3 | ? | WA | f32 → f32 | — | ? | dispatch · calls / cross-call ✓ calls |
+| F118 #1 | unitRef | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls / cross-call ✓ branch, calls, math |
+| F118 #2 | partNameIndex | WAP | i16 → i16 | — | 0000 | dispatch · calls / cross-call ✓ calls |
+| F119 #1 | opticsRequest | W | bit → bit | — | 00 | unread / cross-call branch, calls, math |
 | F11E #1 | ? | W | bit → bit | — | 00 | local |
-| F11E #2 | slotSelector | WRAP | bits32 → bits32 | — | 00000000 | local |
+| F11E #2 | slotSelector | WRAP | bits32 → bits32 | — | 00000000 | local / cross-call ✓ branch / assumed return ✓ branch |
 | F11E #3 | ? | WRAP | i32 → i32 | — | 00000000 | local |
-| F11E #4 | branch | WRAP | u8 → u8 | — | 00 | local |
+| F11E #4 | branch | WRAP | u8 → u8 | — | 00 | local / cross-call ✓ branch, calls, math / assumed return ✓ branch, calls, math |
 | F11E #5 | ? | W | bit → bit | — | 00 | local |
 | F11E #6 | ? | W | bit → bit | — | 00 | local |
-| F11E #7 | ? | WRP | 12*f32 → 12*f32 | — | 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | unread |
-| F11F #1 | stealthEnabled | W | bit → bit | — | 00 | dispatch · calls |
-| F121 #1 | protectionIndex | WAP | i32 → i32 | — | 00000000 | dispatch · calls |
-| F121 #2 | worldPoint | WP | 3*f32 → 3*f32 | direction from unit to worldPoint | 000000000000000000000000 | unread |
-| F124 #1 | shovelRequest | W | bit → bit | — | 00 | dispatch |
+| F11E #7 | ? | WRP | 12*f32 → 12*f32 | — | 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | unread / cross-call ✓ branch, calls, math / assumed return ✓ branch, calls, math |
+| F11F #1 | stealthEnabled | W | bit → bit | — | 00 | dispatch · calls / cross-call ✓ branch, calls, math |
+| F121 #1 | protectionIndex | WAP | i32 → i32 | — | 00000000 | dispatch · calls / cross-call ✓ branch, calls, math, write |
+| F121 #2 | worldPoint | WP | 3*f32 → 3*f32 | direction from unit to worldPoint | 000000000000000000000000 | unread / cross-call ✓  |
+| F124 #1 | shovelRequest | W | bit → bit | — | 00 | dispatch / cross-call ✓  |
 | F125 #1 | lockRequest | W | bit → bit | if request != (state > 0): pending = !applied | 00 | dispatch · branch · math · write |
 | F125 #2 | weaponTrigger | WAP | i32 → i32 | 0 &lt;= slot &lt;= 7 | 00000000 | dispatch · branch · math |
 | F126 #1 | lockRequest | W | bit → bit | if request != (state > 0): pending = !applied | 00 | dispatch · branch · math · write |
 | F126 #2 | weaponTrigger | WAP | i32 → i32 | 0 &lt;= slot &lt;= 7 | 00000000 | dispatch · branch · math |
 | F127 #1 | extinguishAssistee | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · branch · calls |
 | F127 #2 | requestedState | W | bit → bit | — | 00 | local |
-| F128 #1 | extinguishAssistant | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
-| F128 #2 | requestedState | W | bit → bit | — | 00 | dispatch · calls |
+| F128 #1 | extinguishAssistant | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls / cross-call ✓ branch, calls, write |
+| F128 #2 | requestedState | W | bit → bit | — | 00 | dispatch · calls / cross-call ✓ calls |
 | F129 #1 | ? | W | bit → bit | — | 00 | dispatch · calls |
 | F129 #2 | ? | WRAP | ? → ? | — | 00000000 | local |
 | F129 #3 | ? | WRAP | ? → ? | — | 00000000 | dispatch · calls |
@@ -1026,83 +1032,83 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F12A #1 | sightDistance | WAP | f32 → f32 | unit valid && !isnan(q) && q != previous | 00000000 | dispatch · branch · calls · math |
 | F131 #1 | actionIndex | WAP | i32 → i32 | — | 00000000 | dispatch · write |
 | F133 #1 | ? | WP | ? → ? | — | ? | unread |
-| F133 #2 | ? | W | bit → bit | — | ? | dispatch · calls |
-| F133 #3 | ? | W | bit → bit | — | ? | dispatch · calls |
+| F133 #2 | ? | W | bit → bit | — | ? | dispatch · calls / cross-call ✓ branch, calls, math |
+| F133 #3 | ? | W | bit → bit | — | ? | dispatch · calls / cross-call ✓ calls, math |
 | F133 #4 | ? | WR | ? → ? | — | ? | unread |
-| F134 #1 | ? | WAP | ? → ? | — | 00000000 | local |
+| F134 #1 | ? | WAP | ? → ? | — | 00000000 | local / cross-call ✓ calls / assumed return ✓ calls |
 | F139 #1 | arePriSecTriggersCombined | W | bit → bit | — | 00 | dispatch · branch · calls |
 | F13A #2 | partIndex | WAP | i16 → i16 | 0 &lt;= index &lt; count | 0000 | dispatch · branch · calls · math |
-| F13A #3 | ratio | WAP | trunc(f32(clamp(t,0,1)*255)) → f32(q/255) | — | 00 | dispatch · calls · math |
-| F13C #1 | lookupKey + sequenceEnd | WP | 16 + 32 → 16 + 32 | — | ? | unread |
-| F13C #2 | feedbackFlags | WRA | u8 → u8 | — | ? | dispatch · calls |
-| F13C #3 | feedbackParam | WRA | u8 → u8 | — | ? | dispatch · calls |
-| F13C #4 | ? | WRA | f32 → f32 | — | ? | dispatch · calls |
-| F13D #1 | wreckSeed | WAP | u32 → u32 | s=(seed+0x9e3779b9)&0xffffffff; p=(s^(s>>16))*0x21f0aaad; first=(((p^(p>>32))&0xffffffff)>>9)/8388608 | 00000000 | dispatch · calls |
-| F13E #1 | effectSelector | W | bit → bit | — | 00 | dispatch · calls |
-| F13E #2 | partIndex | WRAP | i32(i16(index)) → i32 | — | 00000000 | dispatch · calls |
-| F13E #3 | durationSeconds | WRAP | f32 → f32 | regular queue: remaining -= frameTime | 00000000 | dispatch · calls |
-| F13E #4 | localPoint | WP | 3*f32 → 3*f32 | world = objectTransform(localPoint) | 000000000000000000000000 | unread |
+| F13A #3 | ratio | WAP | trunc(f32(clamp(t,0,1)*255)) → f32(q/255) | — | 00 | dispatch · calls · math / cross-call ✓ calls, math |
+| F13C #1 | lookupKey + sequenceEnd | WP | 16 + 32 → 16 + 32 | — | ? | unread / cross-call branch, math |
+| F13C #2 | feedbackFlags | WRA | u8 → u8 | — | ? | dispatch · calls / cross-call ✓ calls |
+| F13C #3 | feedbackParam | WRA | u8 → u8 | — | ? | dispatch · calls / cross-call ✓ calls |
+| F13C #4 | ? | WRA | f32 → f32 | — | ? | dispatch · calls / cross-call ✓ calls |
+| F13D #1 | wreckSeed | WAP | u32 → u32 | s=(seed+0x9e3779b9)&0xffffffff; p=(s^(s>>16))*0x21f0aaad; first=(((p^(p>>32))&0xffffffff)>>9)/8388608 | 00000000 | dispatch · calls / cross-call ✓ calls / assumed return calls |
+| F13E #1 | effectSelector | W | bit → bit | — | 00 | dispatch · calls / cross-call ✓ calls, write / assumed return ✓ calls |
+| F13E #2 | partIndex | WRAP | i32(i16(index)) → i32 | — | 00000000 | dispatch · calls / cross-call ✓ calls, write / assumed return ✓ calls |
+| F13E #3 | durationSeconds | WRAP | f32 → f32 | regular queue: remaining -= frameTime | 00000000 | dispatch · calls / cross-call ✓ calls, write / assumed return ✓ calls |
+| F13E #4 | localPoint | WP | 3*f32 → 3*f32 | world = objectTransform(localPoint) | 000000000000000000000000 | unread / cross-call ✓ write |
 | F140 #1 | ? | W | bit → bit | — | 00 | dispatch · branch · calls · math |
-| F140 #2 | ? | WAP | ? → ? | — | 00000000 | dispatch · calls |
-| F141 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
+| F140 #2 | ? | WAP | ? → ? | — | 00000000 | dispatch · calls / cross-call ✓ calls |
+| F141 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls / cross-call ✓ branch, calls, math / assumed return ✓ branch, calls, math |
 | F141 #2 | ? | WAP | ? → ? | — | 000000000000000000000000 | local |
-| F142 #1 | ? | WP | ? → ? | — | 000000000000000000000000 | unread |
-| F142 #2 | ? | WAP | ? → ? | — | 00000000 | dispatch · calls |
-| F142 #3 | ? | W | bit → bit | — | 00 | dispatch · branch · calls |
+| F142 #1 | ? | WP | ? → ? | — | 000000000000000000000000 | unread / cross-call ✓ write |
+| F142 #2 | ? | WAP | ? → ? | — | 00000000 | dispatch · calls / cross-call branch, calls, math, write |
+| F142 #3 | ? | W | bit → bit | — | 00 | dispatch · branch · calls / cross-call ✓ branch, calls, math, write |
 | F143 #1 | forceBenchmark | W | bit → bit | — | 00 | dispatch · write |
-| F144 #1 | ? | WRAP | ? → ? | — | 00 | dispatch |
-| F144 #2 | ? | WRAP | ? → ? | — | 00 | dispatch |
-| F144 #3 | ? | WRAP | ? → ? | — | 00 | dispatch |
-| F144 #4 | ? | WRAP | ? → ? | — | 00 | local |
+| F144 #1 | ? | WRAP | ? → ? | — | 00 | dispatch / cross-call calls, math |
+| F144 #2 | ? | WRAP | ? → ? | — | 00 | dispatch / cross-call calls, math |
+| F144 #3 | ? | WRAP | ? → ? | — | 00 | dispatch / cross-call branch, calls, math |
+| F144 #4 | ? | WRAP | ? → ? | — | 00 | local / cross-call calls |
 | F148 #1 | ? | WA | ? → ? | — | ? | local |
-| F14B #1 | ? | W | bit → bit | — | ? | dispatch · calls |
-| F14B #2 | ? | W | bit → bit | — | ? | dispatch · calls |
-| F14B #3 | ? | W | bit → bit | — | ? | dispatch · calls |
-| F14B #4 | ? | WRAP | ? → ? | — | ? | dispatch · calls |
-| F14B #5 | ? | WRAP | ? → ? | — | ? | dispatch · calls |
+| F14B #1 | ? | W | bit → bit | — | ? | dispatch · calls / cross-call ✓ branch, calls |
+| F14B #2 | ? | W | bit → bit | — | ? | dispatch · calls / cross-call ✓ branch, calls |
+| F14B #3 | ? | W | bit → bit | — | ? | dispatch · calls / cross-call ✓ branch, calls |
+| F14B #4 | ? | WRAP | ? → ? | — | ? | dispatch · calls / cross-call ✓ calls |
+| F14B #5 | ? | WRAP | ? → ? | — | ? | dispatch · calls / cross-call ✓ calls |
 | F14B #6 | ? | WP | ? → ? | — | ? | unread |
 | F14C #1 | ? | WRAP | ? → ? | — | 00 | dispatch · branch · calls · math |
-| F14C #3 | ? | W | bit → bit | — | 00 | dispatch · calls |
-| F14C #4 | ? | W | bit → bit | — | 00 | dispatch · calls |
-| F14C #5 | ? | W | bit → bit | — | 00 | dispatch · calls |
+| F14C #3 | ? | W | bit → bit | — | 00 | dispatch · calls / cross-call ✓ branch, calls, write |
+| F14C #4 | ? | W | bit → bit | — | 00 | dispatch · calls / cross-call ✓ branch, calls, write |
+| F14C #5 | ? | W | bit → bit | — | 00 | dispatch · calls / cross-call ✓ branch, calls, math, write |
 | F14D #1 | periscopeRequest | W | bit → bit | q && periscopeCanBeEnabled | 00 | local |
-| F14F #1 | slot | WRAP | bits32 → bits32 | — | 00000000 | local |
-| F14F #2 | flag | W | bit → bit | — | 00 | local |
-| F14F #3 | command | WRAP | bits32 → bits32 | — | 00000000 | local |
-| F14F #4 | extra | WRAP | bits32 → bits32 | — | 00000000 | local |
+| F14F #1 | slot | WRAP | bits32 → bits32 | — | 00000000 | local / cross-call ✓ branch, calls, math / assumed return ✓ branch, calls, math |
+| F14F #2 | flag | W | bit → bit | — | 00 | local / cross-call ✓ calls / assumed return ✓ calls |
+| F14F #3 | command | WRAP | bits32 → bits32 | — | 00000000 | local / cross-call ✓ calls / assumed return ✓ calls |
+| F14F #4 | extra | WRAP | bits32 → bits32 | — | 00000000 | local / cross-call ✓ calls / assumed return ✓ calls |
 | F14F #5 | position | WP | 3*f32 → 3*f32 | valid slot: y=slot.y | 000000000000000000000000 | unread |
-| F14F #6 | nodeParam | WRAP | bits32 → bits32 | — | 00000000 | local |
-| F14F #7 | sequence | WRAP | bits32 → bits32 | — | 00000000 | local |
-| F150 #1 | slot | WAP | bits32 → bits32 | — | 00000000 | local |
-| F150 #2 | flag | W | bit → bit | — | 00 | local |
-| F150 #3 | nodeParam | WAP | bits32 → bits32 | — | 00000000 | local |
+| F14F #6 | nodeParam | WRAP | bits32 → bits32 | — | 00000000 | local / cross-call ✓ calls / assumed return ✓ calls |
+| F14F #7 | sequence | WRAP | bits32 → bits32 | — | 00000000 | local / cross-call ✓ calls / assumed return ✓ calls |
+| F150 #1 | slot | WAP | bits32 → bits32 | — | 00000000 | local / cross-call ✓ branch, calls, math / assumed return ✓ branch, calls, math |
+| F150 #2 | flag | W | bit → bit | — | 00 | local / cross-call ✓ calls / assumed return ✓ calls |
+| F150 #3 | nodeParam | WAP | bits32 → bits32 | — | 00000000 | local / cross-call ✓ calls / assumed return ✓ calls |
 | F153 #1 | ? | WR | ? → ? | — | 00 | no entry |
 | F153 #2 | ? | WR | ? → ? | — | 0000 | no entry |
 | F153 #3 | ? | WR | ? → ? | — | 0000 | no entry |
 | F153 #4 | ? | WR | ? → ? | — | 0000 | no entry |
 | F153 #5 | ? | WR | ? → ? | — | 00000000 | no entry |
 | F153 #6 | ? | W | bit → bit | — | 00 | no entry |
-| F155 #1 | slot | WA | bits32 → bits32 | — | 00000000 | local |
+| F155 #1 | slot | WA | bits32 → bits32 | — | 00000000 | local / cross-call ✓ branch, calls, math / assumed return ✓ branch, calls, math |
 | F155 #2 | commandQueue | W | S → S | — | ? | unread |
-| F156 #1 | groupStream | W | S → S | — | ? | unread |
-| F157 #1 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
-| F157 #2 | ? | WRA | ? → ? | — | 00000000 | dispatch · calls |
+| F156 #1 | groupStream | W | S → S | — | ? | unread / cross-call branch, calls, math |
+| F157 #1 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls / cross-call branch, calls, math / assumed return branch, calls, math |
+| F157 #2 | ? | WRA | ? → ? | — | 00000000 | dispatch · calls / cross-call calls / assumed return calls |
 | F157 #3 | ? | WR | ? → ? | — | ? | unread |
-| F157 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
-| F157 #5 | ? | WRA | ? → ? | — | 00 | dispatch · calls |
+| F157 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls / cross-call calls / assumed return calls |
+| F157 #5 | ? | WRA | ? → ? | — | 00 | dispatch · calls / cross-call calls / assumed return calls |
 | F158 #1 | respawnFlag | W | bit → bit | — | 00 | local |
 | F158 #2 | matchValue | WAP | bits32 → bits32 | local != 0 and local == matchValue and timeGate | 00000000 | dispatch · branch · calls · math |
 | F159 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | unread |
 | F159 #2 | eventKey | WAP | bits32 → bits32 | blocked = size(blockSet) after deduplication | 00000000 | local |
 | F159 #3 | ? | WP | ? → ? | — | 00000000 | unread |
-| F15D #1 | fuseModeIndex | WAP | i8 → i8 | 0 &lt;= q &lt;= 3 | 00 | dispatch · calls |
+| F15D #1 | fuseModeIndex | WAP | i8 → i8 | 0 &lt;= q &lt;= 3 | 00 | dispatch · calls / cross-call ✓ branch, calls |
 | F15E #1 | eventKey | WAP | bits32 → bits32 | — | 00000000 | local |
 | F15E #2 | crewKilledDelta | WAP | bits32 → bits32 | crewKilled += delta independently of event deduplication | 00000000 | local |
-| F15F #1 | objectRefA | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
+| F15F #1 | objectRefA | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls / cross-call calls |
 | F15F #2 | innerStream | W | S → S | — | ? | unread |
-| F15F #3 | objectRefB | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
-| F160 #1 | ? | WA | ? → ? | — | 00000000 | local |
-| F162 #1 | ricochetSelector | W | bit → bit | 0: nonpenetration; 1: ricochet | 00 | dispatch · calls |
+| F15F #3 | objectRefB | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls / cross-call calls |
+| F160 #1 | ? | WA | ? → ? | — | 00000000 | local / assumed return calls |
+| F162 #1 | ricochetSelector | W | bit → bit | 0: nonpenetration; 1: ricochet | 00 | dispatch · calls / cross-call ✓ calls |
 | F163 #1 | hintVisibility | W | bit → bit | (unitFlags & 0x110) == 0x100 · store visibility bit for press_to_rearm | 00 | dispatch · write |
 | F164 #1 | flag | W | bit → bit | — | 00 | local |
 | F164 #2 | command | WRAP | bits32 → bits32 | — | 00000000 | local |
@@ -1122,20 +1128,20 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F16E #1 | enabled | W | bit → bit | — | 00 | dispatch · write |
 | F16E #2 | sightPair | WAP | 2*f32 → 2*f32 | — | 0000000000000000 | dispatch · branch · math · write |
 | F170 #1 | groupIndex | WAP | i8 → i8 | — | 00 | dispatch · branch · math · write |
-| F172 #1 | objectRef | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
-| F173 #1 | dcExplosionDepth | WAP | f32 → f32 | !isnan(q) && q != previous | 00000000 | dispatch · branch · calls · math |
-| F174 #1 | triggerCategory | WAP | u32 → u32 | — | 00000000 | dispatch · calls |
+| F172 #1 | objectRef | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls / cross-call ✓ branch, calls, write |
+| F173 #1 | dcExplosionDepth | WAP | f32 → f32 | !isnan(q) && q != previous | 00000000 | dispatch · branch · calls · math / cross-call calls, math |
+| F174 #1 | triggerCategory | WAP | u32 → u32 | — | 00000000 | dispatch · calls / cross-call ✓ branch, calls, math |
 | F175 #1 | trackingId | WAP | bits32 → bits32 | — | 00000000 | dispatch |
 | F175 #2 | triggerGroup | WAP | i16 → i16 | index >= 0 && inRange && mapped && seeker | 0000 | dispatch · branch · math |
 | F175 #3 | time | WAP | f32 → f32 | — | 00000000 | dispatch |
 | F176 #1 | hintSelector | WAP | bits32 → bits32 | — | 00000000 | dispatch · branch · calls |
-| F177 #1 | fpvShellCameraControlEnabled | W | bit → bit | capable && q | 00 | local |
+| F177 #1 | fpvShellCameraControlEnabled | W | bit → bit | capable && q | 00 | local / assumed return branch, calls, math |
 | F17A #1 | weaponIndex | WAP | u8 → u8 | — | 00 | dispatch |
 | F17A #2 | cacheKey | WAP | u8 → u8 | — | 00 | local |
 | F17A #3 | result | WP | u8 → u8 | — | 00 | unread |
 | F17B #1 | weaponIndex | WAP | u8 → u8 | — | 00 | dispatch |
 | F17B #2 | addend | WAP | f32 → f32 | — | 00000000 | local |
-| F17D #1 | key | WRA | u8 → u8 | — | 00 | dispatch · calls |
+| F17D #1 | key | WRA | u8 → u8 | — | 00 | dispatch · calls / cross-call ✓ branch, calls, math |
 | F17D #2 | apply | W | bit → bit | — | 00 | dispatch · branch · calls |
 | F17D #3 | matchAndSlot | WRA | u8 → match=q>>4, slot=q&15 | apply | 00 | local |
 | F17D #4 | timeCode | WRA | u16 → f32(u16(q)) | apply | 0000 | local |
