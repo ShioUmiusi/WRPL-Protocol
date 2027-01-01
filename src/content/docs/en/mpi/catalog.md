@@ -259,7 +259,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F121|W070 / R070|0x6|1=32 2=96|hypothesis · Active protection system activation|
 |F122|W008 / R008|stream|—|hypothesis · Terrain height modification|
 |F123|W008 / R008|stream|—|candidate · TerraformData|
-|F124|W028 / R027|0x2|1=1|candidate · GmToggleTerraform|
+|F124|W028 / R027|0x2|1=1|associated · Requested dozer blade state|
 |F125|W030 / R029|0x6|1=1 2=32|candidate · GmDoWeaponLockOnReliable|
 |F126|W030 / R029|0x6|1=1 2=32|hypothesis · Weapon lock state. The flag can be zero. Receipt alone establishes neither a lock nor whether it concerns a weapon or a sensor.|
 |F127|W104 / R104|0x6|1=16 2=1|candidate · UnitRequestExtinguishAssist|
@@ -267,11 +267,11 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F129|W109 / R109|0x3e|1=1 2=32 3=32 4=1 5=32|hypothesis · Support activation response|
 |F12A|W011 / R020|0x2|1=32|associated · Sight distance setting|
 |F12F|W008 / R008|stream|—|candidate · TerraformIntegrityCheckDataResponce|
-|F130|W001 / R001|stub|no write found|candidate · UnitSmokeScreen|
+|F130|W001 / R001|stub|no write found|associated · Countermeasure trigger and smoke feedback|
 |F131|W011 / R020|0x2|1=32|candidate · UnitChangeCurShortcut|
 |F132|W001 / R001|stub|no write found|candidate · ShotFailedApsWorking|
 |F133|W003 / R003|0x1e|1=48 2=1 3=1 4=32|associated · Unit-related explosion notification|
-|F134|W011 / R020|0x2|1=32|candidate · UnitRequestChangeSupportPlane|
+|F134|W011 / R020|0x2|1=32|associated · Support aircraft change request slot|
 |F139|W028 / R027|0x2|1=1|associated · Ship primary and secondary trigger coupling|
 |F13A|W013 / R030|0xc|2=16 3=8|associated · Ground-model damage notification index and ratio|
 |F13B|W008 / R008|stream|—|hypothesis · Candidate replay damage data in a nested bitstream|

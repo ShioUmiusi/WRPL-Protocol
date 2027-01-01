@@ -259,7 +259,7 @@ title: MPI 静态类型目录
 |F121|W070 / R070|0x6|1=32 2=96|假设 · 主动防护系统触发|
 |F122|W008 / R008|stream|—|假设 · 地形高度修改|
 |F123|W008 / R008|stream|—|候选 · TerraformData|
-|F124|W028 / R027|0x2|1=1|候选 · GmToggleTerraform|
+|F124|W028 / R027|0x2|1=1|关联 · 推土铲目标状态|
 |F125|W030 / R029|0x6|1=1 2=32|候选 · GmDoWeaponLockOnReliable|
 |F126|W030 / R029|0x6|1=1 2=32|假设 · 武器锁定状态（标志可为零，消息出现不能证明已锁定，也无法区分武器与传感器锁定）|
 |F127|W104 / R104|0x6|1=16 2=1|候选 · UnitRequestExtinguishAssist|
@@ -267,11 +267,11 @@ title: MPI 静态类型目录
 |F129|W109 / R109|0x3e|1=1 2=32 3=32 4=1 5=32|假设 · 启用支援响应|
 |F12A|W011 / R020|0x2|1=32|关联 · 瞄具距离设置|
 |F12F|W008 / R008|stream|—|候选 · TerraformIntegrityCheckDataResponce|
-|F130|W001 / R001|stub|未见写入|候选 · UnitSmokeScreen|
+|F130|W001 / R001|stub|未见写入|关联 · 对抗措施触发与烟幕反馈|
 |F131|W011 / R020|0x2|1=32|候选 · UnitChangeCurShortcut|
 |F132|W001 / R001|stub|未见写入|候选 · ShotFailedApsWorking|
 |F133|W003 / R003|0x1e|1=48 2=1 3=1 4=32|关联 · 单位相关爆炸通知|
-|F134|W011 / R020|0x2|1=32|候选 · UnitRequestChangeSupportPlane|
+|F134|W011 / R020|0x2|1=32|关联 · 支援飞机切换请求的槽号|
 |F139|W028 / R027|0x2|1=1|关联 · 舰船主副武器扳机联动|
 |F13A|W013 / R030|0xc|2=16 3=8|关联 · 地面模型毁伤提示的索引与比例|
 |F13B|W008 / R008|stream|—|假设 · 回放毁伤数据候选，嵌套位流|

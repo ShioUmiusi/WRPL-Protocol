@@ -1199,5 +1199,32 @@
     "nativeMembers": [],
     "detailZh": "2.63.0.54 · #1 单位版本，#2 无符号槽号，要求表存在且槽号小于记录数。#3 水平角、#4 俯仰角，均为 i16，单位 1/64 度。调用方另传 1（诊断标签 Daisy），不占载荷位。接收时缓存两值并将计时器设为 0.5。D041 同槽标志为真时，已核实的更新分支跳过缓存重载。不能据此断定炮管已转到该角度。",
     "detailEn": "2.63.0.54 · #1 unit version, #2 unsigned slot index requiring a valid table and index below count. #3 azimuth and #4 elevation are signed 16-bit values in 1/64 degree steps. The caller supplies 1 (diagnostic label Daisy) outside the payload. Receipt caches both values and sets a timer to 0.5. A set D041 flag for this slot skips cache reload on the verified update path. Actual barrel alignment is not guaranteed."
+  },
+  "F124": {
+    "group": "unit",
+    "status": "associated",
+    "zh": "推土铲目标状态",
+    "en": "Requested dozer blade state",
+    "nativeMembers": [],
+    "detailZh": "2.63.0.54 · ID_GM_TERRAFORM_TOGGLE 发送当前布尔状态的反值。#1 是请求状态，1 对应 shovelOn，0 对应 shovelOff。接收端检查功能是否可用、当前状态是否不同及冷却是否结束。相同值不会再次翻转状态。",
+    "detailEn": "2.63.0.54 · ID_GM_TERRAFORM_TOGGLE sends the inverse of the current Boolean state. Bit #1 requests shovelOn when set and shovelOff when clear. The receiver checks availability, a change of state and cooldown expiry. Repeating the same value does not toggle the blade again."
+  },
+  "F134": {
+    "group": "unit",
+    "status": "associated",
+    "zh": "支援飞机切换请求的槽号",
+    "en": "Support aircraft change request slot",
+    "nativeMembers": [],
+    "detailZh": "2.63.0.54 · ID_SUPPORT_PLANE_CHANGE 路径将当前标识与四个槽依次比较。#1 是首个匹配槽的零基索引，按 32 位传输。无匹配时该路径不提交。接收端另查对象身份、槽数及候选列表。槽号本身不指定新机型。",
+    "detailEn": "2.63.0.54 · ID_SUPPORT_PLANE_CHANGE compares the current identifier with four slots in order. Field #1 carries the first matching zero-based slot in 32 bits. This path skips submission if no slot matches. Receipt also checks object identity, slot count and the candidate list. The slot alone does not identify a new aircraft."
+  },
+  "F130": {
+    "group": "unit",
+    "status": "associated",
+    "zh": "对抗措施触发与烟幕反馈",
+    "en": "Countermeasure trigger and smoke feedback",
+    "nativeMembers": [],
+    "detailZh": "2.63.0.54 · 原生动作 ID_SUBMARINE_ACOUSTIC_COUNTERMEASURES 可提交此空载荷消息。提交后的一条条件分支触发 startSmoke 本地反馈。接收端独立检查对象并处理关联集合。消息没有措施类型字段，不能据此认定产生了可见烟幕。ID_SUBMARINE_ACOUSTIC_DECOY 走 F154。",
+    "detailEn": "2.63.0.54 · The native ID_SUBMARINE_ACOUSTIC_COUNTERMEASURES action can submit this empty message. One conditional branch after submission invokes local startSmoke feedback. The receiver independently checks the object and handles its associated collection. No field selects a countermeasure type or proves visible smoke was produced. ID_SUBMARINE_ACOUSTIC_DECOY uses F154."
   }
 }

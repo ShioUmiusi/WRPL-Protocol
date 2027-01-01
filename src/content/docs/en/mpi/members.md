@@ -344,9 +344,21 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 
 #1 is a 32-bit input. This handler maps only 2 to MISSION_STATUS_SUCCESS and all other inputs to MISSION_STATUS_FAIL. A direct enum cast would be incorrect. Skip the update if unchanged.
 
+### F124 · Requested dozer blade state
+
+2.63.0.54 · ID_GM_TERRAFORM_TOGGLE sends the inverse of the current Boolean state. Bit #1 requests shovelOn when set and shovelOff when clear. The receiver checks availability, a change of state and cooldown expiry. Repeating the same value does not toggle the blade again.
+
 ### F12A · Sight distance setting
 
 #1 is f32 sightDistance, initially 0. The receiver checks unit state and rejects NaN and unchanged values. See the producer threshold below. Physical units are unresolved.
+
+### F130 · Countermeasure trigger and smoke feedback
+
+2.63.0.54 · The native ID_SUBMARINE_ACOUSTIC_COUNTERMEASURES action can submit this empty message. One conditional branch after submission invokes local startSmoke feedback. The receiver independently checks the object and handles its associated collection. No field selects a countermeasure type or proves visible smoke was produced. ID_SUBMARINE_ACOUSTIC_DECOY uses F154.
+
+### F134 · Support aircraft change request slot
+
+2.63.0.54 · ID_SUPPORT_PLANE_CHANGE compares the current identifier with four slots in order. Field #1 carries the first matching zero-based slot in 32 bits. This path skips submission if no slot matches. Receipt also checks object identity, slot count and the candidate list. The slot alone does not identify a new aircraft.
 
 ### F139 · Ship primary and secondary trigger coupling
 
@@ -1241,6 +1253,16 @@ changed = abs(s - previousScalar) > f32(0.1) or (d.z*d.z + d.y*d.y) + d.x*d.x > 
 hudPoint = (point.x, point.y + hudOffset, point.z)
 outX = outY = s * localScale
 outZ = max(previousZ, localFloor)
+```
+
+### F134
+
+These gates cover the slot and candidate count only. Identity checks also apply.
+
+```text
+i = signed32(field1)
+slotOK = 0 <= i < min(4, slotCount)
+hasCandidates = slotOK and candidateCount[i] > 0
 ```
 
 ### F12A

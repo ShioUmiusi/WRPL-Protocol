@@ -344,9 +344,21 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 #1 是 32 位输入。在该处理分支中，仅 2 映射到 MISSION_STATUS_SUCCESS，其他值映射到 MISSION_STATUS_FAIL。不能按枚举直接强制转换。状态相同则跳过更新。
 
+### F124 · 推土铲目标状态
+
+2.63.0.54 · ID_GM_TERRAFORM_TOGGLE 发送当前布尔状态的反值。#1 是请求状态，1 对应 shovelOn，0 对应 shovelOff。接收端检查功能是否可用、当前状态是否不同及冷却是否结束。相同值不会再次翻转状态。
+
 ### F12A · 瞄具距离设置
 
 #1 为 f32 sightDistance，初始值 0。接收端先检查单位状态，再拒绝 NaN 和未变化的值。一条发送路径的变化门限见下方公式，物理单位待核。
+
+### F130 · 对抗措施触发与烟幕反馈
+
+2.63.0.54 · 原生动作 ID_SUBMARINE_ACOUSTIC_COUNTERMEASURES 可提交此空载荷消息。提交后的一条条件分支触发 startSmoke 本地反馈。接收端独立检查对象并处理关联集合。消息没有措施类型字段，不能据此认定产生了可见烟幕。ID_SUBMARINE_ACOUSTIC_DECOY 走 F154。
+
+### F134 · 支援飞机切换请求的槽号
+
+2.63.0.54 · ID_SUPPORT_PLANE_CHANGE 路径将当前标识与四个槽依次比较。#1 是首个匹配槽的零基索引，按 32 位传输。无匹配时该路径不提交。接收端另查对象身份、槽数及候选列表。槽号本身不指定新机型。
 
 ### F139 · 舰船主副武器扳机联动
 
@@ -1241,6 +1253,16 @@ changed = abs(s - previousScalar) > f32(0.1) or (d.z*d.z + d.y*d.y) + d.x*d.x > 
 hudPoint = (point.x, point.y + hudOffset, point.z)
 outX = outY = s * localScale
 outZ = max(previousZ, localFloor)
+```
+
+### F134
+
+下式只覆盖槽号和候选数检查，身份条件另计。
+
+```text
+i = signed32(field1)
+slotOK = 0 <= i < min(4, slotCount)
+hasCandidates = slotOK and candidateCount[i] > 0
 ```
 
 ### F12A
