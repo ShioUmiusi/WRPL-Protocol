@@ -913,12 +913,12 @@
     "nativeMembers": []
   },
   "F15F": {
-    "group": "unknown",
-    "zh": "双引用与版本 10 状态快照",
-    "en": "Two references and a version 10 state snapshot",
-    "detailZh": "2.63.0.54 · 完整掩码下为 u16 引用、嵌套流、u16 引用。处理路径可生成 D0FE。该发送路径的快照版本为 10。两个引用均可解析为空。接收端可补全身份信息并重新编码，门控未通过时不会生成 D0FE。具体玩法未定。",
-    "detailEn": "2.63.0.54 · The full mask carries a u16 handle, a nested stream and another u16 handle. The handler can emit D0FE. This producer uses snapshot version 10. Both references may resolve to null. The receiver can supplement identity data and re-encode the stream. Failed gates suppress D0FE. Gameplay purpose remains open.",
-    "status": "unknown",
+    "group": "unit",
+    "zh": "弹丸命中与爆炸回放快照",
+    "en": "Projectile hit and explosion replay snapshot",
+    "detailZh": "2.63.0.54 · 完整掩码下为 u16 引用、嵌套流、u16 引用。处理路径可生成 D0FE。该发送路径的快照版本为 10。两个引用均可解析为空。接收端可补全身份信息并重新编码，门控未通过时不会生成 D0FE。弹丸命中单位与爆炸处理均可填充待提交记录。此路径要求记录标识非零且与回调标识相同，调用处理函数后清除标识。快照不能直接计作击毁或伤害量。",
+    "detailEn": "2.63.0.54 · The full mask carries a u16 handle, a nested stream and another u16 handle. The handler can emit D0FE. This producer uses snapshot version 10. Both references may resolve to null. The receiver can supplement identity data and re-encode the stream. Failed gates suppress D0FE. Both projectile impact and explosion processing can populate the pending record. This path requires a nonzero record key matching the callback key and clears it after the handler returns. The snapshot alone gives neither a kill count nor a damage amount.",
+    "status": "associated",
     "nativeMembers": []
   },
   "D11B": {

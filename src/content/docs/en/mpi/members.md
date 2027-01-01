@@ -368,6 +368,10 @@ The gated branch sets isElectronicWarfareActive = true and isCapturedByAsm = fal
 
 Sign-extend #1 as i8 and accept 0 through 3. fuseModeIndex starts at 0. Skip unchanged values and cases lacking the required objects. The ship HUD uses shipFuseModeUpdate to update shipState.fuseMode. Individual mode names remain open.
 
+### F15F · Projectile hit and explosion replay snapshot
+
+2.63.0.54 · The full mask carries a u16 handle, a nested stream and another u16 handle. The handler can emit D0FE. This producer uses snapshot version 10. Both references may resolve to null. The receiver can supplement identity data and re-encode the stream. Failed gates suppress D0FE. Both projectile impact and explosion processing can populate the pending record. This path requires a nonzero record key matching the callback key and clears it after the handler returns. The snapshot alone gives neither a kill count nor a damage amount.
+
 ### F161 · Set rearm group flags
 
 2.63.0.54 · After a unit state check the receiver sets all 29 group flags to one. The group count is local. No array of flags travels on the wire.
@@ -497,10 +501,6 @@ A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes f
 ### F156 · Two conditional updates in a nested stream
 
 2.63.0.54 · Mask 0x02 selects one nested stream. A complete nonempty record starts with a u8 group, one branch bit and a 16-bit count. Each branch updates a different local array. Flag a missing selector as truncated even though the native path can fall through to the zero branch.
-
-### F15F · Two references and a version 10 state snapshot
-
-2.63.0.54 · The full mask carries a u16 handle, a nested stream and another u16 handle. The handler can emit D0FE. This producer uses snapshot version 10. Both references may resolve to null. The receiver can supplement identity data and re-encode the stream. Failed gates suppress D0FE. Gameplay purpose remains open.
 
 ### F160 · Set object flag by index
 
@@ -1017,12 +1017,13 @@ mayExplode = b and scalar > 0 and descriptorWord != -1
 
 ### F15F
 
-On this path the nested stream describes the first entity. Both references come from the second entity and its optional association. Neither reference by itself identifies the snapshot subject. Only the stream prefix is shown.
+On this path the nested stream describes the first entity. Both references come from the second entity and its optional association. Neither reference by itself identifies the snapshot subject. Only the stream prefix is shown. Decode the property key using the F17C grouping rule with context mapping. The first 32-bit word after the key is the callback match key. Preserve the next three words and the 96-bit block as raw bits.
 
 ```text
 handleB = encode(second)
 handleA = encode(resolveLink(second) if hasLinkContainer(second) else second)
-streamPrefix = u16(10) + f32(clock)  # concatenate
+streamPrefix = concat(u16(10), f32(clock), varuint32(propertyCode),
+                      u32(matchKey), raw32, raw32, raw32, raw96)
 fullFields = (handleA, nestedStream, handleB)
 ```
 
