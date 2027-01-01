@@ -620,6 +620,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 #1 直接指定 arePriSecTriggersCombined，初始为假。状态改变才通知并写回。这一位描述联动状态，不表示开火。
 
+### F13B · 回放损伤模型部件快照
+
+2.63.0.54 · DamageableVisualModel。先读 u8 对象标签，再读 1 位元部件段存在标志。存在时读 i16 元部件数和 u16 致损者 UID，每项先读 1 位，有值读 u16，否则还原 65535。UID 非 65535 且与原值不同时才进入致损者更新路径。随后必读 i16 常规部件数，每项 0 还原 (65535,0)，1 则读 4 位状态和 2 位附加状态。计数按非负值解析，段间不对齐。标签高四位不同会跳过相应部件写回。附加状态枚举未定。
+
 ### F13D · 地面载具残骸切除随机种子
 
 2.63.0.54 · 字段 1 是击毁效果转交给残骸处理器的 32 位种子。准备分支按低 32 位回绕。下式仅计算首个 [0,1) 样本，不能由种子单独确定切除清单。
@@ -2269,6 +2273,31 @@ abs(value) > f32(1e-5)
 slots[0..521] = 0
 for (index, value) in first min(count,522) pairs:
     if index < 522: slots[index] = value
+```
+
+### F13B
+
+回放损伤模型部件快照
+
+```text
+DamageableVisualModel
+u8 tag, bit hasMeta
+if hasMeta: i16 M, u16 offenderUid, M × (bit present, [u16 remaining])
+i16 N, N × (bit present, [u4 q, u2 aux])
+bits = 25 + N + 6 * presentParts + hasMeta * (32 + M + 16 * presentMeta)
+
+meta: A = peakMode ? max(0, samples...) : sum(samples)
+r = abs(scale) > f32(4e-19) ? (A + e0 + e1 + e2 + e3) / scale : 0
+loss = r >= 1 ? 65535 : floor(max(0,r) * 65535)
+remaining = max(0, base - loss)
+presentMetaEntry = remaining != 65535
+
+part: present = (v != 65535 or a != 0)
+q = v == 0 ? 0 : max(1, v >> 12)
+aux = a & 3
+decoded = present ? (q << 12, aux) : (65535, 0)
+v = 1 or 8191 -> q = 1 -> 4096
+v = 65535, a = 1 -> q = 15 -> (61440, 1)
 ```
 
 ### F12A

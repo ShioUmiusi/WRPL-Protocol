@@ -620,6 +620,10 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 
 #1 assigns arePriSecTriggersCombined, initially false. Notify and store only on change. This flag describes coupling and does not establish firing.
 
+### F13B · Replay damage model part snapshot
+
+2.63.0.54 · DamageableVisualModel. Read a u8 object tag and a one-bit meta-part gate. If set, read an i16 meta-part count and a u16 offender UID. Each entry has a presence bit and a u16 if present, otherwise 65535. A changed UID other than 65535 enters offender processing. Always read an i16 regular part count. A zero flag restores (65535,0), a one introduces a four-bit state and two auxiliary bits. Use nonnegative counts without realignment. A high-nibble tag mismatch skips corresponding part writes. Auxiliary enum names remain open.
+
 ### F13D · Ground vehicle wreck separation seed
 
 2.63.0.54 · Field 1 carries a 32-bit seed from the kill effect into wreck processing. Preparation wraps the state to 32 bits. The first draw below lies in [0,1). The seed alone does not specify the part list.
@@ -2269,6 +2273,31 @@ abs(value) > f32(1e-5)
 slots[0..521] = 0
 for (index, value) in first min(count,522) pairs:
     if index < 522: slots[index] = value
+```
+
+### F13B
+
+Replay damage model part snapshot
+
+```text
+DamageableVisualModel
+u8 tag, bit hasMeta
+if hasMeta: i16 M, u16 offenderUid, M × (bit present, [u16 remaining])
+i16 N, N × (bit present, [u4 q, u2 aux])
+bits = 25 + N + 6 * presentParts + hasMeta * (32 + M + 16 * presentMeta)
+
+meta: A = peakMode ? max(0, samples...) : sum(samples)
+r = abs(scale) > f32(4e-19) ? (A + e0 + e1 + e2 + e3) / scale : 0
+loss = r >= 1 ? 65535 : floor(max(0,r) * 65535)
+remaining = max(0, base - loss)
+presentMetaEntry = remaining != 65535
+
+part: present = (v != 65535 or a != 0)
+q = v == 0 ? 0 : max(1, v >> 12)
+aux = a & 3
+decoded = present ? (q << 12, aux) : (65535, 0)
+v = 1 or 8191 -> q = 1 -> 4096
+v = 65535, a = 1 -> q = 15 -> (61440, 1)
 ```
 
 ### F12A

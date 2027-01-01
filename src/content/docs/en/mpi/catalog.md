@@ -274,7 +274,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F134|W011 / R020|0x2|1=32|associated · Support aircraft change request slot|
 |F139|W028 / R027|0x2|1=1|associated · Ship primary and secondary trigger coupling|
 |F13A|W013 / R030|0xc|2=16 3=8|associated · Ground-model damage notification index and ratio|
-|F13B|W008 / R008|stream|—|hypothesis · Candidate replay damage data in a nested bitstream|
+|F13B|W008 / R008|stream|—|associated · Replay damage model part snapshot|
 |F13C|W103 / R103|0x1e|1=48 2=8 3=8 4=32|associated · Hit feedback and event sequence|
 |F13D|W011 / R020|0x2|1=32|associated · Ground vehicle wreck separation seed|
 |F13E|W093 / R093|0x1e|1=1 2=32 3=32 4=96|associated · Aircraft hit trail effect|
