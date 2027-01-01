@@ -468,6 +468,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 通过单位状态门后将全部 29 组标志置 1。组数来自接收端，线上没有 29 个标志。
 
+### F162 · 舰船命中反馈 · 跳弹或未击穿
+
+2.63.0.54 · 1 位 HUD 反馈选择值。0 对应未击穿（dmg_msg/ship_nonpenetration），1 对应跳弹（dmg_msg/ship_ricochet）。单位和显示位置取自接收上下文。已有单位分组仅在距最后记录的时间严格超过配置间隔时才追加。状态检查和显示条件仍适用。两者均可触发 hint:enemy_armored，不能据此区分结果。
+
 ### F163 · 按键装填提示的可见性
 
 2.63.0.54 · 一位标志。单位状态检查通过后更新本地字节。HUD 观察到变化时将其作为 isVisible 交给 hint:press_to_rearm。它没有装填组号，也不表示是否已经补满。
@@ -577,10 +581,6 @@ fpvShellCameraControlEnabled 初始为假。能力检查通过时取 #1，否则
 ### F160 · 按索引置对象标志
 
 2.63.0.54 · u32 索引。接口存在、对象解析成功并通过谓词才置位。与 F16D 共用编码器，数值解释不同。
-
-### F162 · 分组队列记录选择
-
-2.63.0.54 · 一位输入在状态检查后用于分组队列记录。记录值为 8 减去该位，所以只能取 8 或 7。
 
 ## 计算规则
 
@@ -1409,6 +1409,16 @@ delta = atTick - lastAppliedControlsForTick - 1
 present = 1 <= delta <= 127
 prefixBits = 553 + 7 * int(present)
 decodedControlTick = atTick - 1 - (delta if present else 0)
+```
+
+### F162
+
+接收端派生的 HUD 类型。分组时间条件不适用于首条记录。
+
+```text
+hudType = 8 - bit
+label = {7: "ship_ricochet", 8: "ship_nonpenetration"}[hudType]
+timeGate = newGroup or now - lastTime > interval
 ```
 
 ### F12A

@@ -468,6 +468,10 @@ Sign-extend #1 as i8 and accept 0 through 3. fuseModeIndex starts at 0. Skip unc
 
 2.63.0.54 · After a unit state check the receiver sets all 29 group flags to one. The group count is local. No array of flags travels on the wire.
 
+### F162 · Ship hit feedback · ricochet or non-penetration
+
+2.63.0.54 · One HUD feedback bit. Zero selects non-penetration (dmg_msg/ship_nonpenetration) and one selects ricochet (dmg_msg/ship_ricochet). The receiver supplies the unit and position. An existing unit group accepts a new entry only when the elapsed time since its last entry strictly exceeds the configured interval. State and display checks still apply. Either value can trigger hint:enemy_armored.
+
 ### F163 · Press-to-rearm hint visibility
 
 2.63.0.54 · One flag bit updates a local byte after unit checks. On change the HUD passes it as isVisible to hint:press_to_rearm. It carries no group index and does not establish that rearming has finished.
@@ -577,10 +581,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 ### F160 · Set object flag by index
 
 2.63.0.54 · A u32 index. Requires an available interface, a resolved object and a successful predicate. The same codec carries a different value type in F16D.
-
-### F162 · Grouped queue record selector
-
-2.63.0.54 · One bit contributes to a grouped queue record after state checks. The record value is eight minus that bit, yielding 8 or 7.
 
 ## Calculation rules
 
@@ -1409,6 +1409,16 @@ delta = atTick - lastAppliedControlsForTick - 1
 present = 1 <= delta <= 127
 prefixBits = 553 + 7 * int(present)
 decodedControlTick = atTick - 1 - (delta if present else 0)
+```
+
+### F162
+
+Receiver-derived HUD category. The group time check does not apply to the first entry.
+
+```text
+hudType = 8 - bit
+label = {7: "ship_ricochet", 8: "ship_nonpenetration"}[hudType]
+timeGate = newGroup or now - lastTime > interval
 ```
 
 ### F12A

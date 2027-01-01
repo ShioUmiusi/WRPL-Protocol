@@ -304,7 +304,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F15F|W119 / R119|0xe|1=16 2=S 3=16|associated · Projectile hit and explosion replay snapshot|
 |F160|W011 / R020|0x2|1=32|unknown · Set object flag by index|
 |F161|W001 / R001|stub|no write found|associated · Set rearm group flags|
-|F162|W028 / R027|0x2|1=1|unknown · Grouped queue record selector|
+|F162|W028 / R027|0x2|1=1|associated · Ship hit feedback · ricochet or non-penetration|
 |F163|W028 / R027|0x2|1=1|associated · Press-to-rearm hint visibility|
 |F164|W117 / R117|0x3e|1=1 2=32 3=96 4=32 5=32|associated · Strategy order node insertion without slot prefix|
 |F165|W030 / R029|0x6|1=1 2=32|associated · Strategy order node cleanup without slot prefix|

@@ -976,12 +976,12 @@
     "nativeMembers": []
   },
   "F162": {
-    "group": "unknown",
-    "zh": "分组队列记录选择",
-    "en": "Grouped queue record selector",
-    "detailZh": "2.63.0.54 · 一位输入在状态检查后用于分组队列记录。记录值为 8 减去该位，所以只能取 8 或 7。",
-    "detailEn": "2.63.0.54 · One bit contributes to a grouped queue record after state checks. The record value is eight minus that bit, yielding 8 or 7.",
-    "status": "unknown",
+    "group": "unit",
+    "zh": "舰船命中反馈 · 跳弹或未击穿",
+    "en": "Ship hit feedback · ricochet or non-penetration",
+    "detailZh": "2.63.0.54 · 1 位 HUD 反馈选择值。0 对应未击穿（dmg_msg/ship_nonpenetration），1 对应跳弹（dmg_msg/ship_ricochet）。单位和显示位置取自接收上下文。已有单位分组仅在距最后记录的时间严格超过配置间隔时才追加。状态检查和显示条件仍适用。两者均可触发 hint:enemy_armored，不能据此区分结果。",
+    "detailEn": "2.63.0.54 · One HUD feedback bit. Zero selects non-penetration (dmg_msg/ship_nonpenetration) and one selects ricochet (dmg_msg/ship_ricochet). The receiver supplies the unit and position. An existing unit group accepts a new entry only when the elapsed time since its last entry strictly exceeds the configured interval. State and display checks still apply. Either value can trigger hint:enemy_armored.",
+    "status": "associated",
     "nativeMembers": []
   },
   "D171": {
