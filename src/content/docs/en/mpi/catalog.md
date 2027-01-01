@@ -192,7 +192,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0B8|W008 / R008|stream|—|candidate · PlayAreaEffects|
 |F0BB|W001 / R001|stub|unresolved|candidate · UnitRequestDamageModelEvents|
 |F0BC|W111 / R111|0x6|1=16 2=S|hypothesis · Damage model event response|
-|F0BD|W007 / R007|0xe|1=8 2=8 3=32|hypothesis · Ammunition replenishment|
+|F0BD|W007 / R007|0xe|1=8 2=8 3=32|associated · Absolute weapon ammunition count update|
 |F0BF|W121 / R121|0xe|1=8 2=16 3=32|associated · Race record increment|
 |F0C0|W029 / R028|0x6|1=1 2=1|associated · Personal mission result|
 |F0C1|W099 / R099|0xe|1=64 2=V 3=V|associated · Local player ammunition initialization|

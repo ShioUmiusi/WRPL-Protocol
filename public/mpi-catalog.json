@@ -4166,9 +4166,15 @@
      32
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "UnitBulletRearm",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "logistics",
+   "nativeMembers": [],
+   "zh": "武器弹量绝对值更新",
+   "en": "Absolute weapon ammunition count update",
+   "detailZh": "2.63.0.54 · 掩码字段 1 为武器槽 u8，2 为槽内弹药项索引 u8，3 为 32 位弹量。分项路径先检查槽和项的范围，直接覆盖该项。另一条武器实现把数量交给武器自身处理，未读取项索引。onBulletsAmountChanged 通知另受本地条件控制，不能据通知反推补充成功。发送对象内的额外标志未出现在这三个线字段中。",
+   "detailEn": "2.63.0.54 · Mask field 1 is the weapon slot (u8), 2 the ammunition entry index within that slot (u8), and 3 the 32-bit count. The indexed path bounds-checks the slot and entry before overwriting the count. Another weapon implementation delegates the count to the weapon without reading the entry index. A separate local gate controls onBulletsAmountChanged. This notification alone does not prove replenishment. An extra sender-side flag is outside these three wire fields."
   },
   {
    "code": "F0BF",

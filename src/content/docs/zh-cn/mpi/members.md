@@ -268,6 +268,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 字段 1 为球心，2 为 f32 半径，3–7 为五个独立字节，8 为 32 位显示参数。与 F0B2 共用侦察调试开关。
 
+### F0BD · 武器弹量绝对值更新
+
+2.63.0.54 · 掩码字段 1 为武器槽 u8，2 为槽内弹药项索引 u8，3 为 32 位弹量。分项路径先检查槽和项的范围，直接覆盖该项。另一条武器实现把数量交给武器自身处理，未读取项索引。onBulletsAmountChanged 通知另受本地条件控制，不能据通知反推补充成功。发送对象内的额外标志未出现在这三个线字段中。
+
 ### F0BF · 竞速记录增量
 
 #1 为 u8 记录索引，#2 为 u16 范围号，#3 为 f32 增量。通过检查后计算 f32(记录值 + #3)。关联对象缺失或 #3 为有限负数时跳过调用。单位未定。 与 F0EF 共用竞速记录域，更新的是其他成员。
@@ -1428,6 +1432,15 @@ timeGate = newGroup or now - lastTime > interval
 ```text
 dx, dy, dz = projectilePosition - shipPosition
 inRange = dx*dx + dy*dy + dz*dz < 4*K
+```
+
+### F0BD
+
+分项路径示例。原有 5 发，收到 3 后剩 3 发。
+
+```text
+if slot < slotCount and entry < entryCount(slot):
+    ammo[slot][entry] = count
 ```
 
 ### F12A

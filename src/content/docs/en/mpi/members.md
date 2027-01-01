@@ -268,6 +268,10 @@ The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies
 
 2.63.0.54 · Field 1 is the center, 2 the f32 radius, 3–7 five separate bytes and 8 a 32-bit display parameter. Shares the scouting debug switch with F0B2.
 
+### F0BD · Absolute weapon ammunition count update
+
+2.63.0.54 · Mask field 1 is the weapon slot (u8), 2 the ammunition entry index within that slot (u8), and 3 the 32-bit count. The indexed path bounds-checks the slot and entry before overwriting the count. Another weapon implementation delegates the count to the weapon without reading the entry index. A separate local gate controls onBulletsAmountChanged. This notification alone does not prove replenishment. An extra sender-side flag is outside these three wire fields.
+
 ### F0BF · Race record increment
 
 #1 is a u8 record index, #2 a u16 range selector and #3 an f32 increment. One accepted path computes f32(record value + #3). Skip the call for a missing object or a finite negative #3. Units unresolved. Shares the race record domain with F0EF but updates different members.
@@ -1428,6 +1432,15 @@ Spatial condition for finite coordinates. K is the comparison parameter supplied
 ```text
 dx, dy, dz = projectilePosition - shipPosition
 inRange = dx*dx + dy*dy + dz*dz < 4*K
+```
+
+### F0BD
+
+Indexed path example. A count of 3 replaces a previous count of 5 with 3.
+
+```text
+if slot < slotCount and entry < entryCount(slot):
+    ammo[slot][entry] = count
 ```
 
 ### F12A
