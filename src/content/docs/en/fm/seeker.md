@@ -28,8 +28,39 @@ These layouts follow the FM slot methods in build 2.63.0.50. Start at the presen
 | 3 | radar | State, fixed word, shared substate, radar object, final bit | Variable |
 | 4 | sonar | 1, 32, 32, 96, 32, 96, 128, 32, 32 | 522 |
 | 5 | sns | 8, 32, 96, 96, 8 | 281 |
-| 6 | saclos | One byte | 49 |
+| 6 | saclos | Designation uid (v14), u8 | 49 |
 | 7 | mclos | Compression bit, then 96 bits or three i16 values | 138 or 90 |
+
+## How SACLOS retrieves a designation
+
+In 2.63.0.54, category 6 has separate carrier slot and projectile runtime states. Each reads and writes one u8 after the category tag. It stores the **designation uid (v14)**. Keep it distinct from the entity ID, trigger number and lock result. The initial zero can match uid zero. Runtime creation copies this byte. Verify older slot boundaries independently.
+
+### Two lookups
+
+The runtime update requires a valid carrier interface and a channel comparison value below `channelsMax` (default 1000000). With `aimFromBody` enabled (default off), it constructs a sight line from the carrier transform and bypasses record lookup. Otherwise intersect each group with the configured mask. Try the next group only if the current one has no eligible record.
+
+| Condition | Slot preparation | Projectile update |
+|---|---|---|
+| Default | All | All |
+| First-only option, branch value zero | All | Tracking → camera |
+| First-only option, branch value nonzero | Tracking → all | Camera → tracking |
+
+All means 0x64, camera means 0x04 (CAMERA), and tracking means 0x60 (SENSOR and RADAR). The branch value comes from the update context. Its mapping to launch order remains unresolved. `opticAimForFirstMissileOnly` defaults off. The option name alone cannot determine priority.
+
+1. `designationSourceTypeMask` defaults to 0x64. If `designationSourceType` supplies valid names, OR their `1 << sourceType` values to replace the numeric mask. Intersect with the group. For example crosshair and camera produce 0x06, leaving only CAMERA within 0x64.
+2. Reject unequal trigger numbers only when both are nonnegative. Negative values are wildcards. This path does not inspect v2 guidanceMask. Keep the source mask, trigger number and carrier allocation mask separate.
+3. Within a group the slot takes the first selected record (v13) or the first eligible one. Success stores v14 and writes state 0x50. No match writes 0x30 without refreshing the uid. Body input can set 0x50 directly.
+4. Within each group runtime first tries the stored uid, then v13, then any eligible record. Preserve array order at each priority. An ordinary match in an earlier group can beat a uid match in a later group.
+
+### Command sources and tracking conditions
+
+* **View and buttons.** Upstream CAMERA input can come from a view or an existing point. Weapon heading and pitch use axes 28 and 29, or 88 and 89 for helicopters. The controls support relative button input. The category 6 uid cannot identify a physical key. Category 7 (MCLOS) has a separate state and update path. A key press alone does not establish a category change.
+* **Tracking.** Apply the [designation calculation](../designation/) after selection. Direction uses `safeNormalize(v7 + v9·dt)`. Both branches use origin `(v3 ? v4 : X) + U·dt`, with position X and velocity U supplied by the input state and `dt = clamp(T−v5,−G,G)`. The point path uses v6. The observed lead branch requires range and `leading` enabled, subject to other mode and state checks. v13 alone cannot establish automatic tracking.
+* **Beam riding.** `beamRider` defaults off. Enabling it skips a beacon and interference check. A negative beaconBand also skips that block. Both continue to common visibility, angle and distance checks. This branch does not select another designation. Laser illumination v10 is separate from beam riding.
+
+The game checks displacement R from the designation origin to the projectile and the current, possibly corrected sight line L. Let s=dot(R,L), b=dot(R,R) and c=cos(controlConeFov·π/360). Continuing requires a passing cached visibility check, `s·abs(s) > b·c·abs(c)` and `b < controlRangeMax²`. Defaults are 10° and 15000 metres respectively. The range residual is `abs(distance−s)` with range or −1 without it. These are runtime calculations. Do not consume extra slot bits for them.
+
+The [offline lookup example](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/saclos_lookup.py) returns the original array index. Supply resolved trigger numbers and source mask.
 
 ## State and conditional word
 

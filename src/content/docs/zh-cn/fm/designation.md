@@ -78,6 +78,8 @@ Datamine 2.63.0.47 的 `ilsvhud_common.das` 中，`getWeaponTarget` 有制导锁
 
 `turretIndex` 和 `designationTurretIndex` 分别解析，缺省或未解析时保留 −1。`designationFromBody` 默认关闭。`aimForOperatedShell` 默认关闭，开启时能提前退出一条武器选择与瞄准缓存更新路径。该标志不能单独证明 SACLOS 正在工作。`laserBeamInAimLock` 默认开启，参与镜头记录的激光照射条件，不能替代实际 v10。实际指令比较还要核对所选指定、触发组和制导消费者。
 
+载具槽和投射物如何按不同优先级使用 v14、v13 与 triggerNo，见 [SACLOS 记录选择](../seeker/)。
+
 ## 激光束角度码
 
 `laserBeamMaxAngle` 使用 1 位存在标志与 u8 码，缺席为 −1.0。对有限正角度，写端使用 `q = clamp(trunc(float32(x × 255)), 0, 255)`；非正角度省略。正角度小到不足一步时仍以码 0 存在，例如 `0.001 → 0`，与缺席不同。读端解码为 `float32(q × float32(1/255))`，故 `0.5 → 127 → 约 0.498039`。角度单位未证。两端均为正时插值为 `a + (b − a) × t`；否则 `t ≤ 0.5` 取左端、`t > 0.5` 取右端，所取端非正则得到 −1。

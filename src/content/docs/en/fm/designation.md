@@ -78,6 +78,8 @@ Each `targetingPodFov` angle θ in degrees gives projection scale `1/tan(θ·π/
 
 The client resolves `turretIndex` and `designationTurretIndex` separately, retaining −1 for absent or unresolved indices. `designationFromBody` defaults off. `aimForOperatedShell` defaults off and can short-circuit one weapon selection and aim cache update path. It cannot establish active SACLOS guidance alone. `laserBeamInAimLock` defaults on and participates in camera illumination gating. Read actual v10 separately. Comparing commands also requires the selected designation, trigger group and guidance consumer.
 
+See [SACLOS lookup](../seeker/) for how the carrier slot and projectile use v14, v13 and triggerNo in different priority orders.
+
 ## Laser beam angle code
 
 `laserBeamMaxAngle` uses a 1-bit presence flag and a u8 code, with −1.0 for absence. For finite positive angles the writer uses `q = clamp(trunc(float32(x × 255)), 0, 255)`, and a nonpositive angle is omitted. A positive angle too small for one step stays present with code 0, for example `0.001 → 0`, which differs from absence. The reader decodes `float32(q × float32(1/255))`, so `0.5 → 127 → about 0.498039`. The angle unit is not established. Interpolation between two positive endpoints is `a + (b − a) × t`. Otherwise `t ≤ 0.5` takes the left endpoint and `t > 0.5` the right one, and a chosen nonpositive endpoint yields −1.
