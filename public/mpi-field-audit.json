@@ -42,6 +42,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x2",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -89,6 +96,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -121,6 +137,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -153,6 +178,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -233,6 +265,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -267,6 +306,15 @@
       "branch"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch"
+     ]
     }
    },
    {
@@ -299,6 +347,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -331,6 +386,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x1e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -378,6 +440,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "T",
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -410,6 +479,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "T",
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -442,6 +518,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "B",
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -474,6 +557,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "T",
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -506,6 +596,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "B",
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -538,6 +635,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -570,6 +674,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -602,6 +713,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -634,6 +752,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -666,6 +791,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -698,6 +830,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -730,6 +869,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -762,6 +908,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -794,6 +947,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -826,6 +986,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -858,6 +1025,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -890,6 +1064,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "T",
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -922,6 +1103,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "T",
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -954,6 +1142,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -991,6 +1186,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -1023,6 +1225,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3ffffe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -1044,14 +1253,15 @@
     "id": 1,
     "width": 8,
     "wire": "mask & 0x2",
-    "role": null,
-    "encode": null,
-    "decode": null,
+    "role": "resultReason",
+    "encode": "u8",
+    "decode": "u8",
     "reference": null,
     "absent": "no destination write in decoded-mask probes",
     "consumerGate": null,
     "observed": null,
     "widthSeen": null,
+    "effect": "accept iff resultReason == 0; notify on rejection too",
     "identity": "B01E/W084/R084/1",
     "evidence": {
      "width": 8,
@@ -1073,18 +1283,30 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
+     ]
     }
    },
    {
     "id": 2,
     "width": "T",
     "wire": "mask & 0x4",
-    "role": null,
-    "encode": null,
-    "decode": null,
+    "role": "selectionText1",
+    "encode": "T",
+    "decode": "T",
     "reference": null,
     "absent": "no destination write in decoded-mask probes",
-    "consumerGate": null,
+    "consumerGate": "resultReason == 0",
     "observed": null,
     "widthSeen": null,
     "identity": "B01E/W084/R084/2",
@@ -1105,18 +1327,30 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "T",
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
+     ]
     }
    },
    {
     "id": 3,
     "width": "T",
     "wire": "mask & 0x8",
-    "role": null,
-    "encode": null,
-    "decode": null,
+    "role": "selectionText2",
+    "encode": "T",
+    "decode": "T",
     "reference": null,
     "absent": "no destination write in decoded-mask probes",
-    "consumerGate": null,
+    "consumerGate": "resultReason == 0",
     "observed": null,
     "widthSeen": null,
     "identity": "B01E/W084/R084/3",
@@ -1137,18 +1371,30 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "T",
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
+     ]
     }
    },
    {
     "id": 4,
     "width": 32,
     "wire": "mask & 0x10",
-    "role": null,
-    "encode": null,
-    "decode": null,
+    "role": "selectionValue",
+    "encode": "bits32",
+    "decode": "bits32",
     "reference": null,
     "absent": "no destination write in decoded-mask probes",
-    "consumerGate": null,
+    "consumerGate": "resultReason == 0",
     "observed": null,
     "widthSeen": null,
     "identity": "B01E/W084/R084/4",
@@ -1169,6 +1415,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -1221,6 +1476,17 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -1257,6 +1523,16 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls",
+      "write"
+     ]
     }
    }
   ]
@@ -1304,6 +1580,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x3fe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -1336,6 +1621,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x3fe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -1368,6 +1662,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3fe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -1400,6 +1703,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3fe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -1432,6 +1744,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3fe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -1464,6 +1785,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x3fe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -1496,6 +1826,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3fe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -1528,6 +1867,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3fe",
+     "scope": "dispatch",
+     "sharedLoad": false,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -1560,6 +1908,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x3fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -1649,6 +2004,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -1696,6 +2058,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0x2",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -1771,6 +2140,17 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    },
    {
@@ -1803,6 +2183,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -1851,6 +2238,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -1884,6 +2278,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -1917,6 +2318,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -1978,6 +2386,16 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls"
+     ]
     }
    },
    {
@@ -2010,6 +2428,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    }
   ]
@@ -2057,6 +2482,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -2089,6 +2521,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -2121,6 +2560,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -2153,6 +2599,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -2185,6 +2638,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -2217,6 +2677,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -2249,6 +2716,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -2281,6 +2755,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -2330,6 +2811,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -2364,6 +2854,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -2396,6 +2895,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    }
   ]
@@ -2445,6 +2951,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -2479,6 +2994,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -2526,6 +3050,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -2558,6 +3089,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -2592,6 +3130,15 @@
       "branch"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch"
+     ]
     }
    },
    {
@@ -2626,6 +3173,15 @@
       "branch"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch"
+     ]
     }
    },
    {
@@ -2660,6 +3216,15 @@
       "branch"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch"
+     ]
     }
    },
    {
@@ -2692,6 +3257,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -2724,6 +3296,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xfe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -2786,6 +3365,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -2819,6 +3405,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -2852,6 +3445,16 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math"
+     ]
     }
    },
    {
@@ -2885,6 +3488,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch"
+     ]
     }
    },
    {
@@ -2918,6 +3530,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -2951,6 +3570,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -2984,6 +3610,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -3075,6 +3708,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "T",
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -3110,6 +3752,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -3157,6 +3808,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -3190,6 +3850,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -3223,6 +3890,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -3270,6 +3944,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -3303,6 +3986,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -3350,6 +4040,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -3382,6 +4079,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -3414,6 +4118,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -3446,6 +4157,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -3478,6 +4196,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -3510,6 +4235,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -3542,6 +4274,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xfe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -3603,6 +4342,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -3635,6 +4381,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -3668,6 +4421,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -3700,6 +4460,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -3732,6 +4499,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -3764,6 +4538,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -3796,6 +4577,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -3828,6 +4616,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -3962,6 +4757,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -3997,6 +4801,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -4044,6 +4857,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -4081,6 +4901,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x6",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -4142,6 +4969,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x2",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -4189,6 +5023,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -4221,6 +5062,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0x6",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -4268,6 +5116,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -4300,6 +5155,17 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    },
    {
@@ -4337,6 +5203,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -4369,6 +5242,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -4416,6 +5298,16 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls"
+     ]
     }
    },
    {
@@ -4453,6 +5345,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -4518,6 +5417,15 @@
      "checks": [
       "copy"
      ]
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -4567,6 +5475,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -4599,6 +5516,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -4636,6 +5560,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -4683,6 +5614,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0x6",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -4715,6 +5653,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -4762,6 +5707,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0x6",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -4794,6 +5746,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -4846,6 +5805,18 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "T",
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -4880,6 +5851,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -4929,6 +5909,15 @@
      "checks": [
       "isolated pair loop"
      ]
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -4964,6 +5953,13 @@
      "checks": [
       "isolated pair loop"
      ]
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0x6",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -5063,6 +6059,17 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -5097,6 +6104,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -5144,6 +6160,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -5182,6 +6205,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -5229,6 +6259,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -5261,6 +6298,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -5293,6 +6337,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -5342,6 +6393,18 @@
       "math"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
+     ]
     }
    }
   ]
@@ -5391,6 +6454,17 @@
       "math"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    },
    {
@@ -5423,6 +6497,17 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    }
   ]
@@ -5472,6 +6557,17 @@
       "math"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -5486,7 +6582,7 @@
     "consumerGate": null,
     "observed": null,
     "widthSeen": null,
-    "effect": "if old not in (7,8) or x>=12: x; else: 8 if 4<=x<=6 else 7",
+    "effect": "y = x if old not in (7,8) or x >= 12 else (8 if 4 <= x <= 6 else 7). Clear non-null member link for old in (7,8). Reset group slot if y in (4,5) or (y == 6 and groupFlag). Store y in both slots.",
     "identity": "D008/W012/R011/2",
     "evidence": {
      "width": 32,
@@ -5505,6 +6601,16 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "math",
+      "write"
+     ]
     }
    }
   ]
@@ -5557,6 +6663,15 @@
      "checks": [
       "copy"
      ]
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -5606,6 +6721,17 @@
       "math"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -5644,6 +6770,15 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -5665,9 +6800,9 @@
     "id": 1,
     "width": 32,
     "wire": "mask & 0x2",
-    "role": null,
-    "encode": null,
-    "decode": null,
+    "role": "memberIndex",
+    "encode": "bits32",
+    "decode": "bits32",
     "reference": null,
     "absent": "no destination write in decoded-mask probes",
     "consumerGate": null,
@@ -5693,20 +6828,32 @@
       "math"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    },
    {
     "id": 2,
     "width": 32,
     "wire": "mask & 0x4",
-    "role": null,
-    "encode": null,
-    "decode": null,
-    "reference": null,
+    "role": "motionMultiplier",
+    "encode": "f32",
+    "decode": "f32",
+    "reference": "none",
     "absent": "no destination write in decoded-mask probes",
     "consumerGate": null,
     "observed": null,
     "widthSeen": null,
+    "effect": "member.motionMultiplier = x",
     "identity": "D00B/W012/R011/2",
     "evidence": {
      "width": 32,
@@ -5725,6 +6872,15 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -5772,6 +6928,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "B",
+     "mask": "0x2",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -5830,6 +6993,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -5868,6 +7038,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -5906,6 +7083,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    }
   ]
@@ -5964,6 +7148,18 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -6005,6 +7201,15 @@
      ],
      "checks": [
       "copy"
+     ]
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
      ]
     }
    },
@@ -6048,6 +7253,15 @@
      "checks": [
       "copy"
      ]
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -6086,6 +7300,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -6147,6 +7368,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -6184,6 +7412,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -6221,6 +7456,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -6258,6 +7500,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -6310,6 +7559,18 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
+     ]
     }
    }
   ]
@@ -6367,6 +7628,17 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -6407,6 +7679,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -6452,6 +7733,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -6507,6 +7797,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 128,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -6552,6 +7851,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -6592,6 +7900,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -6637,6 +7954,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -6682,6 +8008,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -6722,6 +8057,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -6763,6 +8107,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "E",
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -6818,6 +8171,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -6874,6 +8236,17 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    },
    {
@@ -6912,6 +8285,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -6967,6 +8347,15 @@
       "branch"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch"
+     ]
     }
    },
    {
@@ -7007,6 +8396,15 @@
       "branch"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch"
+     ]
     }
    }
   ]
@@ -7096,6 +8494,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -7128,6 +8533,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -7175,6 +8587,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "B",
+     "mask": "0x6",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -7209,6 +8628,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -7262,6 +8690,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -7305,6 +8740,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -7343,6 +8785,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -7386,6 +8835,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -7441,6 +8897,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -7492,6 +8957,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0x2",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -7548,6 +9020,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -7637,6 +9118,16 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "write"
+     ]
     }
    }
   ]
@@ -7718,6 +9209,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -7762,6 +9260,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 48,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -7815,6 +9322,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -7868,6 +9382,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -7937,6 +9458,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -7977,6 +9507,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -8032,6 +9571,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -8072,6 +9620,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -8125,6 +9682,16 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math"
+     ]
     }
    }
   ]
@@ -8182,6 +9749,17 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -8222,6 +9800,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -8264,6 +9851,17 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    }
   ]
@@ -8321,6 +9919,17 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -8361,6 +9970,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -8403,6 +10021,17 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    }
   ]
@@ -8459,6 +10088,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -8495,6 +10131,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "B",
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -8531,6 +10174,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -8592,6 +10242,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -8624,6 +10281,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -8661,6 +10325,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -8714,6 +10385,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -8757,6 +10435,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xffe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -8795,6 +10480,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 128,
+     "mask": "0xffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -8838,6 +10530,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -8876,6 +10575,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -8914,6 +10620,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0xffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -8952,6 +10665,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0xffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -8990,6 +10710,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -9028,6 +10755,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -9066,6 +10800,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -9104,6 +10845,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -9159,6 +10907,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -9199,6 +10956,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -9240,6 +11006,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -9280,6 +11055,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -9363,6 +11147,15 @@
       "branch"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch"
+     ]
     }
    },
    {
@@ -9401,6 +11194,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -9606,6 +11406,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x2",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -9673,6 +11480,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x3e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -9711,6 +11525,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -9754,6 +11575,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x3e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -9797,6 +11625,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x3e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -9840,6 +11675,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x3e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -9898,6 +11740,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x2",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -9953,6 +11802,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -9994,6 +11852,16 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls"
+     ]
     }
    },
    {
@@ -10032,6 +11900,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -10106,6 +11981,18 @@
      "checks": [
       "guard"
      ]
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -10150,6 +12037,18 @@
      ],
      "checks": [
       "guard"
+     ]
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
      ]
     }
    },
@@ -10196,6 +12095,16 @@
      "checks": [
       "signed cache"
      ]
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls",
+      "write"
+     ]
     }
    },
    {
@@ -10240,6 +12149,16 @@
      ],
      "checks": [
       "signed cache"
+     ]
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls",
+      "write"
      ]
     }
    }
@@ -10316,6 +12235,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -10348,6 +12274,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -10401,6 +12334,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x7e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -10439,6 +12381,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x7e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -10475,6 +12426,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x7e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -10513,15 +12471,24 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x7e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
     "id": 5,
     "width": 8,
     "wire": "mask & 0x20",
-    "role": null,
-    "encode": null,
-    "decode": null,
+    "role": "burnReport",
+    "encode": "u8",
+    "decode": "u8",
     "reference": null,
     "absent": "no destination write in decoded-mask probes",
     "consumerGate": null,
@@ -10533,6 +12500,7 @@
      "optional": false
     },
     "widthSeen": true,
+    "effect": "HUD key = burn if x != 0 else crit",
     "identity": "F056/W010/R010/5",
     "evidence": {
      "width": 8,
@@ -10551,15 +12519,24 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x7e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
     "id": 6,
     "width": 8,
     "wire": "mask & 0x40",
-    "role": null,
-    "encode": null,
-    "decode": null,
+    "role": "reportByte",
+    "encode": "u8",
+    "decode": "u8",
     "reference": null,
     "absent": "no destination write in decoded-mask probes",
     "consumerGate": null,
@@ -10571,6 +12548,7 @@
      "optional": false
     },
     "widthSeen": true,
+    "effect": "pass byte unchanged to critical hit report",
     "identity": "F056/W010/R010/6",
     "evidence": {
      "width": 8,
@@ -10589,6 +12567,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x7e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -10642,6 +12629,17 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fffe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    },
    {
@@ -10678,6 +12676,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x1fffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -10716,6 +12721,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x1fffe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -10754,6 +12768,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x1fffe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -10792,6 +12815,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fffe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -10830,6 +12862,17 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1fffe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    },
    {
@@ -10868,6 +12911,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1fffe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -10906,6 +12958,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x1fffe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -10944,6 +13005,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1fffe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -10980,6 +13050,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x1fffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -11018,6 +13095,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fffe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -11054,6 +13138,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x1fffe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -11092,6 +13183,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x1fffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -11130,6 +13228,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x1fffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -11168,6 +13273,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fffe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -11207,6 +13319,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x1fffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -11254,6 +13373,16 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math"
+     ]
     }
    }
   ]
@@ -11337,6 +13466,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x7e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -11375,6 +13513,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x7e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -11413,6 +13558,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x7e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -11451,13 +13603,20 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x7e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
     "id": 5,
     "width": 1,
     "wire": "mask & 0x20",
-    "role": null,
+    "role": "gearControlBit",
     "encode": "bit",
     "decode": "bit",
     "reference": "none",
@@ -11471,6 +13630,7 @@
      "optional": false
     },
     "widthSeen": true,
+    "effect": "initial gear control = float(bit) if (unitFlags & 0x10) else -1.0 before version processing",
     "identity": "F061/W086/R087/5",
     "evidence": {
      "width": 1,
@@ -11490,6 +13650,17 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x7e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -11529,6 +13700,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x7e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    }
   ]
@@ -11576,6 +13754,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x1e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -11608,6 +13793,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x1e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -11644,6 +13836,17 @@
       "math"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    },
    {
@@ -11679,6 +13882,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -11746,6 +13958,16 @@
      "checks": [
       "receipt and value"
      ]
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "write"
+     ]
     }
    }
   ]
@@ -11806,6 +14028,18 @@
      "checks": [
       "guard"
      ]
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -11850,6 +14084,18 @@
      ],
      "checks": [
       "guard"
+     ]
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
      ]
     }
    },
@@ -11896,6 +14142,16 @@
      "checks": [
       "signed cache"
      ]
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls",
+      "write"
+     ]
     }
    },
    {
@@ -11940,6 +14196,16 @@
      ],
      "checks": [
       "signed cache"
+     ]
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls",
+      "write"
      ]
     }
    }
@@ -12064,6 +14330,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x2",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -12121,6 +14394,15 @@
      "checks": [
       "event helper argument"
      ]
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -12157,6 +14439,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x3e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -12198,6 +14487,15 @@
      ],
      "checks": [
       "event helper argument"
+     ]
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
      ]
     }
    },
@@ -12241,6 +14539,15 @@
      "checks": [
       "event helper argument"
      ]
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -12282,6 +14589,15 @@
      ],
      "checks": [
       "event helper argument"
+     ]
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
      ]
     }
    }
@@ -12338,6 +14654,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -12378,6 +14703,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -12416,6 +14750,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -12471,6 +14812,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -12509,6 +14859,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0x6",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -12558,6 +14915,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -12605,6 +14971,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -12642,6 +15015,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -12674,6 +15054,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -12726,6 +15113,17 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -12760,6 +15158,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 64,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -12799,6 +15206,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -12833,6 +15249,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 64,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -12887,6 +15312,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -12924,6 +15358,18 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 128,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -12961,6 +15407,18 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -12993,6 +15451,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -13040,6 +15505,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -13072,6 +15544,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -13141,6 +15620,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x1fe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -13179,6 +15667,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -13222,6 +15717,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -13260,6 +15762,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 128,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -13303,6 +15812,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -13341,6 +15857,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -13379,6 +15902,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -13417,6 +15947,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x1fe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -13496,6 +16033,16 @@
      "checks": [
       "copy"
      ]
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "write"
+     ]
     }
    },
    {
@@ -13531,6 +16078,15 @@
      ],
      "checks": [
       "copy"
+     ]
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
      ]
     }
    }
@@ -13655,6 +16211,16 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 64,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls"
+     ]
     }
    },
    {
@@ -13693,6 +16259,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -13731,6 +16304,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -13769,6 +16349,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -13816,6 +16403,17 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 64,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    },
    {
@@ -13848,6 +16446,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -13880,6 +16485,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -13952,6 +16564,18 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -13995,6 +16619,18 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -14037,6 +16673,16 @@
      ],
      "checks": [
       "copy"
+     ]
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls",
+      "write"
      ]
     }
    }
@@ -14091,6 +16737,17 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    }
   ]
@@ -14147,6 +16804,16 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "write"
+     ]
     }
    },
    {
@@ -14191,6 +16858,18 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
+     ]
     }
    }
   ]
@@ -14243,6 +16922,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x2",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -14301,6 +16987,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -14339,6 +17032,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -14377,6 +17077,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -14415,6 +17122,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 64,
+     "mask": "0x1e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -14463,6 +17177,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x2",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -14538,6 +17259,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x7ffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -14575,6 +17303,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x7ffe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -14607,6 +17342,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -14639,6 +17381,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 64,
+     "mask": "0x7ffe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -14671,6 +17420,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -14705,6 +17461,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -14737,6 +17502,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -14769,6 +17541,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -14801,6 +17580,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -14833,6 +17619,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -14865,6 +17658,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -14899,6 +17699,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -14931,6 +17740,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x7ffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -14963,6 +17779,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x7ffe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -15016,6 +17839,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -15054,6 +17884,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -15092,6 +17929,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -15144,6 +17988,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xfe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -15181,6 +18032,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xfe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -15213,6 +18071,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xfe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -15245,6 +18110,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xfe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -15277,6 +18149,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xfe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -15309,6 +18188,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xfe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -15341,6 +18227,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -15393,6 +18286,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1fe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -15425,6 +18325,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -15457,6 +18364,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1fe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -15489,6 +18403,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1fe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -15521,6 +18442,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1fe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -15553,6 +18481,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1fe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -15585,6 +18520,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1fe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -15617,6 +18559,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -15712,6 +18661,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -15748,6 +18704,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0x6",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -15801,6 +18764,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -15839,6 +18809,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -15877,6 +18854,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -15926,6 +18910,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -15960,6 +18953,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -15995,6 +18997,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -16042,6 +19053,17 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    },
    {
@@ -16075,6 +19097,16 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls",
+      "math"
+     ]
     }
    }
   ]
@@ -16122,6 +19154,17 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 64,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    },
    {
@@ -16154,6 +19197,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -16186,6 +19236,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -16239,6 +19296,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -16277,6 +19341,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -16313,6 +19384,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -16366,6 +19444,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 64,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -16406,6 +19493,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -16442,6 +19538,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -16489,6 +19592,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x2",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -16545,6 +19655,17 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    }
   ]
@@ -16597,6 +19718,15 @@
      "checks": [
       "F0C9 construction"
      ]
+    },
+    "stateProbe": {
+     "width": "T",
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -16644,6 +19774,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -16695,6 +19834,16 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls"
+     ]
     }
    },
    {
@@ -16727,6 +19876,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -16788,6 +19944,17 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 128,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -16825,6 +19992,16 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -16862,6 +20039,17 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -16894,6 +20082,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -16926,6 +20123,16 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -16962,6 +20169,18 @@
       "math"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0xfe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -16994,6 +20213,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "E",
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -17041,6 +20267,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -17078,6 +20311,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -17110,6 +20350,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x1e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -17142,6 +20389,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x1e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -17194,6 +20448,15 @@
      "checks": [
       "event helper argument"
      ]
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -17226,6 +20489,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x3e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -17263,6 +20533,15 @@
      "checks": [
       "event helper argument"
      ]
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -17299,6 +20578,15 @@
      "checks": [
       "event helper argument"
      ]
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -17334,6 +20622,15 @@
      ],
      "checks": [
       "event helper argument"
+     ]
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
      ]
     }
    }
@@ -17382,6 +20679,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -17414,6 +20718,17 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    }
   ]
@@ -17463,6 +20778,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -17497,6 +20821,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -17531,6 +20864,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -17590,6 +20932,17 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x77e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    },
    {
@@ -17628,6 +20981,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x77e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -17666,6 +21028,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x77e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -17705,6 +21076,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x77e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -17743,6 +21123,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x77e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -17781,6 +21170,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x77e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -17819,6 +21215,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x77e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -17857,6 +21262,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x77e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -17895,6 +21309,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x77e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -17947,6 +21368,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -17979,6 +21407,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -18011,6 +21446,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -18074,6 +21516,15 @@
       "branch"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch"
+     ]
     }
    }
   ]
@@ -18128,6 +21579,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "B",
+     "mask": "0x1e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -18167,6 +21625,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "B",
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -18205,6 +21670,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -18243,6 +21717,17 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    }
   ]
@@ -18304,6 +21789,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -18351,6 +21843,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -18383,6 +21882,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -18501,6 +22007,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x6",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -18545,6 +22058,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x6",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -18597,6 +22117,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -18634,6 +22161,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -18671,6 +22205,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -18723,6 +22264,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -18760,6 +22308,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -18797,6 +22352,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -18829,6 +22391,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 384,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -18884,6 +22453,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0x2",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -18937,6 +22513,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "B",
+     "mask": "0x2",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -18998,6 +22581,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -19031,6 +22621,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0x6",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -19085,6 +22682,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -19139,6 +22745,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch"
+     ]
     }
    },
    {
@@ -19177,6 +22792,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -19281,6 +22903,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    }
   ]
@@ -19331,6 +22960,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -19388,6 +23026,15 @@
      "checks": [
       "copy"
      ]
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -19440,6 +23087,17 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "write"
+     ]
     }
    }
   ]
@@ -19490,6 +23148,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -19524,6 +23191,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -19576,6 +23252,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1fe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -19608,6 +23291,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x1fe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -19640,6 +23330,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1fe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -19672,6 +23369,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1fe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -19704,6 +23408,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1fe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -19736,6 +23447,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1fe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -19768,6 +23486,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -19800,6 +23525,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1fe",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -19848,6 +23580,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "T",
+     "mask": "0x2",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -19895,6 +23634,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -19927,6 +23675,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -19959,6 +23716,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -19991,6 +23757,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -20039,6 +23814,16 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls"
+     ]
     }
    }
   ]
@@ -20091,6 +23876,17 @@
       "math"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    },
    {
@@ -20123,6 +23919,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    }
   ]
@@ -20189,6 +23992,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x2",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -20291,6 +24101,18 @@
      "checks": [
       "angles with atan2 substitute"
      ]
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math",
+      "write"
+     ]
     }
    }
   ]
@@ -20354,6 +24176,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    }
   ]
@@ -20411,6 +24240,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 48,
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -20451,6 +24287,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -20491,6 +24336,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -20544,6 +24398,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -20582,6 +24445,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -20630,6 +24502,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -20924,6 +24803,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -20957,6 +24843,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -20990,6 +24883,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -21023,6 +24923,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -21056,6 +24963,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -21089,6 +25003,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -21122,6 +25043,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 384,
+     "mask": "0xfe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -21170,6 +25098,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -21237,6 +25174,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -21281,6 +25227,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x6",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -21356,6 +25309,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    }
   ]
@@ -21410,6 +25370,17 @@
      "checks": [
       "pending input"
      ]
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -21445,6 +25416,16 @@
       "math"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math"
+     ]
     }
    }
   ]
@@ -21505,6 +25486,17 @@
      "checks": [
       "pending input"
      ]
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    },
    {
@@ -21546,6 +25538,16 @@
       "math"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math"
+     ]
     }
    }
   ]
@@ -21597,6 +25599,16 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls"
+     ]
     }
    },
    {
@@ -21629,6 +25641,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -21679,6 +25698,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -21713,6 +25741,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -21768,6 +25805,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x3e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -21806,6 +25852,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -21846,6 +25899,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -21884,6 +25946,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x3e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -21922,6 +25991,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -21970,6 +26046,17 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    }
   ]
@@ -22193,6 +26280,15 @@
      "checks": [
       "copy"
      ]
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -22264,6 +26360,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 48,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -22304,6 +26407,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -22344,6 +26456,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -22382,6 +26503,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -22430,6 +26558,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -22481,6 +26616,16 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls"
+     ]
     }
    }
   ]
@@ -22538,6 +26683,17 @@
       "math"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xc",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    },
    {
@@ -22580,6 +26736,16 @@
      ],
      "checks": [
       "ratio"
+     ]
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xc",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls",
+      "math"
      ]
     }
    }
@@ -22652,6 +26818,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 48,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -22692,6 +26865,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -22732,6 +26914,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -22772,6 +26963,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -22822,6 +27022,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -22877,6 +27086,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -22917,6 +27135,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -22958,6 +27185,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -23002,6 +27238,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x1e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -23054,6 +27297,17 @@
       "math"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    },
    {
@@ -23089,6 +27343,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -23138,6 +27401,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -23175,6 +27447,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -23233,6 +27512,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -23271,6 +27557,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -23309,6 +27604,16 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls"
+     ]
     }
    }
   ]
@@ -23358,6 +27663,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -23411,6 +27725,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -23449,6 +27770,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -23487,6 +27815,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -23525,6 +27860,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -23572,6 +27914,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x2",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -23628,6 +27977,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x7e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -23669,6 +28027,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x7e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -23710,6 +28077,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x7e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -23750,6 +28126,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x7e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -23790,6 +28175,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x7e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -23832,6 +28226,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 48,
+     "mask": "0x7e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -23885,6 +28286,17 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x3a",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    },
    {
@@ -23924,6 +28336,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x3a",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -23963,6 +28384,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x3a",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -24002,6 +28432,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x3a",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -24051,6 +28490,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -24098,6 +28544,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -24130,6 +28583,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -24162,6 +28622,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -24194,6 +28661,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -24232,6 +28706,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xfe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -24264,6 +28745,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -24296,6 +28784,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xfe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -24343,6 +28838,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -24375,6 +28877,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -24407,6 +28916,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -24482,6 +28998,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x7e",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -24514,6 +29037,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x7e",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -24546,6 +29076,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x7e",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -24578,6 +29115,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x7e",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -24610,6 +29154,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x7e",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -24642,6 +29193,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x7e",
+     "scope": "no entry",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -24703,6 +29261,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -24735,6 +29300,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0x6",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -24786,6 +29358,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0x2",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -24839,6 +29418,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x3e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -24877,6 +29465,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -24913,6 +29510,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "V",
+     "mask": "0x3e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -24951,6 +29555,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x3e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -24989,6 +29602,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x3e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -25036,6 +29658,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -25068,6 +29697,17 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    }
   ]
@@ -25121,6 +29761,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -25160,6 +29807,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -25198,6 +29852,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -25262,6 +29923,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -25315,6 +29985,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -25354,6 +30031,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -25409,6 +30093,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -25445,6 +30138,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -25485,6 +30185,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -25532,6 +30241,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -25594,6 +30310,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -25620,9 +30345,10 @@
     "decode": "bit",
     "reference": "none",
     "absent": "no destination write in decoded-mask probes",
-    "consumerGate": null,
+    "consumerGate": "(unitFlags & 0x110) == 0x100",
     "observed": null,
     "widthSeen": null,
+    "effect": "store visibility bit for press_to_rearm",
     "identity": "F163/W028/R027/1",
     "evidence": {
      "width": 1,
@@ -25641,6 +30367,15 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -25688,6 +30423,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x3e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -25720,6 +30462,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -25757,6 +30506,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0x3e",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -25789,6 +30545,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -25821,6 +30584,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x3e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -25868,6 +30638,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -25900,6 +30677,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -25947,6 +30731,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": "S",
+     "mask": "0x2",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -25994,6 +30785,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -26059,6 +30857,15 @@
      "checks": [
       "copy"
      ]
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -26114,6 +30921,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -26154,6 +30970,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -26200,6 +31025,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 96,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    }
   ]
@@ -26251,6 +31085,16 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls"
+     ]
     }
    }
   ]
@@ -26302,6 +31146,17 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    }
   ]
@@ -26351,6 +31206,15 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "write"
+     ]
     }
    },
    {
@@ -26388,6 +31252,17 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 64,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    }
   ]
@@ -26453,6 +31328,17 @@
       "write"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math",
+      "write"
+     ]
     }
    }
   ]
@@ -26502,6 +31388,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -26554,6 +31449,17 @@
       "math"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls",
+      "math"
+     ]
     }
    }
   ]
@@ -26603,6 +31509,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    }
   ]
@@ -26651,6 +31566,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -26684,6 +31606,16 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "math"
+     ]
     }
    },
    {
@@ -26717,6 +31649,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    }
   ]
@@ -26764,6 +31703,16 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x2",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls"
+     ]
     }
    }
   ]
@@ -26813,6 +31762,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x2",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -26880,6 +31836,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -26918,6 +31881,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -26956,6 +31926,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0xe",
+     "scope": "gated",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -27003,6 +31980,13 @@
      "sharedLoad": true,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x6",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": []
     }
    },
    {
@@ -27035,6 +32019,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 32,
+     "mask": "0x6",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]
@@ -27098,6 +32089,15 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "calls"
+     ]
     }
    },
    {
@@ -27133,6 +32133,16 @@
       "calls"
      ],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 1,
+     "mask": "0x1e",
+     "scope": "dispatch",
+     "sharedLoad": true,
+     "changes": [
+      "branch",
+      "calls"
+     ]
     }
    },
    {
@@ -27166,6 +32176,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 8,
+     "mask": "0x1e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    },
    {
@@ -27198,6 +32215,13 @@
      "sharedLoad": false,
      "changes": [],
      "checks": []
+    },
+    "stateProbe": {
+     "width": 16,
+     "mask": "0x1e",
+     "scope": "local",
+     "sharedLoad": false,
+     "changes": []
     }
    }
   ]

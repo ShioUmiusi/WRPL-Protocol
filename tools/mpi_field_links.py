@@ -212,3 +212,17 @@ def apply(entries,facts,nested):
  update('F06F',1,effect='received=1; latest=(input==1)')
  for k,v in [('F052',0),('F070',1)]:
   for i in [3,4]:update(k,i,effect='cache signed code; timer=0.5; local selector='+str(v))
+ # Synthetic state probes
+ bind('B01E','u8:resultReason - - w32:selectionValue')
+ update('B01E',1,effect='accept iff resultReason == 0; notify on rejection too')
+ for i in (2,3):
+  facts['B01E',i]='T',dict(role='selectionText'+str(i-1),encode='T',decode='T',consumerGate='resultReason == 0')
+ update('B01E',4,consumerGate='resultReason == 0')
+ bind('D00B','w32:memberIndex f32:motionMultiplier')
+ update('D00B',2,effect='member.motionMultiplier = x')
+ update('D008',2,effect='y = x if old not in (7,8) or x >= 12 else (8 if 4 <= x <= 6 else 7). Clear non-null member link for old in (7,8). Reset group slot if y in (4,5) or (y == 6 and groupFlag). Store y in both slots.')
+ bind('F056','- - - - u8:burnReport u8:reportByte')
+ update('F056',5,effect='HUD key = burn if x != 0 else crit')
+ update('F056',6,effect='pass byte unchanged to critical hit report')
+ update('F061',5,role='gearControlBit',effect='initial gear control = float(bit) if (unitFlags & 0x10) else -1.0 before version processing')
+ update('F163',1,consumerGate='(unitFlags & 0x110) == 0x100',effect='store visibility bit for press_to_rearm')

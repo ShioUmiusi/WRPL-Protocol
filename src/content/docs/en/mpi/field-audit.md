@@ -22,7 +22,7 @@ Partial rows cover selected inner structures. Unsegmented rows do not imply empt
 | B00E Replicated object batch | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | B013 Airburst projectile reconstruction | table | 4 | 1 | 2 | 2 | 2 | 4 |
 | B01D Aircraft and weapon change request | table | 21 | 0 | 21 | 21 | 0 | 21 |
-| B01E Aircraft change result from host | table | 4 | 0 | 0 | 0 | 0 | 4 |
+| B01E Aircraft change result from host | table | 4 | 4 | 4 | 4 | 0 | 4 |
 | B02C Mission time scale and trigger clock | table | 2 | 2 | 2 | 2 | 2 | 2 |
 | B03D Score and reward notification | table | 9 | 1 | 1 | 1 | 1 | 9 |
 | B040 Air hit statistics submission | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -82,7 +82,7 @@ Partial rows cover selected inner structures. Unsegmented rows do not imply empt
 | D008 Infantry member state transition | table | 2 | 2 | 2 | 2 | 0 | 2 |
 | D009 Infantry object phase and cleanup gate | table | 1 | 1 | 1 | 1 | 0 | 1 |
 | D00A Infantry member reference position | table | 2 | 2 | 2 | 2 | 1 | 2 |
-| D00B Infantry member motion multiplier | table | 2 | 0 | 0 | 0 | 0 | 2 |
+| D00B Infantry member motion multiplier | table | 2 | 2 | 2 | 2 | 1 | 2 |
 | D00F Unit attachable configuration | table | 1 | 1 | 1 | 1 | 0 | 1 |
 | D01F Shell airburst effect | table | 3 | 0 | 0 | 0 | 0 | 3 |
 | D020 Linked turret two-component control update | table | 4 | 3 | 3 | 3 | 3 | 4 |
@@ -137,12 +137,12 @@ Partial rows cover selected inner structures. Unsegmented rows do not imply empt
 | F053 Unit resupply notification request | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F054 Unit resupply notification | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F055 Mission outcomes by team | table | 2 | 0 | 2 | 2 | 2 | 2 |
-| F056 Critical hit report | table | 6 | 2 | 2 | 2 | 2 | 6 |
+| F056 Critical hit report | table | 6 | 4 | 4 | 4 | 2 | 6 |
 | F058 Kill report | table | 16 | 2 | 3 | 3 | 3 | 16 |
 | F05B Context object reference used in camera changes | table | 1 | 0 | 0 | 0 | 0 | 1 |
 | F05D End-of-match notification | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F05E Server quit notice | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
-| F061 Gear-related state and three selectors | table | 6 | 4 | 6 | 6 | 5 | 6 |
+| F061 Gear-related state and three selectors | table | 6 | 5 | 6 | 6 | 5 | 6 |
 | F06A Mission dialogue and team filter | table | 4 | 4 | 4 | 4 | 1 | 4 |
 | F06B ? | unsegmented | 0 | 0 | 0 | 0 | 0 | 0 |
 | F06F Receipt marker and latest flag | table | 1 | 0 | 1 | 1 | 1 | 1 |
@@ -338,6 +338,7 @@ B091 and B092 share a lookup key. The bitset path uses envelope slot s, word s >
 - B00C (associated) · `1=firstCursor, 2=secondCursor, 3=syncStream`
 - B013 (associated) · `2=objectReference, 4=?`
 - B01D (associated) · `1=?, 2=?, 3=?, 4=?, 5=?, 6=?, 7=?, 8=?, 9=?, 10=?, 11=?, 12=?, 13=?, 14=?, 15=?, 16=?, 17=?, 18=?, 19=?, 20=?, 21=?`
+- B01E (associated) · `1=resultReason, 2=selectionText1, 3=selectionText2, 4=selectionValue`
 - B02C (associated) · `1=speed, 2=realtimeTriggers`
 - B03D (associated) · `6=objectReference`
 - B068 (associated) · `1=missionEvent, 2=eventArgA, 3=eventArgB`
@@ -361,6 +362,7 @@ B091 and B092 share a lookup key. The bitset path uses envelope slot s, word s >
 - D008 (associated) · `1=memberIndex, 2=stateInput`
 - D009 (associated) · `1=phaseCode`
 - D00A (associated) · `1=memberIndex, 2=referencePosition`
+- D00B (associated) · `1=memberIndex, 2=motionMultiplier`
 - D00F (associated) · `1=attachablesBlock`
 - D020 (associated) · `1=turretIndex, 2=control0, 3=control1`
 - D03F (associated) · `1=cutsceneTimerState`
@@ -385,9 +387,9 @@ B091 and B092 share a lookup key. The bitset path uses envelope slot s, word s >
 - F04F (associated) · `1=fragmentIndex, 2=unitVersion, 3=?`
 - F052 (associated) · `1=unitVersion, 2=slot, 3=azimuth, 4=elevation`
 - F055 (associated) · `1=?, 2=?`
-- F056 (associated) · `1=objectReference, 4=objectReference`
+- F056 (associated) · `1=objectReference, 4=objectReference, 5=burnReport, 6=reportByte`
 - F058 (associated) · `3=objectReference, 4=objectReference, 8=?`
-- F061 (associated) · `1=unitVersion, 2=pairSelectorA, 3=pairSelectorB, 4=pairSelectorC, 5=?, 6=?`
+- F061 (associated) · `1=unitVersion, 2=pairSelectorA, 3=pairSelectorB, 4=pairSelectorC, 5=gearControlBit, 6=?`
 - F06A (associated) · `1=message, 2=speaker, 3=teamIdx, 4=showInGame`
 - F06F (unknown) · `1=?`
 - F070 (associated) · `1=unitVersion, 2=slot, 3=azimuth, 4=elevation`
@@ -512,6 +514,10 @@ Dispatch means the field was read from the handler entry. Local means a separate
 
 Differences cover writes, branches, arithmetic or bit operations and call snapshots. A changed register or stack snapshot does not establish script execution. Probes stop at unknown calls. F114 uses a substitute atan2. F0C8 stops before submission and sends nothing.
 
+The table uses stateProbe. Comparisons and null references guide fixture generation. Each trial changes one field with the fixture held fixed. sharedLoad marks an entry read also found in the static index. differential preserves the earlier baseline. Wider stack capture can expose additional differences.
+
+F056 #5 selects a regular critical hit at zero and a burn report otherwise. #6 passes through unchanged. F061 #5 stores 0.0 or 1.0 with unit flag 0x10 set. Otherwise the handler stores −1.0 before version processing. F163 updates the rearm hint only with 0x100 set and 0x10 clear.
+
 ## Field evidence and calculations
 
 JSON keys combine ID, writer, reader and field number. W denotes a write group, R a direct reader case, A a handler trace and P a candidate store on a submit path. W/R/A use 2.63.0.50. P uses 2.63.0.54 and requires matching primitive signatures. P alone cannot establish the reaching value. Raw bit transfers do not establish units or quantization.
@@ -519,8 +525,8 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | Field | Role | Evidence | Encode → decode | Gate or effect | Initial bytes | Probe and differences |
 |---|---|---|---|---|---|---|
 | B001 #1 | ringReadCursor | WAP | u8 → u8 | — | 00 | local |
-| B00C #1 | firstCursor | WA | u8 → u8 | — | 00 | local |
-| B00C #2 | secondCursor | WA | u8 → u8 | — | 00 | local |
+| B00C #1 | firstCursor | WA | u8 → u8 | — | 00 | dispatch · calls |
+| B00C #2 | secondCursor | WA | u8 → u8 | — | 00 | dispatch · calls |
 | B00C #3 | syncStream | W | S → S | — | ? | unread |
 | B013 #1 | ? | WP | ? → ? | — | 000000000000000000000000 | unread |
 | B013 #2 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · branch |
@@ -547,30 +553,30 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | B01D #19 | ? | WR | bits32 → bits32 | — | ? | no entry |
 | B01D #20 | ? | W | bits96 → bits96 | — | ? | no entry |
 | B01D #21 | ? | WR | bits32 → bits32 | — | ? | no entry |
-| B01E #1 | ? | WRA | ? → ? | — | 00 | dispatch · branch · calls |
-| B01E #2 | ? | WRA | ? → ? | — | ? | dispatch |
-| B01E #3 | ? | WRA | ? → ? | — | ? | local |
-| B01E #4 | ? | WRA | ? → ? | — | 00000000 | local |
+| B01E #1 | resultReason | WRA | u8 → u8 | accept iff resultReason == 0; notify on rejection too | 00 | dispatch · branch · calls · math · write |
+| B01E #2 | selectionText1 | WRA | T → T | resultReason == 0 | ? | dispatch · branch · calls · math · write |
+| B01E #3 | selectionText2 | WRA | T → T | resultReason == 0 | ? | dispatch · branch · calls · math · write |
+| B01E #4 | selectionValue | WRA | bits32 → bits32 | resultReason == 0 | 00000000 | dispatch · write |
 | B02C #1 | speed | WAP | f32 → f32 | enabled and 0 &lt;= speed &lt; 10 | 00000000 | dispatch · calls · math · write |
 | B02C #2 | realtimeTriggers | W | bit → bit | — | 00 | dispatch · calls · write |
-| B03D #1 | ? | WRA | ? → ? | — | 00 | local |
-| B03D #2 | ? | WRA | ? → ? | — | 00 | local |
-| B03D #3 | ? | WRA | ? → ? | — | ? | local |
-| B03D #4 | ? | WRA | ? → ? | — | ? | local |
-| B03D #5 | ? | WRA | ? → ? | — | ? | local |
-| B03D #6 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | local |
-| B03D #7 | ? | WRA | ? → ? | — | ? | local |
-| B03D #8 | ? | WR | ? → ? | — | ? | unread |
+| B03D #1 | ? | WRA | ? → ? | — | 00 | dispatch · calls |
+| B03D #2 | ? | WRA | ? → ? | — | 00 | dispatch · calls |
+| B03D #3 | ? | WRA | ? → ? | — | ? | dispatch · calls |
+| B03D #4 | ? | WRA | ? → ? | — | ? | dispatch · calls |
+| B03D #5 | ? | WRA | ? → ? | — | ? | dispatch · calls |
+| B03D #6 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | dispatch · calls |
+| B03D #7 | ? | WRA | ? → ? | — | ? | dispatch · write |
+| B03D #8 | ? | WR | ? → ? | — | ? | dispatch · write |
 | B03D #9 | ? | WR | ? → ? | — | ? | unread |
 | B062 #1 | ? | WAP | ? → ? | — | 00000000 | local |
 | B063 #1 | ? | W | ? → ? | — | ? | unread |
-| B067 #1 | ? | WAP | ? → ? | — | 0000 | dispatch |
+| B067 #1 | ? | WAP | ? → ? | — | 0000 | dispatch · branch · calls · math |
 | B067 #2 | ? | WAP | ? → ? | — | 00 | local |
 | B068 #1 | missionEvent | WP | u32 → u32 | unsigned event &lt;= 13 | 00000000 | local |
 | B068 #2 | eventArgA | WP | bits32 → bits32 | — | 00000000 | local |
 | B068 #3 | eventArgB | WP | bits32 → bits32 | — | 00000000 | local |
-| B06E #1 | ? | WAP | ? → ? | — | 00000000 | local |
-| B06E #2 | ? | WAP | ? → ? | — | 00000000 | local |
+| B06E #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · branch · calls |
+| B06E #2 | ? | WAP | ? → ? | — | 00000000 | dispatch |
 | B072 #1 | senderIndex | WRP | bits32 → bits32 | — | 00000000 | unread |
 | B072 #2 | flag | W | bit → bit | — | 00 | unread |
 | B072 #3 | category | WRP | bits32 → bits32 | — | 00000000 | unread |
@@ -593,17 +599,17 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | B083 #7 | ? | WRP | ? → ? | — | 00 | unread |
 | B088 #1 | flag | W | bit → bit | — | 00 | local |
 | B088 #2 | category | WRP | bits32 → bits32 | — | 00000000 | local |
-| B088 #3 | packedCommand | WRP | bits32 → bits32 | — | 00000000 | local |
-| B088 #4 | selector | WRP | bits32 → bits32 | — | 00000000 | local |
+| B088 #3 | packedCommand | WRP | bits32 → bits32 | — | 00000000 | dispatch · branch · math |
+| B088 #4 | selector | WRP | bits32 → bits32 | — | 00000000 | dispatch · branch |
 | B088 #5 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
 | B088 #6 | ? | WRP | ? → ? | — | 00000000 | local |
 | B088 #7 | ? | WRP | ? → ? | — | 00000000 | local |
 | B090 #1 | ? | WA | ? → ? | — | 0000000000000000 | dispatch · calls |
 | B090 #2 | ? | WA | ? → ? | — | 00000000 | dispatch · calls |
-| B091 #1 | unitKey | WP | unitId & 2047 → u16 | lookup succeeds | 0000 | local |
+| B091 #1 | unitKey | WP | unitId & 2047 → u16 | lookup succeeds | 0000 | dispatch · calls |
 | B091 #2 | requiredVersion | WP | u8 → u8 | if mode & 4: tag == #2 | 00 | local |
 | B091 #3 | excludedVersion | WP | u8 → u8 | if mode & 4: tag != #3 | 00 | local |
-| B092 #1 | unitKey | WP | unitId & 2047 → u16 | lookup succeeds | 0000 | local |
+| B092 #1 | unitKey | WP | unitId & 2047 → u16 | lookup succeeds | 0000 | dispatch · calls |
 | B092 #2 | requiredVersion | WP | u8 → u8 | tag == #2 | 00 | local |
 | B095 #1 | processed | WRAP | u32 → u32 | — | 00000000 | dispatch |
 | B095 #2 | unmatched | WRAP | u32 → u32 | — | 00000000 | local |
@@ -628,10 +634,10 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | B0D1 #1 | ? | W | ? → ? | — | 00 | no entry |
 | B0D1 #2 | ? | W | ? → ? | — | ? | no entry |
 | B0D3 #1 | ? | WRP | ? → ? | — | 00000000 | unread |
-| B0D3 #2 | ? | WRAP | ? → ? | — | 00000000 | local |
+| B0D3 #2 | ? | WRAP | ? → ? | — | 00000000 | dispatch · branch · calls · math |
 | B0D3 #3 | ? | WP | ? → ? | — | 000000000000000000000000 | unread |
-| B0D3 #4 | ? | WRAP | ? → ? | — | 00000000 | local |
-| B0D4 #1 | ? | WAP | ? → ? | — | 00000000 | local |
+| B0D3 #4 | ? | WRAP | ? → ? | — | 00000000 | dispatch · calls |
+| B0D4 #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · branch · calls |
 | B0D4 #2 | ? | WAP | ? → ? | — | 000000000000000000000000 | local |
 | B0E5 #1 | confirmedVersion | WAP | u8 → u8 | — | 00 | dispatch · write |
 | B0F5 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
@@ -643,7 +649,7 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | B107 #2 | queueTag | W | u8 → u8 | — | 00 | no entry |
 | B10B #1 | message | WA | T → T | — | 0000000000000000 | dispatch · branch · calls · math · write |
 | B10B #2 | kickReason | WA | u8 → u8 | — | 00 | dispatch · write |
-| B11D #1 | unitKey | WA | unitId & 2047 → u16 | — | 0000 | dispatch |
+| B11D #1 | unitKey | WA | unitId & 2047 → u16 | — | 0000 | dispatch · calls |
 | B11D #2 | detectionBits | W | S → S | i != j: hi=max(i,j); lo=min(i,j); idx=hi*(hi-1)/2+lo; if in bounds pairs[idx]=1-inputBit[j] | ? | unread |
 | B16B #1 | referencePoint | WAP | 3*f32 → 3*f32 | delta = referencePoint - objectPosition | 000000000000000000000000 | dispatch · branch · math · write |
 | B16B #2 | ? | WAP | bits32 → bits32 | (flags & 0x100) == 0 | 00000000 | dispatch · write |
@@ -652,16 +658,16 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | D005 #1 | memberIndex | WAP | u32 → u32 | unsigned index &lt; count | 00000000 | dispatch |
 | D005 #2 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
 | D005 #3 | ? | WAP | bits32 → bits32 | — | 00000000 | local |
-| D006 #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · math |
-| D007 #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · math |
-| D007 #2 | ? | W | bit → bit | — | 00 | dispatch |
-| D008 #1 | memberIndex | WAP | bits32 → bits32 | — | 00000000 | dispatch · math |
-| D008 #2 | stateInput | WAP | i32 → i32 | if old not in (7,8) or x>=12: x; else: 8 if 4&lt;=x&lt;=6 else 7 | 00000000 | dispatch |
+| D006 #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · branch · calls · math · write |
+| D007 #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · branch · calls · math |
+| D007 #2 | ? | W | bit → bit | — | 00 | dispatch · branch · math · write |
+| D008 #1 | memberIndex | WAP | bits32 → bits32 | — | 00000000 | dispatch · branch · math · write |
+| D008 #2 | stateInput | WAP | i32 → i32 | y = x if old not in (7,8) or x >= 12 else (8 if 4 &lt;= x &lt;= 6 else 7). Clear non-null member link for old in (7,8). Reset group slot if y in (4,5) or (y == 6 and groupFlag). Store y in both slots. | 00000000 | dispatch · math · write |
 | D009 #1 | phaseCode | WAP | i32 → i32 | phase >= 12 permits later cleanup | 00000000 | dispatch · write |
-| D00A #1 | memberIndex | WAP | bits32 → bits32 | — | ? | dispatch · math |
-| D00A #2 | referencePosition | WAP | 3*f32 → 3*f32 | producer path for state &lt; 12: input + memberOffset; copy once | ? | dispatch |
-| D00B #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · math |
-| D00B #2 | ? | WAP | ? → ? | — | 00000000 | dispatch |
+| D00A #1 | memberIndex | WAP | bits32 → bits32 | — | ? | dispatch · branch · math · write |
+| D00A #2 | referencePosition | WAP | 3*f32 → 3*f32 | producer path for state &lt; 12: input + memberOffset; copy once | ? | dispatch · write |
+| D00B #1 | memberIndex | WAP | bits32 → bits32 | — | 00000000 | dispatch · branch · math · write |
+| D00B #2 | motionMultiplier | WAP | f32 → f32 | member.motionMultiplier = x | 00000000 | dispatch · write |
 | D00F #1 | attachablesBlock | W | B → B | — | ? | unread |
 | D01F #1 | ? | WAP | ? → ? | — | ? | dispatch |
 | D01F #2 | ? | WAP | ? → ? | — | ? | dispatch |
@@ -686,7 +692,7 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | D043 #6 | ? | W | bit → bit | — | ? | dispatch · write |
 | D043 #7 | objectReference | WR | E → E | — | ? | dispatch · write |
 | D044 #1 | cameraListSlot | WP | bits32 → bits32 | — | 00000000 | dispatch · write |
-| D045 #1 | localPlayer | WP | i32 → i32 | — | 00000000 | dispatch · branch · calls |
+| D045 #1 | localPlayer | WP | i32 → i32 | — | 00000000 | dispatch · branch · calls · math |
 | D045 #2 | ? | WP | bits32 → bits32 | — | 00000000 | local |
 | D046 #1 | ? | WAP | ? → ? | — | 0000 | dispatch · branch |
 | D046 #2 | ? | WAP | ? → ? | — | 0000 | dispatch · branch |
@@ -701,7 +707,7 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | D0AD #1 | delayed | W | bit → bit | — | 00 | dispatch · calls |
 | D0FE #1 | ? | W | ? → ? | — | ? | no entry |
 | D11B #1 | useKillStreaks | W | bit → bit | — | 00 | dispatch · write |
-| D171 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch |
+| D171 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · branch · write |
 | F015 #1 | effectCondition | WAP | i32 → i32 | — | ? | dispatch |
 | F015 #2 | selector + data | WAP | 16 + 32 → 16 + 32 | — | ? | dispatch · write |
 | F016 #1 | ? | WP | ? → ? | — | 00000000 | unread |
@@ -710,7 +716,7 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F01A #2 | ? | WAP | ? → ? | — | 00000000 | dispatch · calls |
 | F01B #1 | ? | WAP | ? → ? | — | 00 | dispatch · calls |
 | F01B #2 | ? | WAP | ? → ? | — | 00 | dispatch · calls |
-| F01C #1 | ? | WAP | ? → ? | — | 00 | dispatch |
+| F01C #1 | ? | WAP | ? → ? | — | 00 | dispatch · branch · math |
 | F026 #1 | axisIndex | WAP | u32 → u32 | — | 00000000 | dispatch · branch · math · write |
 | F026 #2 | axisSnapshot | WAP | f32 → f32 | — | 00000000 | dispatch · write |
 | F026 #3 | enabled | W | bit → bit | — | 00 | dispatch · branch · math · write |
@@ -756,34 +762,34 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F052 #4 | elevation | WRAP | trunc(f32(degrees*64)) → i16(q)/64 degrees | cache signed code; timer=0.5; local selector=0 | 0000 | dispatch · calls · write |
 | F055 #1 | ? | W | bit → bit | — | 00 | local |
 | F055 #2 | ? | W | bit → bit | — | 00 | local |
-| F056 #1 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
-| F056 #2 | ? | WRA | ? → ? | — | 00000000 | local |
+| F056 #1 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
+| F056 #2 | ? | WRA | ? → ? | — | 00000000 | dispatch · calls |
 | F056 #3 | ? | WR | ? → ? | — | ? | unread |
-| F056 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
-| F056 #5 | ? | WRA | ? → ? | — | 00 | local |
-| F056 #6 | ? | WRA | ? → ? | — | 00 | local |
-| F058 #1 | ? | WRA | ? → ? | — | ? | local |
+| F056 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
+| F056 #5 | burnReport | WRA | u8 → u8 | HUD key = burn if x != 0 else crit | 00 | dispatch · calls |
+| F056 #6 | reportByte | WRA | u8 → u8 | pass byte unchanged to critical hit report | 00 | dispatch · calls |
+| F058 #1 | ? | WRA | ? → ? | — | ? | dispatch · branch · calls · math |
 | F058 #2 | ? | WRA | ? → ? | — | ? | local |
-| F058 #3 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | local |
-| F058 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | local |
-| F058 #5 | ? | WRA | ? → ? | — | ? | local |
-| F058 #6 | ? | WRA | ? → ? | — | ? | local |
-| F058 #7 | ? | WRA | ? → ? | — | ? | local |
-| F058 #8 | ? | W | bit → bit | — | ? | local |
-| F058 #9 | ? | WRA | ? → ? | — | ? | local |
+| F058 #3 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | dispatch · calls |
+| F058 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | ? | dispatch · calls |
+| F058 #5 | ? | WRA | ? → ? | — | ? | dispatch · calls |
+| F058 #6 | ? | WRA | ? → ? | — | ? | dispatch · branch · calls · math |
+| F058 #7 | ? | WRA | ? → ? | — | ? | dispatch · calls |
+| F058 #8 | ? | W | bit → bit | — | ? | dispatch · calls |
+| F058 #9 | ? | WRA | ? → ? | — | ? | dispatch · calls |
 | F058 #10 | ? | WRA | ? → ? | — | ? | local |
-| F058 #11 | ? | WRA | ? → ? | — | ? | local |
+| F058 #11 | ? | WRA | ? → ? | — | ? | dispatch |
 | F058 #12 | ? | WRA | ? → ? | — | ? | unread |
 | F058 #13 | ? | WRA | ? → ? | — | ? | local |
 | F058 #14 | ? | WRA | ? → ? | — | ? | local |
-| F058 #15 | ? | WRA | ? → ? | — | ? | local |
+| F058 #15 | ? | WRA | ? → ? | — | ? | dispatch |
 | F058 #16 | ? | WRA | ? → ? | — | ? | local |
-| F05B #1 | ? | WAP | ? → ? | — | 0000 | local |
+| F05B #1 | ? | WAP | ? → ? | — | 0000 | dispatch · branch · math |
 | F061 #1 | unitVersion | WRAP | u8 → u8 | — | 00 | dispatch · calls |
 | F061 #2 | pairSelectorA | W | bit → bit | — | 00 | dispatch |
 | F061 #3 | pairSelectorB | W | bit → bit | — | 00 | dispatch |
 | F061 #4 | pairSelectorC | W | bit → bit | — | 00 | dispatch |
-| F061 #5 | ? | W | bit → bit | — | 00 | dispatch |
+| F061 #5 | gearControlBit | W | bit → bit | initial gear control = float(bit) if (unitFlags & 0x10) else -1.0 before version processing | 00 | dispatch · branch · math · write |
 | F061 #6 | ? | W | bit → bit | — | 00 | dispatch |
 | F06A #1 | message | WRA | V → V | — | ? | local |
 | F06A #2 | speaker | WRA | V → V | — | ? | local |
@@ -827,19 +833,19 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F093 #6 | unitVersion | WRP | u8 → u8 | — | 00 | unread |
 | F093 #7 | ? | W | bit → bit | — | 00 | unread |
 | F093 #8 | ? | W | bit → bit | — | 00 | unread |
-| F095 #1 | team | WP | u8 → u8 | — | 00 | dispatch · write |
+| F095 #1 | team | WP | u8 → u8 | — | 00 | dispatch · branch · write |
 | F095 #2 | disableAfter | WP | i32 → i32 | — | 00000000 | dispatch · write |
-| F09C #1 | economyKey | WRA | bits64 → bits64 | — | 0000000000000000 | dispatch |
+| F09C #1 | economyKey | WRA | bits64 → bits64 | — | 0000000000000000 | dispatch · branch · calls |
 | F09C #2 | lookupA | WR | V: byte count 7/7/2 low groups first, no NUL → read byte count then exactly count bytes | — | ? | unread |
 | F09C #3 | lookupB | WR | V: byte count 7/7/2 low groups first, no NUL → read byte count then exactly count bytes | — | ? | unread |
 | F09C #4 | quantityDelta | WR | i32 → i32 | — | 00000000 | unread |
-| F09D #1 | ? | WA | ? → ? | — | ? | dispatch |
+| F09D #1 | ? | WA | ? → ? | — | ? | dispatch · branch · calls · math |
 | F09D #2 | ? | W | ? → ? | — | ? | unread |
 | F09D #3 | ? | W | ? → ? | — | ? | unread |
 | F09F #1 | triggerNo | WAP | i16 → i16 | 0 &lt;= triggerNo &lt; groupCount | 0000 | dispatch · branch · calls · math · write |
 | F09F #2 | gunNo | WAP | i16 → i16 | 0 &lt;= gunNo &lt; gunCount | 0000 | dispatch · branch · calls · math · write |
 | F09F #3 | beltRounds | WAP | bits32 → bits32 | — | 00000000 | dispatch · calls · write |
-| F0A0 #1 | ? | WAP | ? → ? | — | 00000000 | dispatch |
+| F0A0 #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · branch · calls · math |
 | F0A1 #1 | triggerGroup | WAP | i8 → i8 | — | 00 | dispatch · branch · write |
 | F0A1 #2 | reloadTime | WAP | bits32 → bits32 | — | 00000000 | dispatch · branch · calls · math · write |
 | F0A5 #1 | artilleryPoint | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | local |
@@ -888,29 +894,29 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F0BF #1 | recordIndex | WP | u8 → u8 | — | 00 | dispatch · calls |
 | F0BF #2 | rangeId | WP | u16 → u16 | — | 0000 | dispatch · calls |
 | F0BF #3 | delta | WP | f32 → f32 | f32(previous+delta) | 00000000 | dispatch · calls |
-| F0C0 #1 | missionResultPath | W | bit → bit | — | 00 | local |
-| F0C0 #2 | resultBit | W | bit → bit | result=q+1 | 00 | local |
-| F0C1 #1 | ? | WA | ? → ? | — | 0000000000000000 | dispatch |
+| F0C0 #1 | missionResultPath | W | bit → bit | — | 00 | dispatch · branch · calls · math |
+| F0C0 #2 | resultBit | W | bit → bit | result=q+1 | 00 | dispatch · calls · math |
+| F0C1 #1 | ? | WA | ? → ? | — | 0000000000000000 | dispatch · branch · calls · math |
 | F0C1 #2 | ? | WA | ? → ? | — | ? | local |
 | F0C1 #3 | ? | WA | ? → ? | — | ? | local |
 | F0C2 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
 | F0C2 #2 | ? | WA | ? → ? | — | 00000000 | dispatch |
 | F0C2 #3 | ? | W | ? → ? | — | ? | unread |
-| F0C3 #1 | ? | WA | ? → ? | — | 0000000000000000 | local |
+| F0C3 #1 | ? | WA | ? → ? | — | 0000000000000000 | dispatch · calls |
 | F0C3 #2 | ? | WA | ? → ? | — | 00 | dispatch · calls |
 | F0C3 #3 | ? | W | ? → ? | — | ? | unread |
 | F0C4 #1 | ? | WP | ? → ? | — | 00 | local |
-| F0C7 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · branch · write |
+| F0C7 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · branch · math · write |
 | F0C8 #1 | orderItem | W | T → T | null pointer -> empty string; rejection result = 1 | 0000000000000000 | dispatch · calls |
-| F0C9 #1 | ? | WP | ? → ? | — | 00 | local |
+| F0C9 #1 | ? | WP | ? → ? | — | 00 | dispatch · calls |
 | F0CA #1 | repairAssistee | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · branch · calls |
 | F0CA #2 | requestedState | W | bit → bit | — | 00 | local |
-| F0CC #1 | rotation | WRA | 4*f32 → 4*f32 | — | 00000000000000000000000000000000 | local |
-| F0CC #2 | relativeOffset | WA | 3*f32 → 3*f32 | — | 000000000000000000000000 | local |
-| F0CC #3 | direction | WA | 3*f32 → 3*f32 | — | 000000000000000000000000 | local |
-| F0CC #4 | ? | WRA | i16 → i16 | — | 0000 | local |
-| F0CC #5 | viewScalar | WRA | f32 → f32 | — | 00000000 | local |
-| F0CC #6 | resolveReference | W | bit → bit | — | 00 | dispatch · branch · calls · math |
+| F0CC #1 | rotation | WRA | 4*f32 → 4*f32 | — | 00000000000000000000000000000000 | dispatch · branch · math · write |
+| F0CC #2 | relativeOffset | WA | 3*f32 → 3*f32 | — | 000000000000000000000000 | dispatch · math · write |
+| F0CC #3 | direction | WA | 3*f32 → 3*f32 | — | 000000000000000000000000 | dispatch · branch · math · write |
+| F0CC #4 | ? | WRA | i16 → i16 | — | 0000 | dispatch · write |
+| F0CC #5 | viewScalar | WRA | f32 → f32 | — | 00000000 | dispatch · math · write |
+| F0CC #6 | resolveReference | W | bit → bit | — | 00 | dispatch · branch · calls · math · write |
 | F0CC #7 | objectReference | WR | E → E | lookup only if #6 | ? | local |
 | F0CF #1 | slot | WRAP | u8 → u8 | — | 00 | dispatch |
 | F0CF #2 | point | W | 3*f32 → 3*f32 | — | 000000000000000000000000 | unread |
@@ -922,18 +928,18 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F0D2 #4 | wp | WRA | bits32 → bits32 | — | 00000000 | dispatch · calls |
 | F0D2 #5 | exp | WRA | bits32 → bits32 | — | 00000000 | dispatch · calls |
 | F0D5 #1 | mode | WAP | bits32 → bits32 | — | 00000000 | local |
-| F0D5 #2 | branch | W | bit → bit | — | 00 | local |
+| F0D5 #2 | branch | W | bit → bit | — | 00 | dispatch · branch · calls · math |
 | F0D6 #1 | trigger | WAP | u8 → u8 | — | 00 | dispatch · calls |
 | F0D6 #2 | groupPair | WAP | u8 → triggerGroup=q>>4, ammoGroup=q&15 | — | 00 | dispatch · calls |
 | F0D6 #3 | distanceLimit | WAP | u16 → f32(u16(q)) meters | — | 0000 | dispatch · calls |
-| F0D7 #1 | ? | WAP | ? → ? | — | 000000000000000000000000 | local |
-| F0D7 #2 | ? | WRAP | ? → ? | — | 00000000 | local |
-| F0D7 #3 | ? | WRAP | ? → ? | — | 00 | local |
-| F0D7 #4 | ? | WRAP | ? → ? | — | 00 | local |
-| F0D7 #5 | ? | WRAP | ? → ? | — | 00000000 | local |
+| F0D7 #1 | ? | WAP | ? → ? | — | 000000000000000000000000 | dispatch · branch · calls · math |
+| F0D7 #2 | ? | WRAP | ? → ? | — | 00000000 | dispatch · calls |
+| F0D7 #3 | ? | WRAP | ? → ? | — | 00 | dispatch · calls |
+| F0D7 #4 | ? | WRAP | ? → ? | — | 00 | dispatch · calls |
+| F0D7 #5 | ? | WRAP | ? → ? | — | 00000000 | dispatch · calls |
 | F0D7 #6 | ? | WRP | ? → ? | — | 00 | unread |
-| F0D7 #8 | ? | WRAP | ? → ? | — | 00 | local |
-| F0D7 #9 | ? | WRAP | ? → ? | — | 00000000 | local |
+| F0D7 #8 | ? | WRAP | ? → ? | — | 00 | dispatch · calls |
+| F0D7 #9 | ? | WRAP | ? → ? | — | 00000000 | dispatch · calls |
 | F0D7 #10 | ? | WRAP | ? → ? | — | 00000000 | local |
 | F0D8 #1 | mapPoint | W | 3*f32 → 3*f32 | mapReady && dx != 0 && dz != 0 => project; else origin | 000000000000000000000000 | unread |
 | F0D8 #2 | queuedScalar | WA | f32 → f32 | — | 00000000 | local |
@@ -941,8 +947,8 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F0DD #1 | ? | WAP | ? → ? | — | 00000000 | dispatch · branch |
 | F0DF #1 | ? | WRA | ? → ? | — | ? | local |
 | F0DF #2 | ? | WR | ? → ? | — | ? | unread |
-| F0DF #3 | ? | WRA | ? → ? | — | ? | local |
-| F0DF #4 | ? | W | bit → bit | — | ? | local |
+| F0DF #3 | ? | WRA | ? → ? | — | ? | dispatch · calls |
+| F0DF #4 | ? | W | bit → bit | — | ? | dispatch · branch · calls · math |
 | F0E1 #1 | crewTimerRequest | W | bit → bit | — | 00 | local |
 | F0E2 #1 | start | W | bit → bit | — | 00 | unread |
 | F0E2 #2 | withMedkit | W | bit → bit | — | 00 | unread |
@@ -960,9 +966,9 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F0EF #1 | recordIndex | W | u8 → u8 | — | 00 | local |
 | F0EF #2 | recordValues | W | S → S | read i16 and sign extend to i32, bounded by local count | ? | unread |
 | F0F0 #1 | distanceMeters | WAP | f32 → f32 | step &lt; 0: skip; d=f32(distance+offset); step == 0: d; else f32(trunc(f32(f32(d+f32(step*0.5))/step))*step) | 00000000 | dispatch · calls |
-| F0F6 #1 | onlyBinocularUse | W | bit → bit | — | 00 | local |
+| F0F6 #1 | onlyBinocularUse | W | bit → bit | — | 00 | dispatch · branch |
 | F0F6 #2 | success | W | bit → bit | — | 00 | local |
-| F0FB #1 | singleShotByTurret | W | bit → bit | — | 00 | local |
+| F0FB #1 | singleShotByTurret | W | bit → bit | — | 00 | dispatch |
 | F0FD #1 | isAlternativeShotFreq | W | bit → bit | — | 00 | dispatch · calls |
 | F0FF #1 | steamState | WP | bits32 → bits32 | — | 00000000 | dispatch · write |
 | F100 #1 | isSeparatedEnginesControl | W | bit → bit | — | 00 | dispatch · branch · calls · write |
@@ -977,11 +983,11 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F102 #7 | ? | WR | ? → ? | — | 00000000 | no entry |
 | F102 #8 | ? | WR | ? → ? | — | 00000000 | no entry |
 | F103 #1 | consoleText | WA | T → T | local console setting · null pointer -> empty string | 0000000000000000 | local |
-| F104 #1 | unitRef | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
-| F104 #2 | partNameIndex | WRAP | i16 → i16 | — | 0000 | local |
-| F104 #3 | level | WRAP | u8 → u8 | — | 00 | local |
-| F104 #4 | source | WRAP | u8 → u8 | — | 00 | local |
-| F108 #1 | irProjectorEnabled | W | bit → bit | — | 00 | local |
+| F104 #1 | unitRef | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
+| F104 #2 | partNameIndex | WRAP | i16 → i16 | — | 0000 | dispatch · calls |
+| F104 #3 | level | WRAP | u8 → u8 | — | 00 | dispatch · calls |
+| F104 #4 | source | WRAP | u8 → u8 | — | 00 | dispatch · calls |
+| F108 #1 | irProjectorEnabled | W | bit → bit | — | 00 | dispatch · branch · calls |
 | F10A #1 | requestedMode | WAP | i32 → i32 | — | 00000000 | dispatch · branch · calls · math |
 | F10A #2 | previousMode | WAP | i32 → i32 | — | 00000000 | dispatch |
 | F10F #1 | designation | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | local |
@@ -990,8 +996,8 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F117 #1 | lookupKey + sequenceEnd | WP | 16 + 32 → 16 + 32 | — | ? | unread |
 | F117 #2 | feedbackFlags | WA | u8 → u8 | — | ? | dispatch · calls |
 | F117 #3 | ? | WA | f32 → f32 | — | ? | dispatch · calls |
-| F118 #1 | unitRef | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
-| F118 #2 | partNameIndex | WAP | i16 → i16 | — | 0000 | local |
+| F118 #1 | unitRef | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
+| F118 #2 | partNameIndex | WAP | i16 → i16 | — | 0000 | dispatch · calls |
 | F119 #1 | opticsRequest | W | bit → bit | — | 00 | unread |
 | F11E #1 | ? | W | bit → bit | — | 00 | local |
 | F11E #2 | slotSelector | WRAP | bits32 → bits32 | — | 00000000 | local |
@@ -1000,10 +1006,10 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F11E #5 | ? | W | bit → bit | — | 00 | local |
 | F11E #6 | ? | W | bit → bit | — | 00 | local |
 | F11E #7 | ? | WRP | 12*f32 → 12*f32 | — | 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | unread |
-| F11F #1 | stealthEnabled | W | bit → bit | — | 00 | local |
-| F121 #1 | protectionIndex | WAP | i32 → i32 | — | 00000000 | local |
+| F11F #1 | stealthEnabled | W | bit → bit | — | 00 | dispatch · calls |
+| F121 #1 | protectionIndex | WAP | i32 → i32 | — | 00000000 | dispatch · calls |
 | F121 #2 | worldPoint | WP | 3*f32 → 3*f32 | direction from unit to worldPoint | 000000000000000000000000 | unread |
-| F124 #1 | shovelRequest | W | bit → bit | — | 00 | local |
+| F124 #1 | shovelRequest | W | bit → bit | — | 00 | dispatch |
 | F125 #1 | lockRequest | W | bit → bit | if request != (state > 0): pending = !applied | 00 | dispatch · branch · math · write |
 | F125 #2 | weaponTrigger | WAP | i32 → i32 | 0 &lt;= slot &lt;= 7 | 00000000 | dispatch · branch · math |
 | F126 #1 | lockRequest | W | bit → bit | if request != (state > 0): pending = !applied | 00 | dispatch · branch · math · write |
@@ -1017,7 +1023,7 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F129 #3 | ? | WRAP | ? → ? | — | 00000000 | dispatch · calls |
 | F129 #4 | ? | W | bit → bit | — | 00 | unread |
 | F129 #5 | ? | WRAP | ? → ? | — | 00000000 | local |
-| F12A #1 | sightDistance | WAP | f32 → f32 | unit valid && !isnan(q) && q != previous | 00000000 | local |
+| F12A #1 | sightDistance | WAP | f32 → f32 | unit valid && !isnan(q) && q != previous | 00000000 | dispatch · branch · calls · math |
 | F131 #1 | actionIndex | WAP | i32 → i32 | — | 00000000 | dispatch · write |
 | F133 #1 | ? | WP | ? → ? | — | ? | unread |
 | F133 #2 | ? | W | bit → bit | — | ? | dispatch · calls |
@@ -1041,8 +1047,8 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F141 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
 | F141 #2 | ? | WAP | ? → ? | — | 000000000000000000000000 | local |
 | F142 #1 | ? | WP | ? → ? | — | 000000000000000000000000 | unread |
-| F142 #2 | ? | WAP | ? → ? | — | 00000000 | local |
-| F142 #3 | ? | W | bit → bit | — | 00 | dispatch |
+| F142 #2 | ? | WAP | ? → ? | — | 00000000 | dispatch · calls |
+| F142 #3 | ? | W | bit → bit | — | 00 | dispatch · branch · calls |
 | F143 #1 | forceBenchmark | W | bit → bit | — | 00 | dispatch · write |
 | F144 #1 | ? | WRAP | ? → ? | — | 00 | dispatch |
 | F144 #2 | ? | WRAP | ? → ? | — | 00 | dispatch |
@@ -1055,10 +1061,10 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F14B #4 | ? | WRAP | ? → ? | — | ? | dispatch · calls |
 | F14B #5 | ? | WRAP | ? → ? | — | ? | dispatch · calls |
 | F14B #6 | ? | WP | ? → ? | — | ? | unread |
-| F14C #1 | ? | WRAP | ? → ? | — | 00 | local |
-| F14C #3 | ? | W | bit → bit | — | 00 | local |
-| F14C #4 | ? | W | bit → bit | — | 00 | local |
-| F14C #5 | ? | W | bit → bit | — | 00 | local |
+| F14C #1 | ? | WRAP | ? → ? | — | 00 | dispatch · branch · calls · math |
+| F14C #3 | ? | W | bit → bit | — | 00 | dispatch · calls |
+| F14C #4 | ? | W | bit → bit | — | 00 | dispatch · calls |
+| F14C #5 | ? | W | bit → bit | — | 00 | dispatch · calls |
 | F14D #1 | periscopeRequest | W | bit → bit | q && periscopeCanBeEnabled | 00 | local |
 | F14F #1 | slot | WRAP | bits32 → bits32 | — | 00000000 | local |
 | F14F #2 | flag | W | bit → bit | — | 00 | local |
@@ -1079,13 +1085,13 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F155 #1 | slot | WA | bits32 → bits32 | — | 00000000 | local |
 | F155 #2 | commandQueue | W | S → S | — | ? | unread |
 | F156 #1 | groupStream | W | S → S | — | ? | unread |
-| F157 #1 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
-| F157 #2 | ? | WRA | ? → ? | — | 00000000 | local |
+| F157 #1 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
+| F157 #2 | ? | WRA | ? → ? | — | 00000000 | dispatch · calls |
 | F157 #3 | ? | WR | ? → ? | — | ? | unread |
-| F157 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | local |
-| F157 #5 | ? | WRA | ? → ? | — | 00 | local |
+| F157 #4 | objectReference | WR | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
+| F157 #5 | ? | WRA | ? → ? | — | 00 | dispatch · calls |
 | F158 #1 | respawnFlag | W | bit → bit | — | 00 | local |
-| F158 #2 | matchValue | WAP | bits32 → bits32 | local != 0 and local == matchValue and timeGate | 00000000 | local |
+| F158 #2 | matchValue | WAP | bits32 → bits32 | local != 0 and local == matchValue and timeGate | 00000000 | dispatch · branch · calls · math |
 | F159 #1 | objectReference | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | unread |
 | F159 #2 | eventKey | WAP | bits32 → bits32 | blocked = size(blockSet) after deduplication | 00000000 | local |
 | F159 #3 | ? | WP | ? → ? | — | 00000000 | unread |
@@ -1096,8 +1102,8 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F15F #2 | innerStream | W | S → S | — | ? | unread |
 | F15F #3 | objectRefB | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
 | F160 #1 | ? | WA | ? → ? | — | 00000000 | local |
-| F162 #1 | ricochetSelector | W | bit → bit | 0: nonpenetration; 1: ricochet | 00 | local |
-| F163 #1 | hintVisibility | W | bit → bit | — | 00 | local |
+| F162 #1 | ricochetSelector | W | bit → bit | 0: nonpenetration; 1: ricochet | 00 | dispatch · calls |
+| F163 #1 | hintVisibility | W | bit → bit | (unitFlags & 0x110) == 0x100 · store visibility bit for press_to_rearm | 00 | dispatch · write |
 | F164 #1 | flag | W | bit → bit | — | 00 | local |
 | F164 #2 | command | WRAP | bits32 → bits32 | — | 00000000 | local |
 | F164 #3 | position | WP | 3*f32 → 3*f32 | — | 000000000000000000000000 | unread |
@@ -1119,10 +1125,10 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | F172 #1 | objectRef | W | u16 → null if q==65535 else resolve(q>>11,q&2047) | — | 0000000000000000 | dispatch · calls |
 | F173 #1 | dcExplosionDepth | WAP | f32 → f32 | !isnan(q) && q != previous | 00000000 | dispatch · branch · calls · math |
 | F174 #1 | triggerCategory | WAP | u32 → u32 | — | 00000000 | dispatch · calls |
-| F175 #1 | trackingId | WAP | bits32 → bits32 | — | 00000000 | local |
-| F175 #2 | triggerGroup | WAP | i16 → i16 | index >= 0 && inRange && mapped && seeker | 0000 | local |
-| F175 #3 | time | WAP | f32 → f32 | — | 00000000 | local |
-| F176 #1 | hintSelector | WAP | bits32 → bits32 | — | 00000000 | local |
+| F175 #1 | trackingId | WAP | bits32 → bits32 | — | 00000000 | dispatch |
+| F175 #2 | triggerGroup | WAP | i16 → i16 | index >= 0 && inRange && mapped && seeker | 0000 | dispatch · branch · math |
+| F175 #3 | time | WAP | f32 → f32 | — | 00000000 | dispatch |
+| F176 #1 | hintSelector | WAP | bits32 → bits32 | — | 00000000 | dispatch · branch · calls |
 | F177 #1 | fpvShellCameraControlEnabled | W | bit → bit | capable && q | 00 | local |
 | F17A #1 | weaponIndex | WAP | u8 → u8 | — | 00 | dispatch |
 | F17A #2 | cacheKey | WAP | u8 → u8 | — | 00 | local |
