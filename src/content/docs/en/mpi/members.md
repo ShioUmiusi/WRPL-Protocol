@@ -248,6 +248,14 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · Field 1 is a single bit replacing mission setting useKillStreaks. Mission loading gates this setting on gt_versus. The message handler does not reapply that gate. The air raid alarm logic reads the same flag alongside separate state and timing checks.
 
+### D136 · Replay reflectable object updates
+
+2.63.0.54 · The writer uses mode 0 through 1023 batch bytes and 1 above that. The reader takes zero as raw and nonzero as Zstandard. Each byte length includes the reference and field body but excludes the length itself. Resolve the object or skip to the record boundary. Keep ordering and repeated updates.
+
+### D137 · Replay per-unit typed snapshot
+
+2.63.0.54 · Decompress directly and read a u16 unit count. Each entry carries a variable slot, a state bit, a u32 bit length, a u16 type and typed data. The length includes the type. State updates unit flag bit 2. Zero also clears bit 24. Skip the body by length on a missing unit or type mismatch. A separate slot table follows the unit list. Its purpose remains open.
+
 ### D146 · Replay VR hand poses
 
 2.63.0.54 · The low two bits of a u8 mask select hand slots 0 and 1. The sender omits the whole message if neither is valid. In slot order, each active hand carries two 48-byte pose blocks followed by three normalized u8 channels, totaling 99 bytes. Pose frames and finger mappings remain unresolved. The receiver keeps previous and current samples and adds 0.1 to the local replay clock for the new sample time. No timestamp is encoded here.
@@ -2350,6 +2358,35 @@ if flagA == 1 and resyncSaclosGuidanceParams:
     angle1 = (bit22(p) ? -1 : 1) * ((p >> 11) & 2047) * pi/4094
     bit hasSecond, if set 3 x i8 * (200/127)
     bit hasThird, if set 3 x i8 * 0.001649130047775629
+```
+
+### D136
+
+Replay reflectable object updates
+
+```text
+u8 mode, raw batch or compressed envelope
+batch = u16 count, repeat count:
+  u16 recordBytes, start = byteCursor
+  u16 oid
+  if oid != 65535 and (oid & 2047) == 2047: varU32 extUid
+  reflection fields up to start + recordBytes
+writer mode = (batchBits > 8184)
+```
+
+### D137
+
+Replay per-unit typed snapshot
+
+```text
+Zstandard envelope -> u16 count, repeat count without alignment:
+  varU16 slot = unitReference & 2047
+  bit state = (status != 0 or type == 13) and (flags & 0x1000014) == 0
+  u32 recordBits, start = bitCursor
+  u16 type, payloadBits = recordBits - 16
+  next = start + recordBits
+then varU16 slotCount, one presence bit per slot interleaved with present bodies
+slot 128, 3 payload bits: 16 + 1 + 32 + 16 + 3 = 68 bits
 ```
 
 ### F12A

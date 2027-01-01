@@ -248,6 +248,14 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 字段 1 为一位。接收端直接覆盖任务设置 useKillStreaks。任务加载时该设置还要求 gt_versus 成立。收到消息时不重新计算该条件。空袭警报路径会读取同一标志，另有独立状态和计时检查。
 
+### D136 · 回放反射对象更新批次
+
+2.63.0.54 · 写端批次不超过 1023 字节时发模式 0，超过时发 1。读端模式 0 直接读，其余走 Zstandard。记录字节数包含对象引用和字段体，不含长度自身。先按引用解析对象，不能解析则按记录边界跳过。保留顺序及同对象的重复更新。
+
+### D137 · 回放单位分型快照
+
+2.63.0.54 · 直接解压，读 u16 单位数。每项为变长单位槽、1 位状态、u32 位长、u16 类型和分型内容。位长含类型。状态写回单位标志位 2，清零时另清位 24。类型不符或对象缺失时按长度跳过内容。单位列表后还有独立槽表，不能把余量都当填充。槽表的业务名称待定。
+
 ### D146 · 回放 VR 双手姿态
 
 2.63.0.54 · u8 掩码的低两位按槽 0、1 标记两只手。两槽都无效时发送端省略整条消息。按槽顺序为每个有效槽写两个 48 字节姿态块，再写三个归一化 u8。每槽 99 字节。各块坐标系和通道的手指映射未定。接收端维护前后两个样本，更新时间由本地回放时钟加 0.1 得到，消息里没有独立时间戳。
@@ -2350,6 +2358,35 @@ if flagA == 1 and resyncSaclosGuidanceParams:
     angle1 = (bit22(p) ? -1 : 1) * ((p >> 11) & 2047) * pi/4094
     bit hasSecond, if set 3 x i8 * (200/127)
     bit hasThird, if set 3 x i8 * 0.001649130047775629
+```
+
+### D136
+
+回放反射对象更新批次
+
+```text
+u8 mode, raw batch or compressed envelope
+batch = u16 count, repeat count:
+  u16 recordBytes, start = byteCursor
+  u16 oid
+  if oid != 65535 and (oid & 2047) == 2047: varU32 extUid
+  reflection fields up to start + recordBytes
+writer mode = (batchBits > 8184)
+```
+
+### D137
+
+回放单位分型快照
+
+```text
+Zstandard envelope -> u16 count, repeat count without alignment:
+  varU16 slot = unitReference & 2047
+  bit state = (status != 0 or type == 13) and (flags & 0x1000014) == 0
+  u32 recordBits, start = bitCursor
+  u16 type, payloadBits = recordBits - 16
+  next = start + recordBits
+then varU16 slotCount, one presence bit per slot interleaved with present bodies
+slot 128, 3 payload bits: 16 + 1 + 32 + 16 + 3 = 68 bits
 ```
 
 ### F12A

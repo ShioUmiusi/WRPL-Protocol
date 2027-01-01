@@ -1841,5 +1841,23 @@
     "en": "Grouped replay projectile state",
     "detailZh": "2.63.0.54 · 依次为 rockets、bombs、torpedoes 三段，每段先读 u8 数量再读对应条数，空段保留零计数。每条以两个标志位、u32 实体句柄及位置宽度位起始。第二标志为 1 时该条止于位置，为 0 时还要读动态尾段。句柄高 22 位为实体槽，低 10 位用于代际校验。不可按固定宽度跳过动态尾段。 动态段先读变长时码、姿态三元组、两组三轴量、可选角度和四槽时间掩码。flagA 为零时，尾端的长度按位计，只覆盖嵌套内容。flagA 为一时，需先知道 resyncSaclosGuidanceParams。配置为假时连存在位也不读。配置为真且存在位为一时读取 SACLOS 修正参数。不能用这个分支推定具体弹型。",
     "detailEn": "2.63.0.54 · Three sections in order, rockets, bombs and torpedoes. Each starts with a u8 count followed by that many entries, including a zero count for an empty section. Entries begin with two flags, a u32 entity handle and a position width bit. Flag two ends the entry after position when set. Otherwise a variable tail follows. The handle uses a 22-bit slot above a 10-bit generation check. No fixed stride applies to the variable tail. The dynamic tail starts with a variable time code, orientation triple, two three-axis groups, optional angle and four-slot time mask. For flagA zero the final length counts only nested payload bits. For flagA one, resolve resyncSaclosGuidanceParams first. When disabled even the presence bit is absent. When enabled and present, read the SACLOS correction parameters. This does not identify a specific weapon."
+  },
+  "D136": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "回放反射对象更新批次",
+    "en": "Replay reflectable object updates",
+    "detailZh": "2.63.0.54 · 写端批次不超过 1023 字节时发模式 0，超过时发 1。读端模式 0 直接读，其余走 Zstandard。记录字节数包含对象引用和字段体，不含长度自身。先按引用解析对象，不能解析则按记录边界跳过。保留顺序及同对象的重复更新。",
+    "detailEn": "2.63.0.54 · The writer uses mode 0 through 1023 batch bytes and 1 above that. The reader takes zero as raw and nonzero as Zstandard. Each byte length includes the reference and field body but excludes the length itself. Resolve the object or skip to the record boundary. Keep ordering and repeated updates."
+  },
+  "D137": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "回放单位分型快照",
+    "en": "Replay per-unit typed snapshot",
+    "detailZh": "2.63.0.54 · 直接解压，读 u16 单位数。每项为变长单位槽、1 位状态、u32 位长、u16 类型和分型内容。位长含类型。状态写回单位标志位 2，清零时另清位 24。类型不符或对象缺失时按长度跳过内容。单位列表后还有独立槽表，不能把余量都当填充。槽表的业务名称待定。",
+    "detailEn": "2.63.0.54 · Decompress directly and read a u16 unit count. Each entry carries a variable slot, a state bit, a u32 bit length, a u16 type and typed data. The length includes the type. State updates unit flag bit 2. Zero also clears bit 24. Skip the body by length on a missing unit or type mismatch. A separate slot table follows the unit list. Its purpose remains open."
   }
 }

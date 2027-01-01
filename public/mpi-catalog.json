@@ -2245,9 +2245,15 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "DeferredReflectionData",
    "observedLayout": "reflection",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "回放反射对象更新批次",
+   "en": "Replay reflectable object updates",
+   "detailZh": "2.63.0.54 · 写端批次不超过 1023 字节时发模式 0，超过时发 1。读端模式 0 直接读，其余走 Zstandard。记录字节数包含对象引用和字段体，不含长度自身。先按引用解析对象，不能解析则按记录边界跳过。保留顺序及同对象的重复更新。",
+   "detailEn": "2.63.0.54 · The writer uses mode 0 through 1023 batch bytes and 1 above that. The reader takes zero as raw and nonzero as Zstandard. Each byte length includes the reference and field body but excludes the length itself. Resolve the object or skip to the record boundary. Keep ordering and repeated updates.",
    "payloadEvidence54": [
     "helper"
    ]
@@ -2259,9 +2265,15 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "UnitDataSnapshot",
    "observedLayout": "zstd",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "回放单位分型快照",
+   "en": "Replay per-unit typed snapshot",
+   "detailZh": "2.63.0.54 · 直接解压，读 u16 单位数。每项为变长单位槽、1 位状态、u32 位长、u16 类型和分型内容。位长含类型。状态写回单位标志位 2，清零时另清位 24。类型不符或对象缺失时按长度跳过内容。单位列表后还有独立槽表，不能把余量都当填充。槽表的业务名称待定。",
+   "detailEn": "2.63.0.54 · Decompress directly and read a u16 unit count. Each entry carries a variable slot, a state bit, a u32 bit length, a u16 type and typed data. The length includes the type. State updates unit flag bit 2. Zero also clears bit 24. Skip the body by length on a missing unit or type mismatch. A separate slot table follows the unit list. Its purpose remains open.",
    "payloadEvidence54": [
     "helper"
    ]
