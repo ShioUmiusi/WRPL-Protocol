@@ -4166,9 +4166,15 @@
    "kind": "stream",
    "mask": null,
    "fields": [],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "DvmCutDecor",
-   "observedLayout": "bitstream"
+   "observedLayout": "bitstream",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "受损视觉模型节点更新",
+   "en": "Damaged visual model node updates",
+   "detailZh": "2.63.0.54 · 对象先积累节点记录，再将有效位复制进消息。按压缩位长读到边界，不按字节补齐每项。索引经模型表映射，越界或映射为 65535 时跳过该项。已激活的节点位可被清除并调用 setVisualNodeState。后续效果使用旋转后的方向乘标量，零可触发配置范围内的替代值。不能限定为装饰物。",
+   "detailEn": "2.63.0.54 · The object accumulates records before copying the used bits into the message. Read to the compressed bit length with no per-item alignment. Skip out-of-range indices and model mappings of 65535. An active node bit can be cleared before setVisualNodeState. An effect path scales the rotated direction by the scalar, with zero allowing a configured fallback. No decoration-only restriction is established."
   },
   {
    "code": "F0AC",

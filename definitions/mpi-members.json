@@ -1994,5 +1994,14 @@
     "en": "Tank local impulse and application point",
     "detailZh": "2.63.0.54 · 两组三分量 f32。坦克实现把第一组当局部冲量 J，第二组当局部作用点 p。R 的列是车体基向量，t 是车体位置。冲量原样旋转入队，作用点变换到世界后还要经过几何处理。该队列也由 tank.add_impulse 填充。缺少所需配置、队列已有 10 项或矩阵退化时跳过。基类空实现不产生冲量，来源未限定为爆炸。",
     "detailEn": "2.63.0.54 · Two f32 triples. The tank implementation takes local impulse J and local application point p. R contains the vehicle basis columns and t is its position. The rotated impulse enters the queue unchanged. The world point undergoes further geometry processing. The same queue is populated by tank.add_impulse. Missing configuration, ten queued items or a degenerate basis can prevent insertion. The base no-op has no effect. An explosion source is not required by the layout."
+  },
+  "F0AB": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "受损视觉模型节点更新",
+    "en": "Damaged visual model node updates",
+    "detailZh": "2.63.0.54 · 对象先积累节点记录，再将有效位复制进消息。按压缩位长读到边界，不按字节补齐每项。索引经模型表映射，越界或映射为 65535 时跳过该项。已激活的节点位可被清除并调用 setVisualNodeState。后续效果使用旋转后的方向乘标量，零可触发配置范围内的替代值。不能限定为装饰物。",
+    "detailEn": "2.63.0.54 · The object accumulates records before copying the used bits into the message. Read to the compressed bit length with no per-item alignment. Skip out-of-range indices and model mappings of 65535. An active node bit can be cleared before setVisualNodeState. An effect path scales the rotated direction by the scalar, with zero allowing a configured fallback. No decoration-only restriction is established."
   }
 }

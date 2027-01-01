@@ -444,6 +444,10 @@ The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies
 
 2.63.0.54 · Shares the F0C7 u16 handle codec. Under the active-object gate a non-null reference replaces the list with one element. The table is shared with the attack_target action. A null reference skips the update and cannot clear the list. Replacement alone does not establish firing.
 
+### F0AB · Damaged visual model node updates
+
+2.63.0.54 · The object accumulates records before copying the used bits into the message. Read to the compressed bit length with no per-item alignment. Skip out-of-range indices and model mappings of 65535. An active node bit can be cleared before setVisualNodeState. An effect path scales the rotated direction by the scalar, with zero allowing a configured fallback. No decoration-only restriction is established.
+
 ### F0B2 · Debug line drawing
 
 2.63.0.54 · Fields 1 and 2 are 3D endpoints p0 and p1. Fields 3–6 carry color bytes and 7 a 32-bit display parameter. drawDebugSphere gates the scouting path. Other paths also draw lines. The line does not establish successful scouting.
@@ -2670,6 +2674,32 @@ if configured and count < 10 and abs(det(R)) >= f32(1e-12):
     Jworld = R @ J
     pointInput = t + R @ p
     # pointInput precedes geometric adjustment
+```
+
+### F0AB
+
+Damaged visual model node updates
+
+```text
+end = readVarU32() + cursorAfterLength
+while cursor < end:
+    index = readVarU16()
+    p = readLE24()
+    a = (1 if p >> 23 else -1) * (p & 2047) * pi / 2047
+    e = (-1 if p & 0x400000 else 1) * ((p >> 11) & 2047) * pi / 4094
+    direction = (cos(e)*cos(a), sin(e), cos(e)*sin(a))
+    if readBit():
+        scalar = f32(-readU8() / 255)
+    else:
+        q = readVarU16()
+        E, M = q >> 11, q & 2047
+        exp = E + 112 if E else 0
+        scalar = asFloat32(0x7fffffff if E == 31 else (exp << 23) | (M << 12))
+assert cursor == end
+# Writer, finite nonnegative scalar, selector 0
+b = asUint32(f32(scalar))
+u = (b >> 23) & 255
+q = 0 if u < 112 else (min(31, u-112) << 11) | ((b >> 12) & 2047)
 ```
 
 ### F12A

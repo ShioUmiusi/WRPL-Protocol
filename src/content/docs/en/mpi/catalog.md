@@ -183,7 +183,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0A6|W113 / R113|0x1e|1=96 2=32 3=32 4=64|associated · Artillery strike at a designated location|
 |F0A7|W047 / R047|0x2|1=16|associated · Single-entry attack target reset|
 |F0AA|W001 / R001|stub|unresolved|associated · Single-record reflection update|
-|F0AB|W008 / R008|stream|—|hypothesis · Decoration detachment|
+|F0AB|W008 / R008|stream|—|associated · Damaged visual model node updates|
 |F0AC|W005 / R005|0x7ffe|1=1 2=96 3=32 4=64 5=32 6=32 7=32 8=32 9=32 10=32 11=32 12=32 13=32 14=1|associated · Ground damage and destruction-model creation|
 |F0B1|W066 / R066|0xe|1=8 2=8 3=8|associated · Unit single-shot event. Timing alone cannot identify the barrel during a salvo.|
 |F0B2|W048 / R048|0xfe|1=96 2=96 3=8 4=8 5=8 6=8 7=32|associated · Debug line drawing|

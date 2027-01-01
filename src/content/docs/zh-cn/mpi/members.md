@@ -444,6 +444,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 与 F0C7 共用 u16 引用编解码。活动对象条件通过且引用非空时清空列表后插入该引用，结果只有一个元素。该表与 attack_target 动作共用。空引用跳过更新，不能用来清空目标。此路径只替换列表，不能据此认定已开火。
 
+### F0AB · 受损视觉模型节点更新
+
+2.63.0.54 · 对象先积累节点记录，再将有效位复制进消息。按压缩位长读到边界，不按字节补齐每项。索引经模型表映射，越界或映射为 65535 时跳过该项。已激活的节点位可被清除并调用 setVisualNodeState。后续效果使用旋转后的方向乘标量，零可触发配置范围内的替代值。不能限定为装饰物。
+
 ### F0B2 · 调试绘制线段
 
 2.63.0.54 · 字段 1、2 为三维端点 p0、p1，3–6 为颜色字节，7 为 32 位显示参数。侦察路径受 drawDebugSphere 控制，其他路径也会绘线。不能由此判定侦察成功。
@@ -2670,6 +2674,32 @@ if configured and count < 10 and abs(det(R)) >= f32(1e-12):
     Jworld = R @ J
     pointInput = t + R @ p
     # pointInput precedes geometric adjustment
+```
+
+### F0AB
+
+受损视觉模型节点更新
+
+```text
+end = readVarU32() + cursorAfterLength
+while cursor < end:
+    index = readVarU16()
+    p = readLE24()
+    a = (1 if p >> 23 else -1) * (p & 2047) * pi / 2047
+    e = (-1 if p & 0x400000 else 1) * ((p >> 11) & 2047) * pi / 4094
+    direction = (cos(e)*cos(a), sin(e), cos(e)*sin(a))
+    if readBit():
+        scalar = f32(-readU8() / 255)
+    else:
+        q = readVarU16()
+        E, M = q >> 11, q & 2047
+        exp = E + 112 if E else 0
+        scalar = asFloat32(0x7fffffff if E == 31 else (exp << 23) | (M << 12))
+assert cursor == end
+# Writer, finite nonnegative scalar, selector 0
+b = asUint32(f32(scalar))
+u = (b >> 23) & 255
+q = 0 if u < 112 else (min(31, u-112) << 11) | ((b >> 12) & 2047)
 ```
 
 ### F12A
