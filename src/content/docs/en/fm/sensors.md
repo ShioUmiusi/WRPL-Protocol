@@ -27,3 +27,25 @@ For records that reach the common tail, read `C = bit()`. If `C` is zero, the se
 The writer uses the full byte as the common tail's array count while storing six count bits on the wire. The count therefore needs an upstream bound of 63 for an exact round trip; that bound has not been established at this writer.
 
 On early return, resume at the next record without consuming the common tail. After the list and its conditional byte, read the [byte pairs](../byte-pairs/).
+
+## Track serials, selection and target references
+
+This radar path in client 2.63.0.54 uses three identifiers. The sensor slot comes separately from the low four bits of the status byte.
+
+| Identifier | Producer | Lifetime |
+| --- | --- | --- |
+| Track serial v14 | On creation the sensor increments `serial = (serial + 1) & 255` and stores it in the record. Radar designations copy that byte | Local and wrapping. Insufficient for entity identity |
+| Target reference v15 | Full u32 from the same record, also copied into the contact list | Preserve repeated references and order |
+| Selection position | Final six bits of the common tail, zero based. 32 means no valid selection | Can change on list updates. Absent on an empty list |
+
+**Writing.** This producer checks at most 32 records and emits references other than 0xffffffff in order. It preserves i when `0 ≤ i < min(count,32)` and writes 32 otherwise. Filtering does not renumber i. Preserve an out-of-list index as unresolved. Even an in-range lookup only describes the receiver's interpretation if earlier entries were filtered.
+
+**Receiving and updating.** Without a list the reader initializes count to zero and position to 32. The update takes the selected reference, then matches local records by full reference, consuming one incoming occurrence per match. It removes missing records, compacts survivors and appends unmatched entries up to capacity. Newly appended receiver records start with a zero serial here. Selection is rebuilt by reference, so duplicates can be ambiguous. A separate update searches backwards by cached reference when the index is invalid and clears selection on failure. Removal only establishes loss from this sensor list.
+
+**Designation output.** For a valid local selection index, v13 compares the current and selected indices. A negative selection index switches the comparison to the full target reference and the cached reference. Multiple records can share a reference. Validity filters and an eight-entry limit also apply, so the designation table cannot reconstruct the full TWS list.
+
+**Object lookup.** Reject 0xffffffff first. When the upper 16 bits are all ones, the lower 16 index a unit table subject to bounds, presence and state checks. Otherwise use `index = raw >> 10` and `tag = raw & 1023`. The entry must exist and `(metadata >> 8) & 1023` must equal the tag. Component and validity checks follow. Keep unresolved references intact. Scope continuity checks to replay, carrier lifetime, sensor slot, serial and full reference. Revalidate after gaps.
+
+### TWS, selection and lock
+
+Resolve scanPattern and signal independently in the slot configuration. A scan definition with `tws=true` marks TWS mode. Its list may be empty, contain multiple contacts or have no selection. Keep the tail selection and designation v13 separate. A signal with `track=true` marks sensor tracking mode. A single contact alone cannot establish lock. Report a tracked object only with an explicit reference. [Seeker TRACKING](../seeker/) is a separate state.

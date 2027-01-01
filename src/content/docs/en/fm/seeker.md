@@ -121,3 +121,12 @@ Radar mode values 1, 2 and all others apply 0xff1f, 0xfeff and 0xff9f respective
 The first shared bit enables the block. The second marks vector availability. With both set, read A, B and C followed by a configuration-controlled presence bit and its optional u8. The update checks the tracking branch first (state 0x40 and the corresponding switch enabled). When that branch is inactive and designation copy is allowed, `A = origin + distance × los`, `B = U + v9` and `C = (0,0,0)`, with carrier velocity U. Tracking computes A and B separately and can still carry the designation UID. Equal UIDs do not guarantee equal points. See [designation calculations](../designation/).
 
 Scope the join to one replay, carrier lifetime and FM sample. For optical and radar with a valid designation, match a present shared byte to every explicit v14. Match each valid v15 in full against the u32 [sensor contacts](../sensors/). Read the slot from the low nibble of the status byte. A contact index only gives array order in this sample. A persistent track number remains unresolved. Preserve duplicate matches and stop at missing fields. Older layouts can omit flags. Establish the format independently before decoding. Length or match rate alone cannot select a layout.
+
+## Vectors during TRACKING takeover
+
+The radar shared update uses these branches in state 0x40 with the tracking switch enabled. P and V are the supplied position and velocity. L and W are the slot direction and angular-rate vectors. r and q are range and range rate. Preserve cross-product order. C is cleared.
+
+- With range, `D = r L`, `A = P + D` and `B = V + D × W + q L`.
+- Without range, take height h from the supplied reference point. Use `k = (h - P.y) / L.y` when `abs(L.y) > 4e-19`, otherwise zero. Set `A = (P.x + k L.x, h, P.z + k L.z)`, then `B = V + (A - P) × W - L dot(V,L)`. The near-horizontal branch still writes h.
+
+See [sensor track records](../sensors/) for the origin and wraparound of radar v14. Carrying a UID and using tracking vectors are independent conditions.
