@@ -84,6 +84,14 @@ This layout alone does not identify the event represented by F14B.
 
 209 field bits. #1 is a sender index from the incoming envelope widened to 32 bits. #2 through #8 correspond to B088 fields #1 through #7, with the ID processed before relay. The consumer checks mute state and uses voice prompt resources.
 
+### B07B · F07A progress acknowledgement
+
+2.63.0.54 · Echo the update serial followed by the low checksum byte. A third byte echoes the team. Value 2 selects the second bank.Only the inner raw float bytes enter the checksum. The client index comes from the envelope. Ignore a stale serial. Clear the pending bit only if both fields match.
+
+### B07D · F07C progress acknowledgement
+
+2.63.0.54 · Echo the update serial followed by the low checksum byte. There is no team field.Only the inner raw float bytes enter the checksum. The client index comes from the envelope. Ignore a stale serial. Clear the pending bit only if both fields match.
+
 ### B085 · Bailout timer expiry notification
 
 2.63.0.54 · No additional fields on this path. The receiver returns F050 only when bit 2 of a local flag byte is set. The specific player action remains unresolved. One producer detects a positive timer crossing to zero or below. The timer reloads from timeToBailOut and timeToBailOutDeviation. F050 also has independent producers.
@@ -307,6 +315,14 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 ### F078 · Streak unlock reward notification
 
 2.63.0.54 · Fields in order are playerId, unlock lookup key (V text), stage (integer), wp and exp. Each non-text field occupies 32 bits. A failed lookup suppresses this notification. The receiver takes unlockId from the matched entry and adds type 12 to the HUD message. F0D2 shares this layout but interprets field 3 differently.
+
+### F07A · Team mission indicators
+
+2.63.0.54 · Update serial u8, team u8 and nested stream S. The normal body contains 27 little-endian f32 values (864 bits) starting at logical slot 2. Only team 2 uses the second bank. A changed nonzero value also records a change time. Reply with B07B. Preserve unlisted slots as raw values.
+
+### F07C · Shared mission timers
+
+2.63.0.54 · Update serial u8 and nested stream S. Two little-endian f32 second counts (64 bits) fill shared slots 0 and 1. The HUD formats minutes and seconds. Specific objectives for the two timers remain open. Reply with B07D.
 
 ### F07E · Aircraft radio speech request
 
@@ -2140,6 +2156,52 @@ if limit > 0 and travel > limit:
     direction = V / speed if speed > 4e-19 else zeroVector
     P1 = P0 + direction * (limit - previousTravel)
     travel = limit
+```
+
+### F07A
+
+Mission icon slots in attack, defend order. Score has separate table entries.
+
+```text
+pairs = {2:"AAA", 6:"bomber", 8:"building", 10:"cannon", 12:"ship",
+         14:"tank", 16:"air", 18:"helicopter", 20:"troops", 22:"truck"}
+for slot, kind in pairs.items():
+    attack[kind], defend[kind] = values[slot-2], values[slot-1]
+scoreDefendSide, scoreAttackSide = values[25:27]
+# Raw slots 4, 5, 24, 25, 26
+```
+
+### F07C
+
+Formatting branch for visible timers with single-precision addition.
+
+```text
+seconds = int(max(0, f32(value + f32(1e-5))))
+mm, ss = divmod(seconds, 60)
+text = f"{mm:02d}:{ss:02d}"
+
+```
+
+### B07B
+
+Both acknowledgements use the reflected CRC-32 table with zero initial register and no final complement. Keep only the low byte.
+
+```text
+import zlib
+check = (zlib.crc32(rawFloatBytes, 0xffffffff) ^ 0xffffffff) & 255
+```
+
+### B07D
+
+Receive logic for either acknowledgement after selecting its channel.
+
+```text
+if client < clientCount and serial == expectedSerial:
+    if check == expectedCheck:
+        delay[client] = -1.0
+        pending[client//32] &= ~(1 << (client%32))
+    elif delay[client] < 0:
+        delay[client] = 0.0
 ```
 
 ### F12A

@@ -84,6 +84,14 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 字段共 209 位。#1 来自入站消息信封中的发送者索引，扩展为 32 位。#2 至 #8 依次对应 B088 的 #1 至 #7，标识在转发前经过处理。接收端检查静音状态并使用语音提示资源。
 
+### B07B · F07A 进度确认
+
+2.63.0.54 · 依次回送更新序号和校验低字节。再回送阵营字节，值 2 选择第二组。校验只覆盖内层浮点原始字节。客户索引来自信封。序号不符直接忽略。序号和校验均匹配才清除待发位。
+
+### B07D · F07C 进度确认
+
+2.63.0.54 · 依次回送更新序号和校验低字节。无阵营项。校验只覆盖内层浮点原始字节。客户索引来自信封。序号不符直接忽略。序号和校验均匹配才清除待发位。
+
 ### B085 · 弃机计时器到期通知
 
 2.63.0.54 · 此路径无额外字段。接收端仅在本地标志字节与 4 按位与非零时回发 F050。该关系不足以确定具体玩家操作。 一条发送路径检测由 timeToBailOut 和 timeToBailOutDeviation 重装的计时器从正值减至非正值。F050 另有独立发送路径。
@@ -307,6 +315,14 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F078 · 连击解锁奖励通知
 
 2.63.0.54 · 五项依次为 playerId、解锁查找键（V 文本）、stage（整数）、wp、exp。文本外各占 32 位。查找失败时不发此通知。HUD 消息的 unlockId 来自匹配记录，type=12 由接收端补入。与 F0D2 共用布局，第三项的解释不同。
+
+### F07A · 阵营任务指标
+
+2.63.0.54 · 更新序号 u8、阵营 u8、嵌套流 S。正常内层为 27 个小端 f32（864 位），从逻辑槽 2 开始。仅阵营 2 使用第二组。非零且变化的值还记录变更时刻。回复 B07B。槽号见下表，未列出的保留原值。
+
+### F07C · 共用任务计时值
+
+2.63.0.54 · 更新序号 u8 和嵌套流 S。两个小端 f32 秒数（64 位）分别占逻辑槽 0、1，两队共用。HUD 按分钟和秒显示，各计时器的具体任务用途未定。回复 B07D。
 
 ### F07E · 航空无线电话音请求
 
@@ -2140,6 +2156,52 @@ if limit > 0 and travel > limit:
     direction = V / speed if speed > 4e-19 else zeroVector
     P1 = P0 + direction * (limit - previousTravel)
     travel = limit
+```
+
+### F07A
+
+任务图标槽位，每对依次为攻击、守卫。分数两槽依配置表另选。
+
+```text
+pairs = {2:"AAA", 6:"bomber", 8:"building", 10:"cannon", 12:"ship",
+         14:"tank", 16:"air", 18:"helicopter", 20:"troops", 22:"truck"}
+for slot, kind in pairs.items():
+    attack[kind], defend[kind] = values[slot-2], values[slot-1]
+scoreDefendSide, scoreAttackSide = values[25:27]
+# Raw slots 4, 5, 24, 25, 26
+```
+
+### F07C
+
+可见计时项的格式化分支，按单精度相加。
+
+```text
+seconds = int(max(0, f32(value + f32(1e-5))))
+mm, ss = divmod(seconds, 60)
+text = f"{mm:02d}:{ss:02d}"
+
+```
+
+### B07B
+
+两种确认共用。标准反射 CRC-32 表，寄存器初值零，不做末尾取反，只取低字节。
+
+```text
+import zlib
+check = (zlib.crc32(rawFloatBytes, 0xffffffff) ^ 0xffffffff) & 255
+```
+
+### B07D
+
+两种确认的接收逻辑，先选择对应通道。
+
+```text
+if client < clientCount and serial == expectedSerial:
+    if check == expectedCheck:
+        delay[client] = -1.0
+        pending[client//32] &= ~(1 << (client%32))
+    elif delay[client] < 0:
+        delay[client] = 0.0
 ```
 
 ### F12A

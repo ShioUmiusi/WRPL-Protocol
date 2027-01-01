@@ -636,9 +636,15 @@
      8
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "MissionProgressDataReceived",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "mission",
+   "nativeMembers": [],
+   "zh": "F07A 进度确认",
+   "en": "F07A progress acknowledgement",
+   "detailZh": "2.63.0.54 · 依次回送更新序号和校验低字节。再回送阵营字节，值 2 选择第二组。校验只覆盖内层浮点原始字节。客户索引来自信封。序号不符直接忽略。序号和校验均匹配才清除待发位。",
+   "detailEn": "2.63.0.54 · Echo the update serial followed by the low checksum byte. A third byte echoes the team. Value 2 selects the second bank.Only the inner raw float bytes enter the checksum. The client index comes from the envelope. Ignore a stale serial. Clear the pending bit only if both fields match."
   },
   {
    "code": "B07D",
@@ -656,9 +662,15 @@
      8
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "MissionProgressTimeDataReceived",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "mission",
+   "nativeMembers": [],
+   "zh": "F07C 进度确认",
+   "en": "F07C progress acknowledgement",
+   "detailZh": "2.63.0.54 · 依次回送更新序号和校验低字节。无阵营项。校验只覆盖内层浮点原始字节。客户索引来自信封。序号不符直接忽略。序号和校验均匹配才清除待发位。",
+   "detailEn": "2.63.0.54 · Echo the update serial followed by the low checksum byte. There is no team field.Only the inner raw float bytes enter the checksum. The client index comes from the envelope. Ignore a stale serial. Clear the pending bit only if both fields match."
   },
   {
    "code": "B083",
@@ -3417,9 +3429,15 @@
      "S"
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "MissionProgressData",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "mission",
+   "nativeMembers": [],
+   "zh": "阵营任务指标",
+   "en": "Team mission indicators",
+   "detailZh": "2.63.0.54 · 更新序号 u8、阵营 u8、嵌套流 S。正常内层为 27 个小端 f32（864 位），从逻辑槽 2 开始。仅阵营 2 使用第二组。非零且变化的值还记录变更时刻。回复 B07B。槽号见下表，未列出的保留原值。",
+   "detailEn": "2.63.0.54 · Update serial u8, team u8 and nested stream S. The normal body contains 27 little-endian f32 values (864 bits) starting at logical slot 2. Only team 2 uses the second bank. A changed nonzero value also records a change time. Reply with B07B. Preserve unlisted slots as raw values."
   },
   {
    "code": "F07C",
@@ -3437,9 +3455,15 @@
      "S"
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "MissionProgressTimeData",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "mission",
+   "nativeMembers": [],
+   "zh": "共用任务计时值",
+   "en": "Shared mission timers",
+   "detailZh": "2.63.0.54 · 更新序号 u8 和嵌套流 S。两个小端 f32 秒数（64 位）分别占逻辑槽 0、1，两队共用。HUD 按分钟和秒显示，各计时器的具体任务用途未定。回复 B07D。",
+   "detailEn": "2.63.0.54 · Update serial u8 and nested stream S. Two little-endian f32 second counts (64 bits) fill shared slots 0 and 1. The HUD formats minutes and seconds. Specific objectives for the two timers remain open. Reply with B07D."
   },
   {
    "code": "F07E",

@@ -39,8 +39,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B069|W001 / R001|stub|buffer handoff|associated · Unit delta compression packet confirmation and reset|
 |B06E|W012 / R011|0x6|1=32 2=32|associated · Cumulative damage-part hit count|
 |B072|W063 / R063|0x1fe|1=32 2=1 3=32 4=32 5=32 6=16 7=32 8=32|associated · Relayed preset voice message|
-|B07B|W066 / R066|0xe|1=8 2=8 3=8|candidate · MissionProgressDataReceived|
-|B07D|W023 / R021|0x6|1=8 2=8|candidate · MissionProgressTimeDataReceived|
+|B07B|W066 / R066|0xe|1=8 2=8 3=8|associated · F07A progress acknowledgement|
+|B07D|W023 / R021|0x6|1=8 2=8|associated · F07C progress acknowledgement|
 |B083|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|associated · Flight-model desynchronization statistics|
 |B085|W001 / R001|stub|no write found|associated · Bailout timer expiry notification|
 |B088|W064 / R064|0xfe|1=1 2=32 3=32 4=32 5=16 6=32 7=32|associated · Preset voice message request|
@@ -156,8 +156,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F076|W001 / R001|stub|no write found|associated · Logistics action summary trigger|
 |F077|W025 / R023|0x2|1=8|associated · Logistics action mask|
 |F078|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|associated · Streak unlock reward notification|
-|F07A|W065 / R065|0xe|1=8 2=8 3=S|hypothesis · Mission progress data|
-|F07C|W040 / R040|0x6|1=8 2=S|hypothesis · Mission progress timer|
+|F07A|W065 / R065|0xe|1=8 2=8 3=S|associated · Team mission indicators|
+|F07C|W040 / R040|0x6|1=8 2=S|associated · Shared mission timers|
 |F07E|W025 / R023|0x2|1=8|associated · Aircraft radio speech request|
 |F07F|W085 / R085|0xe|1=16 2=96 3=32|associated · Target selection and view update|
 |F082|W016 / R026|0x1e|1=32 2=64 3=96 4=64|associated · Unit damage effect parameters|
