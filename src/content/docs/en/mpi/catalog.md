@@ -128,7 +128,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F032|W001 / R001|stub|unresolved|candidate · UnitRequestRepair|
 |F033|W001 / R001|stub|no write found|associated · Repair-related notification|
 |F037|W059 / R059|0x6|1=16 2=16|associated · Local target search timer for a detected unit|
-|F038|W001 / R001|stub|direct|candidate · OwnerPlayerViewDirection|
+|F038|W001 / R001|stub|direct|associated · Owner player view direction and auxiliary state|
 |F03B|W060 / R060|0x2|1=V|associated · Scripted HUD hint|
 |F04B|W001 / R001|stub|no write found|associated · Unit death event. Death alone does not establish entity destruction.|
 |F04D|W101 / R101|0x3e|1=1 2=32 3=96 4=96 5=96|associated · Aircraft explosion event and fuel scaling|
@@ -138,7 +138,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F052|W094 / R094|0x1e|1=8 2=16 3=16 4=16|associated · Weapon slot azimuth and elevation|
 |F053|W001 / R001|stub|unresolved|candidate · UnitRequestRearm|
 |F054|W001 / R001|stub|no write found|associated · Unit resupply notification|
-|F055|W029 / R028|0x6|1=1 2=1|candidate · MissionFailOrSuccess|
+|F055|W029 / R028|0x6|1=1 2=1|associated · Mission outcomes by team|
 |F056|W010 / R010|0x7e|1=16 2=32 3=V 4=16 5=8 6=8|associated · Critical hit report|
 |F058|W054 / R054|0x1fffe|1=32 2=V 3=16 4=16 5=32 6=8 7=8 8=1 9=8 10=V 11=32 12=V 13=V 14=V 15=32 16=V|associated · Kill report|
 |F05B|W037 / R038|0x2|1=16|associated · Context object reference used in camera changes|

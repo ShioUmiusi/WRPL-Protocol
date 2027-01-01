@@ -332,6 +332,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 
 2.63.0.54 · Two 16-bit references identify the observing unit and detected unit. With both resolved, a local observer and a clear low state bit on the target refresh its countdown. Two findTarget paths test remaining time for flagged candidates. This gives neither the detection modality nor a guarantee of selection.
 
+### F038 · Owner player view direction and auxiliary state
+
+2.63.0.54 · Directly written stream. Four i8 values, three i16 values, a 24-bit direction, flagged u16 index, u16 scalar, presence bit, optional compressed reference and normalized u8 follow in order. No byte alignment before the reference. The unflagged index addresses a local table with 65535 handled separately. The receiver also checks object and player association. Individual names of the four and three components remain unresolved.
+
 ### F03B · Scripted HUD hint
 
 2.63.0.54 · Field 1 is a V string carried into the HUD notification as hintId. Known senders include hints/one_minute_left and hints/spawn_on_backup_zone. These are hint keys. Display text depends on the client.
@@ -351,6 +355,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 ### F052 · Weapon slot azimuth and elevation
 
 2.63.0.54 · #1 unit version, #2 unsigned slot index requiring a valid table and index below count. #3 azimuth and #4 elevation are signed 16-bit values in 1/64 degree steps. The caller supplies 0 (diagnostic label Amaranth) outside the payload. Receipt caches both values and sets a timer to 0.5. A set D041 flag for this slot skips cache reload on the verified update path. Actual barrel alignment is not guaranteed.
+
+### F055 · Mission outcomes by team
+
+2.63.0.54 · Bit one is success for team 1 and bit two is success for team 2. The ordinary path converts a failure input to complementary bits. Another path emits two zeros. The receiver selects by team, so the first bit alone does not identify a local victory.
 
 ### F05B · Context object reference used in camera changes
 
@@ -2921,6 +2929,42 @@ hmapSide = 2*(r >> 3) + 1
 innerBytes = 99 + 4*(patchSide**2 + hmapSide**2)
 # r=64, s=1 gives 67819 bytes
 # r=64, s=8 gives 2411 bytes
+```
+
+### F038
+
+Owner player view direction and auxiliary state
+
+```text
+# f32 arithmetic, truncation toward zero
+q8 = trunc(clamp(x,-1,1) * 127)
+L = 3000 if validEntry and entryType == 3 else 500
+q16 = trunc(clamp(y,-L,L) * 32767 / L)
+az = (1 if p & 0x800000 else -1) * (p & 2047) * pi / 2047
+el = (-1 if p & 0x400000 else 1) * ((p >> 11) & 2047) * pi / 4094
+direction = (cos(el)*cos(az), sin(el), cos(el)*sin(az))
+index = -1 if word == 65535 else signed16(word & 0xbfff)
+scalarCode = trunc(clamp(scalar,0.01,100) * f32(655.35))
+if present:
+    a = readU16LE()
+    if a & 1:
+        ref = ((a << 8) & 0xfffc00) | ((a >> 1) & 1)
+    elif a & 2:
+        ref = ((a << 8) & 0xfffc00) + readU8() + 2
+    else:
+        b = readU16LE()
+        ref = (((b << 24) | (a << 8)) & 0x3ffffc00) | (b >> 6)
+normalized = readU8() / 255
+```
+
+### F055
+
+Mission outcomes by team
+
+```text
+team1, team2 = (False, False) if clearBoth else (not fail, fail)
+success = (team == 1 and team1) or (team == 2 and team2)
+resultCode = 2 if success else 1
 ```
 
 ### F12A

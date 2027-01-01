@@ -332,6 +332,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 两个 16 位引用依次指向观察单位和探测对象。两者解析成功、观察者匹配本地单位且目标状态低位清零时，刷新目标倒计时。findTarget 对特定标志的候选检查剩余时间。无法据此区分目视、雷达等来源，也不保证最终选中。
 
+### F038 · 所属玩家视向与附加状态
+
+2.63.0.54 · 直接写消息位流。依次为四个 i8、三个 i16、24 位方向、u16 带标志索引、u16 标量、存在位、可选压缩引用和 u8 归一化值。引用不补齐字节。索引去除标志后用于本地表；65535 单独保留。引用在接收端另有对象与所属玩家检查。四个分量和三个分量的具体成员名待核。
+
 ### F03B · 脚本 HUD 提示
 
 2.63.0.54 · 字段 1 为 V 文本 hintId。已有发送点包括 hints/one_minute_left 与 hints/spawn_on_backup_zone。它们是提示键，显示文本依赖客户端。
@@ -351,6 +355,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F052 · 武器槽水平角与俯仰角
 
 2.63.0.54 · #1 单位版本，#2 无符号槽号，要求表存在且槽号小于记录数。#3 水平角、#4 俯仰角，均为 i16，单位 1/64 度。调用方另传 0（诊断标签 Amaranth），不占载荷位。接收时缓存两值并将计时器设为 0.5。D041 同槽标志为真时，已核实的更新分支跳过缓存重载。不能据此断定炮管已转到该角度。
+
+### F055 · 双方任务结果
+
+2.63.0.54 · 第一位对应队伍 1，第二位对应队伍 2，置位表示成功。普通分支输入为失败标志，输出互补。另一路径可发送两个零。接收端按队伍选择对应位，不能把第一位直接当成本机胜利。
 
 ### F05B · 相机切换等路径的上下文对象引用
 
@@ -2921,6 +2929,42 @@ hmapSide = 2*(r >> 3) + 1
 innerBytes = 99 + 4*(patchSide**2 + hmapSide**2)
 # r=64, s=1 gives 67819 bytes
 # r=64, s=8 gives 2411 bytes
+```
+
+### F038
+
+所属玩家视向与附加状态
+
+```text
+# f32 arithmetic, truncation toward zero
+q8 = trunc(clamp(x,-1,1) * 127)
+L = 3000 if validEntry and entryType == 3 else 500
+q16 = trunc(clamp(y,-L,L) * 32767 / L)
+az = (1 if p & 0x800000 else -1) * (p & 2047) * pi / 2047
+el = (-1 if p & 0x400000 else 1) * ((p >> 11) & 2047) * pi / 4094
+direction = (cos(el)*cos(az), sin(el), cos(el)*sin(az))
+index = -1 if word == 65535 else signed16(word & 0xbfff)
+scalarCode = trunc(clamp(scalar,0.01,100) * f32(655.35))
+if present:
+    a = readU16LE()
+    if a & 1:
+        ref = ((a << 8) & 0xfffc00) | ((a >> 1) & 1)
+    elif a & 2:
+        ref = ((a << 8) & 0xfffc00) + readU8() + 2
+    else:
+        b = readU16LE()
+        ref = (((b << 24) | (a << 8)) & 0x3ffffc00) | (b >> 6)
+normalized = readU8() / 255
+```
+
+### F055
+
+双方任务结果
+
+```text
+team1, team2 = (False, False) if clearBoth else (not fail, fail)
+success = (team == 1 and team1) or (team == 2 and team2)
+resultCode = 2 if success else 1
 ```
 
 ### F12A
