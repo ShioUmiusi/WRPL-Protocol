@@ -328,6 +328,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 
 2.63.0.54 · Field 1 is a V string carried into the HUD notification as hintId. Known senders include hints/one_minute_left and hints/spawn_on_backup_zone. These are hint keys. Display text depends on the client.
 
+### F04D · Aircraft explosion event and fuel scaling
+
+2.63.0.54 · One mode bit, an i32 fuel entry index and three f32 triples. Death and part damage can both send it. One producer passes up, unit world position and a zero vector in order. Other producers vary. On the fuel calculation path a set mode or invalid index selects the group sum. Deferred handling replaces the low index byte with the mode when queuing. Preserve the wire value separately. The formula uses native defaults. Keys ending in K cannot be substituted directly. Units and universal vector roles remain open.
+
 ### F04E · Unit death position
 
 2.63.0.54 · Three f32 components supply the death callback position. Subtract surface or water height h from the second component y. Only y − h above 10 can reach the F04D explosion path. Equality and unordered comparisons skip it.
@@ -1132,6 +1136,20 @@ L outer bits already used, n valid inner bits. k is the ULEB128 byte count. Appl
 ```text
 k = max(1, (bit_length(n) + 6) // 7)
 after = ((L + 8*k + 7) // 8 + (n + 7) // 8) * 8
+```
+
+Flight-model fuel inputs. An inner u8 count precedes up to 16 little-endian f32 inputs stored in order. Model counts bound the update loops. A short message does not supply zeros for untouched slots. Groups start from base values and receive mapped contributions from enabled entries. Fuel units and base member names remain open.
+
+```text
+for i in range(min(n,16)):
+    cache[i] = readF32LE()
+for g in range(min(groupCount,16)):
+    group[g] = base[g]
+for i in range(min(entryCount,16)):
+    entry[i] = f32(reference[i] - cache[i])
+    if enabled[i] == 1:
+        g = mapping[i]
+        group[g] = f32(group[g] + entry[i])
 ```
 
 ### F170
@@ -2700,6 +2718,24 @@ assert cursor == end
 b = asUint32(f32(scalar))
 u = (b >> 23) & 255
 q = 0 if u < 112 else (min(31, u-112) << 11) | ((b >> 12) & 2047)
+```
+
+### F04D
+
+Aircraft explosion event and fuel scaling
+
+```text
+# deferred path only
+queued = (wireIndex & 0xffffff00) | int(mode)
+index = signed32(queued) if deferred else wireIndex
+# fuel scaling branch
+single = not mode and 0 <= index < entryCount
+fuel = entry[index] if single else sum(group[:groupCount])
+scale = powf(f32(fuel * f32(0.01)), f32(0.333))
+lo, hi = config.get('fuelExplosionRange', (3,10))
+rangePair = (lo * scale, hi * scale)
+hitPower = config.get('fuelExplosionHitPower',100) * scale
+armorPower = config.get('fuelExplosionArmorPower',5)
 ```
 
 ### F12A

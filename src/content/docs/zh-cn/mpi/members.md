@@ -328,6 +328,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 字段 1 为 V 文本 hintId。已有发送点包括 hints/one_minute_left 与 hints/spawn_on_backup_zone。它们是提示键，显示文本依赖客户端。
 
+### F04D · 飞机爆炸事件与燃油缩放
+
+2.63.0.54 · 一位模式、i32 燃油分项索引、三组 3×f32。死亡和部件损伤都可发送。一条路径依次传上方向、单位世界位置、零向量，其他入口可不同。燃油计算分支中模式为真或索引无效时汇总各组。延后路径入队会用模式覆盖索引低字节，原始字段仍须单独保留。下式给出原生默认参数，带 K 后缀的键不可直接替换。单位及三个向量的通用角色待核。
+
 ### F04E · 单位死亡位置
 
 2.63.0.54 · 三个 f32 为死亡回调位置。以第二分量 y 减查询到的地表或水面高度 h。仅当 y − h 大于 10 时才可能触发 F04D 爆炸路径，等于 10 或无序比较均跳过。
@@ -1132,6 +1136,20 @@ timer = timer - dt
 ```text
 k = max(1, (bit_length(n) + 6) // 7)
 after = ((L + 8*k + 7) // 8 + (n + 7) // 8) * 8
+```
+
+飞行模型燃油分项输入。内层 u8 n 后读取至多 16 个小端 f32，按序更新缓存。更新循环的上限来自模型，短包未覆盖的槽不能当成本包的零值。每组从基值开始，启用的分项按映射累加。燃油单位及基准项名称待核。
+
+```text
+for i in range(min(n,16)):
+    cache[i] = readF32LE()
+for g in range(min(groupCount,16)):
+    group[g] = base[g]
+for i in range(min(entryCount,16)):
+    entry[i] = f32(reference[i] - cache[i])
+    if enabled[i] == 1:
+        g = mapping[i]
+        group[g] = f32(group[g] + entry[i])
 ```
 
 ### F170
@@ -2700,6 +2718,24 @@ assert cursor == end
 b = asUint32(f32(scalar))
 u = (b >> 23) & 255
 q = 0 if u < 112 else (min(31, u-112) << 11) | ((b >> 12) & 2047)
+```
+
+### F04D
+
+飞机爆炸事件与燃油缩放
+
+```text
+# deferred path only
+queued = (wireIndex & 0xffffff00) | int(mode)
+index = signed32(queued) if deferred else wireIndex
+# fuel scaling branch
+single = not mode and 0 <= index < entryCount
+fuel = entry[index] if single else sum(group[:groupCount])
+scale = powf(f32(fuel * f32(0.01)), f32(0.333))
+lo, hi = config.get('fuelExplosionRange', (3,10))
+rangePair = (lo * scale, hi * scale)
+hitPower = config.get('fuelExplosionHitPower',100) * scale
+armorPower = config.get('fuelExplosionArmorPower',5)
 ```
 
 ### F12A

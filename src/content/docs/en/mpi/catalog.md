@@ -131,7 +131,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F038|W001 / R001|stub|direct|candidate · OwnerPlayerViewDirection|
 |F03B|W060 / R060|0x2|1=V|associated · Scripted HUD hint|
 |F04B|W001 / R001|stub|no write found|associated · Unit death event. Death alone does not establish entity destruction.|
-|F04D|W101 / R101|0x3e|1=1 2=32 3=96 4=96 5=96|hypothesis · Unit-triggered explosion|
+|F04D|W101 / R101|0x3e|1=1 2=32 3=96 4=96 5=96|associated · Aircraft explosion event and fuel scaling|
 |F04E|W055 / R055|0x2|1=96|associated · Unit death position|
 |F04F|W007 / R007|0xe|1=8 2=8 3=32|associated · Damage fragment version check|
 |F050|W001 / R001|stub|no write found|hypothesis · Vehicle abandonment or bailout response|

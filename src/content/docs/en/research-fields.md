@@ -9,7 +9,7 @@ title: Research fields and counterexamples
 
 ## 10 · F04D, F04E, F04F and F052
 
-- `F04D` exposes three 96-bit fields that can be read as three little-endian floats. Field 4 is a statistical candidate associated with the source aircraft's near-current position and weakens under time shifts, but it is not a deterministic or bit-exact live coordinate. Field 3 is not a constant unit vector. Field 5 is neither always zero nor always near the source, and field 2 does not consistently resolve to a live object reference.
+- `F04D` On the aircraft explosion path field 2 is a signed fuel entry index. The unit position can feed field 4 directly, but that is specific to the producer. See the MPI member dictionary for the aggregate fallback and queued form.
 - The outer references of `F04E`, `F04F` and `F052` resolve to aircraft, without proving their inner meanings. `F052` is not established as source world velocity, and its leading byte is not reliably a target UID.
 
 ## 11 · F061, F070, F07A and F07C

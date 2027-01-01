@@ -2887,9 +2887,15 @@
      96
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "UnitDoExplosion",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "飞机爆炸事件与燃油缩放",
+   "en": "Aircraft explosion event and fuel scaling",
+   "detailZh": "2.63.0.54 · 一位模式、i32 燃油分项索引、三组 3×f32。死亡和部件损伤都可发送。一条路径依次传上方向、单位世界位置、零向量，其他入口可不同。燃油计算分支中模式为真或索引无效时汇总各组。延后路径入队会用模式覆盖索引低字节，原始字段仍须单独保留。下式给出原生默认参数，带 K 后缀的键不可直接替换。单位及三个向量的通用角色待核。",
+   "detailEn": "2.63.0.54 · One mode bit, an i32 fuel entry index and three f32 triples. Death and part damage can both send it. One producer passes up, unit world position and a zero vector in order. Other producers vary. On the fuel calculation path a set mode or invalid index selects the group sum. Deferred handling replaces the low index byte with the mode when queuing. Preserve the wire value separately. The formula uses native defaults. Keys ending in K cannot be substituted directly. Units and universal vector roles remain open."
   },
   {
    "code": "F04E",
