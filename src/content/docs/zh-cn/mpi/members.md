@@ -376,6 +376,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · F151 的正计数分支调用该通知的发送器。无附加载荷。接收路径使用本地数据计算几何量，不能从包内读取三维坐标或认定实际效果已出现。
 
+### F156 · 单位损伤显示状态与责任对象引用
+
+2.63.0.54 · 掩码 0x02。唯一字段为嵌套流。非空完整记录先读 u8 组号和一位分支，再读 16 位条数。选择位决定是否在公共表之前插入扩展表。缺分支位应标记截断，不能由原生回退行为推定有效的零分支。损伤显示更新可生成此流。分支 1 还可向所属单位提供伤害责任对象。不能从引用直接判定击毁归属。
+
 ### F15B · 舰船电子战状态更新
 
 在通过条件的分支，接收端设置 isElectronicWarfareActive = true、isCapturedByAsm = false。两者构造初始值均为假。这是处理效果，无需追加两个载荷位，也不能据此判定干扰成功。
@@ -509,10 +513,6 @@ fpvShellCameraControlEnabled 初始为假。能力检查通过时取 #1，否则
 ### F155 · 索引与嵌套状态流
 
 2.63.0.54 · 按字段掩码读取 32 位索引和嵌套流。接收路径检查上界、对象类型和归属，索引 0 至 3 有专用槽。内层首字节参与对象分配。不得把完整字段组合视作固定长度。 一处内部查表直接比较完整 16 位值和表长，不能套用低 11 位索引。解析成功才复制临时记录集合，并向相关对象传播。
-
-### F156 · 嵌套流中的两类条件更新
-
-2.63.0.54 · 掩码 0x02。唯一字段为嵌套流。非空完整记录先读 u8 组号和一位分支，再读 16 位条数。两支使用不同的本地数组。缺分支位应标记截断，不能由原生回退行为推定有效的零分支。
 
 ### F160 · 按索引置对象标志
 
@@ -944,17 +944,47 @@ else: controlValue = value
 
 ### F156
 
-按有符号 16 位比较限制本地写入数。组号与对象版本高四位相同才允许写入。分支 1 在条数后多读一个 u16 引用。每项先读存在位，超限项仍需消耗。下式只描述正常完整记录。
+选择位为 1 时先读扩展表，再读公共表。零条扩展记录也要读引用和公共表。每张表按自己的本地容量做有符号 16 位比较。下式按正常完整流遍历，假定声明条数不超过本地容量。版本高四位不符时不写对应数组。
 
 ```text
-limit = min(s16(count), s16(localCount))
-apply = ((group ^ ownerVersion) < 16) and (0 <= i < limit)
-# Per entry, after reading presence
-if branch:
-    word = read_u16() if present else 0xFFFF
+def localLimit(count, localCount):
+    return max(0, min(s16(count), s16(localCount)))
+
+group = read_u8()
+extended = read_bit()
+apply = (group ^ ownerVersion) < 16
+if extended:
+    n1 = read_u16()
+    ref = read_u16()
+    for i in range(n1):
+        word = read_u16() if read_bit() else 65535
+n0 = read_u16()
+for i in range(n0):
+    if read_bit():
+        word, extra = read_bits(4) << 12, read_bits(2)
+    else:
+        word, extra = 65535, 0
+```
+
+以下是发送端公式。n0、n1 是公共表和扩展表条数，m0、m1 是各自存在位为真的条数。公共表的非零小值至少编码为 1。扩展表从基础字扣除归一化累计值，按 f32 计算。聚合方式由条目自身选择，最大值以零为起点。引用为所属单位记录中的 16 位值，接收时排除 65535 和自身，再尝试解析。
+
+```text
+if table == "common":
+    present = (word != 65535 or extra != 0)
+    if present:
+        q4 = 0 if word == 0 else max(1, word >> 12)
+        q2 = extra & 3
+        decodedWord = q4 << 12
 else:
-    word = (read_bits(4) << 12) if present else 0xFFFF
-    extra = read_bits(2) if present else 0
+    total = max([0] + samples) if useMax else sum(samples)
+    ratio = (total + a + b + c + d) / scale if abs(scale) > float32(4e-19) else 0
+    loss = floor(clamp(ratio, 0, 1) * 65535)
+    result = max(0, baseWord - loss)
+    present = result != 65535
+    if present:
+        write_u16(result)
+# Inner bits for n entries with m present, excluding the outer stream wrapper
+bits = 25 + n0 + 6*m0 + (32 + n1 + 16*m1 if extended else 0)
 ```
 
 ### B090

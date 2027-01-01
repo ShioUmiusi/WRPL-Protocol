@@ -6470,14 +6470,14 @@
      "S"
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": "table",
-   "group": "unknown",
-   "zh": "嵌套流中的两类条件更新",
-   "en": "Two conditional updates in a nested stream",
-   "detailZh": "2.63.0.54 · 掩码 0x02。唯一字段为嵌套流。非空完整记录先读 u8 组号和一位分支，再读 16 位条数。两支使用不同的本地数组。缺分支位应标记截断，不能由原生回退行为推定有效的零分支。",
-   "detailEn": "2.63.0.54 · Mask 0x02 selects one nested stream. A complete nonempty record starts with a u8 group, one branch bit and a 16-bit count. Each branch updates a different local array. Flag a missing selector as truncated even though the native path can fall through to the zero branch.",
+   "group": "unit",
+   "zh": "单位损伤显示状态与责任对象引用",
+   "en": "Unit damage visual state and offender reference",
+   "detailZh": "2.63.0.54 · 掩码 0x02。唯一字段为嵌套流。非空完整记录先读 u8 组号和一位分支，再读 16 位条数。选择位决定是否在公共表之前插入扩展表。缺分支位应标记截断，不能由原生回退行为推定有效的零分支。损伤显示更新可生成此流。分支 1 还可向所属单位提供伤害责任对象。不能从引用直接判定击毁归属。",
+   "detailEn": "2.63.0.54 · Mask 0x02 selects one nested stream. A complete nonempty record starts with a u8 group, one branch bit and a 16-bit count. The selector controls an extension before the mandatory common table. Flag a missing selector as truncated even though the native path can fall through to the zero branch. Damage visual updates can produce this stream. Branch 1 can also supply an offender to the owning unit. The reference alone does not establish kill credit.",
    "nativeMembers": []
   },
   {

@@ -376,6 +376,10 @@ After object checks, isPeriscopeEnabled = bool(#1) AND periscopeCanBeEnabled. Bo
 
 2.63.0.54 · The positive-count branch of F151 invokes this sender. No extra payload. The receiver computes geometry from local data. This packet provides no coordinates and does not prove a visible effect.
 
+### F156 · Unit damage visual state and offender reference
+
+2.63.0.54 · Mask 0x02 selects one nested stream. A complete nonempty record starts with a u8 group, one branch bit and a 16-bit count. The selector controls an extension before the mandatory common table. Flag a missing selector as truncated even though the native path can fall through to the zero branch. Damage visual updates can produce this stream. Branch 1 can also supply an offender to the owning unit. The reference alone does not establish kill credit.
+
 ### F15B · Ship electronic warfare state update
 
 The gated branch sets isElectronicWarfareActive = true and isCapturedByAsm = false. Both start false. These effects consume no extra payload bits and do not prove successful interference.
@@ -509,10 +513,6 @@ A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes f
 ### F155 · Index and nested state stream
 
 2.63.0.54 · A field mask selects a 32-bit index and a nested stream. The handler checks bounds, type and ownership. Slots 0 through 3 have a dedicated path. The first inner byte contributes to allocation. Do not assume a fixed full-field layout. An internal lookup compares the entire 16-bit value with the table size. Do not mask it to 11 bits. A successful parse copies the temporary records and propagates them to related objects.
-
-### F156 · Two conditional updates in a nested stream
-
-2.63.0.54 · Mask 0x02 selects one nested stream. A complete nonempty record starts with a u8 group, one branch bit and a 16-bit count. Each branch updates a different local array. Flag a missing selector as truncated even though the native path can fall through to the zero branch.
 
 ### F160 · Set object flag by index
 
@@ -944,17 +944,47 @@ else: controlValue = value
 
 ### F156
 
-The local update count uses signed 16-bit comparisons. The high nibble of the group must match that of the owner version. Branch 1 adds a u16 reference after the count. Each entry begins with a presence bit. Consume surplus entries as well. The rule below covers complete records.
+Selector 1 adds an extended table before the common table. Even an empty extended table includes the reference and is followed by the common count. Each local loop uses signed 16-bit comparisons against its own capacity. This traversal assumes valid counts within capacity. A version high-nibble mismatch suppresses array updates.
 
 ```text
-limit = min(s16(count), s16(localCount))
-apply = ((group ^ ownerVersion) < 16) and (0 <= i < limit)
-# Per entry, after reading presence
-if branch:
-    word = read_u16() if present else 0xFFFF
+def localLimit(count, localCount):
+    return max(0, min(s16(count), s16(localCount)))
+
+group = read_u8()
+extended = read_bit()
+apply = (group ^ ownerVersion) < 16
+if extended:
+    n1 = read_u16()
+    ref = read_u16()
+    for i in range(n1):
+        word = read_u16() if read_bit() else 65535
+n0 = read_u16()
+for i in range(n0):
+    if read_bit():
+        word, extra = read_bits(4) << 12, read_bits(2)
+    else:
+        word, extra = 65535, 0
+```
+
+Sender formulas follow. n0 and n1 count common and extended entries. m0 and m1 count present entries in each. Small positive words in the common table encode to at least 1. The extension subtracts a normalized accumulation from a base word using f32 arithmetic. Each entry selects the reduction mode. Maximum starts at zero. The 16-bit reference comes from the owner record. The receiver excludes 65535 and self before resolution.
+
+```text
+if table == "common":
+    present = (word != 65535 or extra != 0)
+    if present:
+        q4 = 0 if word == 0 else max(1, word >> 12)
+        q2 = extra & 3
+        decodedWord = q4 << 12
 else:
-    word = (read_bits(4) << 12) if present else 0xFFFF
-    extra = read_bits(2) if present else 0
+    total = max([0] + samples) if useMax else sum(samples)
+    ratio = (total + a + b + c + d) / scale if abs(scale) > float32(4e-19) else 0
+    loss = floor(clamp(ratio, 0, 1) * 65535)
+    result = max(0, baseWord - loss)
+    present = result != 65535
+    if present:
+        write_u16(result)
+# Inner bits for n entries with m present, excluding the outer stream wrapper
+bits = 25 + n0 + 6*m0 + (32 + n1 + 16*m1 if extended else 0)
 ```
 
 ### B090
