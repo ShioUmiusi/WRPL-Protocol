@@ -130,3 +130,13 @@ The radar shared update uses these branches in state 0x40 with the tracking swit
 - Without range, take height h from the supplied reference point. Use `k = (h - P.y) / L.y` when `abs(L.y) > 4e-19`, otherwise zero. Set `A = (P.x + k L.x, h, P.z + k L.z)`, then `B = V + (A - P) × W - L dot(V,L)`. The near-horizontal branch still writes h.
 
 See [sensor track records](../sensors/) for the origin and wraparound of radar v14. Carrying a UID and using tracking vectors are independent conditions.
+
+## Radar datalink lookup after launch
+
+Client 2.63.0.54 copies the shared radar slot serial into projectile state. These rules cover the corresponding inertial update path. Configuration comes from inertialGuidance or the parent when that block is absent.
+
+1. datalink defaults off. When enabled, keepDatalinkChannelsForLast chooses between two supplied counts. False (default) selects the first. Scan only if the chosen count is below datalinkChannelsMax (default 32).
+2. Check source mask, triggerNo compatibility and hasDist in array order. With reconnectDatalink false (default), require v14 to equal the saved serial. With it enabled, require v12 radarIllumination instead. Take the first eligible record. Neither path requires v13 or automatically rebinds by v15.
+3. A hit with hasAimPos can supply v4. A miss establishes only that this lookup found no eligible designation. It does not establish projectile destruction, loss of inertial navigation or autonomous acquisition.
+
+For example, serials 37 and 42 refer to the same object with 42 selected. A default lookup holding 37 can still use unselected 37. If only 42 remains, that lookup misses. See [record marking and capacity](../sensors/).

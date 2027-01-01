@@ -49,3 +49,13 @@ This radar path in client 2.63.0.54 uses three identifiers. The sensor slot come
 ### TWS, selection and lock
 
 Resolve scanPattern and signal independently in the slot configuration. A scan definition with `tws=true` marks TWS mode. Its list may be empty, contain multiple contacts or have no selection. Keep the tail selection and designation v13 separate. A signal with `track=true` marks sensor tracking mode. A single contact alone cannot establish lock. Report a tracked object only with an explicit reference. [Seeker TRACKING](../seeker/) is a separate state.
+
+## Weapon target marking and multiple designations
+
+In the 2.63.0.54 radar path, a local track flag can admit an unselected record to designation output alongside selected records. “Weapon target mark” describes its use. It adds no bit to the contact list. Validity checks, source filters and the eight-entry limit still apply.
+
+- One radar slot path dispatches the designation serial with lockAfterLaunch disabled. With it enabled, projectile initialization dispatches the saved serial. Dispatch visits sensors. The radar implementation compares local serials.
+- Zero skips the marking loop. Otherwise mark every matching serial and count already marked records with different serials. If this count is positive and reaches weaponTargetsMax, clear the first of those records with the smallest unsigned serial. Capacity is checked even on a miss. Wraparound breaks chronological ordering.
+- weaponTargetsMax defaults to 32. The APG-71 configuration sets 6. The comparison score adds `marked ? weaponTargetPriority : 0`, defaulting to zero. Removing the record discards its flag. Clearing on every selection change or projectile termination has not been established.
+
+[Projectile datalink](../seeker/) has its own channel check. The contact list alone cannot reconstruct every mark.

@@ -130,3 +130,13 @@ const timedOut = elapsed > Math.fround(0.5) // postArretTimeOut
 - 无距离时取传入参考点的高度 h。若 `abs(L.y) > 4e-19`，取 `k = (h - P.y) / L.y`，否则 k 为零。置 `A = (P.x + k L.x, h, P.z + k L.z)`，再算 `B = V + (A - P) × W - L dot(V,L)`。近水平分支仍写 h。
 
 [传感器跟踪记录](../sensors/)给出雷达指定 v14 的产生和回绕规则。携带 UID 与采用跟踪向量是独立条件。
+
+## 雷达发射后的数据链查询
+
+客户端 2.63.0.54 将雷达槽共享状态中的编号复制到弹上。下列规则用于启用惯导的相应更新路径。配置从 inertialGuidance 子块读取，缺少子块时用外层配置。
+
+1. datalink 缺省关闭。开启后，按 keepDatalinkChannelsForLast 选取两个输入计数之一，缺省 false 取第一个。仅当所取值小于 datalinkChannelsMax（缺省 32）时扫描指定表。
+2. 按数组顺序检查来源掩码、triggerNo 兼容性和 hasDist。reconnectDatalink 缺省 false，要求 v14 等于保存编号。开启时改要求 v12 radarIllumination。取首个合格项。两条路径均不要求 v13，也不按 v15 自动改绑。
+3. 命中时若 hasAimPos 为真，可使用 v4。查询失败只能判定这次没有合格指定，不能推断弹已销毁、立即失去惯导或已经自主锁定。
+
+例如，编号 37 与 42 同指一个目标，42 被选中。保存 37 的默认查询仍可取未选中的 37。若只剩 42，原查询失配。参见[记录标记与容量](../sensors/)。
