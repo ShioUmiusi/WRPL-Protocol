@@ -171,8 +171,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F096|W001 / R001|stub|no write found|associated · Mission waypoint marker removal|
 |F097|W001 / R001|stub|no write found|associated · Capture-state reset|
 |F099|W008 / R008|stream|—|associated · Unit-linked effect batch|
-|F09A|W008 / R008|stream|—|hypothesis · Hit point synchronization via reflection. The 21-byte variant also occurs on tanks and ships and does not establish a launch or a change in hit points.|
-|F09B|W008 / R008|stream|—|candidate · DvmUnreliableHpReflectionReply|
+|F09A|W008 / R008|stream|—|associated · Damage model part state delta|
+|F09B|W008 / R008|stream|—|associated · Part delta baseline acknowledgement|
 |F09C|W002 / R002|0x1e|1=64 2=V 3=V 4=32|associated · Weapon inventory count adjustment|
 |F09D|W098 / R098|0xe|1=64 2=32 3=32|associated · Local player modification update|
 |F09E|W001 / R001|stub|no write found|associated · Airfield rearm request|
@@ -203,7 +203,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0C8|W041 / R041|0x2|1=T|candidate · UseOrderRequest|
 |F0C9|W025 / R023|0x2|1=8|associated · Order request response|
 |F0CA|W104 / R104|0x6|1=16 2=1|associated · Prepare to assist repair|
-|F0CB|W008 / R008|stream|—|candidate · DvmDamageDataForReferee|
+|F0CB|W008 / R008|stream|—|associated · Damage model snapshot|
 |F0CC|W112 / R112|0xfe|1=128 2=96 3=96 4=16 5=32 6=1 7=E|associated · Unit view directions and reference state|
 |F0CF|W124 / R124|0x1e|1=8 2=96 3=1 4=1|associated · Recovery state and per-slot geometry update|
 |F0D2|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|associated · Order winner result|

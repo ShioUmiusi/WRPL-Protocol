@@ -1830,8 +1830,8 @@
     "nativeMembers": [],
     "zh": "回放损伤模型部件快照",
     "en": "Replay damage model part snapshot",
-    "detailZh": "2.63.0.54 · DamageableVisualModel。先读 u8 对象标签，再读 1 位元部件段存在标志。存在时读 i16 元部件数和 u16 致损者 UID，每项先读 1 位，有值读 u16，否则还原 65535。UID 非 65535 且与原值不同时才进入致损者更新路径。随后必读 i16 常规部件数，每项 0 还原 (65535,0)，1 则读 4 位状态和 2 位附加状态。计数按非负值解析，段间不对齐。标签高四位不同会跳过相应部件写回。附加状态枚举未定。",
-    "detailEn": "2.63.0.54 · DamageableVisualModel. Read a u8 object tag and a one-bit meta-part gate. If set, read an i16 meta-part count and a u16 offender UID. Each entry has a presence bit and a u16 if present, otherwise 65535. A changed UID other than 65535 enters offender processing. Always read an i16 regular part count. A zero flag restores (65535,0), a one introduces a four-bit state and two auxiliary bits. Use nonnegative counts without realignment. A high-nibble tag mismatch skips corresponding part writes. Auxiliary enum names remain open."
+    "detailZh": "2.63.0.54 · DamageableVisualModel。先读 u8 单位版本，再读 1 位元部件段存在标志。存在时读 i16 元部件数和 u16 致损者 UID，每项先读 1 位，有值读 u16，否则还原 65535。UID 非 65535 且与原值不同时才进入致损者更新路径。随后必读 i16 常规部件数，每项 0 还原 (65535,0)，1 则读 4 位状态和 2 位附加状态。计数按非负值解析，段间不对齐。标签高四位不同会跳过相应部件写回。附加状态枚举未定。",
+    "detailEn": "2.63.0.54 · DamageableVisualModel. Read a u8 unit version tag and a one-bit meta-part gate. If set, read an i16 meta-part count and a u16 offender UID. Each entry has a presence bit and a u16 if present, otherwise 65535. A changed UID other than 65535 enters offender processing. Always read an i16 regular part count. A zero flag restores (65535,0), a one introduces a four-bit state and two auxiliary bits. Use nonnegative counts without realignment. A high-nibble tag mismatch skips corresponding part writes. Auxiliary enum names remain open."
   },
   "F11A": {
     "group": "unit",
@@ -1859,5 +1859,32 @@
     "en": "Replay per-unit typed snapshot",
     "detailZh": "2.63.0.54 · 直接解压，读 u16 单位数。每项为变长单位槽、1 位状态、u32 位长、u16 类型和分型内容。位长含类型。状态写回单位标志位 2，清零时另清位 24。类型不符或对象缺失时按长度跳过内容。单位列表后还有独立槽表，不能把余量都当填充。尾表保存地面模型同步使用的单位增量历史，以槽号索引。活跃槽写入 13 位序号及 32 个独立位流，空流也写长度。槽表长度不要求等于前面的单位数。 101431 已核对的类型 0 读取航空武器组三位状态，类型 3 和 8 读取武器槽表。地面记录按槽顺序读取，索引和武器键都匹配才应用。时间差允许为负，零也可能是写端缺省值。键不能直接套用挂载触发器枚举。",
     "detailEn": "2.63.0.54 · Decompress directly and read a u16 unit count. Each entry carries a variable slot, a state bit, a u32 bit length, a u16 type and typed data. The length includes the type. State updates unit flag bit 2. Zero also clears bit 24. Skip the body by length on a missing unit or type mismatch. A separate slot table follows the unit list. It stores per-unit delta history used by ground model synchronization. Active slots hold a 13-bit sequence and 32 individual streams, including lengths for empty streams. Slot count is independent of the earlier unit count. In the checked 101431 sequence type 0 carries three aircraft weapon group flags. Types 3 and 8 carry a weapon slot list. Read ground entries in slot order and apply only on matching slot and weapon key. Negative time differences are valid and zero can be a writer default. Do not substitute the loadout trigger enum for the key."
+  },
+  "F09A": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "损伤模型部件状态增量",
+    "en": "Damage model part state delta",
+    "detailZh": "2.63.0.54 · 解内层位流，首 i32 绝对值为解包位数。正值用 LZ4 原始块，负值直接取字节。尾部三个小端 32 位字分别为带模式的长度、基线序号、当前序号。先还原基线再读部件。基线只在同一对象生命周期内有效。21 字节实例可仅替换一个字节，不能由长度推断发射或扣血。",
+    "detailEn": "2.63.0.54 · Inside the nested stream the magnitude of the first i32 is the unpacked bit count. Positive selects a raw LZ4 block, negative literal bytes. The final three little-endian words encode size and mode, base sequence and current sequence. Reconstruct before parsing parts. Scope history to one object lifetime. A 21-byte example can replace just one byte, without implying a launch or health loss."
+  },
+  "F09B": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "部件增量基线回执",
+    "en": "Part delta baseline acknowledgement",
+    "detailZh": "2.63.0.54 · 内层 u32 对应 F09A 序号。成功存入历史后回当前序号，旧包回最新已存序号，基线缺失回零。非零回执按序号查找历史槽，命中才更新基线索引。",
+    "detailEn": "2.63.0.54 · The nested u32 refers to F09A history. Reply with the new sequence after storing it, the latest stored sequence for stale input, or zero for a missing base. A nonzero reply updates the baseline index only on a matching history slot."
+  },
+  "F0CB": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "损伤模型分型快照",
+    "en": "Damage model snapshot",
+    "detailZh": "2.63.0.54 · 与 F13B 共用损伤模型写入和应用函数。内层依次为单位版本、可选元部件与致损者、常规部件。按 F13B 读，不能套用 F09A 增量。共享格式不能确定接收者的裁判身份。",
+    "detailEn": "2.63.0.54 · Shares the damage model writer and application function with F13B. Read a unit version, optional meta-parts and offender, then regular parts as in F13B. No F09A delta wrapper. A common layout does not establish a referee recipient."
   }
 }

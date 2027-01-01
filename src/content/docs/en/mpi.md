@@ -22,7 +22,7 @@ For the masked-width-table layout, read its relative offset at `+0` (`u16`) and 
 | `F0E9` / `F133` | Hit effects / explosion notification. Match the full entity ID (EID) against weapon state. |
 | `F078` † | Reward or streak. For object `0x5802`, read the token length at `+7 u8`, then the token (e.g. `hidden_kill`). Keep trailing bytes separate. |
 
-The function of `F09A` remains tentative. Use the [signed inner length](../framing/) to select the plain or LZ4 branch. Timing alone cannot establish HP changes, lock-on or launch.
+`F09A` carries [damage model part deltas](./members/#f09a). Use the [signed inner length](../framing/) to select the plain or LZ4 branch. Timing alone cannot establish HP changes, lock-on or launch.
 
 ## Units and weapons
 

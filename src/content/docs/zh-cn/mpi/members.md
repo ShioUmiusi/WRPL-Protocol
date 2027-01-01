@@ -392,6 +392,14 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 每项 225 位。依次为 32 位单位表索引、位置 3×f32、两个 i32 效果索引、1 位标志、f32 时间值。末项紧跟标志，无字节对齐。标志保存在效果记录中，具体名称未定。
 
+### F09A · 损伤模型部件状态增量
+
+2.63.0.54 · 解内层位流，首 i32 绝对值为解包位数。正值用 LZ4 原始块，负值直接取字节。尾部三个小端 32 位字分别为带模式的长度、基线序号、当前序号。先还原基线再读部件。基线只在同一对象生命周期内有效。21 字节实例可仅替换一个字节，不能由长度推断发射或扣血。
+
+### F09B · 部件增量基线回执
+
+2.63.0.54 · 内层 u32 对应 F09A 序号。成功存入历史后回当前序号，旧包回最新已存序号，基线缺失回零。非零回执按序号查找历史槽，命中才更新基线索引。
+
 ### F09C · 武器经济库存增减
 
 2.63.0.54 · 依次是 64 位经济状态匹配键、两个有序查找字符串和 i32 数量变化。字符串按字节计长，使用低组在前的 7/7/2 位变长长度，省略结尾零。匹配键不符或查找失败时跳过。
@@ -463,6 +471,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F0CA · 协助修理的准备请求
 
 2.63.0.54 · 字段 1 为受助单位引用 repairAssistee，线上 u16，空指针写 0xffff。接收端先查对象，不能把线上编号直接当作脚本 EID。字段 2 是期望状态。通过资格检查后与当前 repairAssistee 的布尔状态比较。不同且准备计时值非正时加载配置时长，相同且计时值为正时取消为 −1。计时属性为 prepareRepairAssisteeTime。请求不保证实际执行。
+
+### F0CB · 损伤模型分型快照
+
+2.63.0.54 · 与 F13B 共用损伤模型写入和应用函数。内层依次为单位版本、可选元部件与致损者、常规部件。按 F13B 读，不能套用 F09A 增量。共享格式不能确定接收者的裁判身份。
 
 ### F0CC · 单位观察方向与参考对象状态
 
@@ -634,7 +646,7 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 ### F13B · 回放损伤模型部件快照
 
-2.63.0.54 · DamageableVisualModel。先读 u8 对象标签，再读 1 位元部件段存在标志。存在时读 i16 元部件数和 u16 致损者 UID，每项先读 1 位，有值读 u16，否则还原 65535。UID 非 65535 且与原值不同时才进入致损者更新路径。随后必读 i16 常规部件数，每项 0 还原 (65535,0)，1 则读 4 位状态和 2 位附加状态。计数按非负值解析，段间不对齐。标签高四位不同会跳过相应部件写回。附加状态枚举未定。
+2.63.0.54 · DamageableVisualModel。先读 u8 单位版本，再读 1 位元部件段存在标志。存在时读 i16 元部件数和 u16 致损者 UID，每项先读 1 位，有值读 u16，否则还原 65535。UID 非 65535 且与原值不同时才进入致损者更新路径。随后必读 i16 常规部件数，每项 0 还原 (65535,0)，1 则读 4 位状态和 2 位附加状态。计数按非负值解析，段间不对齐。标签高四位不同会跳过相应部件写回。附加状态枚举未定。
 
 ### F13D · 地面载具残骸切除随机种子
 
@@ -2411,6 +2423,49 @@ repeat count without alignment:
   when timing is exported: deltaSeconds = f32(weaponTime - f32(senderTime))
   on matching weapon: weaponTime = f32(f32(receiverTime) + deltaSeconds)
 count 3 -> recordBits 219, excluding slot, state and length prefix
+```
+
+### F09A
+
+损伤模型部件状态增量
+
+```text
+outer varU32 validBits then nested bytes
+i32 signedBits, decodedBytes = abs(signedBits) / 8
+decoded = data || i32 size || u32 base || u32 seq
+payloadBits = size < 0 ? ~size : size
+decodedBytes = ceil(payloadBits/8) + 12
+base == 0: use full data
+base != 0 and size >= 0: XOR overlapping valid bits with history[base]
+base != 0 and size < 0: copy history[base], then apply (u16 byteIndex, u8 replacement) triples
+size = -1 -> no replacements, -25 -> one replacement
+missing base -> unresolved
+reconstructed = u8 unitVersion, varU32 N, varU32 M
+N parts: u16 state, bit flag (bit 1 of part flags)
+M auxiliary entries: u64 key, varU16 value
+u8 updateCounter, then byte padding
+part flags = (oldFlags & 253) + 2 * flag
+```
+
+### F09B
+
+部件增量基线回执
+
+```text
+u32 ackSequence
+stale: ackSequence = latestStored
+missing base: ackSequence = 0
+stored: ackSequence = seq
+```
+
+### F0CB
+
+损伤模型分型快照
+
+```text
+F0CB inner = F13B inner
+part absent -> (65535,0)
+part present -> (readBits(4) << 12, readBits(2))
 ```
 
 ### F12A

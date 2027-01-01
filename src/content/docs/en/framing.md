@@ -58,6 +58,8 @@ print(record["a"], hex(record["w"]), record["z"])  # 1 0xa1b2c300 0
 
 ## F09A plain and LZ4 branches
 
+After unpacking, split off the final 12 bytes before parsing the [delta and acknowledgement](../mpi/members/#f09a). The outer sign selects compression. A separate signed word in this trailer selects byte replacement or the full/XOR path.
+
 The outer ULEB128 count N includes the inner length word. Observed child streams end on a byte boundary. Read a signed little-endian i32 S at the child start and treat the remaining bytes as a single block.
 
 | Condition | Read | Check |

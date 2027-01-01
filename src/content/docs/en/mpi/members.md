@@ -392,6 +392,14 @@ The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies
 
 2.63.0.54 · Each 225-bit record carries a 32-bit unit table index, 3×f32 position, two i32 effect indices, a one-bit flag and an f32 time value. No byte alignment follows the flag. The effect record stores the flag. Its precise name remains open.
 
+### F09A · Damage model part state delta
+
+2.63.0.54 · Inside the nested stream the magnitude of the first i32 is the unpacked bit count. Positive selects a raw LZ4 block, negative literal bytes. The final three little-endian words encode size and mode, base sequence and current sequence. Reconstruct before parsing parts. Scope history to one object lifetime. A 21-byte example can replace just one byte, without implying a launch or health loss.
+
+### F09B · Part delta baseline acknowledgement
+
+2.63.0.54 · The nested u32 refers to F09A history. Reply with the new sequence after storing it, the latest stored sequence for stale input, or zero for a missing base. A nonzero reply updates the baseline index only on a matching history slot.
+
 ### F09C · Weapon inventory count adjustment
 
 2.63.0.54 · The fields are a 64-bit economy state match key, two ordered lookup strings and an i32 count change. Strings use a low-group-first 7/7/2-bit variable byte length, excluding the trailing null. A key mismatch or failed lookup skips the update.
@@ -463,6 +471,10 @@ Both fields are one bit. After mode and mission checks, add one to #2 to obtain 
 ### F0CA · Prepare to assist repair
 
 2.63.0.54 · Field 1 references the unit receiving help (repairAssistee). The wire value is u16 with 0xffff for a null pointer. The receiver resolves the object first. Do not use the wire number directly as a script EID. Field 2 is a desired state. After eligibility checks it is compared with the current Boolean state of repairAssistee. A change starts a nonpositive timer at the configured duration. A match cancels a positive timer to −1. The timer is prepareRepairAssisteeTime. Execution is not guaranteed.
+
+### F0CB · Damage model snapshot
+
+2.63.0.54 · Shares the damage model writer and application function with F13B. Read a unit version, optional meta-parts and offender, then regular parts as in F13B. No F09A delta wrapper. A common layout does not establish a referee recipient.
 
 ### F0CC · Unit view directions and reference state
 
@@ -634,7 +646,7 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 
 ### F13B · Replay damage model part snapshot
 
-2.63.0.54 · DamageableVisualModel. Read a u8 object tag and a one-bit meta-part gate. If set, read an i16 meta-part count and a u16 offender UID. Each entry has a presence bit and a u16 if present, otherwise 65535. A changed UID other than 65535 enters offender processing. Always read an i16 regular part count. A zero flag restores (65535,0), a one introduces a four-bit state and two auxiliary bits. Use nonnegative counts without realignment. A high-nibble tag mismatch skips corresponding part writes. Auxiliary enum names remain open.
+2.63.0.54 · DamageableVisualModel. Read a u8 unit version tag and a one-bit meta-part gate. If set, read an i16 meta-part count and a u16 offender UID. Each entry has a presence bit and a u16 if present, otherwise 65535. A changed UID other than 65535 enters offender processing. Always read an i16 regular part count. A zero flag restores (65535,0), a one introduces a four-bit state and two auxiliary bits. Use nonnegative counts without realignment. A high-nibble tag mismatch skips corresponding part writes. Auxiliary enum names remain open.
 
 ### F13D · Ground vehicle wreck separation seed
 
@@ -2411,6 +2423,49 @@ repeat count without alignment:
   when timing is exported: deltaSeconds = f32(weaponTime - f32(senderTime))
   on matching weapon: weaponTime = f32(f32(receiverTime) + deltaSeconds)
 count 3 -> recordBits 219, excluding slot, state and length prefix
+```
+
+### F09A
+
+Damage model part state delta
+
+```text
+outer varU32 validBits then nested bytes
+i32 signedBits, decodedBytes = abs(signedBits) / 8
+decoded = data || i32 size || u32 base || u32 seq
+payloadBits = size < 0 ? ~size : size
+decodedBytes = ceil(payloadBits/8) + 12
+base == 0: use full data
+base != 0 and size >= 0: XOR overlapping valid bits with history[base]
+base != 0 and size < 0: copy history[base], then apply (u16 byteIndex, u8 replacement) triples
+size = -1 -> no replacements, -25 -> one replacement
+missing base -> unresolved
+reconstructed = u8 unitVersion, varU32 N, varU32 M
+N parts: u16 state, bit flag (bit 1 of part flags)
+M auxiliary entries: u64 key, varU16 value
+u8 updateCounter, then byte padding
+part flags = (oldFlags & 253) + 2 * flag
+```
+
+### F09B
+
+Part delta baseline acknowledgement
+
+```text
+u32 ackSequence
+stale: ackSequence = latestStored
+missing base: ackSequence = 0
+stored: ackSequence = seq
+```
+
+### F0CB
+
+Damage model snapshot
+
+```text
+F0CB inner = F13B inner
+part absent -> (65535,0)
+part present -> (readBits(4) << 12, readBits(2))
 ```
 
 ### F12A
