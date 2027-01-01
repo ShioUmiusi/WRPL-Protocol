@@ -168,6 +168,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero in #1 can request fullExploded. The nonnegative path can also request deathEffectDamaged if (flags & 0x18008) == 0x18008. Both start false and have additional state gates. In 2.63.0.54 one unitDamage path requires doExplosion and further unit checks. This condition is not a wire field.
 
+### F01A · Single-shot trigger group and member selection
+
+2.63.0.54 · Both fields occupy 32 bits. #1 selects a weapon trigger group. Signed #2 selects traversal of the group at −1 or restricts processing to a matching member ordinal otherwise. Individual state checks still apply. The ordinal is not a global entity ID. Traversal does not guarantee that every member fires.
+
 ### F031 · Damage part state update
 
 2.63.0.54 · A zero u32 part key can resolve to body_dm. The second u32 feeds a downstream hash. Old states 2 through 15 skip the update. Two single bits follow. The first selects the new state and the second goes separately to the callback.
@@ -307,6 +311,10 @@ No additional payload. After object checks and a matching record, healingCrewPar
 ### F0FA · Conditional rewrite of the refueling summary flag
 
 2.63.0.54 · No extra payload. A local flag must already equal one, with additional checks. The handler writes one again. The same flag contributes to the F0F9 condition and F077 bit 2. This path cannot switch zero to one or establish a fuel increment.
+
+### F0FB · Ship single-shot request with turret grouping
+
+2.63.0.54 · The bit comes from the ship option USEROPT_SINGLE_SHOT_BY_TURRET (singleShotByTurret). After state checks and weapon selection, the receiver can issue F01A. A set bit requests the selected trigger group and a clear bit specifies a member. No target, ammunition type or actual shot count is encoded.
 
 ### F0FF · Ship steam effect state
 
@@ -553,10 +561,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 ### F06F · Receipt marker and latest flag
 
 2.63.0.54 · Field 1 is one bit. Each application sets a receipt marker and replaces a separate slot with the current bit. A zero bit leaves the receipt marker set. Its later use is unresolved. FlightModelWrap is the receiving object. No specific engine or propeller state has been established for either local slot.
-
-### F0FB · Event argument override
-
-A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes from a related record. Argument meaning unresolved.
 
 ### F153 · Client message with unresolved purpose
 
@@ -1324,6 +1328,30 @@ The mask applies to the verified target-selection sender only. The receiver boun
 ```text
 targetIndex = objectRef16 & 0x7ff
 lookupAllowed = field1 and u32(field2) < objectCount
+```
+
+### F0FB
+
+Verified send gate and separate update step for finite inputs. The oneShotCooldown fallback is 0.5 in the same time units as the update step. The countdown may cross zero. The request carries the option bit while the cooldown stays local.
+
+```text
+# send path, subject to other gates
+if remaining <= 0:
+    submit(singleShotByTurret)
+    remaining = oneShotCooldown
+# separate update
+if remaining >= 0:
+    remaining = f32(remaining - step)
+```
+
+### F01A
+
+Field construction from F0FB and the receiver selection predicate.
+
+```text
+group = selected.trigger
+member = -1 if singleShotByTurret else selected.ordinal
+matches = member == -1 or candidate.ordinal == member
 ```
 
 ### F12A

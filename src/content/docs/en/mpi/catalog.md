@@ -115,7 +115,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F016|W011 / R020|0x2|1=32|hypothesis · Ground explosion smoke effect|
 |F017|W011 / R020|0x2|1=32|hypothesis · Ground explosion fire effect|
 |F018|W001 / R001|stub|no write found|hypothesis · Switch to inactive state|
-|F01A|W012 / R011|0x6|1=32 2=32|hypothesis · Reliable single-shot request|
+|F01A|W012 / R011|0x6|1=32 2=32|associated · Single-shot trigger group and member selection|
 |F01B|W023 / R021|0x6|1=8 2=8|hypothesis · Firing-related state|
 |F01C|W025 / R023|0x2|1=8|associated · Cease-fire event. Events can repeat, so counting them cannot establish shot counts.|
 |F026|W116 / R116|0xe|1=32 2=32 3=1|hypothesis · Restricted turret traverse|
@@ -231,7 +231,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0F8|W019 / R014|custom|8 → 32 → S|associated · Object physics state (short layout)|
 |F0F9|W001 / R001|stub|no write found|associated · Refueling-related notification|
 |F0FA|W001 / R001|stub|no write found|associated · Conditional rewrite of the refueling summary flag|
-|F0FB|W028 / R027|0x2|1=1|unknown · Event argument override|
+|F0FB|W028 / R027|0x2|1=1|associated · Ship single-shot request with turret grouping|
 |F0FD|W028 / R027|0x2|1=1|candidate · UnitRequestChangeShotFreq|
 |F0FF|W011 / R020|0x2|1=32|associated · Ship steam effect state|
 |F100|W028 / R027|0x2|1=1|associated · Separate engine controls|

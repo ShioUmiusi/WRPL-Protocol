@@ -168,6 +168,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 #1 按 i32 判断，#2 由 16 位选择字与 32 位数据组成。仅 #1 为 0 时才可能申请置位 fullExploded。非负分支在对象标志满足 (flags & 0x18008) == 0x18008 时还可能申请置位 deathEffectDamaged。两者初始为假，均有额外状态检查。 2.63.0.54 的 unitDamage 路径要求 doExplosion 为真，再经单位状态检查才可能发送。该条件不是线上字段。
 
+### F01A · 单发请求的触发组与成员选择
+
+2.63.0.54 · 两项各 32 位。#1 选择武器触发组。#2 按有符号数解释，−1 表示遍历该组，其他值只处理序号匹配的成员。成员仍有各自的状态检查。组内序号不等于全局实体编号，遍历整组也不保证全部开火。
+
 ### F031 · 损伤部件状态更新
 
 2.63.0.54 · u32 部件键为零时可回退 body_dm。第二个 u32 参与下游哈希。旧状态在 2 至 15 时跳过。随后两个标志各占一位。第一位选择新状态，第二位独立交给回调。
@@ -307,6 +311,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F0FA · 加油汇总标志的条件重写
 
 2.63.0.54 · 无附加载荷。该路径要求本地标志原本为 1，另有状态条件。通过后重新写 1。同一标志参与 F0F9 条件及 F077 的 bit2。不能靠此消息把 0 变为 1，不能推断燃油增量。
+
+### F0FB · 舰船单发请求的按炮塔选项
+
+2.63.0.54 · 一位载荷来自舰船设置 USEROPT_SINGLE_SHOT_BY_TURRET（singleShotByTurret）。接收端通过对象状态检查并选出候选武器后，可继续生成 F01A。置位时请求所选触发组，清零时指定组内成员。报文不携带目标、弹种或实际发射数。
 
 ### F0FF · 舰船蒸汽特效状态
 
@@ -553,10 +561,6 @@ fpvShellCameraControlEnabled 初始为假。能力检查通过时取 #1，否则
 ### F06F · 接收标记和最近一次标志
 
 2.63.0.54 · 字段 1 为一位。每次处理将接收标记置 1，另一个槽覆盖为当前位。收到 0 不清除接收标记。后续业务消费者待核。接收宿主为 FlightModelWrap。尚无证据将两个本地槽对应到具体发动机或螺旋桨状态。
-
-### F0FB · 事件参数覆盖选择
-
-#1 非零时将后续参数设为 −1，否则取关联记录中的值。参数名称待核。
 
 ### F153 · 客户端消息，业务未定
 
@@ -1324,6 +1328,30 @@ if not rejectNaN and field4 == 0 and recordUpdateAllowed:
 ```text
 targetIndex = objectRef16 & 0x7ff
 lookupAllowed = field1 and u32(field2) < objectCount
+```
+
+### F0FB
+
+已核实的发送门和独立更新步骤，按有限值计算。oneShotCooldown 配置缺省值为 0.5，使用与更新步长相同的时间单位。倒计时可跨过零。选项值随请求传输，冷却值留在本地。
+
+```text
+# send path, subject to other gates
+if remaining <= 0:
+    submit(singleShotByTurret)
+    remaining = oneShotCooldown
+# separate update
+if remaining >= 0:
+    remaining = f32(remaining - step)
+```
+
+### F01A
+
+从 F0FB 分支生成字段及接收端筛选条件。
+
+```text
+group = selected.trigger
+member = -1 if singleShotByTurret else selected.ordinal
+matches = member == -1 or candidate.ordinal == member
 ```
 
 ### F12A

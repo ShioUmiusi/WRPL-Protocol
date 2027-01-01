@@ -2300,9 +2300,15 @@
      32
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "GmDoSingleShotReliable",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "单发请求的触发组与成员选择",
+   "en": "Single-shot trigger group and member selection",
+   "detailZh": "2.63.0.54 · 两项各 32 位。#1 选择武器触发组。#2 按有符号数解释，−1 表示遍历该组，其他值只处理序号匹配的成员。成员仍有各自的状态检查。组内序号不等于全局实体编号，遍历整组也不保证全部开火。",
+   "detailEn": "2.63.0.54 · Both fields occupy 32 bits. #1 selects a weapon trigger group. Signed #2 selects traversal of the group at −1 or restricts processing to a matching member ordinal otherwise. Individual state checks still apply. The ordinal is not a global entity ID. Traversal does not guarantee that every member fires."
   },
   {
    "code": "F01B",
@@ -5052,15 +5058,15 @@
      1
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "事件参数覆盖选择",
-   "en": "Event argument override",
-   "detailZh": "#1 非零时将后续参数设为 −1，否则取关联记录中的值。参数名称待核。",
-   "detailEn": "A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes from a related record. Argument meaning unresolved.",
-   "nativeMembers": []
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "舰船单发请求的按炮塔选项",
+   "en": "Ship single-shot request with turret grouping",
+   "detailZh": "2.63.0.54 · 一位载荷来自舰船设置 USEROPT_SINGLE_SHOT_BY_TURRET（singleShotByTurret）。接收端通过对象状态检查并选出候选武器后，可继续生成 F01A。置位时请求所选触发组，清零时指定组内成员。报文不携带目标、弹种或实际发射数。",
+   "detailEn": "2.63.0.54 · The bit comes from the ship option USEROPT_SINGLE_SHOT_BY_TURRET (singleShotByTurret). After state checks and weapon selection, the receiver can issue F01A. A set bit requests the selected trigger group and a clear bit specifies a member. No target, ammunition type or actual shot count is encoded."
   },
   {
    "code": "F0FD",

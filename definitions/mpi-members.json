@@ -463,13 +463,13 @@
     "nativeMembers": []
   },
   "F0FB": {
-    "group": "unknown",
-    "zh": "事件参数覆盖选择",
-    "en": "Event argument override",
-    "detailZh": "#1 非零时将后续参数设为 −1，否则取关联记录中的值。参数名称待核。",
-    "detailEn": "A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes from a related record. Argument meaning unresolved.",
-    "status": "unknown",
-    "nativeMembers": []
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "舰船单发请求的按炮塔选项",
+    "en": "Ship single-shot request with turret grouping",
+    "detailZh": "2.63.0.54 · 一位载荷来自舰船设置 USEROPT_SINGLE_SHOT_BY_TURRET（singleShotByTurret）。接收端通过对象状态检查并选出候选武器后，可继续生成 F01A。置位时请求所选触发组，清零时指定组内成员。报文不携带目标、弹种或实际发射数。",
+    "detailEn": "2.63.0.54 · The bit comes from the ship option USEROPT_SINGLE_SHOT_BY_TURRET (singleShotByTurret). After state checks and weapon selection, the receiver can issue F01A. A set bit requests the selected trigger group and a clear bit specifies a member. No target, ammunition type or actual shot count is encoded."
   },
   "D079": {
     "group": "unit",
@@ -1262,5 +1262,14 @@
     "en": "Unit control association release and target selection",
     "detailZh": "2.63.0.54 · #1 是分支位，#2 占 32 位。已核实的启动按键路径按对象条件在 F11E 与 F140 之间分流。走 F140 时发送 (0,−1)，接收端清除控制管理器关联。另一发送路径写 (1,目标索引)，接收端查对象表。该索引与 F134 的支援槽号不同。请求不能证明已取得控制。",
     "detailEn": "2.63.0.54 · #1 selects the branch and #2 occupies 32 bits. On the verified start shortcut path, object conditions select F11E or F140. The F140 path sends (0,−1) to clear the control manager association. A different sender path uses (1,target index) for a receiver object-table lookup. This index is distinct from the support slot in F134. A request does not prove control was granted."
+  },
+  "F01A": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "单发请求的触发组与成员选择",
+    "en": "Single-shot trigger group and member selection",
+    "detailZh": "2.63.0.54 · 两项各 32 位。#1 选择武器触发组。#2 按有符号数解释，−1 表示遍历该组，其他值只处理序号匹配的成员。成员仍有各自的状态检查。组内序号不等于全局实体编号，遍历整组也不保证全部开火。",
+    "detailEn": "2.63.0.54 · Both fields occupy 32 bits. #1 selects a weapon trigger group. Signed #2 selects traversal of the group at −1 or restricts processing to a matching member ordinal otherwise. Individual state checks still apply. The ordinal is not a global entity ID. Traversal does not guarantee that every member fires."
   }
 }
