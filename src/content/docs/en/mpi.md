@@ -45,21 +45,21 @@ Pair `F075` † (empty start) with `F077` † (end) by full object reference in 
 
 ## Replay and replication
 
-- `D039` carries deferred object construction data. The runway marker branch exposes model and direction. `D043` carries camera parameters. Read four `f32` values at +4 as a possible quaternion and three each at +20, +36 and +48 as vectors. Component order and frame remain open.
+- `D039` carries deferred object construction data. The runway marker branch exposes model and direction. `D043` stores a rotation quaternion, position offset, projection scale, camera local offset and aim direction, followed by a state bit and entity reference.
 - `D04A` † [Cockpit snapshot](./cockpit/) on object `0x5803`. `+2 u16 N, +4 N × (u16 index, f32 value)`.
 - `F02D` on object `0x5802` begins with a compression byte. Zero leads directly to a reflection batch; checked value 1 skips two ULEB128 values and decompresses with Zstandard. Other values remain undetermined. `F0AA` starts directly with a batch; observed batches contain one record, without fixing the count at one. Read a `u16` count, then a `u16` byte length per record excluding itself. Each record begins with an object reference. Slot records are one subtype.
 
 ### D043 camera parameters and entity reference
 
-Client 2.63.0.50 writes `FE 01` at +2, the ULEB128 encoding of mask 0xFE. Count bits from the end of the message ID with no alignment between fields. The coordinate frames of the first five fields remain unresolved.
+Client 2.63.0.50 writes `FE 01` at +2, the ULEB128 encoding of mask 0xFE. Count bits from the end of the message ID with no alignment between fields. The interpretation below follows the camera update path in 2.63.0.54.
 
 | Field | Start bit | Width in bits | Contents |
 |---|---:|---:|---|
-| #1 | 32 | 128 | Four floating-point components |
-| #2 | 160 | 96 | Three components |
-| #3 | 256 | 32 | Separate scalar |
-| #4 | 288 | 96 | Three components |
-| #5 | 384 | 96 | Three components |
+| #1 | 32 | 128 | Camera orientation q in x, y, z, w order |
+| #2 | 160 | 96 | Camera position offset P along world axes |
+| #3 | 256 | 32 | Dimensionless projection scale s |
+| #4 | 288 | 96 | Camera local offset L with mode-dependent sources |
+| #5 | 384 | 96 | Aim direction D or branch fallback |
 | #6 | 480 | 1 | Independent camera flag, exact mode unresolved |
 | #7 | 481 | 16, 24 or 32 | Compressed ECS entity reference |
 
@@ -74,6 +74,32 @@ Client 2.63.0.50 writes `FE 01` at +2, the ULEB128 encoding of mask 0xFE. Count 
 EID zero is invalid and can coexist with #6 set. Nonzero references can resolve to entities such as rockets or bombs. The reference alone does not establish an aiming target. Rounding the field end up to a byte gives width-table offsets of 63, 64 and 65 respectively. The current reader and writer support the 32-bit form, which remains unobserved in the checked D043 records.
 
 **Version scope**　For 101163, 101196, 101201 and 101233, field #7 may disagree with the EID tag rule above. Check the layout and width first. Preserve incompatible fields as raw bits without resolving an entity.
+
+#### Reconstructing the camera
+
+The [Python example](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/d043.py) takes decoded fields with little-endian f32 components. Names are descriptive. These equations give the direct reconstruction or smoothing endpoint. Frame output also depends on camera mode and history.
+
+```text
+X = (2(x²+w²)−1, 2(xy+zw), 2(xz−yw))
+Y = (2(xy−zw), 2(y²+w²)−1, 2(yz+xw))
+Z = (2(xz+yw), 2(yz−xw), 2(z²+w²)−1)
+E = R + P
+V = (dot(X,W−E), dot(Y,W−E), dot(Z,W−E))
+FOV_deg = 2 atan(1/s) × 180/π
+D = (cos(a)cos(b), sin(b), −sin(a)cos(b))
+```
+
+**Orientation and view**　X, Y and Z are columns of the camera-to-world matrix. Z points forward. For a unit quaternion, V is the rigid inverse applied to world point W. The matrix path uses identity for an all-zero quaternion. q and −q describe the same rotation.
+
+**Origin**　The writer subtracts the selected origin R from the camera world position. One branch uses unit position U. Another computes R between two timestamped positions. With a separate reference, the reader forms P+R−U and adds U at output. Otherwise it uses P+U. Leave unresolved references unresolved. Some paths smooth the offset and scale, for example s′=s₀+t(s−s₀).
+
+**Projection**　For positive s, 1 gives 90° and 2 gives about 53.13°. A pinhole model gives s·component/depth on the corresponding normalized axis at positive depth. This single-axis relation follows from the FOV. Viewport dimensions, axis selection, clipping and pixel coordinates require more information.
+
+**Local offset**　Field #4 has independent storage. The camera can supply it directly. The fallback uses the unit basis B, internal camera position C and correction F. Modes 18 and 19 use B⁻¹(C+F−U). The other checked branch uses B⁻¹(C+F). An alternate local vector can override this before recording. Field #2 alone does not supply C and F. Do not add L again to E.
+
+**Aim**　a and b are the stored yaw and pitch inputs in radians before display sign changes. The angle path runs when enabled or when the checked type code is 3 or 5. Otherwise D defaults to (1,0,0), which is also a possible active direction. D can diverge from Z and does not identify a locked object.
+
+**Defaults and gates**　The checked writer skips submission at camera state byte 0. When that byte differs from 1 it prepares q=(0,0,0,1), P=(1,1,1), L=(0,0,0), a clear flag and a zero reference. Later gates still apply. The writer reads s separately without a guaranteed constant. Omitted fields retain their destination values on the checked reader path. Replay application also checks cache readiness and an object version.
 
 ### Reflection inner payloads in `F02D`, `F0AA`, and `D136`
 

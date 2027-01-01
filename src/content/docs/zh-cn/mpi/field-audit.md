@@ -90,7 +90,7 @@ partial 仅展开部分内层结构。unsegmented 尚未逐项拆分，不能推
 | D03E 一组 32 位和三组 96 位 | table | 4 | 0 | 0 | 0 | 0 | 4 |
 | D03F 过场动画计时状态 | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | D041 武器槽瞄准参考点与角度缓存控制 | table | 3 | 3 | 3 | 3 | 2 | 3 |
-| D043 回放镜头参数 | table | 7 | 2 | 7 | 7 | 7 | 7 |
+| D043 回放镜头参数 | table | 7 | 7 | 7 | 7 | 7 | 7 |
 | D044 相机控制列表槽同步 | table | 1 | 1 | 1 | 1 | 0 | 1 |
 | D045 设置本地玩家编号 | table | 2 | 1 | 2 | 2 | 0 | 2 |
 | D046 单位武器装填事件 | table | 2 | 0 | 0 | 0 | 0 | 2 |
@@ -369,7 +369,7 @@ B091 与 B092 共用查找键。位集分支按信封槽 s 取字 s >> 5，位�
 - D020 (associated) · `1=turretIndex, 2=control0, 3=control1`
 - D03F (associated) · `1=cutsceneTimerState`
 - D041 (associated) · `1=slot, 2=usePoint, 3=referencePoint`
-- D043 (associated) · `1=?, 2=?, 3=?, 4=?, 5=?, 6=cameraStateBit, 7=objectReference`
+- D043 (associated) · `1=cameraOrientation, 2=cameraOffset, 3=projectionScale, 4=cameraLocalOffset, 5=aimDirection, 6=cameraStateBit, 7=objectReference`
 - D044 (associated) · `1=cameraListSlot`
 - D045 (associated) · `1=localPlayer, 2=?`
 - D079 (associated) · `1=unitKey, 2=?`
@@ -703,11 +703,11 @@ JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入�
 | D041 #1 | slot | WAP | i16 → i16 | — | 0000 | 入口 · 分支 · 运算 · 写入 |
 | D041 #2 | usePoint | W | bit → bit | — | 00 | 入口 · 写入 |
 | D041 #3 | referencePoint | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | 入口 · 写入 |
-| D043 #1 | ? | WR | 4*f32 → 4*f32 | camera block fallback (0,0,0,1) | ? | 入口 · 写入 |
-| D043 #2 | ? | W | 3*f32 → 3*f32 | camera block fallback (1,1,1) | ? | 入口 · 写入 |
-| D043 #3 | ? | WR | f32 → f32 | — | ? | 入口 · 写入 |
-| D043 #4 | ? | W | 3*f32 → 3*f32 | camera block fallback (0,0,0) | ? | 入口 · 写入 |
-| D043 #5 | ? | W | 3*f32 → 3*f32 | — | ? | 入口 · 写入 |
+| D043 #1 | cameraOrientation | WR | 4*f32 → 4*f32 | xyzw to camera basis, zero quaternion uses identity on the matrix path | ? | 入口 · 写入 |
+| D043 #2 | cameraOffset | W | 3*f32 → 3*f32 | eye = resolved origin + world-axis offset before smoothing | ? | 入口 · 写入 |
+| D043 #3 | projectionScale | WR | f32 → f32 | FOV degrees = 2 * atan(1 / scale) * 180 / pi for positive scale | ? | 入口 · 写入 |
+| D043 #4 | cameraLocalOffset | W | 3*f32 → 3*f32 | unit-local fallback, camera-specific override possible | ? | 入口 · 写入 |
+| D043 #5 | aimDirection | W | 3*f32 → 3*f32 | (cos(a)cos(b), sin(b), -sin(a)cos(b)), inactive branch (1,0,0) | ? | 入口 · 写入 |
 | D043 #6 | cameraStateBit | W | bit → bit | does not gate #7 | ? | 入口 · 写入 |
 | D043 #7 | objectReference | WR | E → E | start at bit 481 for mask 0xFE, consume 16, 24 or 32 bits according to EID tag | ? | 入口 · 写入 |
 | D044 #1 | cameraListSlot | WP | bits32 → bits32 | — | 00000000 | 入口 · 写入 |

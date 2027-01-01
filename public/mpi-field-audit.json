@@ -8426,7 +8426,7 @@
     "id": 1,
     "width": 128,
     "wire": "mask & 0x2",
-    "role": null,
+    "role": "cameraOrientation",
     "encode": "4*f32",
     "decode": "4*f32",
     "reference": "none",
@@ -8440,7 +8440,7 @@
      "optional": false
     },
     "widthSeen": true,
-    "effect": "camera block fallback (0,0,0,1)",
+    "effect": "xyzw to camera basis, zero quaternion uses identity on the matrix path",
     "identity": "D043/W045/R045/1",
     "evidence": {
      "width": 128,
@@ -8476,7 +8476,7 @@
     "id": 2,
     "width": 96,
     "wire": "mask & 0x4",
-    "role": null,
+    "role": "cameraOffset",
     "encode": "3*f32",
     "decode": "3*f32",
     "reference": "none",
@@ -8490,7 +8490,7 @@
      "optional": false
     },
     "widthSeen": true,
-    "effect": "camera block fallback (1,1,1)",
+    "effect": "eye = resolved origin + world-axis offset before smoothing",
     "identity": "D043/W045/R045/2",
     "evidence": {
      "width": 96,
@@ -8531,7 +8531,7 @@
     "id": 3,
     "width": 32,
     "wire": "mask & 0x8",
-    "role": null,
+    "role": "projectionScale",
     "encode": "f32",
     "decode": "f32",
     "reference": "none",
@@ -8545,6 +8545,7 @@
      "optional": false
     },
     "widthSeen": true,
+    "effect": "FOV degrees = 2 * atan(1 / scale) * 180 / pi for positive scale",
     "identity": "D043/W045/R045/3",
     "evidence": {
      "width": 32,
@@ -8580,7 +8581,7 @@
     "id": 4,
     "width": 96,
     "wire": "mask & 0x10",
-    "role": null,
+    "role": "cameraLocalOffset",
     "encode": "3*f32",
     "decode": "3*f32",
     "reference": "none",
@@ -8594,7 +8595,7 @@
      "optional": false
     },
     "widthSeen": true,
-    "effect": "camera block fallback (0,0,0)",
+    "effect": "unit-local fallback, camera-specific override possible",
     "identity": "D043/W045/R045/4",
     "evidence": {
      "width": 96,
@@ -8635,7 +8636,7 @@
     "id": 5,
     "width": 96,
     "wire": "mask & 0x20",
-    "role": null,
+    "role": "aimDirection",
     "encode": "3*f32",
     "decode": "3*f32",
     "reference": "none",
@@ -8649,6 +8650,7 @@
      "optional": false
     },
     "widthSeen": true,
+    "effect": "(cos(a)cos(b), sin(b), -sin(a)cos(b)), inactive branch (1,0,0)",
     "identity": "D043/W045/R045/5",
     "evidence": {
      "width": 96,

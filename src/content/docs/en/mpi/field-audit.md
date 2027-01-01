@@ -90,7 +90,7 @@ Partial rows cover selected inner structures. Unsegmented rows do not imply empt
 | D03E One 32-bit and three 96-bit fields | table | 4 | 0 | 0 | 0 | 0 | 4 |
 | D03F Cutscene timer state | table | 1 | 1 | 1 | 1 | 1 | 1 |
 | D041 Weapon slot aim reference and angle cache control | table | 3 | 3 | 3 | 3 | 2 | 3 |
-| D043 Replay camera parameters | table | 7 | 2 | 7 | 7 | 7 | 7 |
+| D043 Replay camera parameters | table | 7 | 7 | 7 | 7 | 7 | 7 |
 | D044 Camera control list slot synchronization | table | 1 | 1 | 1 | 1 | 0 | 1 |
 | D045 Set local player number | table | 2 | 1 | 2 | 2 | 0 | 2 |
 | D046 Unit weapon reload event | table | 2 | 0 | 0 | 0 | 0 | 2 |
@@ -369,7 +369,7 @@ B091 and B092 share a lookup key. The bitset path uses envelope slot s, word s >
 - D020 (associated) · `1=turretIndex, 2=control0, 3=control1`
 - D03F (associated) · `1=cutsceneTimerState`
 - D041 (associated) · `1=slot, 2=usePoint, 3=referencePoint`
-- D043 (associated) · `1=?, 2=?, 3=?, 4=?, 5=?, 6=cameraStateBit, 7=objectReference`
+- D043 (associated) · `1=cameraOrientation, 2=cameraOffset, 3=projectionScale, 4=cameraLocalOffset, 5=aimDirection, 6=cameraStateBit, 7=objectReference`
 - D044 (associated) · `1=cameraListSlot`
 - D045 (associated) · `1=localPlayer, 2=?`
 - D079 (associated) · `1=unitKey, 2=?`
@@ -703,11 +703,11 @@ JSON keys combine ID, writer, reader and field number. W denotes a write group, 
 | D041 #1 | slot | WAP | i16 → i16 | — | 0000 | dispatch · branch · math · write |
 | D041 #2 | usePoint | W | bit → bit | — | 00 | dispatch · write |
 | D041 #3 | referencePoint | WAP | 3*f32 → 3*f32 | — | 000000000000000000000000 | dispatch · write |
-| D043 #1 | ? | WR | 4*f32 → 4*f32 | camera block fallback (0,0,0,1) | ? | dispatch · write |
-| D043 #2 | ? | W | 3*f32 → 3*f32 | camera block fallback (1,1,1) | ? | dispatch · write |
-| D043 #3 | ? | WR | f32 → f32 | — | ? | dispatch · write |
-| D043 #4 | ? | W | 3*f32 → 3*f32 | camera block fallback (0,0,0) | ? | dispatch · write |
-| D043 #5 | ? | W | 3*f32 → 3*f32 | — | ? | dispatch · write |
+| D043 #1 | cameraOrientation | WR | 4*f32 → 4*f32 | xyzw to camera basis, zero quaternion uses identity on the matrix path | ? | dispatch · write |
+| D043 #2 | cameraOffset | W | 3*f32 → 3*f32 | eye = resolved origin + world-axis offset before smoothing | ? | dispatch · write |
+| D043 #3 | projectionScale | WR | f32 → f32 | FOV degrees = 2 * atan(1 / scale) * 180 / pi for positive scale | ? | dispatch · write |
+| D043 #4 | cameraLocalOffset | W | 3*f32 → 3*f32 | unit-local fallback, camera-specific override possible | ? | dispatch · write |
+| D043 #5 | aimDirection | W | 3*f32 → 3*f32 | (cos(a)cos(b), sin(b), -sin(a)cos(b)), inactive branch (1,0,0) | ? | dispatch · write |
 | D043 #6 | cameraStateBit | W | bit → bit | does not gate #7 | ? | dispatch · write |
 | D043 #7 | objectReference | WR | E → E | start at bit 481 for mask 0xFE, consume 16, 24 or 32 bits according to EID tag | ? | dispatch · write |
 | D044 #1 | cameraListSlot | WP | bits32 → bits32 | — | 00000000 | dispatch · write |
