@@ -76,6 +76,10 @@ This layout alone does not identify the event represented by F14B.
 
 2.63.0.54 · Unit version u8, buffer version u8, ordering timestamp f32 and nested delta stream, in order. The envelope algorithm is shared with B08C. Time must increase strictly. The top version bit marks a full baseline. B0E5 acknowledges the updated buffer version before further application checks including the unit version. Inner physics data varies by vehicle.
 
+### B068 · Mission event dispatch
+
+2.63.0.54 · Three 32-bit words. Field 1 is the mission event code. Fields 2 and 3 depend on the event. The receiver dispatches codes 0 through 13 and handles other codes as unrecognized. Event 6 can become 3. Only this branch uses argument 2 to index opposing sides. N and C are local unsigned values outside the payload.
+
 ### B069 · Unit delta compression packet confirmation and reset
 
 2.63.0.54 · A temporary stream is transferred before submission. The u16 index uses low seven-bit groups first, with continuation in the top bit of each of the first two bytes. The third byte is at most 3 on this path. A set bit clears the entry. A zero bit reads value at the configured width, preserving the old top bit and setting validity. The record index and sender select the confirmation state. This build initializes historyBits = 5 and indexBits = 13. Control bit 1 resets confirmation. Bit 0 reads a 13-bit confirmedPacketNo. Entries follow one another until the stream ends. The record index and confirmed packet number are distinct.
@@ -119,6 +123,14 @@ This layout alone does not identify the event represented by F14B.
 ### B090 · Named integer property update
 
 2.63.0.54 · Field 1 is a runtime name and field 2 is a u32. After name lookup, bounds and object checks, the receiver stores the arithmetic negation of field 2 with 32-bit wraparound. The target property depends on the name.
+
+### B091 · Unit version slot registration
+
+2.63.0.54 · Field 1 is a unit lookup key from the low 11 bits of the unit identifier. Bitset mode requires the authority version to equal field 2 and differ from field 3. The envelope selects the slot. Only insertion increments the count. A separate branch bypasses the bitset. Timer units remain open.
+
+### B092 · Unit version slot removal
+
+2.63.0.54 · The same unit lookup key as B091. Field 2 must match the authority version. Out-of-range and duplicate removals have no effect. Removal does not invert the unconditional count branch of B091.
 
 ### B095 · Ground vehicle desynchronization statistics
 
@@ -583,6 +595,10 @@ No additional payload. After object checks and a matching record, healingCrewPar
 ### F0E2 · Ground vehicle repair request
 
 2.63.0.54 · The two bits are start and withMedkit. The receiver also logs a unit identifier and isBurn, both read from the local unit. Unit state checks can block the request.
+
+### F0E3 · Unit version gated state update
+
+2.63.0.54 · Custom order is unit version u8, state scalar f32, 32-bit match key and nested stream S. For each linked record compare the key before checking its unit version. Mismatches take a diagnostic path. Application stores both version and scalar. Scalar units, native key name and inner layout remain open.
 
 ### F0E6 · Tank local impulse and application point
 
@@ -3064,6 +3080,58 @@ if tag != localTag:
         i = max(0, trunc(f32(f32(x - originX) / dx)))
         j = max(0, trunc(f32(f32(originZ - z) / dz)))
     enqueue(i, j, scalar)
+```
+
+### B068
+
+Mission event dispatch
+
+```text
+event, a, b = field1, field2, field3
+# valid side indices on this path
+if event == 6 and localSide in (1, 2):
+    if signedValue[a] > signedValue[3-a] and N != 1 and C > (N >> 1):
+        event = 3
+dispatch(event, a, b)
+```
+
+### F0E3
+
+Unit version gated state update
+
+```text
+for record in linkedRecords:
+    if record.key != key: continue
+    if record.unit.version != version: continue
+    applyState(record, stream, version, scalar)
+```
+
+### B091
+
+Unit version slot registration
+
+```text
+if not (mode & 4):
+    count += 1
+    timer = 4
+elif version == field2 and version != field3 and ensureCapacity(slot + 1):
+    if not bits[slot]:
+        bits[slot] = True
+        count += 1
+    if timer < 0: timer = 2
+```
+
+### B092
+
+Unit version slot removal
+
+```text
+if version == field2 and slot < capacity and bits[slot]:
+    bits[slot] = False
+    count -= 1
+    if count <= 0:
+        bits.clear()
+        count, timer = 0, -1
 ```
 
 ### F12A

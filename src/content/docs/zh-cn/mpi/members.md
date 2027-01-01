@@ -76,6 +76,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 依次为单位版本 u8、缓冲版本 u8、排序时间值 f32、嵌套差分流。与 B08C 共用外层算法。时间必须严格递增，版本最高位表示完整基线。B0E5 确认更新后的缓冲版本，之后才进行单位版本等应用检查。内层物理数据依载具而异。
 
+### B068 · 任务事件分派
+
+2.63.0.54 · 三个 32 位字。字段 1 为任务事件号，2 与 3 是按事件解释的参数。接收端按 0 至 13 分派，超界进入未知事件路径。事件 6 在下列条件下改为 3。此分支用字段 2 索引双方的本地值，不能把它在所有事件中都解释为阵营。N 和 C 是本地无符号量，非额外载荷。
+
 ### B069 · 单位差分同步的包号确认与重置
 
 2.63.0.54 · 提交前移交临时流。发送索引为 u16，低七位组在前，前两字节各以最高位续接，第三字节最多为 3。随后一位为 1 走清除支，为 0 按配置位宽读取 value，保留旧值最高位并置有效标记。 按记录索引与发送者选择确认状态。此构建初始化 historyBits = 5、indexBits = 13。控制位 1 清除确认状态，0 读取 13 位 confirmedPacketNo。每项紧接下一项，直到流结束。记录索引和确认包号属于不同空间。
@@ -119,6 +123,14 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### B090 · 按名称更新整数属性
 
 2.63.0.54 · 字段 1 是运行期名称，字段 2 为 u32。接收端按名称查槽，槽有效且通过对象检查后，将字段 2 的算术相反数按 32 位回绕写入属性。名称决定目标，消息号不能指定具体属性。
+
+### B091 · 单位版本槽登记
+
+2.63.0.54 · 字段 1 是单位查找键，发送端取单位标识低 11 位。位集模式要求单位权威版本等于字段 2 且不等于字段 3。槽号来自信封。成功登记后仅首次置位增加计数，负计时改为 2。另一分支直接增加计数并置计时为 4。计时单位未核。
+
+### B092 · 单位版本槽撤销
+
+2.63.0.54 · 单位查找键与 B091 相同。字段 2 必须匹配单位权威版本。越界、重复撤销均无效。计数不再为正时清空位集并复位。撤销并不反演 B091 的无条件计数分支。
 
 ### B095 · 地面载具失同步统计
 
@@ -583,6 +595,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F0E2 · 地面载具修理请求
 
 2.63.0.54 · 两位分别为 start 和 withMedkit。接收日志还记录单位标识和 isBurn，两者都从本机单位读取。请求可被单位状态检查拦截。
+
+### F0E3 · 按单位版本匹配的嵌套状态更新
+
+2.63.0.54 · 自定义写入顺序为单位版本 u8、状态标量 f32、匹配键 32 位、嵌套位流 S。接收端遍历关联记录，先比较匹配键，再核对单位版本。版本不一致时该记录进入诊断分支。应用时保存版本与标量。标量单位、键的原生名称和内层布局待核。
 
 ### F0E6 · 坦克局部冲量与作用点
 
@@ -3064,6 +3080,58 @@ if tag != localTag:
         i = max(0, trunc(f32(f32(x - originX) / dx)))
         j = max(0, trunc(f32(f32(originZ - z) / dz)))
     enqueue(i, j, scalar)
+```
+
+### B068
+
+任务事件分派
+
+```text
+event, a, b = field1, field2, field3
+# valid side indices on this path
+if event == 6 and localSide in (1, 2):
+    if signedValue[a] > signedValue[3-a] and N != 1 and C > (N >> 1):
+        event = 3
+dispatch(event, a, b)
+```
+
+### F0E3
+
+按单位版本匹配的嵌套状态更新
+
+```text
+for record in linkedRecords:
+    if record.key != key: continue
+    if record.unit.version != version: continue
+    applyState(record, stream, version, scalar)
+```
+
+### B091
+
+单位版本槽登记
+
+```text
+if not (mode & 4):
+    count += 1
+    timer = 4
+elif version == field2 and version != field3 and ensureCapacity(slot + 1):
+    if not bits[slot]:
+        bits[slot] = True
+        count += 1
+    if timer < 0: timer = 2
+```
+
+### B092
+
+单位版本槽撤销
+
+```text
+if version == field2 and slot < capacity and bits[slot]:
+    bits[slot] = False
+    count -= 1
+    if count <= 0:
+        bits.clear()
+        count, timer = 0, -1
 ```
 
 ### F12A

@@ -61,6 +61,9 @@ assert sum(x['width'] for x in nested['F12F'])==99*8
 for group in ['rockets','bombs','torpedoes']:
  for n,w,t in [('count',8,'u8'),('flagA',1,'bit'),('positionOnly',1,'bit'),('handle',32,'u32'),('positionWidth',1,'bit'),('position','variable',None),('dynamic','variable',None)]:
   part('F11A',group+'.'+n,w,n,t,t,'always' if n=='count' else 'per item' if n!='dynamic' else 'per item if !positionOnly','slot=h>>10, generation=h&1023' if n=='handle' else None)
+from mpi_field_links import apply
+apply(entries,facts,nested)
+links=read('definitions/mpi-field-evidence.json')
 out=[];seen=set()
 for a in entries:
  k=a['code'];kind=a['kind'];fields=[]
@@ -74,10 +77,14 @@ for a in entries:
    f=dict(id=i,width=w,wire='mask & '+hex(1<<i),role=None,encode=None,decode=None,reference=None,absent=None,consumerGate=None,observed=x,widthSeen=match)
    if (k,i) in facts:
     width,data=facts[k,i];assert width==w,(k,i,w);f.update(data);seen.add((k,i))
+   identity='/'.join((k,a['writer'],a['reader'],str(i)))
+   ev=links.pop(identity)
+   assert ev['width']==w and ev['mask']==a['mask']
+   f.update(identity=identity,evidence=ev)
    fields.append(f)
  elif k in nested:fields=nested[k]
  out.append(dict(**{q:a.get(q) for q in ['code','kind','status','writer','reader','mask','zh','en','detailZh','detailEn']},scope='table' if kind=='table' else 'partial' if fields else 'unsegmented',fields=fields))
-assert seen==set(facts)
+assert not links and seen==set(facts)
 emit('public/mpi-field-audit.json',json.dumps(out,ensure_ascii=False,indent=1)+'\n')
 for lang in ['en','zh-cn']:
  def tr(z,e):return z if lang=='zh-cn' else e
@@ -91,8 +98,16 @@ for lang in ['en','zh-cn']:
   fs=a['fields'];label=tr(a['zh'],a['en']) or '?'
   lines.append('| '+' | '.join([a['code']+' '+label.replace('|','/'),a['scope'],str(len(fs))]+[str(sum(f[j]!=None for f in fs)) for j in ['role','encode','decode','reference','absent']])+' |')
  lines += ['',tr('## 已核字段与候选消息的局部证据','## Field evidence including partial results for candidates'),'',tr('以下名称是用途标签。候选编号仅确认局部操作。','These are role labels. Candidate IDs have only local operations established.'),'',
- tr('B091 与 B092 共用查找键。位集分支按信封槽 s 取字 s >> 5，位为 1 << (s & 31)。B091 要求本地标签等于 #2 且不同于 #3，扩容成功或容量足够后置位，仅首次增加计数。负计时改为 2。另一模式直接增加计数并置计时为 4。B092 要求标签等于 #2 且槽有效且已置位，清位减一，计数不再为正时清空并置计时为 −1。具体玩法和时间单位待核。','B091 and B092 share a lookup key. The bitset path uses envelope slot s, word s >> 5 and bit 1 << (s & 31). B091 requires local tag == #2 and != #3. Given capacity or successful growth, it sets the bit, increments only on insertion and replaces a negative timer with 2. Another mode increments unconditionally and sets 4. B092 requires matching #2 and a valid set bit. It clears and decrements, resetting storage and setting −1 if the count becomes nonpositive. Gameplay and time units remain open.'),'']
+ tr('B091 与 B092 共用查找键。位集分支按信封槽 s 取字 s >> 5，位为 1 << (s & 31)。B091 要求本地标签等于 #2 且不同于 #3，扩容成功或容量足够后置位，仅首次增加计数。负计时改为 2。另一模式直接增加计数并置计时为 4。B092 要求标签等于 #2 且槽有效且已置位，清位减一，计数不再为正时清空并置计时为 −1。本地标签是单位权威版本。计时单位待核。','B091 and B092 share a lookup key. The bitset path uses envelope slot s, word s >> 5 and bit 1 << (s & 31). B091 requires local tag == #2 and != #3. Given capacity or successful growth, it sets the bit, increments only on insertion and replaces a negative timer with 2. Another mode increments unconditionally and sets 4. B092 requires matching #2 and a valid set bit. It clears and decrements, resetting storage and setting −1 if the count becomes nonpositive. The local tag is the authority unit version. Timer units remain open.'),'']
  for a in out:
   items=[str(f['id'])+'='+str(f['role'] or '?') for f in a['fields'] if f['role'] or f['encode'] or f['decode']]
   if items:lines.append('- '+a['code']+' ('+a['status']+') · `'+', '.join(items)+'`')
+ lines+=['',tr('## 字段证据与计算','## Field evidence and calculations'),'',tr('JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入组，R 是独立读取分支，A 是处理器字段流，P 是提交链上的同偏移写入候选。W/R/A 来自 2.63.0.50，P 来自 2.63.0.54，需匹配整组原语。P 不能单独证明赋值生效。位宽和原始位读写不代表已知物理单位或量化。','JSON keys combine ID, writer, reader and field number. W denotes a write group, R a direct reader case, A a handler trace and P a candidate store on a submit path. W/R/A use 2.63.0.50. P uses 2.63.0.54 and requires matching primitive signatures. P alone cannot establish the reaching value. Raw bit transfers do not establish units or quantization.'),'',tr('| 字段 | 用途 | 证据 | 编码 → 解码 | 生效条件或效果 |','| Field | Role | Evidence | Encode → decode | Gate or effect |'),'|---|---|---|---|---|']
+ for a in out:
+  if a['kind']!='table':continue
+  for f in a['fields']:
+   ev=f['evidence']
+   flags=''.join(l for l,x in zip('WRAP',['writerGroup','readerCase','argumentTrace','producerTrace']) if ev[x])
+   cells=[a['code']+' #'+str(f['id']),f['role'] or '?',flags,(f['encode'] or '?')+' → '+(f['decode'] or '?'),' · '.join(str(f[k]) for k in ['consumerGate','effect','scriptUse'] if f.get(k)) or '—']
+   lines.append('| '+' | '.join(c.replace('|','&#124;').replace('<','&lt;') for c in cells)+' |')
  emit('src/content/docs/'+lang+'/mpi/field-audit.md','\n'.join(lines)+'\n')

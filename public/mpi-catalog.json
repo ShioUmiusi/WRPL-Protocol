@@ -522,9 +522,15 @@
      32
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "MissionEvent",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "mission",
+   "nativeMembers": [],
+   "zh": "任务事件分派",
+   "en": "Mission event dispatch",
+   "detailZh": "2.63.0.54 · 三个 32 位字。字段 1 为任务事件号，2 与 3 是按事件解释的参数。接收端按 0 至 13 分派，超界进入未知事件路径。事件 6 在下列条件下改为 3。此分支用字段 2 索引双方的本地值，不能把它在所有事件中都解释为阵营。N 和 C 是本地无符号量，非额外载荷。",
+   "detailEn": "2.63.0.54 · Three 32-bit words. Field 1 is the mission event code. Fields 2 and 3 depend on the event. The receiver dispatches codes 0 through 13 and handles other codes as unrecognized. Event 6 can become 3. Only this branch uses argument 2 to index opposing sides. N and C are local unsigned values outside the payload."
   },
   {
    "code": "B069",
@@ -896,9 +902,15 @@
      8
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "AppUnitVersionMismatch",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "单位版本槽登记",
+   "en": "Unit version slot registration",
+   "detailZh": "2.63.0.54 · 字段 1 是单位查找键，发送端取单位标识低 11 位。位集模式要求单位权威版本等于字段 2 且不等于字段 3。槽号来自信封。成功登记后仅首次置位增加计数，负计时改为 2。另一分支直接增加计数并置计时为 4。计时单位未核。",
+   "detailEn": "2.63.0.54 · Field 1 is a unit lookup key from the low 11 bits of the unit identifier. Bitset mode requires the authority version to equal field 2 and differ from field 3. The envelope selects the slot. Only insertion increments the count. A separate branch bypasses the bitset. Timer units remain open."
   },
   {
    "code": "B092",
@@ -916,9 +928,15 @@
      8
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "AppUnitVersionMatch",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "单位版本槽撤销",
+   "en": "Unit version slot removal",
+   "detailZh": "2.63.0.54 · 单位查找键与 B091 相同。字段 2 必须匹配单位权威版本。越界、重复撤销均无效。计数不再为正时清空位集并复位。撤销并不反演 B091 的无条件计数分支。",
+   "detailEn": "2.63.0.54 · The same unit lookup key as B091. Field 2 must match the authority version. Out-of-range and duplicate removals have no effect. Removal does not invert the unconditional count branch of B091."
   },
   {
    "code": "B095",
@@ -5238,7 +5256,7 @@
    "kind": "custom",
    "mask": null,
    "fields": [],
-   "status": "candidate",
+   "status": "associated",
    "alias": "RocketAuthorityApprovedState",
    "observedLayout": null,
    "sequence": [
@@ -5246,7 +5264,13 @@
     32,
     32,
     "S"
-   ]
+   ],
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "按单位版本匹配的嵌套状态更新",
+   "en": "Unit version gated state update",
+   "detailZh": "2.63.0.54 · 自定义写入顺序为单位版本 u8、状态标量 f32、匹配键 32 位、嵌套位流 S。接收端遍历关联记录，先比较匹配键，再核对单位版本。版本不一致时该记录进入诊断分支。应用时保存版本与标量。标量单位、键的原生名称和内层布局待核。",
+   "detailEn": "2.63.0.54 · Custom order is unit version u8, state scalar f32, 32-bit match key and nested stream S. For each linked record compare the key before checking its unit version. Mismatches take a diagnostic path. Application stores both version and scalar. Scalar units, native key name and inner layout remain open."
   },
   {
    "code": "F0E6",

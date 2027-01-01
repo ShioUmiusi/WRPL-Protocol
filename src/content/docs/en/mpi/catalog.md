@@ -35,7 +35,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B065|W017 / R012|custom|8 → S|associated · Flight model control input|
 |B066|W018 / R013|custom|8 → 8 → 32 → S|associated · Flight model authority-approved state|
 |B067|W039 / R039|0x6|1=16 2=8|associated · Reflection variable selection|
-|B068|W061 / R061|0xe|1=32 2=32 3=32|candidate · MissionEvent|
+|B068|W061 / R061|0xe|1=32 2=32 3=32|associated · Mission event dispatch|
 |B069|W001 / R001|stub|buffer handoff|associated · Unit delta compression packet confirmation and reset|
 |B06E|W012 / R011|0x6|1=32 2=32|associated · Cumulative damage-part hit count|
 |B072|W063 / R063|0x1fe|1=32 2=1 3=32 4=32 5=32 6=16 7=32 8=32|associated · Relayed preset voice message|
@@ -48,8 +48,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B08C|W018 / R013|custom|8 → 8 → 32 → S|associated · Vehicle authority-approved state|
 |B08D|W008 / R008|stream|—|associated · Sequenced batch with weapon states|
 |B090|W097 / R097|0x6|1=T 2=32|associated · Named integer property update|
-|B091|W075 / R075|0xe|1=16 2=8 3=8|candidate · AppUnitVersionMismatch|
-|B092|W039 / R039|0x6|1=16 2=8|candidate · AppUnitVersionMatch|
+|B091|W075 / R075|0xe|1=16 2=8 3=8|associated · Unit version slot registration|
+|B092|W039 / R039|0x6|1=16 2=8|associated · Unit version slot removal|
 |B095|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|associated · Ground vehicle desynchronization statistics|
 |B097|W001 / R001|stub|no write found|associated · Ground vehicle exit request|
 |B098|W096 / R096|0x1fe|1=32 2=32 3=V 4=32 5=1 6=32 7=1 8=32|associated · Respawn information and slot refresh|
@@ -217,7 +217,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0E0|W001 / R001|stub|no write found|associated · Select crew healing part and update healing time|
 |F0E1|W028 / R027|0x2|1=1|associated · Driver and gunner replacement timer request|
 |F0E2|W029 / R028|0x6|1=1 2=1|associated · Ground vehicle repair request|
-|F0E3|W115 / R115|custom|8 → 32 → 32 → S|candidate · RocketAuthorityApprovedState|
+|F0E3|W115 / R115|custom|8 → 32 → 32 → S|associated · Unit version gated state update|
 |F0E6|W020 / R016|0x6|1=96 2=96|associated · Tank local impulse and application point|
 |F0E7|W021 / R017|0xe|1=96 2=96 3=96|associated · Ground model kill effect and spatial clipping|
 |F0E8|W022 / R018|0x1e|1=96 2=96 3=96 4=384|associated · Ground-model transform update|

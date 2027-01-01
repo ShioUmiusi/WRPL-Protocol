@@ -1,0 +1,116 @@
+def apply(entries,facts,nested):
+ # Key on the full table signature. A changed or duplicated variant requires review.
+ tables={a['code']:a for a in entries if a['kind']=='table'}
+ assert len(tables)==sum(a['kind']=='table' for a in entries)
+ widths={'bit':1,'i8':8,'u8':8,'i16':16,'u16':16,'i32':32,'u32':32,'w32':32,'f32':32,'v2':64,'v3':96,'w64':64,'V':'V','S':'S'}
+ def bind(keys,spec):
+  for k in keys.split():
+   a=tables[k];items=spec.split()
+   assert len(items)==len(a['fields']),k
+   for (i,w),token in zip(a['fields'],items):
+    if token=='-':continue
+    t,n=token.split(':')
+    assert widths[t]==w,(k,i,t,w)
+    codec=dict(v2='2*f32',v3='3*f32',w32='bits32',w64='bits64').get(t,t)
+    facts[k,i]=w,dict(role=None if n=='?' else n,encode=codec,decode=codec,reference='none' if t in ('bit','v2','v3','f32') else None)
+ bind('B068','u32:missionEvent w32:eventArgA w32:eventArgB')
+ bind('D041','i16:slot bit:usePoint v3:referencePoint')
+ bind('F026 F027','u32:axisIndex f32:axisSnapshot bit:enabled')
+ bind('F02F','i8:base i32:onPlayer v3:pos')
+ bind('F030','- v3:position - - - - - w32:spawnBase w32:spawnArea - -')
+ bind('F031','u32:partKey u32:hashInput - -')
+ bind('F04D','bit:mode i32:fuelIndex v3:? v3:? v3:?')
+ bind('F04F','u8:fragmentIndex u8:unitVersion f32:?')
+ bind('F052 F070','u8:unitVersion u16:slot i16:azimuth i16:elevation')
+ bind('F061','u8:unitVersion bit:pairSelectorA bit:pairSelectorB bit:pairSelectorC - -')
+ bind('F06A','V:message V:speaker w32:teamIdx bit:showInGame')
+ bind('F078','w32:playerId V:unlockKey w32:stage w32:wp w32:exp')
+ bind('F0D2','i32:player V:orderId f32:score w32:wp w32:exp')
+ bind('F07A','u8:updateSequence u8:team S:innerStream')
+ bind('F07F','u16:targetRef v3:direction f32:scale')
+ bind('F082','i32:countEffects v2:delay v3:offset v2:radiusOffset')
+ bind('F093','u16:objectKey - - - - u8:unitVersion - -')
+ bind('F09C','w64:economyKey V:lookupA V:lookupB i32:quantityDelta')
+ bind('F0A1','i8:triggerGroup w32:reloadTime')
+ bind('F0A5','v3:artilleryPoint')
+ bind('F0A6','v3:targetCenter w32:seed f32:startTime w64:lookupKey')
+ bind('F0B2','v3:p0 v3:p1 u8:color0 u8:color1 u8:color2 u8:color3 w32:displayParam')
+ bind('F0B3','v3:center f32:radius u8:? u8:? u8:? u8:? u8:? w32:displayParam')
+ bind('F0BC','u16:objectRef S:eventStream')
+ bind('F0BD','u8:weaponSlot u8:ammoIndex w32:ammoCount')
+ bind('F0BF','u8:recordIndex u16:rangeId f32:delta')
+ bind('F0C0','bit:missionResultPath bit:resultBit')
+ bind('F0CF','u8:slot v3:point bit:transform bit:updateHistory')
+ bind('F0D5','w32:mode bit:branch')
+ bind('F0D6','u8:trigger u8:groupPair u16:distanceLimit')
+ bind('F0F0','f32:distanceMeters')
+ bind('F104','u16:unitRef i16:partNameIndex u8:level u8:source')
+ bind('F118','u16:unitRef i16:partNameIndex')
+ bind('F10A','i32:requestedMode i32:previousMode')
+ bind('F12A','f32:sightDistance')
+ bind('F159','- w32:eventKey -')
+ bind('F15D','i8:fuseModeIndex')
+ bind('F15E','w32:eventKey w32:crewKilledDelta')
+ bind('F15F','u16:objectRefA S:innerStream u16:objectRefB')
+ bind('F16A','f32:cameraScalar bit:projectionEnabled v3:worldPoint')
+ bind('F16E','bit:enabled v2:sightPair')
+ bind('F173','f32:dcExplosionDepth')
+ bind('F175','w32:trackingId i16:triggerGroup f32:time')
+ bind('F17A','u8:weaponIndex u8:cacheKey u8:result')
+ bind('F17B','u8:weaponIndex f32:addend')
+ bind('F17D','u8:key bit:apply u8:matchAndSlot u16:timeCode')
+ def update(k,i,**changes):facts[k,i][1].update(changes)
+ for k in 'F0CA F101 F127 F128'.split():
+  n=tables[k]['nativeMembers'][0]
+  assert n in ('repairAssistee','repairAssistant','extinguishAssistee','extinguishAssistant')
+  bind(k,'u16:'+n+' bit:requestedState')
+  update(k,1,reference='unit lookup, null encoded as 65535',nativeTarget=n)
+ for k in 'F0FD F100 F108 F119 F11F F12A F139 F14D F15D F16C F173 F177 F10A'.split():
+  n=tables[k]['nativeMembers'][0]
+  assert n in tables[k]['detailEn'] or n in tables[k]['detailZh']
+  update(k,1,nativeTarget=n)
+ for k in 'F052 F070'.split():
+  update(k,2,reference='slot table',consumerGate='table && slot < count')
+  for i in [3,4]:update(k,i,encode='trunc(f32(degrees*64))',decode='i16(q)/64 degrees',reference='none')
+ for k in 'F104 F118 F07F F093 F0BC F15F'.split():update(k,1,reference='object lookup')
+ update('F15F',3,reference='object lookup')
+ update('F07F',1,reference='target lookup, null encoded as 65535')
+ update('F0D6',2,decode='triggerGroup=q>>4, ammoGroup=q&15')
+ update('F17D',3,decode='match=q>>4, slot=q&15',consumerGate='apply')
+ update('F17D',4,decode='f32(u16(q))',consumerGate='apply')
+ update('F0C0',2,effect='result=q+1')
+ update('F0BF',3,effect='f32(previous+delta)')
+ update('F15D',1,consumerGate='0 <= q <= 3')
+ update('F12A',1,consumerGate='unit valid && !isnan(q) && q != previous')
+ update('F173',1,consumerGate='!isnan(q) && q != previous')
+ update('F06A',3,consumerGate='teamIdx == 0 || teamIdx == localTeam')
+ update('F14D',1,effect='q && periscopeCanBeEnabled')
+ update('F177',1,effect='capable && q')
+ update('F04F',1,encode='index & 255 or constant 1',consumerGate='unit version matches')
+ update('F04F',3,encode='f32(globalDouble)')
+ update('B068',1,consumerGate='unsigned event <= 13')
+ nested['F0E3']=[dict(id=i,width=w,role=n,wire='ordered',encode=t,decode=t,reference=None,absent=None,consumerGate=g) for i,(w,n,t,g) in enumerate([(8,'unitVersion','u8','version matches'),(32,'stateScalar','f32',None),(32,'matchKey','bits32','linked key matches'),('S','stateStream','S',None)],1)]
+ for k,n in zip('D03F D0AD F0FB F162 F167 F169'.split(),'cutsceneTimerState delayed singleShotByTurret ricochetSelector shipStrategyAction crewHitUpdateFlag'.split()):
+  bind(k,'bit:'+n)
+ update('F169',1,encode='inputByte == 1')
+ update('F0FB',1,scriptSetting='USEROPT_SINGLE_SHOT_BY_TURRET')
+ update('F0D2',1,scriptUse='on_order_result_received: player -> playerId')
+ update('F0D2',3,scriptUse='on_order_result_received: param -> score')
+ update('F082',1,scriptDefault=1)
+ update('F06A',4,configDefault=False)
+ for k in ('B091','B092'):
+  update(k,1,role='unitKey',encode='unitId & 2047',reference='unit table')
+  update(k,2,role='requiredVersion')
+ update('B091',3,role='excludedVersion')
+ update('F0D6',3,decode='f32(u16(q)) meters')
+ for k,a in tables.items():
+  for i,w in a['fields']:
+   if w==1 and (k,i) not in facts:
+    facts[k,i]=1,dict(encode='bit',decode='bit',reference='none')
+
+ update('F175',2,reference='trigger group -> seeker',consumerGate='index >= 0 && inRange && mapped && seeker')
+ update('F0F0',1,effect='step < 0: skip; d=f32(distance+offset); step == 0: d; else f32(trunc(f32(f32(d+f32(step*0.5))/step))*step)',configKeys=['timeFuseDistanceError','timeFuseDistanceOffset'])
+ update('F15E',2,effect='crewKilled += delta independently of event deduplication')
+ update('F159',2,effect='blocked = size(blockSet) after deduplication')
+ update('F162',1,effect='0: nonpenetration; 1: ricochet')
+ for i in [2,3]:update('F09C',i,encode='V: byte count 7/7/2 low groups first, no NUL',decode='read byte count then exactly count bytes')
