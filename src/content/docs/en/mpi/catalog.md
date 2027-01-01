@@ -253,7 +253,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F118|W080 / R080|0x6|1=16 2=16|hypothesis · Part destruction|
 |F119|W028 / R027|0x2|1=1|candidate · GmToggleOptics|
 |F11A|W008 / R008|stream|—|candidate · ShellsDataServerReplay|
-|F11E|W105 / R105|0xfe|1=1 2=32 3=32 4=8 5=1 6=1 7=384|candidate · UnitRequestSwitchOnSupport|
+|F11E|W105 / R105|0xfe|1=1 2=32 3=32 4=8 5=1 6=1 7=384|associated · Support unit activation and initial transform|
 |F11F|W028 / R027|0x2|1=1|candidate · GmRequestToggleStealth|
 |F120|W001 / R001|stub|no write found|candidate · UnitFriendlyFire|
 |F121|W070 / R070|0x6|1=32 2=96|hypothesis · Active protection system activation|
@@ -278,7 +278,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F13C|W103 / R103|0x1e|1=48 2=8 3=8 4=32|associated · Hit feedback and event sequence|
 |F13D|W011 / R020|0x2|1=32|candidate · GmCutAllWreckedParts|
 |F13E|W093 / R093|0x1e|1=1 2=32 3=32 4=96|associated · Aircraft hit trail effect|
-|F140|W030 / R029|0x6|1=1 2=32|candidate · UnitRequestUnlimitedControl|
+|F140|W030 / R029|0x6|1=1 2=32|associated · Unit control association release and target selection|
 |F141|W079 / R079|0x6|1=16 2=96|associated · UAV target designation point request|
 |F142|W078 / R078|0xe|1=96 2=32 3=1|associated · Timed HUD and tactical map marker|
 |F143|W028 / R027|0x2|1=1|associated · Benchmark mode setting|

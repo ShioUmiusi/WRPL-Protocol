@@ -5556,9 +5556,15 @@
      384
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "UnitRequestSwitchOnSupport",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "支援单位启动与初始变换",
+   "en": "Support unit activation and initial transform",
+   "detailZh": "2.63.0.54 · 支援飞机与无人地面载具等启动入口可共用此消息。已核实的构造路径写 #1=0、#2 为 32 位槽选择值、#3=−1、#4=0、#5 和 #6 各一位、#7 为 12 个 f32。#4 非零走另一路径。#4 为零时，满足对象条件后，#5 可控制追加或移除类型 4 记录。#6 另行传入，具体用途未定。消息不含按键编号。",
+   "detailEn": "2.63.0.54 · Support aircraft and unmanned ground vehicle start actions can share this message. A verified constructor sets #1=0, #2 to a 32-bit slot selector, #3=−1 and #4=0. Fields #5 and #6 are one bit each. Field #7 holds twelve f32 values. Nonzero #4 selects another handler. With #4 zero and object checks satisfied, #5 can select insertion or removal of a type-4 record. The separate purpose of #6 remains open. No shortcut ID is encoded."
   },
   {
    "code": "F11F",
@@ -6060,9 +6066,15 @@
      32
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "UnitRequestUnlimitedControl",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "单位控制关联清除与目标选择",
+   "en": "Unit control association release and target selection",
+   "detailZh": "2.63.0.54 · #1 是分支位，#2 占 32 位。已核实的启动按键路径按对象条件在 F11E 与 F140 之间分流。走 F140 时发送 (0,−1)，接收端清除控制管理器关联。另一发送路径写 (1,目标索引)，接收端查对象表。该索引与 F134 的支援槽号不同。请求不能证明已取得控制。",
+   "detailEn": "2.63.0.54 · #1 selects the branch and #2 occupies 32 bits. On the verified start shortcut path, object conditions select F11E or F140. The F140 path sends (0,−1) to clear the control manager association. A different sender path uses (1,target index) for a receiver object-table lookup. This index is distinct from the support slot in F134. A request does not prove control was granted."
   },
   {
    "code": "F141",
