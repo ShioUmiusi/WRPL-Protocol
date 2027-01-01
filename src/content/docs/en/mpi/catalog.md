@@ -89,7 +89,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D01F|W057 / R057|0xe|1=96 2=32 3=32|hypothesis · Flak explosion visual effect|
 |D020|W027 / R025|0x1e|1=32 2=32 3=32 4=32|hypothesis · Set gun angles|
 |D039|W001 / R001|stub|direct / helper / buffer handoff|associated · Deferred construction data for replicated objects|
-|D03E|W089 / R089|0x1e|1=32 2=96 3=96 4=96|unknown|
+|D03E|W089 / R089|0x1e|1=32 2=96 3=96 4=96|unknown · One 32-bit and three 96-bit fields|
 |D03F|W028 / R027|0x2|1=1|associated · Cutscene timer state|
 |D041|W090 / R090|0xe|1=16 2=1 3=96|unknown · Signed slot and three-component state|
 |D043|W045 / R045|0xfe|1=128 2=96 3=32 4=96 5=96 6=1 7=E|associated · Replay camera parameters|
@@ -277,10 +277,10 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F13B|W008 / R008|stream|—|hypothesis · Candidate replay damage data in a nested bitstream|
 |F13C|W103 / R103|0x1e|1=48 2=8 3=8 4=32|associated · Hit feedback and event sequence|
 |F13D|W011 / R020|0x2|1=32|candidate · GmCutAllWreckedParts|
-|F13E|W093 / R093|0x1e|1=1 2=32 3=32 4=96|unknown|
+|F13E|W093 / R093|0x1e|1=1 2=32 3=32 4=96|associated · Aircraft hit trail effect|
 |F140|W030 / R029|0x6|1=1 2=32|candidate · UnitRequestUnlimitedControl|
-|F141|W079 / R079|0x6|1=16 2=96|unknown · Object-relative spatial query|
-|F142|W078 / R078|0xe|1=96 2=32 3=1|hypothesis · Target designation marker|
+|F141|W079 / R079|0x6|1=16 2=96|associated · UAV target designation point request|
+|F142|W078 / R078|0xe|1=96 2=32 3=1|associated · Timed HUD and tactical map marker|
 |F143|W028 / R027|0x2|1=1|associated · Benchmark mode setting|
 |F144|W110 / R110|0x1e|1=8 2=8 3=8 4=8|hypothesis · Unit hit|
 |F148|W060 / R060|0x2|1=V|candidate · ForceMusic|

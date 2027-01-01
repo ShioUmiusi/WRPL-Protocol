@@ -1762,7 +1762,13 @@
    ],
    "status": "unknown",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unknown",
+   "zh": "一组 32 位和三组 96 位",
+   "en": "One 32-bit and three 96-bit fields",
+   "detailZh": "2.63.0.54 · 该分派入口直接返回。字段宽度不能证明坐标系、单位或其他入口的行为。",
+   "detailEn": "2.63.0.54 · This dispatch entry returns immediately. Widths alone establish neither coordinates nor units nor the behavior of other routes.",
+   "nativeMembers": []
   },
   {
    "code": "D03F",
@@ -5989,9 +5995,15 @@
      96
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "zh": "飞机受击拖迹效果",
+   "en": "Aircraft hit trail effect",
+   "detailZh": "2.63.0.54 · 字段 1 选择效果，字段 2 为部件相关索引（从有符号 16 位扩展到 32 位），字段 3 为持续秒数，字段 4 为局部三维点。普通队列按帧扣减时间，以对象仿射变换将点转到世界坐标。两个选择值的具体视觉差异未定。暂存路径未独立保留选择位。",
+   "detailEn": "2.63.0.54 · Field 1 selects the effect, field 2 carries a part-related index sign-extended from 16 to 32 bits, field 3 is duration in seconds and field 4 is a local 3D point. The regular queue subtracts frame time and transforms the point to world space using the object affine transform. The visual distinction is unresolved. A deferred path does not preserve the selector separately.",
+   "nativeMembers": []
   },
   {
    "code": "F140",
@@ -6029,14 +6041,14 @@
      96
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": null,
-   "group": "unknown",
-   "zh": "相对对象的空间查询",
-   "en": "Object-relative spatial query",
-   "detailZh": "2.63.0.54 · 句柄及三个 f32。解析成功后以三分量点减对象位置，求欧氏距离并进入空间查询。",
-   "detailEn": "2.63.0.54 · A handle and three f32 components. After resolution the receiver subtracts the object position from the supplied point and computes Euclidean distance for a spatial query.",
+   "group": "unit",
+   "zh": "无人机目标指示点请求",
+   "en": "UAV target designation point request",
+   "detailZh": "2.63.0.54 · 句柄与三维点。接收端在对应条目存在时用 uavTargetDesignationCooldownTime 检查冷却，再按 uavTargetIndRandomRange 处理水平偏移。经检查的点可产生类型 0 的 F142。句柄不一定指向被标记目标。",
+   "detailEn": "2.63.0.54 · A handle and a 3D point. When the corresponding entry exists, the receiver checks uavTargetDesignationCooldownTime. It uses uavTargetIndRandomRange for horizontal jitter. An accepted point can generate a type 0 F142. The handle need not identify the marked target.",
    "nativeMembers": []
   },
   {
@@ -6059,9 +6071,15 @@
      1
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "TargetDesignationMark",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "zh": "限时 HUD 与战术地图标记",
+   "en": "Timed HUD and tactical map marker",
+   "detailZh": "2.63.0.54 · 三维点、32 位标识和类型位写入限时记录。战术地图读取 x/z，HUD 投影使用三维点。类型位参与显示资源选择。F141 路径将来源字节扩展为标识，类型为 0。另有类型 1 的独立来源，不能把所有标记归为无人机。",
+   "detailEn": "2.63.0.54 · A 3D point, a 32-bit identifier and a type bit populate a timed record. The tactical map reads x/z and the HUD projects the 3D point. The bit selects display resources. F141 widens a source byte into the identifier and sets type 0. An independent type 1 producer precludes attributing every marker to a UAV.",
+   "nativeMembers": []
   },
   {
    "code": "F143",

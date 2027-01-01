@@ -312,6 +312,18 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 #1 直接指定 arePriSecTriggersCombined，初始为假。状态改变才通知并写回。这一位描述联动状态，不表示开火。
 
+### F13E · 飞机受击拖迹效果
+
+2.63.0.54 · 字段 1 选择效果，字段 2 为部件相关索引（从有符号 16 位扩展到 32 位），字段 3 为持续秒数，字段 4 为局部三维点。普通队列按帧扣减时间，以对象仿射变换将点转到世界坐标。两个选择值的具体视觉差异未定。暂存路径未独立保留选择位。
+
+### F141 · 无人机目标指示点请求
+
+2.63.0.54 · 句柄与三维点。接收端在对应条目存在时用 uavTargetDesignationCooldownTime 检查冷却，再按 uavTargetIndRandomRange 处理水平偏移。经检查的点可产生类型 0 的 F142。句柄不一定指向被标记目标。
+
+### F142 · 限时 HUD 与战术地图标记
+
+2.63.0.54 · 三维点、32 位标识和类型位写入限时记录。战术地图读取 x/z，HUD 投影使用三维点。类型位参与显示资源选择。F141 路径将来源字节扩展为标识，类型为 0。另有类型 1 的独立来源，不能把所有标记归为无人机。
+
 ### F143 · 基准测试模式设置
 
 2.63.0.54 · 任务动作 missionSetBenchmarkMode 读取 value，发送一位。处理器直接覆盖任务设置 forceBenchmark。该值不表示跑分结果。
@@ -430,6 +442,10 @@ fpvShellCameraControlEnabled 初始为假。能力检查通过时取 #1，否则
 
 2.63.0.54 · 接收路径不读取附加载荷。条件通过后推进本地伪随机状态并写入队列。队列记录不属于线上字段。
 
+### D03E · 一组 32 位和三组 96 位
+
+2.63.0.54 · 该分派入口直接返回。字段宽度不能证明坐标系、单位或其他入口的行为。
+
 ### D041 · 带符号槽号与三分量状态
 
 2.63.0.54 · 字段依次为 s16 索引、1 位标志和三个 f32。仅当索引非负且严格小于本地记录数时才更新该槽。三分量的物理意义和单位未定。 已核实的一条发送路径从同一槽取出三个分量，标志置 1。接收时覆盖三个分量和标志，不做归一化。
@@ -461,10 +477,6 @@ fpvShellCameraControlEnabled 初始为假。能力检查通过时取 #1，否则
 ### F0FF · 四字节状态槽
 
 #1 按 32 位覆盖接收对象的状态槽。构造初值 4，其他路径可写 0 至 4。枚举含义待核。
-
-### F141 · 相对对象的空间查询
-
-2.63.0.54 · 句柄及三个 f32。解析成功后以三分量点减对象位置，求欧氏距离并进入空间查询。
 
 ### F154 · 对象关联容器维护触发
 
@@ -931,6 +943,32 @@ else:
 
 ```text
 stored = s32((-field2) & 0xFFFFFFFF)
+```
+
+### F13E
+
+速度须严格超过门限才能从该路径发送。普通队列仅在低于门限时因速度清空。两个标志可共享一次抽样。配置示例为 100 km/h、[0.5, 3] 秒和 0.9 秒，理想总时长为 [1.4, 3.9) 秒，实际按 f32 舍入。
+
+```text
+threshold = hitTrailAircraftSpeedMinKmh * float32(1 / 3.6)
+lo, hi = hitTrailTimeoutRange
+duration = (lo + hitTrailFadePeriod) + r * (hi - lo)   # 0 <= r < 1
+if speed > threshold:
+    if flags & 4: emit(0, index, duration, localPoint)
+    if flags & 8: emit(1, index, duration, localPoint)
+effectIndex = 0x20 | selector
+```
+
+### F141
+
+以下为对象已解析、B 为正常正数且超过极小值保护门限时的分支。对象指针相等时直通。两次随机抽样分别作用于 x、z。
+
+```text
+A, B = uavTargetIndRandomRange
+d = norm(objectPosition - point)
+w = 0 if d <= 0 else A if d >= B else (d*A)/B
+out = point if sameObject else point + (rx*w, 0, rz*w)
+# -1 <= rx, rz < 1
 ```
 
 ### F12A

@@ -312,6 +312,18 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 
 #1 assigns arePriSecTriggersCombined, initially false. Notify and store only on change. This flag describes coupling and does not establish firing.
 
+### F13E · Aircraft hit trail effect
+
+2.63.0.54 · Field 1 selects the effect, field 2 carries a part-related index sign-extended from 16 to 32 bits, field 3 is duration in seconds and field 4 is a local 3D point. The regular queue subtracts frame time and transforms the point to world space using the object affine transform. The visual distinction is unresolved. A deferred path does not preserve the selector separately.
+
+### F141 · UAV target designation point request
+
+2.63.0.54 · A handle and a 3D point. When the corresponding entry exists, the receiver checks uavTargetDesignationCooldownTime. It uses uavTargetIndRandomRange for horizontal jitter. An accepted point can generate a type 0 F142. The handle need not identify the marked target.
+
+### F142 · Timed HUD and tactical map marker
+
+2.63.0.54 · A 3D point, a 32-bit identifier and a type bit populate a timed record. The tactical map reads x/z and the HUD projects the 3D point. The bit selects display resources. F141 widens a source byte into the identifier and sets type 0. An independent type 1 producer precludes attributing every marker to a UAV.
+
 ### F143 · Benchmark mode setting
 
 2.63.0.54 · Mission action missionSetBenchmarkMode reads value and sends one bit. The receiver replaces the forceBenchmark setting. This is not a benchmark score.
@@ -430,6 +442,10 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 2.63.0.54 · The receiver consumes no additional payload. A local condition can advance the pseudorandom state and enqueue a record. The queue record is local.
 
+### D03E · One 32-bit and three 96-bit fields
+
+2.63.0.54 · This dispatch entry returns immediately. Widths alone establish neither coordinates nor units nor the behavior of other routes.
+
 ### D041 · Signed slot and three-component state
 
 2.63.0.54 · Fields are a signed 16-bit index, one flag bit and three f32 components. Update the slot only for a nonnegative index strictly below the local count. Component meaning and units remain open. One verified producer copies all three components from the indexed slot and sets the flag. The receiver overwrites the components and flag without normalization.
@@ -461,10 +477,6 @@ A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes f
 ### F0FF · Four-byte state slot
 
 #1 overwrites a 32-bit state slot. It starts at 4 and other paths can write values from 0 through 4. Enum meanings unresolved.
-
-### F141 · Object-relative spatial query
-
-2.63.0.54 · A handle and three f32 components. After resolution the receiver subtracts the object position from the supplied point and computes Euclidean distance for a spatial query.
 
 ### F154 · Trigger for related-object container maintenance
 
@@ -931,6 +943,32 @@ Interpret the stored word as signed 32-bit. For example, 0xFFFFFFFF maps to 1.
 
 ```text
 stored = s32((-field2) & 0xFFFFFFFF)
+```
+
+### F13E
+
+Sending on this path requires speed strictly above the threshold. Speed clears the regular queue only below it. Both flags can share a draw. Example settings of 100 km/h, [0.5, 3] seconds and 0.9 seconds give an ideal [1.4, 3.9) seconds before f32 rounding.
+
+```text
+threshold = hitTrailAircraftSpeedMinKmh * float32(1 / 3.6)
+lo, hi = hitTrailTimeoutRange
+duration = (lo + hitTrailFadePeriod) + r * (hi - lo)   # 0 <= r < 1
+if speed > threshold:
+    if flags & 4: emit(0, index, duration, localPoint)
+    if flags & 8: emit(1, index, duration, localPoint)
+effectIndex = 0x20 | selector
+```
+
+### F141
+
+For a resolved object and positive B above the small-denominator guard. Equal object pointers bypass jitter. Separate draws affect x and z.
+
+```text
+A, B = uavTargetIndRandomRange
+d = norm(objectPosition - point)
+w = 0 if d <= 0 else A if d >= B else (d*A)/B
+out = point if sameObject else point + (rx*w, 0, rz*w)
+# -1 <= rx, rz < 1
 ```
 
 ### F12A
