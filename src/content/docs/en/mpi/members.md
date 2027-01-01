@@ -436,6 +436,10 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 
 2.63.0.54 · Support aircraft and unmanned ground vehicle start actions can share this message. A verified constructor sets #1=0, #2 to a 32-bit slot selector, #3=−1 and #4=0. Fields #5 and #6 are one bit each. Field #7 holds twelve f32 values. Nonzero #4 selects another handler. With #4 zero and object checks satisfied, #5 can select insertion or removal of a type-4 record. The separate purpose of #6 remains open. No shortcut ID is encoded.
 
+### F122 · Terrain deformation cell update
+
+2.63.0.54 · A leading u8 of zero selects a raw body. Otherwise read compressed and original byte counts (unsigned low-group-first varints, each below 1 MiB) followed by Zstd data. This sender compresses bodies of at least 256 bytes. A varint group count precedes groups of little-endian u16 patch number, u8 deformation q, varint cell count and unsigned varint cell deltas. Restart accumulation at zero per group. Out-of-grid patches are skipped on application.
+
 ### F124 · Requested dozer blade state
 
 2.63.0.54 · ID_GM_TERRAFORM_TOGGLE sends the inverse of the current Boolean state. Bit #1 requests shovelOn when set and shovelOff when clear. The receiver checks availability, a change of state and cooldown expiry. Repeating the same value does not toggle the blade again.
@@ -1618,6 +1622,21 @@ length = sqrt(a*a + b*b + c*c)
 scale = 1/length if length > f32(4e-19) else 0
 heading = -atan2(c * scale, a * scale)
 recordBits = 256 + 8*(lengthPrefixBytes + nameBytes)
+```
+
+### F122
+
+Cell deltas use 7/7/2-bit groups. W counts patches per row. The terrain supplies scale and offset for deformation, distinct from absolute elevation.
+
+```text
+index = 0
+for delta in group:
+    index = (index + delta) & 65535
+    gx = 256 * (patch % W) + (index & 255)
+    gz = 256 * (patch // W) + (index >> 8)
+    x = originX + gx * cellSizeX
+    z = originZ + gz * cellSizeZ
+    deformation = q * unpackAltScale + unpackAltOffset
 ```
 
 ### F12A

@@ -257,7 +257,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F11F|W028 / R027|0x2|1=1|candidate · GmRequestToggleStealth|
 |F120|W001 / R001|stub|no write found|candidate · UnitFriendlyFire|
 |F121|W070 / R070|0x6|1=32 2=96|hypothesis · Active protection system activation|
-|F122|W008 / R008|stream|—|hypothesis · Terrain height modification|
+|F122|W008 / R008|stream|—|associated · Terrain deformation cell update|
 |F123|W008 / R008|stream|—|candidate · TerraformData|
 |F124|W028 / R027|0x2|1=1|associated · Requested dozer blade state|
 |F125|W030 / R029|0x6|1=1 2=32|candidate · GmDoWeaponLockOnReliable|

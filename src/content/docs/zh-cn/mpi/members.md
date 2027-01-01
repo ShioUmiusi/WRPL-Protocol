@@ -436,6 +436,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 支援飞机与无人地面载具等启动入口可共用此消息。已核实的构造路径写 #1=0、#2 为 32 位槽选择值、#3=−1、#4=0、#5 和 #6 各一位、#7 为 12 个 f32。#4 非零走另一路径。#4 为零时，满足对象条件后，#5 可控制追加或移除类型 4 记录。#6 另行传入，具体用途未定。消息不含按键编号。
 
+### F122 · 地形变形格点更新
+
+2.63.0.54 · 流首 u8 为 0 时直接读取正文。非零时先读压缩字节数和原始字节数（均为低组在前的无符号变长整数，均须小于 1 MiB），再解开 Zstd 数据。此发送路径在正文达到 256 字节时选择压缩。正文先读变长组数，每组包含地块号 u16 小端、变形量 q u8、变长格点数和逐点无符号变长差值。每组从零开始累计。地块越界时跳过应用。
+
 ### F124 · 推土铲目标状态
 
 2.63.0.54 · ID_GM_TERRAFORM_TOGGLE 发送当前布尔状态的反值。#1 是请求状态，1 对应 shovelOn，0 对应 shovelOff。接收端检查功能是否可用、当前状态是否不同及冷却是否结束。相同值不会再次翻转状态。
@@ -1618,6 +1622,21 @@ length = sqrt(a*a + b*b + c*c)
 scale = 1/length if length > f32(4e-19) else 0
 heading = -atan2(c * scale, a * scale)
 recordBits = 256 + 8*(lengthPrefixBytes + nameBytes)
+```
+
+### F122
+
+格点差值按 7/7/2 位分组。W 为每行地块数。变形高度由地形对象提供比例和偏置，不是绝对海拔。
+
+```text
+index = 0
+for delta in group:
+    index = (index + delta) & 65535
+    gx = 256 * (patch % W) + (index & 255)
+    gz = 256 * (patch // W) + (index >> 8)
+    x = originX + gx * cellSizeX
+    z = originZ + gz * cellSizeZ
+    deformation = q * unpackAltScale + unpackAltOffset
 ```
 
 ### F12A

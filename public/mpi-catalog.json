@@ -5725,9 +5725,15 @@
    "kind": "stream",
    "mask": null,
    "fields": [],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "TerraformPatchAlt",
-   "observedLayout": "bitstream"
+   "observedLayout": "bitstream",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "地形变形格点更新",
+   "en": "Terrain deformation cell update",
+   "detailZh": "2.63.0.54 · 流首 u8 为 0 时直接读取正文。非零时先读压缩字节数和原始字节数（均为低组在前的无符号变长整数，均须小于 1 MiB），再解开 Zstd 数据。此发送路径在正文达到 256 字节时选择压缩。正文先读变长组数，每组包含地块号 u16 小端、变形量 q u8、变长格点数和逐点无符号变长差值。每组从零开始累计。地块越界时跳过应用。",
+   "detailEn": "2.63.0.54 · A leading u8 of zero selects a raw body. Otherwise read compressed and original byte counts (unsigned low-group-first varints, each below 1 MiB) followed by Zstd data. This sender compresses bodies of at least 256 bytes. A varint group count precedes groups of little-endian u16 patch number, u8 deformation q, varint cell count and unsigned varint cell deltas. Restart accumulation at zero per group. Out-of-grid patches are skipped on application."
   },
   {
    "code": "F123",

@@ -257,7 +257,7 @@ title: MPI 静态类型目录
 |F11F|W028 / R027|0x2|1=1|候选 · GmRequestToggleStealth|
 |F120|W001 / R001|stub|未见写入|候选 · UnitFriendlyFire|
 |F121|W070 / R070|0x6|1=32 2=96|假设 · 主动防护系统触发|
-|F122|W008 / R008|stream|—|假设 · 地形高度修改|
+|F122|W008 / R008|stream|—|关联 · 地形变形格点更新|
 |F123|W008 / R008|stream|—|候选 · TerraformData|
 |F124|W028 / R027|0x2|1=1|关联 · 推土铲目标状态|
 |F125|W030 / R029|0x6|1=1 2=32|候选 · GmDoWeaponLockOnReliable|
