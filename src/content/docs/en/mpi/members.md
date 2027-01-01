@@ -268,6 +268,10 @@ No additional payload. Clear bit 0x10 in the base state.
 
 The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies state snapshots. These are receiver effects. Do not consume two extra integers.
 
+### F09C · Weapon inventory count adjustment
+
+2.63.0.54 · The fields are a 64-bit economy state match key, two ordered lookup strings and an i32 count change. Strings use a low-group-first 7/7/2-bit variable byte length, excluding the trailing null. A key mismatch or failed lookup skips the update.
+
 ### F09E · Airfield rearm request
 
 2.63.0.54 · The sender identifies an airfield rearm request. It carries no ammo count and does not establish completion.
@@ -279,6 +283,10 @@ The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies
 ### F0A5 · Artillery target coordinates
 
 #1 contains three f32 coordinates. A missing related object or zero superArtilleryCount ends this path early. F0A6 can contain perturbed coordinates. A gated branch sets nextUseArtilleryTime to f32(clock + interval), adding in double precision. A related superArtilleryCount is decremented only if nonzero. Neither clock nor count is #1.
+
+### F0A6 · Artillery strike at a designated location
+
+2.63.0.54 · Target center (3×f32), a 32-bit shot generation seed, start time (f32) and a 64-bit lookup key. One adjustment branch uses local randomness to place strike centers on a horizontal disk at the original height. The seed also feeds projectile generation. The message alone does not determine all impacts.
 
 ### F0A7 · Single-entry attack target reset
 
@@ -351,6 +359,10 @@ No additional payload. After object checks and a matching record, healingCrewPar
 ### F0E7 · Ground model kill effect and spatial clipping
 
 2.63.0.54 · Read three successive 96-bit groups. Field 1 is a point P. Field 2 is copied into an event. This handler leaves field 3 unused. When state checks pass and the effect is inactive, the handler can invoke doKillEffect and set a threshold. Let d be the projection of P minus object position onto a local axis and s = sign(d). This path stores (s, 0, 0, −d·s). For finite coordinates the effect test is s·x − d·s > 0, where x is the tested local component. Zero d fails the test. An active effect skips repeated setup.
+
+### F0ED · Local item pickup notification
+
+2.63.0.54 · A u32 scene table index resolves an object that supplies the configuration group. Two i8 fields select its entry and subentry. Invalid outer or entry indices stop processing. An out-of-range subentry uses a fallback descriptor. The receiver can emit onPickupItem with locally sourced hint, reconnaissance radius and duration.
 
 ### F0EF · Race range record sequence
 
@@ -1540,6 +1552,28 @@ if op == 1:
     v = x | (readNibble() << 2)
     if v == 0: emitZeros(40)
     else: emitUnits(v & 3, (v >> 2) & 3, v >> 4)
+```
+
+### F09C
+
+Addition wraps to signed 32 bits before the upper bound check. With 5 available, a base of 6 and a change of +3, the result is 6.
+
+```text
+x = ((current + change + 2**31) % 2**32) - 2**31
+current = base if x > base else max(0, x)
+```
+
+### F0A6
+
+Adjustment index i starts at zero. The local draws u and v are in [0,1). The Datamine streakartillery_203mm_r250m example gives 4 × 0.5 + 2 = 4 seconds, with three offsets of 0, 4 and 8 seconds.
+
+```text
+step = artilleryNumBullets * artilleryTimeBetweenShots + artilleryTimeBetweenAdjustmentsStrikes
+for i in range(artilleryNumAdjustmentsStrikes):
+    t = startTime + i * step
+    r = artilleryStrikeRadius * sqrt(u[i])
+    angle = 2 * pi * v[i]
+    center = (x + r*cos(angle), y, z + r*sin(angle))
 ```
 
 ### F12A

@@ -173,14 +173,14 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F099|W008 / R008|stream|—|candidate · PlayLandcrashExplosions|
 |F09A|W008 / R008|stream|—|hypothesis · Hit point synchronization via reflection. The 21-byte variant also occurs on tanks and ships and does not establish a launch or a change in hit points.|
 |F09B|W008 / R008|stream|—|candidate · DvmUnreliableHpReflectionReply|
-|F09C|W002 / R002|0x1e|1=64 2=V 3=V 4=32|hypothesis · Weapon economy state update|
+|F09C|W002 / R002|0x1e|1=64 2=V 3=V 4=32|associated · Weapon inventory count adjustment|
 |F09D|W098 / R098|0xe|1=64 2=32 3=32|associated · Local player modification update|
 |F09E|W001 / R001|stub|no write found|associated · Airfield rearm request|
 |F09F|W091 / R091|0xe|1=16 2=16 3=32|associated · Gun belt reload completed|
 |F0A0|W011 / R020|0x2|1=32|hypothesis · Unreliable single-shot request|
 |F0A1|W052 / R052|0x6|1=8 2=32|associated · Weapon reload schedule update|
 |F0A5|W055 / R055|0x2|1=96|associated · Artillery target coordinates|
-|F0A6|W113 / R113|0x1e|1=96 2=32 3=32 4=64|hypothesis · Artillery strike at a specified position|
+|F0A6|W113 / R113|0x1e|1=96 2=32 3=32 4=64|associated · Artillery strike at a designated location|
 |F0A7|W047 / R047|0x2|1=16|associated · Single-entry attack target reset|
 |F0AA|W001 / R001|stub|unresolved|associated · Single-record reflection update|
 |F0AB|W008 / R008|stream|—|hypothesis · Decoration detachment|
@@ -223,7 +223,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0E8|W022 / R018|0x1e|1=96 2=96 3=96 4=384|associated · Ground-model transform update|
 |F0E9|W033 / R033|0x2|1=S|associated · Unit hit effect notification|
 |F0EC|W074 / R074|0x2|1=B|associated · Show or hide a mission prompt|
-|F0ED|W006 / R006|custom|32 → 8 → 8|candidate · UnitPickupItem|
+|F0ED|W006 / R006|custom|32 → 8 → 8|associated · Local item pickup notification|
 |F0EF|W040 / R040|0x6|1=8 2=S|associated · Race range record sequence|
 |F0F0|W011 / R020|0x2|1=32|candidate · UnitSetTimeFuseDistance|
 |F0F6|W029 / R028|0x6|1=1 2=1|hypothesis · Scouting result|

@@ -1361,5 +1361,32 @@
     "en": "Authority state buffer version acknowledgment",
     "detailZh": "2.63.0.54 · 单个 u8 写入 confirmedVersion。B066 和 B08C 在恢复缓冲区后回传下一版本。发送新快照时若确认值与本地版本不符，则清空基线并标记完整状态。确认值不能证明物理对象已应用快照。",
     "detailEn": "2.63.0.54 · One u8 sets confirmedVersion. B066 and B08C return the next version after reconstructing the buffer. When sending a new snapshot, a confirmation mismatch resets the baseline and marks a full state. The acknowledgment alone does not establish application to the physics object."
+  },
+  "F09C": {
+    "group": "logistics",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "武器经济库存增减",
+    "en": "Weapon inventory count adjustment",
+    "detailZh": "2.63.0.54 · 依次是 64 位经济状态匹配键、两个有序查找字符串和 i32 数量变化。字符串按字节计长，使用低组在前的 7/7/2 位变长长度，省略结尾零。匹配键不符或查找失败时跳过。",
+    "detailEn": "2.63.0.54 · The fields are a 64-bit economy state match key, two ordered lookup strings and an i32 count change. Strings use a low-group-first 7/7/2-bit variable byte length, excluding the trailing null. A key mismatch or failed lookup skips the update."
+  },
+  "F0ED": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "拾取物品的本地提示",
+    "en": "Local item pickup notification",
+    "detailZh": "2.63.0.54 · u32 场景表索引定位对象，由对象取得配置组。随后两个 i8 分别索引组内条目和子项。首层或条目越界时停止，子项越界时使用回退描述。接收端可生成 onPickupItem，提示文本、侦察半径和持续时间取自本地数据。",
+    "detailEn": "2.63.0.54 · A u32 scene table index resolves an object that supplies the configuration group. Two i8 fields select its entry and subentry. Invalid outer or entry indices stop processing. An out-of-range subentry uses a fallback descriptor. The receiver can emit onPickupItem with locally sourced hint, reconnaissance radius and duration."
+  },
+  "F0A6": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "指定区域炮击",
+    "en": "Artillery strike at a designated location",
+    "detailZh": "2.63.0.54 · 目标中心 3×f32、弹着生成种子 32 位、起始时间 f32、查找键 64 位。试射分支用本地随机状态在水平圆盘内选择各轮中心，保留原高度。种子另传给弹丸生成逻辑，单条消息不能确定全部落点。",
+    "detailEn": "2.63.0.54 · Target center (3×f32), a 32-bit shot generation seed, start time (f32) and a 64-bit lookup key. One adjustment branch uses local randomness to place strike centers on a horizontal disk at the original height. The seed also feeds projectile generation. The message alone does not determine all impacts."
   }
 }
