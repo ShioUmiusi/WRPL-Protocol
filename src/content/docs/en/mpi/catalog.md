@@ -186,8 +186,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0AB|W008 / R008|stream|—|hypothesis · Decoration detachment|
 |F0AC|W005 / R005|0x7ffe|1=1 2=96 3=32 4=64 5=32 6=32 7=32 8=32 9=32 10=32 11=32 12=32 13=32 14=1|associated · Ground damage and destruction-model creation|
 |F0B1|W066 / R066|0xe|1=8 2=8 3=8|associated · Unit single-shot event. Timing alone cannot identify the barrel during a salvo.|
-|F0B2|W048 / R048|0xfe|1=96 2=96 3=8 4=8 5=8 6=8 7=32|unknown · Two vectors and auxiliary parameters|
-|F0B3|W049 / R049|0x1fe|1=96 2=32 3=8 4=8 5=8 6=8 7=8 8=32|candidate · DebugSphere|
+|F0B2|W048 / R048|0xfe|1=96 2=96 3=8 4=8 5=8 6=8 7=32|associated · Debug line drawing|
+|F0B3|W049 / R049|0x1fe|1=96 2=32 3=8 4=8 5=8 6=8 7=8 8=32|associated · Debug sphere drawing|
 |F0B6|W001 / R001|stub|no write found|candidate · SmartCutsceneFinished|
 |F0B8|W008 / R008|stream|—|candidate · PlayAreaEffects|
 |F0BB|W001 / R001|stub|unresolved|candidate · UnitRequestDamageModelEvents|
@@ -291,7 +291,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F150|W107 / R107|0xe|1=32 2=1 3=32|associated · Strategy order node cleanup with slot|
 |F151|W001 / R001|stub|no write found|associated · Firework use event|
 |F152|W001 / R001|stub|no write found|associated · Firework sequence follow-up|
-|F153|W082 / R082|0x7e|1=8 2=16 3=16 4=16 5=32 6=1|unknown|
+|F153|W082 / R082|0x7e|1=8 2=16 3=16 4=16 5=32 6=1|unknown · Client message with unresolved purpose|
 |F154|W001 / R001|stub|no write found|unknown · Trigger for related-object container maintenance|
 |F155|W108 / R108|0x6|1=32 2=S|unknown · Index and nested state stream|
 |F156|W033 / R033|0x2|1=S|unknown · Two conditional updates in a nested stream|

@@ -1012,12 +1012,12 @@
     "nativeMembers": []
   },
   "F0B2": {
-    "group": "unknown",
-    "zh": "双向量与附加参数",
-    "en": "Two vectors and auxiliary parameters",
-    "detailZh": "2.63.0.54 · 两组三分量 f32，接四个 u8 和一个 32 位量。不同发送路径分别出现在目标计算和侦察上下文。不能把其中一条路径的触发条件推广到另一条。",
-    "detailEn": "2.63.0.54 · Two triples of f32 components precede four u8 values and one 32-bit value. Separate producers occur in target computation and scouting contexts. Their triggers are not interchangeable.",
-    "status": "unknown",
+    "group": "unit",
+    "zh": "调试绘制线段",
+    "en": "Debug line drawing",
+    "detailZh": "2.63.0.54 · 字段 1、2 为三维端点 p0、p1，3–6 为颜色字节，7 为 32 位显示参数。侦察路径受 drawDebugSphere 控制，其他路径也会绘线。不能由此判定侦察成功。",
+    "detailEn": "2.63.0.54 · Fields 1 and 2 are 3D endpoints p0 and p1. Fields 3–6 carry color bytes and 7 a 32-bit display parameter. drawDebugSphere gates the scouting path. Other paths also draw lines. The line does not establish successful scouting.",
+    "status": "associated",
     "nativeMembers": []
   },
   "F175": {
@@ -1163,5 +1163,23 @@
     "detailEn": "2.63.0.54 · One producer adds the three components returned by the native unit__invulnerabilityOffset lookup to a unit vector component by component and writes three f32 values in #1. This does not establish a protection toggle. Field 4 selects the indicator jitter range. Field 5 is passed as f32. When field 8 is 7, fields 9 and 10 resolve two objects. The first must pass validity checks. The second may be null. Other types pass the point to the marker handler.",
     "status": "associated",
     "nativeMembers": []
+  },
+  "F0B3": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "调试绘制球体",
+    "en": "Debug sphere drawing",
+    "detailZh": "2.63.0.54 · 字段 1 为球心，2 为 f32 半径，3–7 为五个独立字节，8 为 32 位显示参数。与 F0B2 共用侦察调试开关。",
+    "detailEn": "2.63.0.54 · Field 1 is the center, 2 the f32 radius, 3–7 five separate bytes and 8 a 32-bit display parameter. Shares the scouting debug switch with F0B2."
+  },
+  "F153": {
+    "group": "unknown",
+    "status": "unknown",
+    "nativeMembers": [],
+    "zh": "客户端消息，业务未定",
+    "en": "Client message with unresolved purpose",
+    "detailZh": "2.63.0.54 · ClientOnlyMessage 家族。按掩码依次读 8、16、16、16、32、1 位。工厂初始化清零不能证明实际消息恒为零。",
+    "detailEn": "2.63.0.54 · ClientOnlyMessage family. Read 8, 16, 16, 16, 32 and 1 bits in mask order. Zero initialization in the factory does not imply a constant payload."
   }
 }

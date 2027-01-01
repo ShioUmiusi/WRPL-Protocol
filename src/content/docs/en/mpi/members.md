@@ -228,6 +228,14 @@ The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies
 
 2.63.0.54 · Shares the F0C7 u16 handle codec. Under the active-object gate a non-null reference replaces the list with one element. The table is shared with the attack_target action. A null reference skips the update and cannot clear the list. Replacement alone does not establish firing.
 
+### F0B2 · Debug line drawing
+
+2.63.0.54 · Fields 1 and 2 are 3D endpoints p0 and p1. Fields 3–6 carry color bytes and 7 a 32-bit display parameter. drawDebugSphere gates the scouting path. Other paths also draw lines. The line does not establish successful scouting.
+
+### F0B3 · Debug sphere drawing
+
+2.63.0.54 · Field 1 is the center, 2 the f32 radius, 3–7 five separate bytes and 8 a 32-bit display parameter. Shares the scouting debug switch with F0B2.
+
 ### F0BF · Race record increment
 
 #1 is a u8 record index, #2 a u16 range selector and #3 an f32 increment. One accepted path computes f32(record value + #3). Skip the call for a missing object or a finite negative #3. Units unresolved. Shares the race record domain with F0EF but updates different members.
@@ -478,10 +486,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 2.63.0.54 · Field 1 is one bit. Each application sets a receipt marker and replaces a separate slot with the current bit. A zero bit leaves the receipt marker set. Its later use is unresolved.
 
-### F0B2 · Two vectors and auxiliary parameters
-
-2.63.0.54 · Two triples of f32 components precede four u8 values and one 32-bit value. Separate producers occur in target computation and scouting contexts. Their triggers are not interchangeable.
-
 ### F0CC · View direction vectors and bounded scalar
 
 One branch adds #2 to a reference vector and subtracts unit position, normalizes #3 as a direction, sign-extends #4 as i16 and clamps finite #5 to [0.01,100]. The scalar shares a destination with F07F but the bounds differ. A later view-direction update writes the shared scalar s as u16 using `q = trunc(f32(clamp(s,0.01,100) * f32(655.35)))`. This does not establish the wire width of #5 or any field-of-view unit.
@@ -493,6 +497,10 @@ A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes f
 ### F0FF · Four-byte state slot
 
 #1 overwrites a 32-bit state slot. It starts at 4 and other paths can write values from 0 through 4. Enum meanings unresolved.
+
+### F153 · Client message with unresolved purpose
+
+2.63.0.54 · ClientOnlyMessage family. Read 8, 16, 16, 16, 32 and 1 bits in mask order. Zero initialization in the factory does not imply a constant payload.
 
 ### F154 · Trigger for related-object container maintenance
 
@@ -1040,6 +1048,25 @@ A, B = hitSpawnIndicatorRandomRangeHumans if field4 == 14 else hitSpawnIndicator
 d = norm(referencePosition - field1) if haveReference else 0
 w = 0 if d <= 0 else A if d >= B else (d*A)/B
 displayPoint = field1 + (rx*w, 0, rz*w)  # -1 <= rx, rz < 1
+```
+
+### F0B2
+
+The last field in both drawing messages exhibits these f32 patterns. The related script event name frames does not establish MPI units. Preserve the raw word.
+
+```text
+0x3DCCCCCD -> float32(0.1)
+0x40A00000 -> float32(5.0)
+```
+
+### F0B3
+
+One candidate uses field 3 for segments and 4–7 for color. The last four bytes below match the line color on the same path. The related CmdDebugDrawSphere event places color first. Retain all five bytes.
+
+```text
+raw = 20 FF 00 00 FF  # hex
+segmentsFirst = (32, FF 00 00 FF)
+colorFirst = (20 FF 00 00, 255)
 ```
 
 ### F12A
