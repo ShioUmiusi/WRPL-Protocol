@@ -168,6 +168,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 
 2.63.0.54 · Three f32 components supply the death callback position. Subtract surface or water height h from the second component y. Only y − h above 10 can reach the F04D explosion path. Equality and unordered comparisons skip it.
 
+### F052 · Weapon slot azimuth and elevation
+
+2.63.0.54 · #1 unit version, #2 unsigned slot index requiring a valid table and index below count. #3 azimuth and #4 elevation are signed 16-bit values in 1/64 degree steps. The caller supplies 0 (diagnostic label Amaranth) outside the payload. Receipt caches both values and sets a timer to 0.5. A set D041 flag for this slot skips cache reload on the verified update path. Actual barrel alignment is not guaranteed.
+
 ### F05B · Context object reference used in camera changes
 
 2.63.0.54 · Field 1 is a u16 handle h. One producer path passes through a camera list change from playerCameraFollow. Other entry points exist. After context checks the reader allows only h < 0x1800, groups 0, 1 and 2. Index the shared table with h & 0x7FF. The reader exits before lookup for 0xFFFF, so this value alone cannot clear the reference. Object and permission checks govern the update. Only one path also copies timing state.
@@ -175,6 +179,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 ### F061 · Gear-related state and three selectors
 
 #1 is the unit version. Each of #2–#4 sets one of two state slots. Under the object-state gate #5 selects 0.0 or 1.0. #6 invokes an update when set and otherwise assigns directly. Decode five individual bits. Field 5 is gear-related. On one path the flight controller clears the control value and sets the event byte used to trigger onGearStateChange. Fields 2–4 select three independent pairs of slots. Their component identities remain open.
+
+### F070 · Weapon slot azimuth and elevation
+
+2.63.0.54 · #1 unit version, #2 unsigned slot index requiring a valid table and index below count. #3 azimuth and #4 elevation are signed 16-bit values in 1/64 degree steps. The caller supplies 1 (diagnostic label Daisy) outside the payload. Receipt caches both values and sets a timer to 0.5. A set D041 flag for this slot skips cache reload on the verified update path. Actual barrel alignment is not guaranteed.
 
 ### F071 · In-air rearm request
 
@@ -1188,6 +1196,30 @@ if update and count > 0 and first.type == 0 and directPoint:
         if navmeshAvailable:
             start = (current.x, 0, current.z)
             end = (destination.x, 0, destination.z)
+```
+
+### F052
+
+Truncation error is below 1/64 degree in range. One local aiming path derives the angles from a local vector (x,y,z). Decoding does not require that vector.
+
+```text
+azimuth   = atan2(z, x) * (-57.2957763671875)
+elevation = atan2(y, sqrt(x*x + z*z)) * 57.2957763671875
+q = trunc(float32(degrees * 64))
+azimuthDeg = i16(field3) / 64
+elevationDeg = i16(field4) / 64
+```
+
+### F070
+
+Truncation error is below 1/64 degree in range. One local aiming path derives the angles from a local vector (x,y,z). Decoding does not require that vector.
+
+```text
+azimuth   = atan2(z, x) * (-57.2957763671875)
+elevation = atan2(y, sqrt(x*x + z*z)) * 57.2957763671875
+q = trunc(float32(degrees * 64))
+azimuthDeg = i16(field3) / 64
+elevationDeg = i16(field4) / 64
 ```
 
 ### F12A

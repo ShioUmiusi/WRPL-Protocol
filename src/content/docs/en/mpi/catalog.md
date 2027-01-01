@@ -135,7 +135,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F04E|W055 / R055|0x2|1=96|associated · Unit death position|
 |F04F|W007 / R007|0xe|1=8 2=8 3=32|associated · Damage fragment version check|
 |F050|W001 / R001|stub|no write found|hypothesis · Vehicle abandonment or bailout response|
-|F052|W094 / R094|0x1e|1=8 2=16 3=16 4=16|unknown · Version, entry index and fixed-point pair|
+|F052|W094 / R094|0x1e|1=8 2=16 3=16 4=16|associated · Weapon slot azimuth and elevation|
 |F053|W001 / R001|stub|unresolved|candidate · UnitRequestRearm|
 |F054|W001 / R001|stub|no write found|associated · Unit resupply notification|
 |F055|W029 / R028|0x6|1=1 2=1|candidate · MissionFailOrSuccess|
@@ -148,7 +148,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F06A|W062 / R062|0x1e|1=V 2=V 3=32 4=1|candidate · DialogMessageAction|
 |F06B|W001 / R001|stub|unresolved|candidate · ResetGroundModelPositionDeltas|
 |F06F|W028 / R027|0x2|1=1|unknown · Receipt marker and latest flag|
-|F070|W094 / R094|0x1e|1=8 2=16 3=16 4=16|unknown · Version, entry index and fixed-point pair|
+|F070|W094 / R094|0x1e|1=8 2=16 3=16 4=16|associated · Weapon slot azimuth and elevation|
 |F071|W001 / R001|stub|no write found|associated · In-air rearm request|
 |F073|W008 / R008|stream|—|associated · Batch position synchronization for ground units|
 |F074|W008 / R008|stream|—|associated · Ground unit movement synchronization variant|

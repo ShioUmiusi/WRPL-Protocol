@@ -69,11 +69,3 @@ for i = 0 .. n-1
 With E=100 and flags=0x83 the calls receive 98, 99 and 100 with offsets near 0, 0.04125 and 0.0825. Bit 0x10 is passed separately to a later feedback call. Bit 0x40 gates another branch. Offset units remain unresolved. The sequence count alone cannot establish actual hit count.
 
 ## Field evidence only
-
-### F052 · Version, entry index and fixed-point pair
-
-#1 is the unit version and #2 the entry index with index < count. For representable inputs #3 and #4 use q = trunc(float32(x × 64)), sign-extended as i16. Reconstruct q/64 with absolute truncation error below 1/64. The caller supplies implicit constant 0 for diagnostic label Amaranth. It consumes no payload bit. Quantity and units remain open.
-
-### F070 · Version, entry index and fixed-point pair
-
-#1 is the unit version and #2 the entry index with index < count. For representable inputs #3 and #4 use q = trunc(float32(x × 64)), sign-extended as i16. Reconstruct q/64 with absolute truncation error below 1/64. The caller supplies implicit constant 1 for diagnostic label Daisy. It consumes no payload bit. Quantity and units remain open.

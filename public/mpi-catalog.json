@@ -2752,14 +2752,15 @@
      16
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": "table",
-   "group": "unknown",
-   "zh": "版本、表项及成对定点值",
-   "en": "Version, entry index and fixed-point pair",
-   "detailZh": "#1 为单位版本，#2 为表项索引，要求 index < count。#3、#4 在可表示范围内按 q = trunc(float32(x × 64)) 编码，以 i16 符号扩展。还原值为 q/64，绝对截断误差小于 1/64。调用方传入隐含常量 0，对应诊断标签 Amaranth。此常量不占载荷位。业务量及单位待核。",
-   "detailEn": "#1 is the unit version and #2 the entry index with index < count. For representable inputs #3 and #4 use q = trunc(float32(x × 64)), sign-extended as i16. Reconstruct q/64 with absolute truncation error below 1/64. The caller supplies implicit constant 0 for diagnostic label Amaranth. It consumes no payload bit. Quantity and units remain open."
+   "group": "unit",
+   "zh": "武器槽水平角与俯仰角",
+   "en": "Weapon slot azimuth and elevation",
+   "nativeMembers": [],
+   "detailZh": "2.63.0.54 · #1 单位版本，#2 无符号槽号，要求表存在且槽号小于记录数。#3 水平角、#4 俯仰角，均为 i16，单位 1/64 度。调用方另传 0（诊断标签 Amaranth），不占载荷位。接收时缓存两值并将计时器设为 0.5。D041 同槽标志为真时，已核实的更新分支跳过缓存重载。不能据此断定炮管已转到该角度。",
+   "detailEn": "2.63.0.54 · #1 unit version, #2 unsigned slot index requiring a valid table and index below count. #3 azimuth and #4 elevation are signed 16-bit values in 1/64 degree steps. The caller supplies 0 (diagnostic label Amaranth) outside the payload. Receipt caches both values and sets a timer to 0.5. A set D041 flag for this slot skips cache reload on the verified update path. Actual barrel alignment is not guaranteed."
   },
   {
    "code": "F053",
@@ -3106,14 +3107,15 @@
      16
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": "table",
-   "group": "unknown",
-   "zh": "版本、表项及成对定点值",
-   "en": "Version, entry index and fixed-point pair",
-   "detailZh": "#1 为单位版本，#2 为表项索引，要求 index < count。#3、#4 在可表示范围内按 q = trunc(float32(x × 64)) 编码，以 i16 符号扩展。还原值为 q/64，绝对截断误差小于 1/64。调用方传入隐含常量 1，对应诊断标签 Daisy。此常量不占载荷位。业务量及单位待核。",
-   "detailEn": "#1 is the unit version and #2 the entry index with index < count. For representable inputs #3 and #4 use q = trunc(float32(x × 64)), sign-extended as i16. Reconstruct q/64 with absolute truncation error below 1/64. The caller supplies implicit constant 1 for diagnostic label Daisy. It consumes no payload bit. Quantity and units remain open."
+   "group": "unit",
+   "zh": "武器槽水平角与俯仰角",
+   "en": "Weapon slot azimuth and elevation",
+   "nativeMembers": [],
+   "detailZh": "2.63.0.54 · #1 单位版本，#2 无符号槽号，要求表存在且槽号小于记录数。#3 水平角、#4 俯仰角，均为 i16，单位 1/64 度。调用方另传 1（诊断标签 Daisy），不占载荷位。接收时缓存两值并将计时器设为 0.5。D041 同槽标志为真时，已核实的更新分支跳过缓存重载。不能据此断定炮管已转到该角度。",
+   "detailEn": "2.63.0.54 · #1 unit version, #2 unsigned slot index requiring a valid table and index below count. #3 azimuth and #4 elevation are signed 16-bit values in 1/64 degree steps. The caller supplies 1 (diagnostic label Daisy) outside the payload. Receipt caches both values and sets a timer to 0.5. A set D041 flag for this slot skips cache reload on the verified update path. Actual barrel alignment is not guaranteed."
   },
   {
    "code": "F071",

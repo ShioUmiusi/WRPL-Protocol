@@ -1181,5 +1181,23 @@
     "en": "Client message with unresolved purpose",
     "detailZh": "2.63.0.54 · ClientOnlyMessage 家族。按掩码依次读 8、16、16、16、32、1 位。工厂初始化清零不能证明实际消息恒为零。",
     "detailEn": "2.63.0.54 · ClientOnlyMessage family. Read 8, 16, 16, 16, 32 and 1 bits in mask order. Zero initialization in the factory does not imply a constant payload."
+  },
+  "F052": {
+    "group": "unit",
+    "status": "associated",
+    "zh": "武器槽水平角与俯仰角",
+    "en": "Weapon slot azimuth and elevation",
+    "nativeMembers": [],
+    "detailZh": "2.63.0.54 · #1 单位版本，#2 无符号槽号，要求表存在且槽号小于记录数。#3 水平角、#4 俯仰角，均为 i16，单位 1/64 度。调用方另传 0（诊断标签 Amaranth），不占载荷位。接收时缓存两值并将计时器设为 0.5。D041 同槽标志为真时，已核实的更新分支跳过缓存重载。不能据此断定炮管已转到该角度。",
+    "detailEn": "2.63.0.54 · #1 unit version, #2 unsigned slot index requiring a valid table and index below count. #3 azimuth and #4 elevation are signed 16-bit values in 1/64 degree steps. The caller supplies 0 (diagnostic label Amaranth) outside the payload. Receipt caches both values and sets a timer to 0.5. A set D041 flag for this slot skips cache reload on the verified update path. Actual barrel alignment is not guaranteed."
+  },
+  "F070": {
+    "group": "unit",
+    "status": "associated",
+    "zh": "武器槽水平角与俯仰角",
+    "en": "Weapon slot azimuth and elevation",
+    "nativeMembers": [],
+    "detailZh": "2.63.0.54 · #1 单位版本，#2 无符号槽号，要求表存在且槽号小于记录数。#3 水平角、#4 俯仰角，均为 i16，单位 1/64 度。调用方另传 1（诊断标签 Daisy），不占载荷位。接收时缓存两值并将计时器设为 0.5。D041 同槽标志为真时，已核实的更新分支跳过缓存重载。不能据此断定炮管已转到该角度。",
+    "detailEn": "2.63.0.54 · #1 unit version, #2 unsigned slot index requiring a valid table and index below count. #3 azimuth and #4 elevation are signed 16-bit values in 1/64 degree steps. The caller supplies 1 (diagnostic label Daisy) outside the payload. Receipt caches both values and sets a timer to 0.5. A set D041 flag for this slot skips cache reload on the verified update path. Actual barrel alignment is not guaranteed."
   }
 }
