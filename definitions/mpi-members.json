@@ -769,12 +769,12 @@
     "nativeMembers": []
   },
   "D041": {
-    "group": "unknown",
-    "zh": "带符号槽号与三分量状态",
-    "en": "Signed slot and three-component state",
-    "detailZh": "2.63.0.54 · 字段依次为 s16 索引、1 位标志和三个 f32。仅当索引非负且严格小于本地记录数时才更新该槽。三分量的物理意义和单位未定。 已核实的一条发送路径从同一槽取出三个分量，标志置 1。接收时覆盖三个分量和标志，不做归一化。同槽更新路径还会检查此标志。标志为真时跳过从 F052/F070 的定点缓存重载数值，仍会更新倒计时。",
-    "detailEn": "2.63.0.54 · Fields are a signed 16-bit index, one flag bit and three f32 components. Update the slot only for a nonnegative index strictly below the local count. Component meaning and units remain open. One verified producer copies all three components from the indexed slot and sets the flag. The receiver overwrites the components and flag without normalization. A same-slot update path also checks this flag. A set flag skips reloading the F052/F070 fixed-point cache while retaining the timer update.",
-    "status": "unknown",
+    "group": "unit",
+    "zh": "武器槽瞄准参考点与角度缓存控制",
+    "en": "Weapon slot aim reference and angle cache control",
+    "detailZh": "2.63.0.54 · #1 为有符号 16 位槽号，#2 为一位标志，#3 为三个 f32 组成的世界坐标参考点 P。有效槽同时保存标志和点，不归一化。已核实的一条发送路径将标志置 1。标志为真时可进入参考点解算，并在同槽缓存更新分支跳过 F052/F070 水平角、俯仰角的重载。P 不提供实体身份，也不保证位于目标中心。",
+    "detailEn": "2.63.0.54 · #1 is a signed 16-bit slot index, #2 a one-bit flag and #3 a world-space reference point P of three f32 values. A valid slot stores both flag and point without normalization. One verified sender sets the flag. A set flag permits point-based resolution and skips the F052/F070 azimuth and elevation reload in the slot cache branch. P supplies no entity identity and need not be a target center.",
+    "status": "associated",
     "nativeMembers": []
   },
   "B085": {

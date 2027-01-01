@@ -91,7 +91,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D039|W001 / R001|stub|direct / helper / buffer handoff|associated · Deferred construction data for replicated objects|
 |D03E|W089 / R089|0x1e|1=32 2=96 3=96 4=96|unknown · One 32-bit and three 96-bit fields|
 |D03F|W028 / R027|0x2|1=1|associated · Cutscene timer state|
-|D041|W090 / R090|0xe|1=16 2=1 3=96|unknown · Signed slot and three-component state|
+|D041|W090 / R090|0xe|1=16 2=1 3=96|associated · Weapon slot aim reference and angle cache control|
 |D043|W045 / R045|0xfe|1=128 2=96 3=32 4=96 5=96 6=1 7=E|associated · Replay camera parameters|
 |D044|W011 / R020|0x2|1=32|associated · Camera control list slot synchronization|
 |D045|W012 / R011|0x6|1=32 2=32|associated · Set local player number|

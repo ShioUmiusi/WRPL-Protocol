@@ -124,6 +124,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · One bit. A missionStartCutscene path puts duration (default 10) in the timer. showSmartCutscene and missionStopCutscene also modify it. A transition in the comparison with zero can cause transmission. The receiver replaces its flag and applies further view conditions. The duration is not sent.
 
+### D041 · Weapon slot aim reference and angle cache control
+
+2.63.0.54 · #1 is a signed 16-bit slot index, #2 a one-bit flag and #3 a world-space reference point P of three f32 values. A valid slot stores both flag and point without normalization. One verified sender sets the flag. A set flag permits point-based resolution and skips the F052/F070 azimuth and elevation reload in the slot cache branch. P supplies no entity identity and need not be a target center.
+
 ### D044 · Camera control list slot synchronization
 
 2.63.0.54 · The FlightCameraControl path caches 32-bit list slot #1 and sets a valid flag. Application requires readiness, synchronization enabled and a different current slot. The cache resets to −1. The precise slot type remains open.
@@ -505,10 +509,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 ### D03E · One 32-bit and three 96-bit fields
 
 2.63.0.54 · This dispatch entry returns immediately. Widths alone establish neither coordinates nor units nor the behavior of other routes.
-
-### D041 · Signed slot and three-component state
-
-2.63.0.54 · Fields are a signed 16-bit index, one flag bit and three f32 components. Update the slot only for a nonnegative index strictly below the local count. Component meaning and units remain open. One verified producer copies all three components from the indexed slot and sets the flag. The receiver overwrites the components and flag without normalization. A same-slot update path also checks this flag. A set flag skips reloading the F052/F070 fixed-point cache while retaining the timer update.
 
 ### F06F · Receipt marker and latest flag
 
@@ -1220,6 +1220,15 @@ elevation = atan2(y, sqrt(x*x + z*z)) * 57.2957763671875
 q = trunc(float32(degrees * 64))
 azimuthDeg = i16(field3) / 64
 elevationDeg = i16(field4) / 64
+```
+
+### D041
+
+Verified point branch. O is the flight model world position narrowed componentwise from f64 to f32. R and additional local state feed a solver returning vector H. The scalar k is local. V precedes optional corrections and angle extraction. The message alone cannot determine final barrel orientation.
+
+```text
+R = P - O
+V = ((O - P) + H) * k + H
 ```
 
 ### F12A
