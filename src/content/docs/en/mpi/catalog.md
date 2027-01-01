@@ -308,7 +308,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F163|W028 / R027|0x2|1=1|associated · Press-to-rearm hint visibility|
 |F164|W117 / R117|0x3e|1=1 2=32 3=96 4=32 5=32|associated · Strategy order node insertion without slot prefix|
 |F165|W030 / R029|0x6|1=1 2=32|associated · Strategy order node cleanup without slot prefix|
-|F166|W033 / R033|0x2|1=S|unknown · Related object record vector|
+|F166|W033 / R033|0x2|1=S|associated · Ship navigation target list|
 |F167|W028 / R027|0x2|1=1|associated · Strategy mode ship action state|
 |F168|W001 / R001|stub|no write found|associated · Deactivate smoke screen|
 |F169|W028 / R027|0x2|1=1|associated · Ground model crew-hit and update gate|

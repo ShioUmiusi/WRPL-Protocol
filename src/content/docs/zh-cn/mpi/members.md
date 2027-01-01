@@ -416,6 +416,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 负槽分支。#1 标志，#2 节点参数。nodeEdit 在调用插入函数后调用清理函数，并将标志传为零。不能由清理消息单独断定用户执行了编辑。
 
+### F166 · 舰船寻路目标记录列表
+
+2.63.0.54 · 字段 1 的嵌套流先读 1 位更新标志和 u8 条数。每条读 u8 类型和有符号 16 位编号，只有类型 0 再读三个 f32。列表复制到上下文选中的对象。标志为真且列表非空时，首项的向量槽进入目标解算。非零类型不从流中补读坐标，也不能套用 F155 的对象引用布局。
+
 ### F167 · 策略模式舰船操作状态
 
 2.63.0.54 · guiStrategyMode 的 closeStrategyMode 路径发 #1=0，launchShip 路径发 #1=1。接收端经对象检查后传入这一位。不能将其推广成所有策略界面的开关。
@@ -525,10 +529,6 @@ fpvShellCameraControlEnabled 初始为假。能力检查通过时取 #1，否则
 ### F162 · 分组队列记录选择
 
 2.63.0.54 · 一位输入在状态检查后用于分组队列记录。记录值为 8 减去该位，所以只能取 8 或 7。
-
-### F166 · 关联对象记录向量
-
-2.63.0.54 · 嵌套流更新与 F155 同布局的记录向量，并复制首记录的 12 字节。对象选择来自上下文。
 
 ### F16A · 方向计算的参考点及伴随状态
 
@@ -1175,6 +1175,19 @@ if index < len(collisionPoints):
     world = origin + axisX*p.x + axisY*p.y + axisZ*p.z
 if selector != 0:
     candidate = (selector - 1) | 0x3D
+```
+
+### F166
+
+仅示直接点分支。P 为首项类型 0 的三维点，A 和 B 为接收对象提供的两个修正向量。有限输入下，平方和为零则该分支失败。解算成功后保留三维目标，导航网格可用时按水平面寻路。仅凭消息不能还原完整路径。
+
+```text
+if update and count > 0 and first.type == 0 and directPoint:
+    if dot(P, P) != 0:
+        destination = (P + A) + B
+        if navmeshAvailable:
+            start = (current.x, 0, current.z)
+            end = (destination.x, 0, destination.z)
 ```
 
 ### F12A

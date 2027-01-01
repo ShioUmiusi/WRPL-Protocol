@@ -904,12 +904,12 @@
     "nativeMembers": []
   },
   "F166": {
-    "group": "unknown",
-    "zh": "关联对象记录向量",
-    "en": "Related object record vector",
-    "detailZh": "2.63.0.54 · 嵌套流更新与 F155 同布局的记录向量，并复制首记录的 12 字节。对象选择来自上下文。",
-    "detailEn": "2.63.0.54 · A nested stream updates a record vector with the F155 layout and copies 12 bytes from its first record. Context selects the object.",
-    "status": "unknown",
+    "group": "unit",
+    "zh": "舰船寻路目标记录列表",
+    "en": "Ship navigation target list",
+    "detailZh": "2.63.0.54 · 字段 1 的嵌套流先读 1 位更新标志和 u8 条数。每条读 u8 类型和有符号 16 位编号，只有类型 0 再读三个 f32。列表复制到上下文选中的对象。标志为真且列表非空时，首项的向量槽进入目标解算。非零类型不从流中补读坐标，也不能套用 F155 的对象引用布局。",
+    "detailEn": "2.63.0.54 · Field 1 contains a nested stream with a one-bit update flag and a u8 count. Each entry has a u8 type and a signed 16-bit identifier. Only type 0 adds three f32 values. The context selects the object receiving the list. A set flag and nonempty list feed the first vector slot to destination resolution. Do not read coordinates or F155 object references for other types.",
+    "status": "associated",
     "nativeMembers": []
   },
   "F15F": {

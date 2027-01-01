@@ -416,6 +416,10 @@ Sign-extend #1 as i8 and accept 0 through 3. fuseModeIndex starts at 0. Skip unc
 
 2.63.0.54 · Negative slot branch. #1 flag, #2 node parameter. nodeEdit calls the cleanup function after the insertion function with the flag clear. Cleanup alone does not identify an edit.
 
+### F166 · Ship navigation target list
+
+2.63.0.54 · Field 1 contains a nested stream with a one-bit update flag and a u8 count. Each entry has a u8 type and a signed 16-bit identifier. Only type 0 adds three f32 values. The context selects the object receiving the list. A set flag and nonempty list feed the first vector slot to destination resolution. Do not read coordinates or F155 object references for other types.
+
 ### F167 · Strategy mode ship action state
 
 2.63.0.54 · The guiStrategyMode closeStrategyMode path emits #1=0 and launchShip emits #1=1. The receiver forwards the bit after object checks. These paths do not establish a universal strategy UI toggle.
@@ -525,10 +529,6 @@ A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes f
 ### F162 · Grouped queue record selector
 
 2.63.0.54 · One bit contributes to a grouped queue record after state checks. The record value is eight minus that bit, yielding 8 or 7.
-
-### F166 · Related object record vector
-
-2.63.0.54 · A nested stream updates a record vector with the F155 layout and copies 12 bytes from its first record. Context selects the object.
 
 ### F16A · Reference point and auxiliary state for direction calculation
 
@@ -1175,6 +1175,19 @@ if index < len(collisionPoints):
     world = origin + axisX*p.x + axisY*p.y + axisZ*p.z
 if selector != 0:
     candidate = (selector - 1) | 0x3D
+```
+
+### F166
+
+Direct point branch only. P is the first type-0 point and A and B are two receiver-side corrections. For finite inputs a zero squared norm fails this branch. Success preserves the 3D destination. An available navigation mesh uses horizontal endpoints. The message alone cannot reconstruct the route.
+
+```text
+if update and count > 0 and first.type == 0 and directPoint:
+    if dot(P, P) != 0:
+        destination = (P + A) + B
+        if navmeshAvailable:
+            start = (current.x, 0, current.z)
+            end = (destination.x, 0, destination.z)
 ```
 
 ### F12A
