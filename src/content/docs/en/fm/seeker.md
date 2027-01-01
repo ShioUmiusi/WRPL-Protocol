@@ -162,3 +162,34 @@ The 2.63.0.54 radar projectile writer uses conditional fields. It writes two sta
 - In the current update path a successful datalink lookup sets mask bit 8 and failure writes zero on that branch. This result is stored separately from the two-bit state. A per-update receipt indicator remains unlocated in these payloads.
 - The current initial state is `3 × (1 - lockAfterLaunch)`. A successful tracking path sets state 3 and can clear C. Other paths can also set 3. In historical records, a transition from 00 to 11 with C clearing is a candidate for autonomous tracking. Internal state 4 also exists, so two bits cannot recover every internal state.
 - Bound changes by `(last old sample, first new sample]`. Time carrier designation loss, projectile mode changes and destruction separately.
+
+## Datalink lookup and inertial drift C
+
+On the 2.63.0.54 radar path, enabled datalink writes a separate result byte equal to `8 × int(lookup succeeded)`, using mask 0x08. Disabled datalink skips this write. The byte belongs to the returned update object. The examined radar writer does not directly serialize it. A hit indicates eligible input, without proving network receipt. Do not append a flag to the 607-bit layout.
+
+### One update of A, B and C
+
+A is the estimated point, B its velocity and C the accumulated position drift. P is projectile position, T current time and dt the step in seconds. The non-tracking cases assume valid inertial state and no other overriding input.
+
+| Condition | Update |
+| --- | --- |
+| Ranged designation hit | Set `B = U + v9` and `A0 = v6 + B × clamp(T - v5, -G, G) + O`. U is reference velocity, O an internal position offset and G the designation lag limit |
+| No eligible designation | Retain A as A0 and keep B |
+| Both paths | `A_next = A0 + B × dt`. Update C below. The downstream point is `A_next + C_next` |
+| Onboard tracking input takes over | Recompute A and B on the tracking path and clear C |
+
+**Drift calculation.** Before overwriting A, use the previous state to compute `L = normalize(A + C - P)`. Use the forward axis from attitude for lengths at or below 1e-9. Keep C when gnss is enabled. Otherwise evaluate each axis.
+
+```text
+u = 0.3 × (T + 60 × L[i])
+j = floor(u)
+t = u - j
+w = t² × (3 - 2t)
+a = t × gradient(j)
+b = (t - 1) × gradient(j + 1)
+C_next[i] = C[i] + 20.293798446655273 × dt × driftSpeed × (a + w × (b - a))
+```
+
+The one-dimensional gradient table has period 256. Start with s = 0x42c5ffb1. Each draw updates `s = (1103515245 × s + 12345) mod 2³²` and returns `r = s >> 16`. Draw six times per entry in order for 256 entries, using only the first draw of each group for `g[i] = ((r mod 512) - 256) / 256`. Start with the identity permutation p. For i from 255 down to 1, draw once and swap p[i] with p[r mod 256]. Use `gradient(j) = g[p[j mod 256]]`. inertialNavigationDriftSpeed defaults to 0.5 and the AIM-54C+ configuration uses 2. When gnss is omitted its default tests whether the absolute drift speed is below approximately 4e-19. Exact reconstruction needs timing, position and intermediate state at every update.
+
+**Replay interpretation.** Both correction and inertial extrapolation can accumulate C. A change in B rules out uninterrupted constant-B propagation. Equal B cannot exclude a refresh with the same velocity. Treat 00→11 with C clearing, 11→00 with renewed drift and a subsequent 00→11 as candidate acquisition, tracking exit and reacquisition. These fields alone cannot confirm the same target was reacquired.
