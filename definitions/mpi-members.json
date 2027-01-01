@@ -1388,5 +1388,32 @@
     "en": "Artillery strike at a designated location",
     "detailZh": "2.63.0.54 · 目标中心 3×f32、弹着生成种子 32 位、起始时间 f32、查找键 64 位。试射分支用本地随机状态在水平圆盘内选择各轮中心，保留原高度。种子另传给弹丸生成逻辑，单条消息不能确定全部落点。",
     "detailEn": "2.63.0.54 · Target center (3×f32), a 32-bit shot generation seed, start time (f32) and a 64-bit lookup key. One adjustment branch uses local randomness to place strike centers on a horizontal disk at the original height. The seed also feeds projectile generation. The message alone does not determine all impacts."
+  },
+  "F0B8": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "区域效果重建批次",
+    "en": "Area effect reconstruction batch",
+    "detailZh": "2.63.0.54 · 流内每项 160 位，依次为位置 3×f32、效果索引 i32、统一缩放 s（f32）。三项读取完整才提交。缩放写入三个基向量的对角分量，位置作为平移。",
+    "detailEn": "2.63.0.54 · Each 160-bit record contains a 3×f32 position, an i32 effect index and a uniform scale s (f32). All three must be read successfully. The scale fills the diagonal of the three basis vectors and the position provides translation."
+  },
+  "F099": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "单位关联的特效批次",
+    "en": "Unit-linked effect batch",
+    "detailZh": "2.63.0.54 · 每项 225 位。依次为 32 位单位表索引、位置 3×f32、两个 i32 效果索引、1 位标志、f32 时间值。末项紧跟标志，无字节对齐。标志保存在效果记录中，具体名称未定。",
+    "detailEn": "2.63.0.54 · Each 225-bit record carries a 32-bit unit table index, 3×f32 position, two i32 effect indices, a one-bit flag and an f32 time value. No byte alignment follows the flag. The effect record stores the flag. Its precise name remains open."
+  },
+  "F10C": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "鱼雷可视对象重建",
+    "en": "Visual torpedo reconstruction",
+    "detailZh": "2.63.0.54 · 每项为对象查重索引 32 位、另一项 32 位状态值、长度前缀名称、两个 f32 状态量、位置 3×f32、航向角 f32（弧度）。名称长度为低组优先的 7/7/2 位变长字节数。已解析到现存对象时跳过创建。其余状态量的具体单位未定。",
+    "detailEn": "2.63.0.54 · Each entry contains a 32-bit duplicate lookup index, a second 32-bit state value, a length-prefixed name, two f32 state values, a 3×f32 position and an f32 heading in radians. Name length is a low-group-first 7/7/2-bit variable byte count. An existing object suppresses creation. Units of the other state values remain open."
   }
 }

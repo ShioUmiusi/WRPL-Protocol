@@ -170,7 +170,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F095|W052 / R052|0x6|1=8 2=32|associated · Base reset|
 |F096|W001 / R001|stub|no write found|associated · Mission waypoint marker removal|
 |F097|W001 / R001|stub|no write found|associated · Capture-state reset|
-|F099|W008 / R008|stream|—|candidate · PlayLandcrashExplosions|
+|F099|W008 / R008|stream|—|associated · Unit-linked effect batch|
 |F09A|W008 / R008|stream|—|hypothesis · Hit point synchronization via reflection. The 21-byte variant also occurs on tanks and ships and does not establish a launch or a change in hit points.|
 |F09B|W008 / R008|stream|—|candidate · DvmUnreliableHpReflectionReply|
 |F09C|W002 / R002|0x1e|1=64 2=V 3=V 4=32|associated · Weapon inventory count adjustment|
@@ -189,7 +189,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0B2|W048 / R048|0xfe|1=96 2=96 3=8 4=8 5=8 6=8 7=32|associated · Debug line drawing|
 |F0B3|W049 / R049|0x1fe|1=96 2=32 3=8 4=8 5=8 6=8 7=8 8=32|associated · Debug sphere drawing|
 |F0B6|W001 / R001|stub|no write found|candidate · SmartCutsceneFinished|
-|F0B8|W008 / R008|stream|—|candidate · PlayAreaEffects|
+|F0B8|W008 / R008|stream|—|associated · Area effect reconstruction batch|
 |F0BB|W001 / R001|stub|unresolved|associated · Damage model event request (unused in this dispatch)|
 |F0BC|W111 / R111|0x6|1=16 2=S|associated · Damage model event data|
 |F0BD|W007 / R007|0xe|1=8 2=8 3=32|associated · Absolute weapon ammunition count update|
@@ -241,7 +241,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F104|W067 / R067|0x1e|1=16 2=16 3=8 4=8|candidate · TextHitReport|
 |F108|W028 / R027|0x2|1=1|associated · IR projector switch|
 |F10A|W012 / R011|0x6|1=32 2=32|candidate · UnitChangeNightVision|
-|F10C|W008 / R008|stream|—|candidate · RecreateTorpedoes|
+|F10C|W008 / R008|stream|—|associated · Visual torpedo reconstruction|
 |F10F|W055 / R055|0x2|1=96|associated · Mission-scoped target designation request|
 |F111|W001 / R001|stub|unresolved|associated · Mission result notification|
 |F112|W001 / R001|stub|no write found|associated · Activate speed booster|

@@ -268,6 +268,10 @@ No additional payload. Clear bit 0x10 in the base state.
 
 The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies state snapshots. These are receiver effects. Do not consume two extra integers.
 
+### F099 · Unit-linked effect batch
+
+2.63.0.54 · Each 225-bit record carries a 32-bit unit table index, 3×f32 position, two i32 effect indices, a one-bit flag and an f32 time value. No byte alignment follows the flag. The effect record stores the flag. Its precise name remains open.
+
 ### F09C · Weapon inventory count adjustment
 
 2.63.0.54 · The fields are a 64-bit economy state match key, two ordered lookup strings and an i32 count change. Strings use a low-group-first 7/7/2-bit variable byte length, excluding the trailing null. A key mismatch or failed lookup skips the update.
@@ -299,6 +303,10 @@ The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies
 ### F0B3 · Debug sphere drawing
 
 2.63.0.54 · Field 1 is the center, 2 the f32 radius, 3–7 five separate bytes and 8 a 32-bit display parameter. Shares the scouting debug switch with F0B2.
+
+### F0B8 · Area effect reconstruction batch
+
+2.63.0.54 · Each 160-bit record contains a 3×f32 position, an i32 effect index and a uniform scale s (f32). All three must be read successfully. The scale fills the diagonal of the three basis vectors and the position provides translation.
 
 ### F0BB · Damage model event request (unused in this dispatch)
 
@@ -391,6 +399,10 @@ No additional payload. After object checks and a matching record, healingCrewPar
 ### F108 · IR projector switch
 
 #1 requests irProjectorEnabled in one bit, initially false. Unit and availability checks apply. Unchanged values skip notification. One sender inverts the old value, while the receiver assigns the transmitted value.
+
+### F10C · Visual torpedo reconstruction
+
+2.63.0.54 · Each entry contains a 32-bit duplicate lookup index, a second 32-bit state value, a length-prefixed name, two f32 state values, a 3×f32 position and an f32 heading in radians. Name length is a low-group-first 7/7/2-bit variable byte count. An existing object suppresses creation. Units of the other state values remain open.
 
 ### F10F · Mission-scoped target designation request
 
@@ -1574,6 +1586,38 @@ for i in range(artilleryNumAdjustmentsStrikes):
     r = artilleryStrikeRadius * sqrt(u[i])
     angle = 2 * pi * v[i]
     center = (x + r*cos(angle), y, z + r*sin(angle))
+```
+
+### F0B8
+
+Transform of an effect-local point p.
+
+```text
+worldPoint = position + s * p
+recordBits = 96 + 32 + 32
+```
+
+### F099
+
+The local context selects the effect. Negative indices skip that effect. Category 3 also has a time check.
+
+```text
+recordStartBit = 225 * i
+effect = second if localUnitExists and localUnitType == 3 else first
+```
+
+### F10C
+
+The sender derives a forward axis from quaternion (x,y,z,w) and writes its heading. Pitch takes no bits in this entry.
+
+```text
+a = 2*(w*w + x*x) - 1
+b = 2*(z*w + x*y)
+c = 2*(x*z - w*y)
+length = sqrt(a*a + b*b + c*c)
+scale = 1/length if length > f32(4e-19) else 0
+heading = -atan2(c * scale, a * scale)
+recordBits = 256 + 8*(lengthPrefixBytes + nameBytes)
 ```
 
 ### F12A
