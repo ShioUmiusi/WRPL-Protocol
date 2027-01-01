@@ -6979,9 +6979,15 @@
      64
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "鱼雷瞄具开关与双分量状态",
+   "en": "Torpedo sight flag and two-component state",
+   "detailZh": "2.63.0.54 · 字段 1 为一位开关，字段 2 为两个连续 f32。三条更新路径在开启时从 crosshair / torpedoSight 对象取值，关闭时可保留旧分量。接收端在任一分量为 NaN 时跳过整次更新，允许无穷值。分量含义和单位未定。",
+   "detailEn": "2.63.0.54 · Field 1 is a one-bit flag. Field 2 contains two consecutive f32 values. Three update paths copy the pair from the crosshair / torpedoSight object when enabled. Disabling can leave the previous pair intact. The receiver skips the entire update if either component is NaN. Infinities pass this check. Component meanings and units remain open."
   },
   {
    "code": "F16F",

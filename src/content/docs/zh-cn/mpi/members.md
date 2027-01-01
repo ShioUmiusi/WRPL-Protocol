@@ -392,6 +392,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 #1 直接指定 isEnableAlternativeTankControl，构造初始值为真。收到相同值时不重复写入。不能从初始值推断用户偏好。
 
+### F16E · 鱼雷瞄具开关与双分量状态
+
+2.63.0.54 · 字段 1 为一位开关，字段 2 为两个连续 f32。三条更新路径在开启时从 crosshair / torpedoSight 对象取值，关闭时可保留旧分量。接收端在任一分量为 NaN 时跳过整次更新，允许无穷值。分量含义和单位未定。
+
 ### F16F · 装填控制标志
 
 2.63.0.54 · 发送端检查装填组时间条件。接收端通过单位状态门后置一个独立标志为 1。未确认该标志表示取消或完成。
@@ -969,6 +973,21 @@ d = norm(objectPosition - point)
 w = 0 if d <= 0 else A if d >= B else (d*A)/B
 out = point if sameObject else point + (rx*w, 0, rz*w)
 # -1 <= rx, rz < 1
+```
+
+### F16E
+
+以下是常规发送路径对有限值的 f32 比较。开关变化绕过时间和分量门限。开关保持开启时，时间差和至少一个分量差均须通过绝对及相对门限。发送后缓存开关、两分量和时间。门限属于发送逻辑，回放内的两个浮点数无需缩放。
+
+```text
+def changed(a, b, limit):
+    delta = abs(a - b)
+    return delta > float32(limit) and delta > max(abs(a), abs(b)) * 2**-23
+
+send = (enabled != prevEnabled) or (
+    enabled and changed(time, prevTime, 0.1) and
+    (changed(x, prevX, 0.001) or changed(y, prevY, 0.001))
+)
 ```
 
 ### F12A

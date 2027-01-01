@@ -392,6 +392,10 @@ No additional payload. smokeScreenActived starts false. A gated F130 path sets i
 
 #1 assigns isEnableAlternativeTankControl. Its constructor initializes it to true. An equal value skips the write. The initializer does not identify the user preference.
 
+### F16E · Torpedo sight flag and two-component state
+
+2.63.0.54 · Field 1 is a one-bit flag. Field 2 contains two consecutive f32 values. Three update paths copy the pair from the crosshair / torpedoSight object when enabled. Disabling can leave the previous pair intact. The receiver skips the entire update if either component is NaN. Infinities pass this check. Component meanings and units remain open.
+
 ### F16F · Rearm control flag
 
 2.63.0.54 · The sender checks rearm group timing. After a unit state gate the receiver sets a separate flag to one. Cancellation and completion remain unconfirmed.
@@ -969,6 +973,21 @@ d = norm(objectPosition - point)
 w = 0 if d <= 0 else A if d >= B else (d*A)/B
 out = point if sameObject else point + (rx*w, 0, rz*w)
 # -1 <= rx, rz < 1
+```
+
+### F16E
+
+Regular send path for finite inputs using f32 comparisons. A flag transition bypasses both gates. While enabled, time and at least one component must each exceed both absolute and relative thresholds. The path caches flag, pair and time after sending. These thresholds require no scaling of the recorded pair.
+
+```text
+def changed(a, b, limit):
+    delta = abs(a - b)
+    return delta > float32(limit) and delta > max(abs(a), abs(b)) * 2**-23
+
+send = (enabled != prevEnabled) or (
+    enabled and changed(time, prevTime, 0.1) and
+    (changed(x, prevX, 0.001) or changed(y, prevY, 0.001))
+)
 ```
 
 ### F12A
