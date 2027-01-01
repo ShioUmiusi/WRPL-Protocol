@@ -224,6 +224,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 #1 为三个 f32 坐标分量。关联对象缺失或 superArtilleryCount 为零时提前退出。后续 F0A6 可带有坐标扰动。一个条件分支将 nextUseArtilleryTime 设为 f32(当前时钟 + 调用间隔)，加法按双精度计算。关联对象的 superArtilleryCount 非零时才扣减。计数和时钟都不是 #1。
 
+### F0A7 · 攻击目标列表单项重置
+
+2.63.0.54 · 与 F0C7 共用 u16 引用编解码。活动对象条件通过且引用非空时清空列表后插入该引用，结果只有一个元素。该表与 attack_target 动作共用。空引用跳过更新，不能用来清空目标。此路径只替换列表，不能据此认定已开火。
+
 ### F0BF · 竞速记录增量
 
 #1 为 u8 记录索引，#2 为 u16 范围号，#3 为 f32 增量。通过检查后计算 f32(记录值 + #3)。关联对象缺失或 #3 为有限负数时跳过调用。单位未定。 与 F0EF 共用竞速记录域，更新的是其他成员。
@@ -327,6 +331,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F143 · 基准测试模式设置
 
 2.63.0.54 · 任务动作 missionSetBenchmarkMode 读取 value，发送一位。处理器直接覆盖任务设置 forceBenchmark。该值不表示跑分结果。
+
+### F14B · 损伤模型条目状态与效果选择
+
+2.63.0.54 · 字段 1–3 为选择位。字段 4、5 是接收方损伤模型的外层对象和内层条目索引，各 32 位。字段 6 依次为 ref16 和 aux32，传入条件爆炸描述。有效条目可触发特效及关联标志清除。消息本身不能证明爆炸或击毁。
 
 ### F14C · 舰船部件损伤效果控制
 
@@ -462,10 +470,6 @@ fpvShellCameraControlEnabled 初始为假。能力检查通过时取 #1，否则
 
 2.63.0.54 · 字段 1 为一位。每次处理将接收标记置 1，另一个槽覆盖为当前位。收到 0 不清除接收标记。后续业务消费者待核。
 
-### F0A7 · 引用列表替换
-
-2.63.0.54 · 与 F0C7 共用 u16 引用编解码。活动对象条件通过且引用非空时清空列表后插入该引用，结果只有一个元素。
-
 ### F0B2 · 双向量与附加参数
 
 2.63.0.54 · 两组三分量 f32，接四个 u8 和一个 32 位量。不同发送路径分别出现在目标计算和侦察上下文。不能把其中一条路径的触发条件推广到另一条。
@@ -494,9 +498,9 @@ fpvShellCameraControlEnabled 初始为假。能力检查通过时取 #1，否则
 
 2.63.0.54 · 掩码 0x02。唯一字段为嵌套流。非空完整记录先读 u8 组号和一位分支，再读 16 位条数。两支使用不同的本地数组。缺分支位应标记截断，不能由原生回退行为推定有效的零分支。
 
-### F15F · 双引用状态流
+### F15F · 双引用与版本 10 状态快照
 
-2.63.0.54 · 完整掩码下为 u16 引用、嵌套流、u16 引用。处理路径可生成 D0FE。
+2.63.0.54 · 完整掩码下为 u16 引用、嵌套流、u16 引用。处理路径可生成 D0FE。该发送路径的快照版本为 10。两个引用均可解析为空。接收端可补全身份信息并重新编码，门控未通过时不会生成 D0FE。具体玩法未定。
 
 ### F160 · 按索引置对象标志
 
@@ -988,6 +992,38 @@ send = (enabled != prevEnabled) or (
     enabled and changed(time, prevTime, 0.1) and
     (changed(x, prevX, 0.001) or changed(y, prevY, 0.001))
 )
+```
+
+### F0A7
+
+使用 F0C7 所列引用解析规则。以下 owner 是上下文解析出的列表持有者。
+
+```text
+target = resolve(field1)
+if owner and (owner.flags & 0x18000) == 0x18000 and target:
+    owner.attackTargets = [target]
+```
+
+### F14B
+
+三个选择位全零或任一级索引无效时跳过。以下为进入特效选择分支后的槽号，按零起算。第三位影响负效果编号的回退。第二位还控制是否继续检查爆炸描述，仍需其他条件通过。
+
+```text
+a, b, c = field1, field2, field3
+slot = 2 if b else int(a)
+tryFallback = (effectId[slot] < 0 and not c)
+mayExplode = b and scalar > 0 and descriptorWord != -1
+```
+
+### F15F
+
+此发送路径中，嵌套流来自第一个实体。两个引用来自第二个实体及其可选关联对象。不要直接将引用当作快照主体。以下仅列流前缀。
+
+```text
+handleB = encode(second)
+handleA = encode(resolveLink(second) if hasLinkContainer(second) else second)
+streamPrefix = u16(10) + f32(clock)  # concatenate
+fullFields = (handleA, nestedStream, handleB)
 ```
 
 ### F12A

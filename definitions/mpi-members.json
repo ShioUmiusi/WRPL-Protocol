@@ -841,12 +841,12 @@
     "nativeMembers": []
   },
   "F0A7": {
-    "group": "unknown",
-    "zh": "引用列表替换",
-    "en": "Reference list replacement",
-    "detailZh": "2.63.0.54 · 与 F0C7 共用 u16 引用编解码。活动对象条件通过且引用非空时清空列表后插入该引用，结果只有一个元素。",
-    "detailEn": "2.63.0.54 · Shares the F0C7 u16 handle codec. Under the active-object gate a non-null reference replaces the list with one element.",
-    "status": "unknown",
+    "group": "unit",
+    "zh": "攻击目标列表单项重置",
+    "en": "Single-entry attack target reset",
+    "detailZh": "2.63.0.54 · 与 F0C7 共用 u16 引用编解码。活动对象条件通过且引用非空时清空列表后插入该引用，结果只有一个元素。该表与 attack_target 动作共用。空引用跳过更新，不能用来清空目标。此路径只替换列表，不能据此认定已开火。",
+    "detailEn": "2.63.0.54 · Shares the F0C7 u16 handle codec. Under the active-object gate a non-null reference replaces the list with one element. The table is shared with the attack_target action. A null reference skips the update and cannot clear the list. Replacement alone does not establish firing.",
+    "status": "associated",
     "nativeMembers": []
   },
   "F05B": {
@@ -914,10 +914,10 @@
   },
   "F15F": {
     "group": "unknown",
-    "zh": "双引用状态流",
-    "en": "Two-reference state stream",
-    "detailZh": "2.63.0.54 · 完整掩码下为 u16 引用、嵌套流、u16 引用。处理路径可生成 D0FE。",
-    "detailEn": "2.63.0.54 · The full mask carries a u16 handle, a nested stream and another u16 handle. The handler can emit D0FE.",
+    "zh": "双引用与版本 10 状态快照",
+    "en": "Two references and a version 10 state snapshot",
+    "detailZh": "2.63.0.54 · 完整掩码下为 u16 引用、嵌套流、u16 引用。处理路径可生成 D0FE。该发送路径的快照版本为 10。两个引用均可解析为空。接收端可补全身份信息并重新编码，门控未通过时不会生成 D0FE。具体玩法未定。",
+    "detailEn": "2.63.0.54 · The full mask carries a u16 handle, a nested stream and another u16 handle. The handler can emit D0FE. This producer uses snapshot version 10. Both references may resolve to null. The receiver can supplement identity data and re-encode the stream. Failed gates suppress D0FE. Gameplay purpose remains open.",
     "status": "unknown",
     "nativeMembers": []
   },
@@ -1145,5 +1145,14 @@
     "en": "Torpedo sight flag and two-component state",
     "detailZh": "2.63.0.54 · 字段 1 为一位开关，字段 2 为两个连续 f32。三条更新路径在开启时从 crosshair / torpedoSight 对象取值，关闭时可保留旧分量。接收端在任一分量为 NaN 时跳过整次更新，允许无穷值。分量含义和单位未定。",
     "detailEn": "2.63.0.54 · Field 1 is a one-bit flag. Field 2 contains two consecutive f32 values. Three update paths copy the pair from the crosshair / torpedoSight object when enabled. Disabling can leave the previous pair intact. The receiver skips the entire update if either component is NaN. Infinities pass this check. Component meanings and units remain open."
+  },
+  "F14B": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "损伤模型条目状态与效果选择",
+    "en": "Damage model entry state and effect selection",
+    "detailZh": "2.63.0.54 · 字段 1–3 为选择位。字段 4、5 是接收方损伤模型的外层对象和内层条目索引，各 32 位。字段 6 依次为 ref16 和 aux32，传入条件爆炸描述。有效条目可触发特效及关联标志清除。消息本身不能证明爆炸或击毁。",
+    "detailEn": "2.63.0.54 · Fields 1–3 are selector bits. Fields 4 and 5 are 32-bit outer object and inner entry indices in the receiver’s damage model. Field 6 carries ref16 followed by aux32 for a conditional explosion descriptor. An eligible entry can start effects and clear a related flag. The message alone establishes neither an explosion nor a kill."
   }
 }

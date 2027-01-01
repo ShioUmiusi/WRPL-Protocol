@@ -181,7 +181,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0A1|W052 / R052|0x6|1=8 2=32|associated · Weapon reload schedule update|
 |F0A5|W055 / R055|0x2|1=96|associated · Artillery target coordinates|
 |F0A6|W113 / R113|0x1e|1=96 2=32 3=32 4=64|hypothesis · Artillery strike at a specified position|
-|F0A7|W047 / R047|0x2|1=16|unknown · Reference list replacement|
+|F0A7|W047 / R047|0x2|1=16|associated · Single-entry attack target reset|
 |F0AA|W001 / R001|stub|unresolved|associated · Single-record reflection update|
 |F0AB|W008 / R008|stream|—|hypothesis · Decoration detachment|
 |F0AC|W005 / R005|0x7ffe|1=1 2=96 3=32 4=64 5=32 6=32 7=32 8=32 9=32 10=32 11=32 12=32 13=32 14=1|associated · Ground damage and destruction-model creation|
@@ -284,7 +284,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F143|W028 / R027|0x2|1=1|associated · Benchmark mode setting|
 |F144|W110 / R110|0x1e|1=8 2=8 3=8 4=8|hypothesis · Unit hit|
 |F148|W060 / R060|0x2|1=V|candidate · ForceMusic|
-|F14B|W118 / R118|0x7e|1=1 2=1 3=1 4=32 5=32 6=48|unknown|
+|F14B|W118 / R118|0x7e|1=1 2=1 3=1 4=32 5=32 6=48|associated · Damage model entry state and effect selection|
 |F14C|W031 / R031|0x3a|1=8 3=1 4=1 5=1|associated · Ship part damage effect control|
 |F14D|W028 / R027|0x2|1=1|associated · Periscope enable request|
 |F14F|W106 / R106|0xfe|1=32 2=1 3=32 4=32 5=96 6=32 7=32|associated · Strategy order node insertion with slot|
@@ -301,7 +301,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F15B|W001 / R001|stub|unresolved|associated · Ship electronic warfare state update|
 |F15D|W025 / R023|0x2|1=8|associated · Fuse mode index|
 |F15E|W012 / R011|0x6|1=32 2=32|associated · Ship critical event and crew loss delta|
-|F15F|W119 / R119|0xe|1=16 2=S 3=16|unknown · Two-reference state stream|
+|F15F|W119 / R119|0xe|1=16 2=S 3=16|unknown · Two references and a version 10 state snapshot|
 |F160|W011 / R020|0x2|1=32|unknown · Set object flag by index|
 |F161|W001 / R001|stub|no write found|associated · Set rearm group flags|
 |F162|W028 / R027|0x2|1=1|unknown · Grouped queue record selector|

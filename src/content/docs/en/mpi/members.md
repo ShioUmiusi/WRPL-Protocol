@@ -224,6 +224,10 @@ The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies
 
 #1 contains three f32 coordinates. A missing related object or zero superArtilleryCount ends this path early. F0A6 can contain perturbed coordinates. A gated branch sets nextUseArtilleryTime to f32(clock + interval), adding in double precision. A related superArtilleryCount is decremented only if nonzero. Neither clock nor count is #1.
 
+### F0A7 · Single-entry attack target reset
+
+2.63.0.54 · Shares the F0C7 u16 handle codec. Under the active-object gate a non-null reference replaces the list with one element. The table is shared with the attack_target action. A null reference skips the update and cannot clear the list. Replacement alone does not establish firing.
+
 ### F0BF · Race record increment
 
 #1 is a u8 record index, #2 a u16 range selector and #3 an f32 increment. One accepted path computes f32(record value + #3). Skip the call for a missing object or a finite negative #3. Units unresolved. Shares the race record domain with F0EF but updates different members.
@@ -327,6 +331,10 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 ### F143 · Benchmark mode setting
 
 2.63.0.54 · Mission action missionSetBenchmarkMode reads value and sends one bit. The receiver replaces the forceBenchmark setting. This is not a benchmark score.
+
+### F14B · Damage model entry state and effect selection
+
+2.63.0.54 · Fields 1–3 are selector bits. Fields 4 and 5 are 32-bit outer object and inner entry indices in the receiver’s damage model. Field 6 carries ref16 followed by aux32 for a conditional explosion descriptor. An eligible entry can start effects and clear a related flag. The message alone establishes neither an explosion nor a kill.
 
 ### F14C · Ship part damage effect control
 
@@ -462,10 +470,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 2.63.0.54 · Field 1 is one bit. Each application sets a receipt marker and replaces a separate slot with the current bit. A zero bit leaves the receipt marker set. Its later use is unresolved.
 
-### F0A7 · Reference list replacement
-
-2.63.0.54 · Shares the F0C7 u16 handle codec. Under the active-object gate a non-null reference replaces the list with one element.
-
 ### F0B2 · Two vectors and auxiliary parameters
 
 2.63.0.54 · Two triples of f32 components precede four u8 values and one 32-bit value. Separate producers occur in target computation and scouting contexts. Their triggers are not interchangeable.
@@ -494,9 +498,9 @@ A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes f
 
 2.63.0.54 · Mask 0x02 selects one nested stream. A complete nonempty record starts with a u8 group, one branch bit and a 16-bit count. Each branch updates a different local array. Flag a missing selector as truncated even though the native path can fall through to the zero branch.
 
-### F15F · Two-reference state stream
+### F15F · Two references and a version 10 state snapshot
 
-2.63.0.54 · The full mask carries a u16 handle, a nested stream and another u16 handle. The handler can emit D0FE.
+2.63.0.54 · The full mask carries a u16 handle, a nested stream and another u16 handle. The handler can emit D0FE. This producer uses snapshot version 10. Both references may resolve to null. The receiver can supplement identity data and re-encode the stream. Failed gates suppress D0FE. Gameplay purpose remains open.
 
 ### F160 · Set object flag by index
 
@@ -988,6 +992,38 @@ send = (enabled != prevEnabled) or (
     enabled and changed(time, prevTime, 0.1) and
     (changed(x, prevX, 0.001) or changed(y, prevY, 0.001))
 )
+```
+
+### F0A7
+
+Use the reference resolution rules listed under F0C7. Here owner is the context-resolved list holder.
+
+```text
+target = resolve(field1)
+if owner and (owner.flags & 0x18000) == 0x18000 and target:
+    owner.attackTargets = [target]
+```
+
+### F14B
+
+Skip an all-zero selector or invalid index at either level. The zero-based slot below applies on the effect selection path. Bit three affects fallback for negative effect IDs. Bit two also gates further explosion checks. Additional conditions apply.
+
+```text
+a, b, c = field1, field2, field3
+slot = 2 if b else int(a)
+tryFallback = (effectId[slot] < 0 and not c)
+mayExplode = b and scalar > 0 and descriptorWord != -1
+```
+
+### F15F
+
+On this path the nested stream describes the first entity. Both references come from the second entity and its optional association. Neither reference by itself identifies the snapshot subject. Only the stream prefix is shown.
+
+```text
+handleB = encode(second)
+handleA = encode(resolveLink(second) if hasLinkContainer(second) else second)
+streamPrefix = u16(10) + f32(clock)  # concatenate
+fullFields = (handleA, nestedStream, handleB)
 ```
 
 ### F12A
