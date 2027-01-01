@@ -244,6 +244,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 两项各 32 位。#1 选择武器触发组。#2 按有符号数解释，−1 表示遍历该组，其他值只处理序号匹配的成员。成员仍有各自的状态检查。组内序号不等于全局实体编号，遍历整组也不保证全部开火。
 
+### F01B · 地面武器开始射击
+
+2.63.0.54 · 字段 1 为 trigger u8。字段 2 为 u8，高四位是 triggerGroup，低四位是请求的弹药组索引。按 trigger 和 triggerGroup 匹配后才请求切换弹药，当前弹药组可能尚未改变。没有第三项，接收端传入零。匹配火炮把限制传递给新弹丸。触发器匹配和弹药组选择各有检查，不能据此判定命中。此限制与 F0F0 引信配置分开。
+
 ### F026 · 炮塔轴 0 控制值覆盖
 
 2.63.0.54 · 字段 1 为索引 u32，2 为快照 f32，3 为启用位。发送端在状态变化时保存当前轴值。接收端先检查索引，无论开启或解除都更新快照，开启时额外清零对应的轴状态量。两条消息独立。轴序按存储顺序，角度单位未定。
@@ -423,6 +427,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F0D5 · 炮手与舰船近防系统模式
 
 2.63.0.54 · #1 为 32 位模式值，#2 为分支位。普通炮手路径写 0，接收端用 #1 的低字节更新炮手模式。ID_SHIP_TOGGLE_CIWS 路径写 (4,1)，接收端对近防系统另作检查并更新独立模式。仅凭 #1 等于 4 无法区分两者。
+
+### F0D6 · 带路程限制的地面武器开始射击
+
+2.63.0.54 · 字段 1 为 trigger u8。字段 2 为 u8，高四位是 triggerGroup，低四位是请求的弹药组索引。按 trigger 和 triggerGroup 匹配后才请求切换弹药，当前弹药组可能尚未改变。字段 3 为 u16 路程上限，直接转 f32，单位米。匹配火炮把限制传递给新弹丸。触发器匹配和弹药组选择各有检查，不能据此判定命中。此限制与 F0F0 引信配置分开。
 
 ### F0D7 · 命中位置标记与双对象分支
 
@@ -2098,6 +2106,40 @@ payload = dict(hintId=f1)
 
 ```text
 evName = f1
+```
+
+### F01B
+
+两条消息共用。触发器名称取自配置映射。gunner 后缀按十进制解析，另加 19。高四位只能表示下列 16 个组，不能据此限制完整配置枚举。
+
+```text
+triggerGroup = packed >> 4
+requestedSet = packed & 15
+triggers = [
+    "machine gun", "cannon", "additional gun", "rockets", "bombs",
+    "mines", "torpedoes", "atgm", "aam", "guided bombs", "fuel tanks",
+    "boosters", "undercarriage", "airdrops", "countermeasures",
+    "towed decoys", "special gun", "smoke", "targetingPod"
+]
+groups = [
+    "primary", "secondary", "coaxial", "machinegun", "special",
+    "torpedoes", "depth_charge", "rockets", "rockets_secondary",
+    "rockets_tertiary", "mine", "extra_gun_1", "extra_gun_2",
+    "extra_gun_3", "extra_gun_4", "external_fuel_tanks"
+]
+```
+
+### F0D6
+
+在启用路程检查的弹丸更新分支，累计的是每步位移长度。严格越过正上限才修正位置。V 为该步速度，P0、P1 是前后位置。
+
+```text
+travel = previousTravel + norm(P1 - P0)
+if limit > 0 and travel > limit:
+    speed = norm(V)
+    direction = V / speed if speed > 4e-19 else zeroVector
+    P1 = P0 + direction * (limit - previousTravel)
+    travel = limit
 ```
 
 ### F12A

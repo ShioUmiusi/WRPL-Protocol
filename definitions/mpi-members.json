@@ -1706,5 +1706,23 @@
     "en": "Mission music event selection",
     "detailZh": "2.63.0.54 · 字段 1 为任务动作 missionForceMusic 的 evName（V 文本）。这是事件名，线上不含音频。和 F03B 共用字符串编解码，消息编号决定消费位置。",
     "detailEn": "2.63.0.54 · Field 1 is evName (V text) from the missionForceMusic action. It carries an event name without audio. F03B uses the same string codec. The message ID selects the consumer."
+  },
+  "F01B": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "地面武器开始射击",
+    "en": "Ground weapon start fire",
+    "detailZh": "2.63.0.54 · 字段 1 为 trigger u8。字段 2 为 u8，高四位是 triggerGroup，低四位是请求的弹药组索引。按 trigger 和 triggerGroup 匹配后才请求切换弹药，当前弹药组可能尚未改变。没有第三项，接收端传入零。匹配火炮把限制传递给新弹丸。触发器匹配和弹药组选择各有检查，不能据此判定命中。此限制与 F0F0 引信配置分开。",
+    "detailEn": "2.63.0.54 · Field 1 is trigger u8. Field 2 packs triggerGroup in the high nibble and the requested ammunition set index in the low nibble. Ammunition selection checks trigger and triggerGroup. The active set can lag the request. There is no third field. The receiver supplies zero.Matching guns forward the limit to new projectiles. Trigger matching and ammunition selection have separate checks. Neither implies a hit. This limit is separate from the F0F0 fuse setting."
+  },
+  "F0D6": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "带路程限制的地面武器开始射击",
+    "en": "Ground weapon start fire with a travel limit",
+    "detailZh": "2.63.0.54 · 字段 1 为 trigger u8。字段 2 为 u8，高四位是 triggerGroup，低四位是请求的弹药组索引。按 trigger 和 triggerGroup 匹配后才请求切换弹药，当前弹药组可能尚未改变。字段 3 为 u16 路程上限，直接转 f32，单位米。匹配火炮把限制传递给新弹丸。触发器匹配和弹药组选择各有检查，不能据此判定命中。此限制与 F0F0 引信配置分开。",
+    "detailEn": "2.63.0.54 · Field 1 is trigger u8. Field 2 packs triggerGroup in the high nibble and the requested ammunition set index in the low nibble. Ammunition selection checks trigger and triggerGroup. The active set can lag the request. Field 3 is a u16 travel limit in metres converted directly to f32.Matching guns forward the limit to new projectiles. Trigger matching and ammunition selection have separate checks. Neither implies a hit. This limit is separate from the F0F0 fuse setting."
   }
 }

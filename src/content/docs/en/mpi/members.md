@@ -244,6 +244,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 
 2.63.0.54 · Both fields occupy 32 bits. #1 selects a weapon trigger group. Signed #2 selects traversal of the group at −1 or restricts processing to a matching member ordinal otherwise. Individual state checks still apply. The ordinal is not a global entity ID. Traversal does not guarantee that every member fires.
 
+### F01B · Ground weapon start fire
+
+2.63.0.54 · Field 1 is trigger u8. Field 2 packs triggerGroup in the high nibble and the requested ammunition set index in the low nibble. Ammunition selection checks trigger and triggerGroup. The active set can lag the request. There is no third field. The receiver supplies zero.Matching guns forward the limit to new projectiles. Trigger matching and ammunition selection have separate checks. Neither implies a hit. This limit is separate from the F0F0 fuse setting.
+
 ### F026 · Turret axis 0 override
 
 2.63.0.54 · Field 1 is a u32 index, 2 an f32 snapshot and 3 the enable bit. The sender captures the current axis value on a transition. After an index check, the receiver stores the snapshot on either transition and clears an axis accumulator only when enabled. Axes are independent and numbered by storage order. Angular units remain open.
@@ -423,6 +427,10 @@ Both fields are one bit. After mode and mission checks, add one to #2 to obtain 
 ### F0D5 · Gunner and ship CIWS modes
 
 2.63.0.54 · #1 is a 32-bit mode and #2 selects the branch. The regular gunner path clears #2 and the receiver uses the low byte of #1 for the gunner mode. ID_SHIP_TOGGLE_CIWS sends (4,1). The receiver checks the close-in weapon system separately and updates a distinct mode. A value of 4 alone does not identify the branch.
+
+### F0D6 · Ground weapon start fire with a travel limit
+
+2.63.0.54 · Field 1 is trigger u8. Field 2 packs triggerGroup in the high nibble and the requested ammunition set index in the low nibble. Ammunition selection checks trigger and triggerGroup. The active set can lag the request. Field 3 is a u16 travel limit in metres converted directly to f32.Matching guns forward the limit to new projectiles. Trigger matching and ammunition selection have separate checks. Neither implies a hit. This limit is separate from the F0F0 fuse setting.
 
 ### F0D7 · Hit position indicator and two-object branch
 
@@ -2098,6 +2106,40 @@ Mission music event selection
 
 ```text
 evName = f1
+```
+
+### F01B
+
+Shared by both messages. Names follow the configuration mapping. A decimal gunner suffix maps to 19 plus the suffix. The high nibble can encode only the 16 groups below. The full configuration enum is wider.
+
+```text
+triggerGroup = packed >> 4
+requestedSet = packed & 15
+triggers = [
+    "machine gun", "cannon", "additional gun", "rockets", "bombs",
+    "mines", "torpedoes", "atgm", "aam", "guided bombs", "fuel tanks",
+    "boosters", "undercarriage", "airdrops", "countermeasures",
+    "towed decoys", "special gun", "smoke", "targetingPod"
+]
+groups = [
+    "primary", "secondary", "coaxial", "machinegun", "special",
+    "torpedoes", "depth_charge", "rockets", "rockets_secondary",
+    "rockets_tertiary", "mine", "extra_gun_1", "extra_gun_2",
+    "extra_gun_3", "extra_gun_4", "external_fuel_tanks"
+]
+```
+
+### F0D6
+
+On the distance-check branch the projectile accumulates step lengths. Correct its position only when it strictly exceeds a positive limit. V is step velocity and P0 and P1 are the step endpoints.
+
+```text
+travel = previousTravel + norm(P1 - P0)
+if limit > 0 and travel > limit:
+    speed = norm(V)
+    direction = V / speed if speed > 4e-19 else zeroVector
+    P1 = P0 + direction * (limit - previousTravel)
+    travel = limit
 ```
 
 ### F12A

@@ -116,7 +116,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F017|W011 / R020|0x2|1=32|hypothesis · Ground explosion fire effect|
 |F018|W001 / R001|stub|no write found|hypothesis · Switch to inactive state|
 |F01A|W012 / R011|0x6|1=32 2=32|associated · Single-shot trigger group and member selection|
-|F01B|W023 / R021|0x6|1=8 2=8|hypothesis · Firing-related state|
+|F01B|W023 / R021|0x6|1=8 2=8|associated · Ground weapon start fire|
 |F01C|W025 / R023|0x2|1=8|associated · Cease-fire event. Events can repeat, so counting them cannot establish shot counts.|
 |F026|W116 / R116|0xe|1=32 2=32 3=1|associated · Turret axis 0 override|
 |F027|W116 / R116|0xe|1=32 2=32 3=1|associated · Turret axis 1 override|
@@ -208,7 +208,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0CF|W124 / R124|0x1e|1=8 2=96 3=1 4=1|associated · Recovery state and per-slot geometry update|
 |F0D2|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|associated · Order winner result|
 |F0D5|W046 / R046|0x6|1=32 2=1|associated · Gunner and ship CIWS modes|
-|F0D6|W024 / R022|0xe|1=8 2=8 3=16|candidate · GmDoStartFireWithDist|
+|F0D6|W024 / R022|0xe|1=8 2=8 3=16|associated · Ground weapon start fire with a travel limit|
 |F0D7|W072 / R072|0x77e|1=96 2=32 3=8 4=8 5=32 6=8 8=8 9=32 10=32|associated · Hit position indicator and two-object branch|
 |F0D8|W073 / R073|0xe|1=96 2=32 3=8|candidate · HudMarkMapSquare|
 |F0DB|W008 / R008|stream|—|associated · Batch of weapon positions|
