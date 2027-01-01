@@ -2210,5 +2210,59 @@
     "en": "Unit version slot removal",
     "detailZh": "2.63.0.54 · 单位查找键与 B091 相同。字段 2 必须匹配单位权威版本。越界、重复撤销均无效。计数不再为正时清空位集并复位。撤销并不反演 B091 的无条件计数分支。",
     "detailEn": "2.63.0.54 · The same unit lookup key as B091. Field 2 must match the authority version. Out-of-range and duplicate removals have no effect. Removal does not invert the unconditional count branch of B091."
+  },
+  "B00C": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "步兵同步环更新与游标答复",
+    "en": "Infantry sync ring update and cursor reply",
+    "detailZh": "2.63.0.54 · 两个 u8 后接嵌套流。若第一个游标不为 255 且当前游标为零，处理器直接返回 255。否则先把第二个游标写入本地同步环，再处理流。非零返回值的低八位用于构造 B001。内层记录类型待核。",
+    "detailEn": "2.63.0.54 · Two u8 cursors followed by a nested stream. If the first is not 255 and the current cursor is zero, the handler returns 255 immediately. Otherwise it stores the second cursor before processing the stream. A nonzero result supplies the low byte for B001. Inner records remain open."
+  },
+  "B00E": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "复制对象数据批次",
+    "en": "Replicated object batch",
+    "detailZh": "2.63.0.54 · 消息直接携带位流。全量复制路径写入一字节标记及置最高位的 16 位计数，后续使用向上取整的字节数。另一条单对象路径写入 0、1、对象类型字节，再调用对象写入器并移交缓冲区。单凭空桩无法判断载荷为空。",
+    "detailEn": "2.63.0.54 · The message carries a direct stream. The full replication path emits a byte tag and a 16-bit count with the high bit set, using a rounded byte length for the body. A single-object path emits zero, one, a type byte and object data before buffer handoff. The stub does not mean empty payload."
+  },
+  "F0B6": {
+    "group": "mission",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "过场计时结束与飞行相机更新",
+    "en": "Cutscene timer completion and flight camera update",
+    "detailZh": "2.63.0.54 · 正计时器减去本地时间步，降至零或以下可触发发送。额外条件也可提前触发。接收端进入飞行相机列表更新路径。未见传送时长或相机编号。",
+    "detailEn": "2.63.0.54 · A positive cutscene timer is decremented by a local time step. Crossing zero can emit the message. Additional conditions can trigger it earlier. Receipt enters the flight camera list update path. No duration or camera ID was observed."
+  },
+  "F0C8": {
+    "group": "mission",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "订单道具请求与拒绝答复",
+    "en": "Order item request and rejection reply",
+    "detailZh": "2.63.0.54 · 字段 1 是订单道具字符串，玩家号来自信封。发送路径跳过空输入。接收端以空串代替空指针。此处理分支向该玩家构造 F0C9，答复码为 1。不能据此断言所有订单请求都被拒绝。",
+    "detailEn": "2.63.0.54 · Field 1 is an order item string. The envelope supplies the player. The sender skips empty input. Receipt substitutes an empty string for a null pointer. This handling branch constructs F0C9 with result 1 for the player. Other paths need not reject the order."
+  },
+  "B107": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "AC 客户端队列消息",
+    "en": "AC client queue message",
+    "detailZh": "2.63.0.54 · 客户端到服务器队列的发送和排空路径使用相同消息号。字段 1 为嵌套流，字段 2 为随队列项携带的字节。字节枚举及内部数据保持不透明。",
+    "detailEn": "2.63.0.54 · Direct send and drain paths of the AC client-to-server queue use the same message ID. Field 1 is a nested stream and field 2 is a byte from the queue entry. The byte enum and inner contents remain opaque."
+  },
+  "F103": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "控制台命令文本",
+    "en": "Console command text",
+    "detailZh": "2.63.0.54 · 唯一字段为 T 字符串。接收端检查本地控制台配置，关闭时跳过文本消费，空指针回退为空串。与 F0C8 共用字符串编解码器，不能按订单处理。字典读取该字段时只保留文本。",
+    "detailEn": "2.63.0.54 · The sole field is a T string. The receiver checks local console settings and skips consumption when disabled. A null pointer maps to an empty string. The shared string codec with F0C8 does not imply an order item. Replay tools should retain this as inert text."
   }
 }

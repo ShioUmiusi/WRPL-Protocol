@@ -64,6 +64,7 @@ for group in ['rockets','bombs','torpedoes']:
 from mpi_field_links import apply
 apply(entries,facts,nested)
 links=read('definitions/mpi-field-evidence.json')
+omissions=read('definitions/mpi-omission.json')
 out=[];seen=set()
 for a in entries:
  k=a['code'];kind=a['kind'];fields=[]
@@ -81,16 +82,28 @@ for a in entries:
    ev=links.pop(identity)
    assert ev['width']==w and ev['mask']==a['mask']
    f.update(identity=identity,evidence=ev)
+   probe=omissions.pop(identity)
+   assert (probe['width'],probe['mask'])==(w,a['mask'])
+   f['absent']='no destination write in decoded-mask probes'
+   f['allMaskSubsets']=probe['allSubsets']
+   f['factoryBytesLE']=probe.get('initialBytes')
+   if probe.get('lookup16'):
+    f['reference']='u16 object lookup; 65535 -> null'
+    f['decode']='null if q==65535 else resolve(q>>11,q&2047)'
+    if not f['role']:f['role']='objectReference'
+    if not f['encode']:f['encode']='u16'
    fields.append(f)
  elif k in nested:fields=nested[k]
  out.append(dict(**{q:a.get(q) for q in ['code','kind','status','writer','reader','mask','zh','en','detailZh','detailEn']},scope='table' if kind=='table' else 'partial' if fields else 'unsegmented',fields=fields))
-assert not links and seen==set(facts)
+assert not omissions and not links and seen==set(facts)
 emit('public/mpi-field-audit.json',json.dumps(out,ensure_ascii=False,indent=1)+'\n')
 for lang in ['en','zh-cn']:
  def tr(z,e):return z if lang=='zh-cn' else e
  title=tr('MPI 字段审计','MPI field audit')
  lines=['---','title: '+title,'---','',tr('[类型目录](../catalog/) · [逐字段 JSON](/WRPL-Protocol/mpi-field-audit.json) · [成员与公式](../members/)','[Catalog](../catalog/) · [Field JSON](/WRPL-Protocol/mpi-field-audit.json) · [Members and formulas](../members/)'),'',
- tr('每行对应一条构造路径。前四列计数依次为已列字段数、已知用途、编码和解码。引用列包括已排除对象引用的字段。缺省列只统计缺字段时已证实的行为。零表示尚未逐字段登记。','Each row represents a construction path. Counts cover listed fields, known roles, encoding, decoding, reference checks (including ruled-out references) and verified behavior on omission. Zero means no such field annotations yet.'),'',
+ tr('**缺位与初值**　2.63.0.54 离线模拟从掩码解出后开始，替代底层读值、查询和嵌套调用，以全零和全一数据检查目标写入。缺位表示该路径未写字段，原有存储保持不变。复用对象可能保留旧值，业务对象是否更新另看使用条件。不能推断任意掩码能通过外层检查。','**Omission and initialization**　Offline 2.63.0.54 probes inject a decoded mask and substitute primitive reads, lookups and nested calls. Zero and all-one inputs test destination writes. Omission means no field write on those paths. Reused storage may retain previous data. Application gates remain separate. Outer acceptance of arbitrary masks is unproven.'),'',
+ tr('下表的初值是新消息工厂写入的内存字节，按地址从低到高排列。问号表示未确认。指针与线上编号可具有不同长度。JSON 的 allMaskSubsets 表示是否覆盖该布局已知掩码的所有子集。F169 消息字节初始为 0，业务状态初始化为 1。F0B2 #7 和 F0B3 #8 的 cdcccc3d 按 f32 解释约为 0.1。','Initial bytes are fresh message storage in ascending address order. A question mark means unresolved. Pointers may differ in width from wire IDs. In JSON allMaskSubsets reports coverage of every subset of the known mask. F169 starts with a zero message byte but a one in business state. F0B2 #7 and F0B3 #8 start with cdcccc3d, approximately 0.1 as f32.'),'',
+ tr('每行对应一条构造路径。前四列计数依次为已列字段数、已知用途、编码和解码。引用列包括已排除对象引用的字段。缺省列统计已测试缺位的字段。零表示尚未逐字段登记。','Each row represents a construction path. Counts cover listed fields, known roles, encoding, decoding, reference checks (including ruled-out references) and fields probed for omission. Zero means no such field annotations yet.'),'',
  tr('表式字段由掩码决定。JSON 中 wire 表示读位条件，consumerGate 表示使用条件。widthSeen 只比较同编号字段的实测位宽。null 表示未核，none 表示无引用。角色是功能描述。原始类型仅描述线上表示。构造初值和显式零值均不能推出缺省值。','Table fields follow the mask. In JSON, wire controls consumption of bits and consumerGate controls use. widthSeen only compares observed widths by field number. Null means unchecked and none rules out a reference. Roles are functional labels. Raw types describe wire representation only. Initializers and explicit zeroes do not establish omission behavior.'),'',
  tr('partial 仅展开部分内层结构。unsegmented 尚未逐项拆分，不能推断空载荷。F038 的 L 及方向公式见成员页。','Partial rows cover selected inner structures. Unsegmented rows do not imply empty payloads. See the members page for F038 range L and direction formulas.'),'',
  tr('| 编号与用途 | 范围 | 字段 | 用途 | 编码 | 解码 | 引用 | 缺省 |','| ID and purpose | Scope | Fields | Roles | Encode | Decode | Refs | Omission |'),'|---|---|---:|---:|---:|---:|---:|---:|']
@@ -102,12 +115,12 @@ for lang in ['en','zh-cn']:
  for a in out:
   items=[str(f['id'])+'='+str(f['role'] or '?') for f in a['fields'] if f['role'] or f['encode'] or f['decode']]
   if items:lines.append('- '+a['code']+' ('+a['status']+') · `'+', '.join(items)+'`')
- lines+=['',tr('## 字段证据与计算','## Field evidence and calculations'),'',tr('JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入组，R 是独立读取分支，A 是处理器字段流，P 是提交链上的同偏移写入候选。W/R/A 来自 2.63.0.50，P 来自 2.63.0.54，需匹配整组原语。P 不能单独证明赋值生效。位宽和原始位读写不代表已知物理单位或量化。','JSON keys combine ID, writer, reader and field number. W denotes a write group, R a direct reader case, A a handler trace and P a candidate store on a submit path. W/R/A use 2.63.0.50. P uses 2.63.0.54 and requires matching primitive signatures. P alone cannot establish the reaching value. Raw bit transfers do not establish units or quantization.'),'',tr('| 字段 | 用途 | 证据 | 编码 → 解码 | 生效条件或效果 |','| Field | Role | Evidence | Encode → decode | Gate or effect |'),'|---|---|---|---|---|']
+ lines+=['',tr('## 字段证据与计算','## Field evidence and calculations'),'',tr('JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入组，R 是独立读取分支，A 是处理器字段流，P 是提交链上的同偏移写入候选。W/R/A 来自 2.63.0.50，P 来自 2.63.0.54，需匹配整组原语。P 不能单独证明赋值生效。位宽和原始位读写不代表已知物理单位或量化。','JSON keys combine ID, writer, reader and field number. W denotes a write group, R a direct reader case, A a handler trace and P a candidate store on a submit path. W/R/A use 2.63.0.50. P uses 2.63.0.54 and requires matching primitive signatures. P alone cannot establish the reaching value. Raw bit transfers do not establish units or quantization.'),'',tr('| 字段 | 用途 | 证据 | 编码 → 解码 | 生效条件或效果 | 初始字节 |','| Field | Role | Evidence | Encode → decode | Gate or effect | Initial bytes |'),'|---|---|---|---|---|---|']
  for a in out:
   if a['kind']!='table':continue
   for f in a['fields']:
    ev=f['evidence']
    flags=''.join(l for l,x in zip('WRAP',['writerGroup','readerCase','argumentTrace','producerTrace']) if ev[x])
-   cells=[a['code']+' #'+str(f['id']),f['role'] or '?',flags,(f['encode'] or '?')+' → '+(f['decode'] or '?'),' · '.join(str(f[k]) for k in ['consumerGate','effect','scriptUse'] if f.get(k)) or '—']
+   cells=[a['code']+' #'+str(f['id']),f['role'] or '?',flags,(f['encode'] or '?')+' → '+(f['decode'] or '?'),' · '.join(str(f[k]) for k in ['consumerGate','effect','scriptUse'] if f.get(k)) or '—',f['factoryBytesLE'] or '?']
    lines.append('| '+' | '.join(c.replace('|','&#124;').replace('<','&lt;') for c in cells)+' |')
  emit('src/content/docs/'+lang+'/mpi/field-audit.md','\n'.join(lines)+'\n')

@@ -19,9 +19,9 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |ID|Write / read|Mask or branch|Field=bits|Semantic evidence|
 |---|---|---|---|---|
 |B001|W025 / R023|0x2|1=8|associated · Infantry synchronization ring read cursor|
-|B00C|W065 / R065|0xe|1=8 2=8 3=S|candidate · InfTroopSync|
+|B00C|W065 / R065|0xe|1=8 2=8 3=S|associated · Infantry sync ring update and cursor reply|
 |B00D|W122 / R122|custom|B → 1 → 1 → B?|associated · Player results processing|
-|B00E|W001 / R001|stub|direct / helper / buffer handoff|candidate · ReplicatedObjectCreate|
+|B00E|W001 / R001|stub|direct / helper / buffer handoff|associated · Replicated object batch|
 |B013|W056 / R056|0x1e|1=96 2=16 3=16 4=1|associated · Airburst projectile reconstruction|
 |B01D|W083 / R083|0x3ffffe|1=T 2=T 3=B 4=T 5=B 6=8 7=S 8=32 9=32 10=32 11=32 12=1 13=32 14=16 15=1 16=1 17=T 18=T 19=32 20=96 21=32|candidate · SemChangeAircraftRequest|
 |B01E|W084 / R084|0x1e|1=8 2=T 3=T 4=32|associated · Aircraft change result from host|
@@ -70,7 +70,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B0E5|W025 / R023|0x2|1=8|associated · Authority state buffer version acknowledgment|
 |B0F5|W077 / R077|0xe|1=16 2=16 3=96|associated · Scouting request and view direction check|
 |B106|W042 / R042|0x6|1=S 2=8|unknown · Mode-gated nested byte stream|
-|B107|W042 / R042|0x6|1=S 2=8|candidate · EACClientToServerMsg|
+|B107|W042 / R042|0x6|1=S 2=8|associated · AC client queue message|
 |B10B|W043 / R043|0x6|1=T 2=8|associated · Session kick reason and message|
 |B11D|W081 / R081|0x6|1=16 2=S|candidate · CloudsTracesData|
 |B12E|W001 / R001|stub|unresolved|associated · Terrain height comparison request|
@@ -188,7 +188,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0B1|W066 / R066|0xe|1=8 2=8 3=8|associated · Unit single-shot event. Timing alone cannot identify the barrel during a salvo.|
 |F0B2|W048 / R048|0xfe|1=96 2=96 3=8 4=8 5=8 6=8 7=32|associated · Debug line drawing|
 |F0B3|W049 / R049|0x1fe|1=96 2=32 3=8 4=8 5=8 6=8 7=8 8=32|associated · Debug sphere drawing|
-|F0B6|W001 / R001|stub|no write found|candidate · SmartCutsceneFinished|
+|F0B6|W001 / R001|stub|no write found|associated · Cutscene timer completion and flight camera update|
 |F0B8|W008 / R008|stream|—|associated · Area effect reconstruction batch|
 |F0BB|W001 / R001|stub|unresolved|associated · Damage model event request (unused in this dispatch)|
 |F0BC|W111 / R111|0x6|1=16 2=S|associated · Damage model event data|
@@ -200,7 +200,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0C3|W044 / R044|0xe|1=64 2=8 3=S|associated · Match initialization parameters|
 |F0C4|W025 / R023|0x2|1=8|associated · Request a kill streak reward|
 |F0C7|W047 / R047|0x2|1=16|associated · Clear a pending rope connection reference|
-|F0C8|W041 / R041|0x2|1=T|candidate · UseOrderRequest|
+|F0C8|W041 / R041|0x2|1=T|associated · Order item request and rejection reply|
 |F0C9|W025 / R023|0x2|1=8|associated · Order request response|
 |F0CA|W104 / R104|0x6|1=16 2=1|associated · Prepare to assist repair|
 |F0CB|W008 / R008|stream|—|associated · Damage model snapshot|
@@ -237,7 +237,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F100|W028 / R027|0x2|1=1|associated · Separate engine controls|
 |F101|W104 / R104|0x6|1=16 2=1|associated · Prepare to request repair help|
 |F102|W069 / R069|0x1fe|1=96 2=V 3=8 4=8 5=8 6=8 7=32 8=32|associated · Shot statistics text and associated position|
-|F103|W041 / R041|0x2|1=T|candidate · ConsoleUnitCommand|
+|F103|W041 / R041|0x2|1=T|associated · Console command text|
 |F104|W067 / R067|0x1e|1=16 2=16 3=8 4=8|associated · Hit damage text report|
 |F108|W028 / R027|0x2|1=1|associated · IR projector switch|
 |F10A|W012 / R011|0x6|1=32 2=32|associated · Night vision mode change|

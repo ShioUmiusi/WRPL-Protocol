@@ -36,6 +36,14 @@ This layout alone does not identify the event represented by F14B.
 
 2.63.0.54 · The envelope selects a synchronization slot. Field 1 is the u8 read cursor of its 256-entry ring. The consumer uses 0xff for empty and can skip zero at the initial check. This byte is not a Boolean.
 
+### B00C · Infantry sync ring update and cursor reply
+
+2.63.0.54 · Two u8 cursors followed by a nested stream. If the first is not 255 and the current cursor is zero, the handler returns 255 immediately. Otherwise it stores the second cursor before processing the stream. A nonzero result supplies the low byte for B001. Inner records remain open.
+
+### B00E · Replicated object batch
+
+2.63.0.54 · The message carries a direct stream. The full replication path emits a byte tag and a 16-bit count with the high bit set, using a rounded byte length for the body. A single-object path emits zero, one, a type byte and object data before buffer handoff. The stub does not mean empty payload.
+
 ### B013 · Airburst projectile reconstruction
 
 2.63.0.54 · Position triple, u16 unit reference, u16 packed index and a projectile flag. Resolve the unit before selecting the gun with the high byte and a projectile entry in its active ammunition set with the low byte. The flag is copied to the new projectile. Its purpose remains open. The position feeds both creation position arguments. The high byte is signed for bounds checking.
@@ -187,6 +195,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 ### B0F5 · Scouting request and view direction check
 
 2.63.0.54 · #1 references the scouting unit and #2 the candidate target. Both use 16 bits with 0xFFFF for null. #3 carries three f32 direction components. One sender normalizes the unit view direction. Receiver checks include scouting ability, timer, range and target state. A request does not establish successful spotting.
+
+### B107 · AC client queue message
+
+2.63.0.54 · Direct send and drain paths of the AC client-to-server queue use the same message ID. Field 1 is a nested stream and field 2 is a byte from the queue entry. The byte enum and inner contents remain opaque.
 
 ### B12E · Terrain height comparison request
 
@@ -508,6 +520,10 @@ The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies
 
 2.63.0.54 · Field 1 is the center, 2 the f32 radius, 3–7 five separate bytes and 8 a 32-bit display parameter. Shares the scouting debug switch with F0B2.
 
+### F0B6 · Cutscene timer completion and flight camera update
+
+2.63.0.54 · A positive cutscene timer is decremented by a local time step. Crossing zero can emit the message. Additional conditions can trigger it earlier. Receipt enters the flight camera list update path. No duration or camera ID was observed.
+
 ### F0B8 · Area effect reconstruction batch
 
 2.63.0.54 · Each 160-bit record contains a 3×f32 position, an i32 effect index and a uniform scale s (f32). All three must be read successfully. The scale fills the diagonal of the three basis vectors and the position provides translation.
@@ -539,6 +555,10 @@ Both fields are one bit. After mode and mission checks, add one to #2 to obtain 
 ### F0C7 · Clear a pending rope connection reference
 
 2.63.0.54 · Resolve the u16 reference through the object table. The receiver belongs to the connection type created by B0C6. A matching pending slot causes a state flag to be set, the slot to clear and the corresponding record flag to reset. This does not establish destruction of the entire rope.
+
+### F0C8 · Order item request and rejection reply
+
+2.63.0.54 · Field 1 is an order item string. The envelope supplies the player. The sender skips empty input. Receipt substitutes an empty string for a null pointer. This handling branch constructs F0C9 with result 1 for the player. Other paths need not reject the order.
 
 ### F0C9 · Order request response
 
@@ -651,6 +671,10 @@ No additional payload. After object checks and a matching record, healingCrewPar
 ### F102 · Shot statistics text and associated position
 
 2.63.0.54 · Sender evidence. A three-component position precedes V text. A producer formats shot count, remaining shots and time left in a burst. It can also format a shorter group label. Four bytes and two 32-bit values follow with unresolved roles. Numbers inside the text are not separate binary fields. Receiver behavior remains unresolved.
+
+### F103 · Console command text
+
+2.63.0.54 · The sole field is a T string. The receiver checks local console settings and skips consumption when disabled. A null pointer maps to an empty string. The shared string codec with F0C8 does not imply an order item. Replay tools should retain this as inert text.
 
 ### F104 · Hit damage text report
 
@@ -3132,6 +3156,65 @@ if version == field2 and slot < capacity and bits[slot]:
     if count <= 0:
         bits.clear()
         count, timer = 0, -1
+```
+
+### B00C
+
+Infantry sync ring update and cursor reply
+
+```text
+if first != 255 and cursor == 0:
+    result = 255
+else:
+    cursor = second
+    result = process(first, second, stream)
+if result != 0: send_B001(result & 255)
+```
+
+### B00E
+
+Replicated object batch
+
+```text
+batchWord = (count | 0x8000) & 65535
+byteCount = (bodyBits + 7) >> 3
+# single-object prefix
+prefix = u8(0) + u16le(1) + u8(typeByte)
+```
+
+### F0B6
+
+Cutscene timer completion and flight camera update
+
+```text
+if timer > 0:
+    timer = f32(timer - dt)
+    if timer <= 0 or earlyCondition: enterSendPath()
+```
+
+### F0C8
+
+Order item request and rejection reply
+
+```text
+item = text if text is not None else ""
+rejectOrder(envelope.player, item, 1)
+```
+
+### B107
+
+AC client queue message
+
+```text
+stream, tag = entry.stream, entry.tag
+```
+
+### F103
+
+Console command text
+
+```text
+displayText = text if text is not None else ""
 ```
 
 ### F12A
