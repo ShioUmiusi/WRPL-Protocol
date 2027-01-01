@@ -578,7 +578,7 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 ### F11A · 回放投射物分组状态
 
-2.63.0.54 · 依次为 rockets、bombs、torpedoes 三段，每段先读 u8 数量再读对应条数，空段保留零计数。每条以两个标志位、u32 实体句柄及位置宽度位起始。第二标志为 1 时该条止于位置，为 0 时还要读动态尾段。句柄高 22 位为实体槽，低 10 位用于代际校验。不可按固定宽度跳过动态尾段。
+2.63.0.54 · 依次为 rockets、bombs、torpedoes 三段，每段先读 u8 数量再读对应条数，空段保留零计数。每条以两个标志位、u32 实体句柄及位置宽度位起始。第二标志为 1 时该条止于位置，为 0 时还要读动态尾段。句柄高 22 位为实体槽，低 10 位用于代际校验。不可按固定宽度跳过动态尾段。 动态段先读变长时码、姿态三元组、两组三轴量、可选角度和四槽时间掩码。flagA 为零时，尾端的长度按位计，只覆盖嵌套内容。flagA 为一时，需先知道 resyncSaclosGuidanceParams。配置为假时连存在位也不读。配置为真且存在位为一时读取 SACLOS 修正参数。不能用这个分支推定具体弹型。
 
 ### F11E · 支援单位启动与初始变换
 
@@ -2326,6 +2326,30 @@ qy = ((A & 1023) << 10) + (B >> 22)
 qz = B & 4194303
 v = f32(15000 * clamp(f32(f32(q * f32(2/M)) - 1), -1, 1))
 positionOnly: 99 bits compact, 131 bits wide
+
+dynamicTail (positionOnly = 0), no alignment
+varU = low 7 bits first, bit 7 continues
+tickSeconds = f32(1/48)
+tick = trunc(time / tickSeconds) + 1
+varU32 z = (tick << 1) XOR (tick >> 31)
+tick = (z >> 1) XOR -(z & 1)
+orientation: 3 x f32
+vectors: 3 x i16 at L=2000, then 3 x i16 at L=15
+q = trunc(f32(clamp(v,-L,L) * scale)), scale = 16.383501052856445 or 2184.466796875
+v = f32(q * (L/32767))
+bit hasAngle, if set varU16 q (0..65535 maps to 0..2*pi)
+u8 mask, for i = 0..3 if mask & (1 << i): varU32 timeCode[i]
+timeCode[i] = trunc(time[i] / tickSeconds) + 1, zero omitted
+if flagA == 0: u32 word, bit flag, u16 nestedBits, exactly nestedBits bits
+if flagA == 1 and resyncSaclosGuidanceParams:
+  bit hasCorrection
+  if hasCorrection:
+    3 x i8 * (10/127)
+    u24 little-endian p
+    angle0 = (bit23(p) ? 1 : -1) * (p & 2047) * pi/2047
+    angle1 = (bit22(p) ? -1 : 1) * ((p >> 11) & 2047) * pi/4094
+    bit hasSecond, if set 3 x i8 * (200/127)
+    bit hasThird, if set 3 x i8 * 0.001649130047775629
 ```
 
 ### F12A
