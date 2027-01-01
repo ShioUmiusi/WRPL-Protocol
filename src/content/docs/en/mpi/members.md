@@ -92,6 +92,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · #1 references the scouting unit and #2 the candidate target. Both use 16 bits with 0xFFFF for null. #3 carries three f32 direction components. One sender normalizes the unit view direction. Receiver checks include scouting ability, timer, range and target state. A request does not establish successful spotting.
 
+### B13F · Tracked mine detonation request
+
+2.63.0.54 · Empty payload. The native action ID_MINE_DETONATION maps to the mine_detonation HUD action. Both endpoints check canMineDetonation and unitState ≤ 1. The receiver looks up the context unit UID and can queue a local event. No countdown, position or damage value is transmitted. The request alone cannot establish the explosion outcome.
+
 ### B16B · Spatial reference point for direction calculation
 
 2.63.0.54 · Field 1 holds three f32 components. The receiver stores point P before testing the second field. Direction calculations use Δ = P − object position. Field 2 is a separate 32-bit word. A set 0x100 flag in receiver state preserves the previous word. Its reference type is unresolved.
@@ -557,10 +561,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 ### B106 · Mode-gated nested byte stream
 
 2.63.0.54 · Field 1 is a nested stream and field 2 is a u8 mode. This handler forwards data only when mode == 2 and (config & 2) != 0. The byte count is (bitLength + 7) >> 3. Configuration is local. The payload purpose remains open.
-
-### B13F · Local queue trigger
-
-2.63.0.54 · The receiver consumes no additional payload. A local condition can advance the pseudorandom state and enqueue a record. The queue record is local.
 
 ### D03E · One 32-bit and three 96-bit fields
 
@@ -1382,6 +1382,22 @@ if not permanentlyActivated:
     state = 0x00
 else:
     state = {"LOAL":0x50, "LOAL+LOBL":0x31}.get(mode, 0x30)
+```
+
+### B13F
+
+One input update path for finite values. The load fallback for mineDetonationTime is 1.0 in the same units as the update step. Release or a failed prerequisite resets the timer to −1. Only a positive-to-zero transition requests further checks. Staying at zero does not resubmit.
+
+```text
+if not active or not eligible:
+    timer = -1
+else:
+    if timer < 0:
+        timer = mineDetonationTime
+    if timer > 0:
+        timer = max(0, f32(timer - step))
+        if timer == 0:
+            checkUnitAndRequestDetonation()
 ```
 
 ### F12A

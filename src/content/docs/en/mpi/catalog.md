@@ -74,7 +74,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B10B|W043 / R043|0x6|1=T 2=8|associated · Session kick reason and message|
 |B11D|W081 / R081|0x6|1=16 2=S|candidate · CloudsTracesData|
 |B12E|W001 / R001|stub|unresolved|candidate · TerraformIntegrityCheckDataRequest|
-|B13F|W001 / R001|stub|no write found|unknown · Local queue trigger|
+|B13F|W001 / R001|stub|no write found|associated · Tracked mine detonation request|
 |B145|W017 / R012|custom|8 → S|candidate · HumanControlsPacket|
 |B16B|W032 / R032|0x6|1=96 2=32|associated · Spatial reference point for direction calculation|
 |D002|W070 / R070|0x6|1=32 2=96|associated · Infantry member position|

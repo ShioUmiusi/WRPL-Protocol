@@ -92,6 +92,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · #1 侦察单位引用，#2 候选目标引用，各为 16 位，空引用写 0xFFFF。#3 是三个 f32 组成的视向，发送端的一条路径将单位观察方向归一化。接收端检查侦察能力、计时器、距离和目标状态。收到请求不代表目标已被点亮。
 
+### B13F · 履带式爆破车引爆请求
+
+2.63.0.54 · 空载荷。原生动作 ID_MINE_DETONATION 对应 HUD 的 mine_detonation。发送端和接收端均检查 canMineDetonation 与 unitState ≤ 1。接收端按上下文单位 UID 查表，在条件满足时排入本地事件。报文没有倒计时、坐标或伤害字段，不能单凭请求判定爆炸结果。
+
 ### B16B · 方向计算的空间参考点
 
 2.63.0.54 · 字段 1 是三个 f32。接收端先存参考点 P，方向计算使用 Δ = P − 对象位置。字段 2 是独立的 32 位值，接收对象状态位 0x100 置位时保留旧值。未确定该值的引用类型。
@@ -557,10 +561,6 @@ fpvShellCameraControlEnabled 初始为假。能力检查通过时取 #1，否则
 ### B106 · 按模式转交嵌套字节流
 
 2.63.0.54 · 字段 1 是嵌套流，字段 2 为 u8 模式。此处理分支仅在 mode == 2 且 (config & 2) != 0 时转交数据。字节数为 (bitLength + 7) >> 3。配置来自本机，内层业务类型未确认。
-
-### B13F · 本地队列触发
-
-2.63.0.54 · 接收路径不读取附加载荷。条件通过后推进本地伪随机状态并写入队列。队列记录不属于线上字段。
 
 ### D03E · 一组 32 位和三组 96 位
 
@@ -1382,6 +1382,22 @@ if not permanentlyActivated:
     state = 0x00
 else:
     state = {"LOAL":0x50, "LOAL+LOBL":0x31}.get(mode, 0x30)
+```
+
+### B13F
+
+一条按键更新路径，使用有限值。mineDetonationTime 的加载缺省值为 1.0，与步长同单位。释放或前置检查失败时重置为 −1。只有从正数降到零的更新才触发后续检查，持续为零不会重复提交。
+
+```text
+if not active or not eligible:
+    timer = -1
+else:
+    if timer < 0:
+        timer = mineDetonationTime
+    if timer > 0:
+        timer = max(0, f32(timer - step))
+        if timer == 0:
+            checkUnitAndRequestDetonation()
 ```
 
 ### F12A

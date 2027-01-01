@@ -787,12 +787,12 @@
     "nativeMembers": []
   },
   "B13F": {
-    "group": "unknown",
-    "zh": "本地队列触发",
-    "en": "Local queue trigger",
-    "detailZh": "2.63.0.54 · 接收路径不读取附加载荷。条件通过后推进本地伪随机状态并写入队列。队列记录不属于线上字段。",
-    "detailEn": "2.63.0.54 · The receiver consumes no additional payload. A local condition can advance the pseudorandom state and enqueue a record. The queue record is local.",
-    "status": "unknown",
+    "group": "unit",
+    "zh": "履带式爆破车引爆请求",
+    "en": "Tracked mine detonation request",
+    "detailZh": "2.63.0.54 · 空载荷。原生动作 ID_MINE_DETONATION 对应 HUD 的 mine_detonation。发送端和接收端均检查 canMineDetonation 与 unitState ≤ 1。接收端按上下文单位 UID 查表，在条件满足时排入本地事件。报文没有倒计时、坐标或伤害字段，不能单凭请求判定爆炸结果。",
+    "detailEn": "2.63.0.54 · Empty payload. The native action ID_MINE_DETONATION maps to the mine_detonation HUD action. Both endpoints check canMineDetonation and unitState ≤ 1. The receiver looks up the context unit UID and can queue a local event. No countdown, position or damage value is transmitted. The request alone cannot establish the explosion outcome.",
+    "status": "associated",
     "nativeMembers": []
   },
   "F155": {
