@@ -564,6 +564,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 无额外载荷。通过对象检查并找到匹配记录后，healingCrewPart 取所选记录的 16 位部位编号，初值 0xFFFF。timeToHealingCrew 初值 −1。基值 b 取索引表项或备用值，u、v 是部位表同一行的两个系数，m 来自治疗对象。仅在 b 大于 f32(4e−19) 时执行下式。时间单位待核。
 
+### F0E1 · 驾驶员与炮手换员计时请求
+
+2.63.0.54 · 一位请求。通过单位和乘员状态检查后，零将驾驶员及炮手的计时均置为 −1。一按岗位状态选择驾驶员或炮手计时，也可能不改动。下式中 A、B 是两个原始状态字节。写入值由本地倍率与乘员参数计算，消息没有岗位编号或时长。
+
 ### F0E2 · 地面载具修理请求
 
 2.63.0.54 · 两位分别为 start 和 withMedkit。接收日志还记录单位标识和 isBurn，两者都从本机单位读取。请求可被单位状态检查拦截。
@@ -2996,6 +3000,28 @@ if 0 <= ((request + 1) & 0xffffffff) <= 24:
     dispatchSelection(request)
 # verified implementation
 # request == -1 clears currentTriggerNo
+```
+
+### F0E1
+
+驾驶员与炮手换员计时请求
+
+```text
+def localDuration():
+    base = crew.base
+    if tableAvailable:
+        values = [table[s.index] for s in crew.slots if s.signedId >= 0]
+        if values:
+            base = f32(f32(sumF32(values) * base) / len(values))
+    return f32(base * multiplier)
+def eligible(slot):
+    return slot.B == 0 and slot.A != 255
+if not request:
+    driver.timer = gunner.timer = -1.0
+elif not eligible(driver):
+    driver.timer = localDuration()
+elif not eligible(gunner):
+    gunner.timer = localDuration()
 ```
 
 ### F12A

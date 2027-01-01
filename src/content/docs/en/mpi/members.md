@@ -564,6 +564,10 @@ Both fields are one bit. After mode and mission checks, add one to #2 to obtain 
 
 No additional payload. After object checks and a matching record, healingCrewPart receives the selected 16-bit part ID, initially 0xFFFF. timeToHealingCrew starts at −1. Base b comes from an indexed table or a fallback. Coefficients u and v share a part row and m comes from the healing object. The formula applies only for b above f32(4e−19). Time unit unresolved.
 
+### F0E1 · Driver and gunner replacement timer request
+
+2.63.0.54 · One request bit. After unit and crew checks, zero sets both driver and gunner timers to −1. One selects a timer by slot state and may leave both unchanged. A and B below are raw status bytes. A local multiplier and crew parameters determine the value. No role number or duration is transmitted.
+
 ### F0E2 · Ground vehicle repair request
 
 2.63.0.54 · The two bits are start and withMedkit. The receiver also logs a unit identifier and isBurn, both read from the local unit. Unit state checks can block the request.
@@ -2996,6 +3000,28 @@ if 0 <= ((request + 1) & 0xffffffff) <= 24:
     dispatchSelection(request)
 # verified implementation
 # request == -1 clears currentTriggerNo
+```
+
+### F0E1
+
+Driver and gunner replacement timer request
+
+```text
+def localDuration():
+    base = crew.base
+    if tableAvailable:
+        values = [table[s.index] for s in crew.slots if s.signedId >= 0]
+        if values:
+            base = f32(f32(sumF32(values) * base) / len(values))
+    return f32(base * multiplier)
+def eligible(slot):
+    return slot.B == 0 and slot.A != 255
+if not request:
+    driver.timer = gunner.timer = -1.0
+elif not eligible(driver):
+    driver.timer = localDuration()
+elif not eligible(gunner):
+    gunner.timer = localDuration()
 ```
 
 ### F12A

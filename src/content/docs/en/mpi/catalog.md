@@ -215,7 +215,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0DD|W011 / R020|0x2|1=32|associated · Ground vehicle trigger selection request|
 |F0DF|W009 / R009|0x1e|1=B 2=B 3=32 4=1|associated · Weather and skylight parameter synchronization|
 |F0E0|W001 / R001|stub|no write found|associated · Select crew healing part and update healing time|
-|F0E1|W028 / R027|0x2|1=1|candidate · GmRequestChangeCrew|
+|F0E1|W028 / R027|0x2|1=1|associated · Driver and gunner replacement timer request|
 |F0E2|W029 / R028|0x6|1=1 2=1|associated · Ground vehicle repair request|
 |F0E3|W115 / R115|custom|8 → 32 → 32 → S|candidate · RocketAuthorityApprovedState|
 |F0E6|W020 / R016|0x6|1=96 2=96|associated · Tank local impulse and application point|
