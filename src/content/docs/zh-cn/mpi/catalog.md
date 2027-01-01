@@ -75,7 +75,7 @@ title: MPI 静态类型目录
 |B11D|W081 / R081|0x6|1=16 2=S|候选 · CloudsTracesData|
 |B12E|W001 / R001|stub|路径未定|候选 · TerraformIntegrityCheckDataRequest|
 |B13F|W001 / R001|stub|未见写入|关联 · 履带式爆破车引爆请求|
-|B145|W017 / R012|custom|8 → S|候选 · HumanControlsPacket|
+|B145|W017 / R012|custom|8 → S|关联 · 步兵控制状态|
 |B16B|W032 / R032|0x6|1=96 2=32|关联 · 方向计算的空间参考点|
 |D002|W070 / R070|0x6|1=32 2=96|关联 · 步兵成员位置|
 |D005|W123 / R123|0xe|1=32 2=16 3=32|关联 · 步兵目标指定|

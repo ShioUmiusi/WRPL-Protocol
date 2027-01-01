@@ -128,6 +128,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · Empty payload. The native action ID_MINE_DETONATION maps to the mine_detonation HUD action. Both endpoints check canMineDetonation and unitState ≤ 1. The receiver looks up the context unit UID and can queue a local event. No countdown, position or damage value is transmitted. The request alone cannot establish the explosion outcome.
 
+### B145 · Human control state
+
+2.63.0.54 · An outer unit version byte precedes a nested stream. Its 23-byte prefix carries unitVersion u8, producedAtTick i32, packedState, extendedState, walkPacked (u16 each), then wishShootDirPacked, wishLookDirPacked and shootPos (u32 each). This path always writes extendedState. A history count byte follows. With zero history one observed sender branch appends 56 bytes and another count byte. Read the two version bytes separately.
+
 ### B16B · Spatial reference point for direction calculation
 
 2.63.0.54 · Field 1 holds three f32 components. The receiver stores point P before testing the second field. Direction calculations use Δ = P − object position. Field 2 is a separate 32-bit word. A set 0x100 flag in receiver state preserves the previous word. Its reference type is unresolved.
@@ -1678,6 +1682,34 @@ elif validBase(basePacket):
 else:
     requestReset()
 acceptAck = validBase(ack) and (not haveAck or ((ack - lastAck) & 8191) < 4096)
+```
+
+### B145
+
+Dagor HumanControlState interpretation. sm uses sign and magnitude. Walking speed is normalized and the angle is in radians. Local shooting position is packed in X, Z, Y order.
+
+```text
+def sm(v, bits, scale):
+    sign = 1 << (bits - 1)
+    magnitude = v & (sign - 1)
+    return (-1 if v & sign else 1) * magnitude * scale / (sign - 1)
+speed = (walkPacked & 31) / 31
+angle = f32((-1 if walkPacked & 0x8000 else 1) * ((walkPacked >> 5) & 1023) * 0.0030709607526659966)
+walkDir = (cos(angle), sin(angle))
+x = sm(shootPos, 10, 2)
+z = sm(shootPos >> 10, 10, 2)
+y = sm(shootPos >> 20, 12, 2.8)
+```
+
+Shooting and viewing directions each use octahedral encoding. Both fold terms use the original components.
+
+```text
+x, y = sm(word >> 16, 16, 1), sm(word, 16, 1)
+z = 1 - (abs(x) + abs(y))
+if z < 0:
+    x, y = (1-abs(y)) * signNonnegative(x), (1-abs(x)) * signNonnegative(y)
+direction = normalize((x, y, z))
+# signNonnegative(t) = 1 if t >= 0 else -1
 ```
 
 ### F12A

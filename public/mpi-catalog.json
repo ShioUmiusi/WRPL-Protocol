@@ -1458,13 +1458,19 @@
    "kind": "custom",
    "mask": null,
    "fields": [],
-   "status": "candidate",
+   "status": "associated",
    "alias": "HumanControlsPacket",
    "observedLayout": null,
    "sequence": [
     8,
     "S"
-   ]
+   ],
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "步兵控制状态",
+   "en": "Human control state",
+   "detailZh": "2.63.0.54 · 外层单位版本 u8 加嵌套流。流内 23 字节前缀依次为 unitVersion u8、producedAtTick i32、packedState、extendedState、walkPacked（各 u16），以及 wishShootDirPacked、wishLookDirPacked、shootPos（各 u32）。此路径始终写 extendedState。随后有 1 字节历史计数。已核对的计数为零的发送路径还有一种追加 56 字节及另一计数字节的分支。外层单位版本与内层版本分别读取。",
+   "detailEn": "2.63.0.54 · An outer unit version byte precedes a nested stream. Its 23-byte prefix carries unitVersion u8, producedAtTick i32, packedState, extendedState, walkPacked (u16 each), then wishShootDirPacked, wishLookDirPacked and shootPos (u32 each). This path always writes extendedState. A history count byte follows. With zero history one observed sender branch appends 56 bytes and another count byte. Read the two version bytes separately."
   },
   {
    "code": "B16B",

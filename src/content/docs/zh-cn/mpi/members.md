@@ -128,6 +128,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 空载荷。原生动作 ID_MINE_DETONATION 对应 HUD 的 mine_detonation。发送端和接收端均检查 canMineDetonation 与 unitState ≤ 1。接收端按上下文单位 UID 查表，在条件满足时排入本地事件。报文没有倒计时、坐标或伤害字段，不能单凭请求判定爆炸结果。
 
+### B145 · 步兵控制状态
+
+2.63.0.54 · 外层单位版本 u8 加嵌套流。流内 23 字节前缀依次为 unitVersion u8、producedAtTick i32、packedState、extendedState、walkPacked（各 u16），以及 wishShootDirPacked、wishLookDirPacked、shootPos（各 u32）。此路径始终写 extendedState。随后有 1 字节历史计数。已核对的计数为零的发送路径还有一种追加 56 字节及另一计数字节的分支。外层单位版本与内层版本分别读取。
+
 ### B16B · 方向计算的空间参考点
 
 2.63.0.54 · 字段 1 是三个 f32。接收端先存参考点 P，方向计算使用 Δ = P − 对象位置。字段 2 是独立的 32 位值，接收对象状态位 0x100 置位时保留旧值。未确定该值的引用类型。
@@ -1678,6 +1682,34 @@ elif validBase(basePacket):
 else:
     requestReset()
 acceptAck = validBase(ack) and (not haveAck or ((ack - lastAck) & 8191) < 4096)
+```
+
+### B145
+
+按 Dagor HumanControlState 解算。sm 为符号位加幅值。行走速度归一化，方向角单位弧度。局部射击位置按 X、Z、Y 打包。
+
+```text
+def sm(v, bits, scale):
+    sign = 1 << (bits - 1)
+    magnitude = v & (sign - 1)
+    return (-1 if v & sign else 1) * magnitude * scale / (sign - 1)
+speed = (walkPacked & 31) / 31
+angle = f32((-1 if walkPacked & 0x8000 else 1) * ((walkPacked >> 5) & 1023) * 0.0030709607526659966)
+walkDir = (cos(angle), sin(angle))
+x = sm(shootPos, 10, 2)
+z = sm(shootPos >> 10, 10, 2)
+y = sm(shootPos >> 20, 12, 2.8)
+```
+
+射击方向和观察方向分别使用八面体编码。两项折叠操作使用折叠前的值。
+
+```text
+x, y = sm(word >> 16, 16, 1), sm(word, 16, 1)
+z = 1 - (abs(x) + abs(y))
+if z < 0:
+    x, y = (1-abs(y)) * signNonnegative(x), (1-abs(x)) * signNonnegative(y)
+direction = normalize((x, y, z))
+# signNonnegative(t) = 1 if t >= 0 else -1
 ```
 
 ### F12A
