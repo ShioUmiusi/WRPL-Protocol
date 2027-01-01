@@ -1818,8 +1818,8 @@
    "group": "unknown",
    "zh": "带符号槽号与三分量状态",
    "en": "Signed slot and three-component state",
-   "detailZh": "2.63.0.54 · 字段依次为 s16 索引、1 位标志和三个 f32。仅当索引非负且严格小于本地记录数时才更新该槽。三分量的物理意义和单位未定。 已核实的一条发送路径从同一槽取出三个分量，标志置 1。接收时覆盖三个分量和标志，不做归一化。",
-   "detailEn": "2.63.0.54 · Fields are a signed 16-bit index, one flag bit and three f32 components. Update the slot only for a nonnegative index strictly below the local count. Component meaning and units remain open. One verified producer copies all three components from the indexed slot and sets the flag. The receiver overwrites the components and flag without normalization.",
+   "detailZh": "2.63.0.54 · 字段依次为 s16 索引、1 位标志和三个 f32。仅当索引非负且严格小于本地记录数时才更新该槽。三分量的物理意义和单位未定。 已核实的一条发送路径从同一槽取出三个分量，标志置 1。接收时覆盖三个分量和标志，不做归一化。同槽更新路径还会检查此标志。标志为真时跳过从 F052/F070 的定点缓存重载数值，仍会更新倒计时。",
+   "detailEn": "2.63.0.54 · Fields are a signed 16-bit index, one flag bit and three f32 components. Update the slot only for a nonnegative index strictly below the local count. Component meaning and units remain open. One verified producer copies all three components from the indexed slot and sets the flag. The receiver overwrites the components and flag without normalization. A same-slot update path also checks this flag. A set flag skips reloading the F052/F070 fixed-point cache while retaining the timer update.",
    "nativeMembers": []
   },
   {
@@ -7005,8 +7005,8 @@
    "nativeMembers": [],
    "zh": "鱼雷瞄具开关与双分量状态",
    "en": "Torpedo sight flag and two-component state",
-   "detailZh": "2.63.0.54 · 字段 1 为一位开关，字段 2 为两个连续 f32。三条更新路径在开启时从 crosshair / torpedoSight 对象取值，关闭时可保留旧分量。接收端在任一分量为 NaN 时跳过整次更新，允许无穷值。分量含义和单位未定。",
-   "detailEn": "2.63.0.54 · Field 1 is a one-bit flag. Field 2 contains two consecutive f32 values. Three update paths copy the pair from the crosshair / torpedoSight object when enabled. Disabling can leave the previous pair intact. The receiver skips the entire update if either component is NaN. Infinities pass this check. Component meanings and units remain open."
+   "detailZh": "2.63.0.54 · 字段 1 为一位开关，字段 2 为两个连续 f32。三条更新路径在开启时从 crosshair / torpedoSight 对象取值，关闭时可保留旧分量。接收端在任一分量为 NaN 时跳过整次更新，允许无穷值。两个分量取自方向计算的 x、z 输出，直接复制。具体坐标系仍待确认。",
+   "detailEn": "2.63.0.54 · Field 1 is a one-bit flag. Field 2 contains two consecutive f32 values. Three update paths copy the pair from the crosshair / torpedoSight object when enabled. Disabling can leave the previous pair intact. The receiver skips the entire update if either component is NaN. Infinities pass this check. The pair copies the x and z outputs of a direction calculation. The exact coordinate frame remains open."
   },
   {
    "code": "F16F",

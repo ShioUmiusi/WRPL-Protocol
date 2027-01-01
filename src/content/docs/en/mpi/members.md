@@ -434,7 +434,7 @@ No additional payload. smokeScreenActived starts false. A gated F130 path sets i
 
 ### F16E · Torpedo sight flag and two-component state
 
-2.63.0.54 · Field 1 is a one-bit flag. Field 2 contains two consecutive f32 values. Three update paths copy the pair from the crosshair / torpedoSight object when enabled. Disabling can leave the previous pair intact. The receiver skips the entire update if either component is NaN. Infinities pass this check. Component meanings and units remain open.
+2.63.0.54 · Field 1 is a one-bit flag. Field 2 contains two consecutive f32 values. Three update paths copy the pair from the crosshair / torpedoSight object when enabled. Disabling can leave the previous pair intact. The receiver skips the entire update if either component is NaN. Infinities pass this check. The pair copies the x and z outputs of a direction calculation. The exact coordinate frame remains open.
 
 ### F16F · Rearm control flag
 
@@ -492,7 +492,7 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 
 ### D041 · Signed slot and three-component state
 
-2.63.0.54 · Fields are a signed 16-bit index, one flag bit and three f32 components. Update the slot only for a nonnegative index strictly below the local count. Component meaning and units remain open. One verified producer copies all three components from the indexed slot and sets the flag. The receiver overwrites the components and flag without normalization.
+2.63.0.54 · Fields are a signed 16-bit index, one flag bit and three f32 components. Update the slot only for a nonnegative index strictly below the local count. Component meaning and units remain open. One verified producer copies all three components from the indexed slot and sets the flag. The receiver overwrites the components and flag without normalization. A same-slot update path also checks this flag. A set flag skips reloading the F052/F070 fixed-point cache while retaining the timer update.
 
 ### D048 · Fixed-stride batch
 
@@ -758,6 +758,15 @@ Slot validation.
 
 ```text
 accept = 0 <= index < local_count
+```
+
+Applies only inside the slot cache update path. Test the timer before subtracting the step. Both cached values are signed.
+
+```text
+if not slot.flag:
+    pair = (cachedQ1 / 64, cachedQ2 / 64)
+active = timer > 0
+timer = timer - dt
 ```
 
 ### D178
@@ -1029,6 +1038,18 @@ out = point if sameObject else point + (rx*w, 0, rz*w)
 ```
 
 ### F16E
+
+V is the stored sight point, P the transform translation and N its linear part. Assume finite inputs and an invertible transform. A local table comparison selects the path. No such selector is transmitted. The direct path normalizes in the x-z plane. The other normalizes locally before mapping back and extracting two components. A unit direction along a local x axis tilted 60 degrees upward can yield (0.5,0). Do not renormalize.
+
+```text
+def horizontal(v):
+    n = sqrt(v.x*v.x + v.z*v.z)
+    return (v.x/n, 0, v.z/n) if n > float32(4e-19) else (0, 0, 0)
+
+d = V - P
+r = horizontal(d) if direct else N @ horizontal(inverse(N) @ d)
+field2 = (r.x, r.z)
+```
 
 Regular send path for finite inputs using f32 comparisons. A flag transition bypasses both gates. While enabled, time and at least one component must each exceed both absolute and relative thresholds. The path caches flag, pair and time after sending. These thresholds require no scaling of the recorded pair.
 
