@@ -556,6 +556,10 @@ No additional payload. After object checks and a matching record, healingCrewPar
 
 2.63.0.54 · Sender evidence. A three-component position precedes V text. A producer formats shot count, remaining shots and time left in a burst. It can also format a shorter group label. Four bytes and two 32-bit values follow with unresolved roles. Numbers inside the text are not separate binary fields. Receiver behavior remains unresolved.
 
+### F104 · Hit damage text report
+
+2.63.0.54 · FlightModelWrap supplies a unit reference, signed part name index, severity and source. The receiver resets the notification timer before trying to display the report. Localization, display gates and variant selection affect the text. The sentence is not transmitted.
+
 ### F108 · IR projector switch
 
 #1 requests irProjectorEnabled in one bit, initially false. Unit and availability checks apply. Unchanged values skip notification. One sender inverts the old value, while the receiver assigns the transmitted value.
@@ -595,6 +599,10 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 ### F116 · Mission success or failure
 
 #1 is a 32-bit input. This handler maps only 2 to MISSION_STATUS_SUCCESS and all other inputs to MISSION_STATUS_FAIL. A direct enum cast would be incorrect. Skip the update if unchanged.
+
+### F118 · Part depletion notification
+
+2.63.0.54 · One producer requires a nonzero old part value and a nonpositive remainder after damage, with additional send gates. Carries the unit reference and part name index. The shared F104 notification routine receives zero for severity and source without consuming those bytes. Part depletion does not establish vehicle destruction.
 
 ### F119 · Raise or lower optics
 
@@ -683,6 +691,10 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 ### F143 · Benchmark mode setting
 
 2.63.0.54 · Mission action missionSetBenchmarkMode reads value and sends one bit. The receiver replaces the forceBenchmark setting. This is not a benchmark score.
+
+### F144 · Unit hit direction and effect mask
+
+2.63.0.54 · The first three bytes encode a direction. The fourth accumulates effects. Bits 0x01 and 0x02 arise on two effective-hit paths, 0x04 on crew hits and 0x08 on heavy vehicle part damage effects. A ground vehicle consumer also checks 0x20. Zero and combined masks are possible. Direction contains neither range nor damage magnitude.
 
 ### F148 · Mission music event selection
 
@@ -2518,6 +2530,44 @@ Single-shot request for a ground weapon group
 CmdSingleShot: i32 trigger = weaponSlots[slot].trigger
 for weapon in groups[trigger]:
   if weapon exists: requestSingleShot(weapon)
+```
+
+### F104
+
+Hit damage text report
+
+```text
+u16 unitRef, i16 partNameIndex, u8 severity, u8 source
+severity[0..2] = dmg_eff_serious, dmg_eff_critical, dmg_eff_fatal
+source[0..2] = dmg_src_common, dmg_src_fire, dmg_src_delayed
+text path: dmg_msg/{partName}_{variant}, 0 <= variant < variantCount
+source 2 uses the overheat label in English
+```
+
+### F118
+
+Part depletion notification
+
+```text
+u16 unitRef, i16 partNameIndex
+oldPartValue != 0 and oldPartValue - decrement <= 0
+notify(unitRef, partNameIndex, 0, 0)
+```
+
+### F144
+
+Unit hit direction and effect mask
+
+```text
+p = b0 + 256*b1 + 65536*b2
+mask = b3
+a = (bit23(p) ? 1 : -1) * (p & 2047) * pi/2047
+e = (bit22(p) ? -1 : 1) * ((p >> 11) & 2047) * pi/4094
+direction = (cos(e)*cos(a), sin(e), cos(e)*sin(a))
+encode: a = atan2(z,x), e = atan2(y,sqrt(x*x+z*z))
+qa = roundEven(abs(a)/pi*2047)
+qe = roundEven(abs(e)/(pi/2)*2047)
+p = qa + (qe << 11) + ((e < 0) << 22) + ((a > 0) << 23)
 ```
 
 ### F12A

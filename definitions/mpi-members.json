@@ -1913,5 +1913,32 @@
     "en": "Single-shot request for a ground weapon group",
     "detailZh": "2.63.0.54 · CmdSingleShot 的武器槽先查配置，再发送其触发器编号 i32。按该编号遍历组内非空武器，逐个请求射击。与 F01A 成员选择为 −1 的分支相同，线上没有第二字段。编号可大于 18，不能假定等于配置名称表的行号。请求数不能换算为弹丸数。",
     "detailEn": "2.63.0.54 · CmdSingleShot resolves a weapon slot to its configured i32 trigger before transmission. The receiver requests a shot from each non-null group member. Equivalent to the F01A traversal with selector −1, without a second wire field. Values above 18 occur. Do not assume a direct row in the configuration name table or count projectiles from requests."
+  },
+  "F104": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "命中伤害文字报告",
+    "en": "Hit damage text report",
+    "detailZh": "2.63.0.54 · FlightModelWrap 的报告路径写单位引用、i16 部件名称索引、u8 等级、u8 来源。接收端重置提示节流计时后尝试显示。文案取决于本地化、显示开关与变体选择，包中没有完整句子。",
+    "detailEn": "2.63.0.54 · FlightModelWrap supplies a unit reference, signed part name index, severity and source. The receiver resets the notification timer before trying to display the report. Localization, display gates and variant selection affect the text. The sentence is not transmitted."
+  },
+  "F118": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "部件耗尽提示",
+    "en": "Part depletion notification",
+    "detailZh": "2.63.0.54 · 写端检查旧部件值非零且扣减后不再为正，并有其他发送条件。发送单位引用和部件名称索引。与 F104 共用提示函数，调用时等级与来源都传零，这两个字节不在流内。部件耗尽不等于整车击毁。",
+    "detailEn": "2.63.0.54 · One producer requires a nonzero old part value and a nonpositive remainder after damage, with additional send gates. Carries the unit reference and part name index. The shared F104 notification routine receives zero for severity and source without consuming those bytes. Part depletion does not establish vehicle destruction."
+  },
+  "F144": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "单位受击方向与效果掩码",
+    "en": "Unit hit direction and effect mask",
+    "detailZh": "2.63.0.54 · 前三字节合成方向，第四字节为累积效果位。0x01 和 0x02 来自有效命中的两条路径，0x04 来自乘员受击，0x08 来自重型载具部件伤害效果。特定地面载具的接收实现另检查 0x20。掩码可为零，多位可并存。方向不含距离或伤害量。",
+    "detailEn": "2.63.0.54 · The first three bytes encode a direction. The fourth accumulates effects. Bits 0x01 and 0x02 arise on two effective-hit paths, 0x04 on crew hits and 0x08 on heavy vehicle part damage effects. A ground vehicle consumer also checks 0x20. Zero and combined masks are possible. Direction contains neither range nor damage magnitude."
   }
 }

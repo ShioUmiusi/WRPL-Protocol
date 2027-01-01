@@ -556,6 +556,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 发送侧证据。第一项为三分量位置，第二项为 V 文本。实产路径构造包括射击数、剩余数及连射剩余时间的统计文本，也可构造较短的组标签。随后四个字节和两个 32 位量用途未定。不能把文本中的数值当作独立二进制字段。接收效果未核实。
 
+### F104 · 命中伤害文字报告
+
+2.63.0.54 · FlightModelWrap 的报告路径写单位引用、i16 部件名称索引、u8 等级、u8 来源。接收端重置提示节流计时后尝试显示。文案取决于本地化、显示开关与变体选择，包中没有完整句子。
+
 ### F108 · 红外投射器开关
 
 #1 是一位请求，写入 irProjectorEnabled，初始为假。接收端先检查单位状态和可用性，值未改变时跳过通知。一条发送路径将旧值取反，接收端按收到的值赋值。
@@ -595,6 +599,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F116 · 任务成功或失败
 
 #1 是 32 位输入。在该处理分支中，仅 2 映射到 MISSION_STATUS_SUCCESS，其他值映射到 MISSION_STATUS_FAIL。不能按枚举直接强制转换。状态相同则跳过更新。
+
+### F118 · 部件耗尽提示
+
+2.63.0.54 · 写端检查旧部件值非零且扣减后不再为正，并有其他发送条件。发送单位引用和部件名称索引。与 F104 共用提示函数，调用时等级与来源都传零，这两个字节不在流内。部件耗尽不等于整车击毁。
 
 ### F119 · 升降光学装置
 
@@ -683,6 +691,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F143 · 基准测试模式设置
 
 2.63.0.54 · 任务动作 missionSetBenchmarkMode 读取 value，发送一位。处理器直接覆盖任务设置 forceBenchmark。该值不表示跑分结果。
+
+### F144 · 单位受击方向与效果掩码
+
+2.63.0.54 · 前三字节合成方向，第四字节为累积效果位。0x01 和 0x02 来自有效命中的两条路径，0x04 来自乘员受击，0x08 来自重型载具部件伤害效果。特定地面载具的接收实现另检查 0x20。掩码可为零，多位可并存。方向不含距离或伤害量。
 
 ### F148 · 任务指定音乐事件
 
@@ -2518,6 +2530,44 @@ requested = 0, state = 0x20 -> schedule toggle
 CmdSingleShot: i32 trigger = weaponSlots[slot].trigger
 for weapon in groups[trigger]:
   if weapon exists: requestSingleShot(weapon)
+```
+
+### F104
+
+命中伤害文字报告
+
+```text
+u16 unitRef, i16 partNameIndex, u8 severity, u8 source
+severity[0..2] = dmg_eff_serious, dmg_eff_critical, dmg_eff_fatal
+source[0..2] = dmg_src_common, dmg_src_fire, dmg_src_delayed
+text path: dmg_msg/{partName}_{variant}, 0 <= variant < variantCount
+source 2 uses the overheat label in English
+```
+
+### F118
+
+部件耗尽提示
+
+```text
+u16 unitRef, i16 partNameIndex
+oldPartValue != 0 and oldPartValue - decrement <= 0
+notify(unitRef, partNameIndex, 0, 0)
+```
+
+### F144
+
+单位受击方向与效果掩码
+
+```text
+p = b0 + 256*b1 + 65536*b2
+mask = b3
+a = (bit23(p) ? 1 : -1) * (p & 2047) * pi/2047
+e = (bit22(p) ? -1 : 1) * ((p >> 11) & 2047) * pi/4094
+direction = (cos(e)*cos(a), sin(e), cos(e)*sin(a))
+encode: a = atan2(z,x), e = atan2(y,sqrt(x*x+z*z))
+qa = roundEven(abs(a)/pi*2047)
+qe = roundEven(abs(e)/(pi/2)*2047)
+p = qa + (qe << 11) + ((e < 0) << 22) + ((a > 0) << 23)
 ```
 
 ### F12A

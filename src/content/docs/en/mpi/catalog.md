@@ -238,7 +238,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F101|W104 / R104|0x6|1=16 2=1|associated · Prepare to request repair help|
 |F102|W069 / R069|0x1fe|1=96 2=V 3=8 4=8 5=8 6=8 7=32 8=32|associated · Shot statistics text and associated position|
 |F103|W041 / R041|0x2|1=T|candidate · ConsoleUnitCommand|
-|F104|W067 / R067|0x1e|1=16 2=16 3=8 4=8|candidate · TextHitReport|
+|F104|W067 / R067|0x1e|1=16 2=16 3=8 4=8|associated · Hit damage text report|
 |F108|W028 / R027|0x2|1=1|associated · IR projector switch|
 |F10A|W012 / R011|0x6|1=32 2=32|associated · Night vision mode change|
 |F10C|W008 / R008|stream|—|associated · Visual torpedo reconstruction|
@@ -250,7 +250,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F115|W001 / R001|stub|no write found|associated · Race countdown reset|
 |F116|W011 / R020|0x2|1=32|associated · Mission success or failure|
 |F117|W102 / R102|0xe|1=48 2=8 3=32|associated · Hit feedback and event sequence|
-|F118|W080 / R080|0x6|1=16 2=16|hypothesis · Part destruction|
+|F118|W080 / R080|0x6|1=16 2=16|associated · Part depletion notification|
 |F119|W028 / R027|0x2|1=1|associated · Raise or lower optics|
 |F11A|W008 / R008|stream|—|associated · Grouped replay projectile state|
 |F11E|W105 / R105|0xfe|1=1 2=32 3=32 4=8 5=1 6=1 7=384|associated · Support unit activation and initial transform|
@@ -282,7 +282,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F141|W079 / R079|0x6|1=16 2=96|associated · UAV target designation point request|
 |F142|W078 / R078|0xe|1=96 2=32 3=1|associated · Timed HUD and tactical map marker|
 |F143|W028 / R027|0x2|1=1|associated · Benchmark mode setting|
-|F144|W110 / R110|0x1e|1=8 2=8 3=8 4=8|hypothesis · Unit hit|
+|F144|W110 / R110|0x1e|1=8 2=8 3=8 4=8|associated · Unit hit direction and effect mask|
 |F148|W060 / R060|0x2|1=V|associated · Mission music event selection|
 |F14B|W118 / R118|0x7e|1=1 2=1 3=1 4=32 5=32 6=48|associated · Damage model entry state and effect selection|
 |F14C|W031 / R031|0x3a|1=8 3=1 4=1 5=1|associated · Ship part damage effect control|
