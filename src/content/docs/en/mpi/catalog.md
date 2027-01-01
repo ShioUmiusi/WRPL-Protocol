@@ -107,7 +107,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D11B|W028 / R027|0x2|1=1|associated · Kill streak rule flag|
 |D136|W001 / R001|stub|helper|hypothesis · Candidate deferred reflection data in a prefixed Zstandard block|
 |D137|W001 / R001|stub|helper|hypothesis · Candidate unit snapshot in a dual-length Zstandard block|
-|D146|W008 / R008|stream|—|candidate · ReplayVrHandsState|
+|D146|W008 / R008|stream|—|associated · Replay VR hand poses|
 |D171|W047 / R047|0x2|1=16|associated · Current selected target reference|
 |D178|W008 / R008|stream|—|associated · Flight-model fuel stream|
 |F010|W001 / R001|stub|no write found|associated · Leave mission request|

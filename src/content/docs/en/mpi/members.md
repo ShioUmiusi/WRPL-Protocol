@@ -184,6 +184,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · Field 1 is a single bit replacing mission setting useKillStreaks. Mission loading gates this setting on gt_versus. The message handler does not reapply that gate. The air raid alarm logic reads the same flag alongside separate state and timing checks.
 
+### D146 · Replay VR hand poses
+
+2.63.0.54 · The low two bits of a u8 mask select hand slots 0 and 1. The sender omits the whole message if neither is valid. In slot order, each active hand carries two 48-byte pose blocks followed by three normalized u8 channels, totaling 99 bytes. Pose frames and finger mappings remain unresolved. The receiver keeps previous and current samples and adds 0.1 to the local replay clock for the new sample time. No timestamp is encoded here.
+
 ### D171 · Current selected target reference
 
 2.63.0.54 · One u16 reference, null 0xffff. The playerLockTarget selection path copies a target reference to the local unit. The recorder detects reference changes. The receiver resolves the object and updates selection using its identifier. Null or a zero identifier clears selection. Mission condition isTargetLocked compares the reference with a specified object. This alone establishes neither radar tracking nor seeker lock.
@@ -1637,6 +1641,17 @@ for delta in group:
     x = originX + gx * cellSizeX
     z = originZ + gz * cellSizeZ
     deformation = q * unpackAltScale + unpackAltOffset
+```
+
+### D146
+
+For finite channels, truncate after f32 multiplication. A value of 0.5 encodes as 127. Length covers the body only.
+
+```text
+mask = valid0 + 2 * valid1
+bodyBytes = 1 + 99 * (valid0 + valid1) if mask else 0
+q = trunc(f32(clamp(value, 0, 1) * 255))
+value = f32(q / 255)
 ```
 
 ### F12A

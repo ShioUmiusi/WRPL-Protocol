@@ -2177,9 +2177,15 @@
    "kind": "stream",
    "mask": null,
    "fields": [],
-   "status": "candidate",
+   "status": "associated",
    "alias": "ReplayVrHandsState",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "回放 VR 双手姿态",
+   "en": "Replay VR hand poses",
+   "detailZh": "2.63.0.54 · u8 掩码的低两位按槽 0、1 标记两只手。两槽都无效时发送端省略整条消息。按槽顺序为每个有效槽写两个 48 字节姿态块，再写三个归一化 u8。每槽 99 字节。各块坐标系和通道的手指映射未定。接收端维护前后两个样本，更新时间由本地回放时钟加 0.1 得到，消息里没有独立时间戳。",
+   "detailEn": "2.63.0.54 · The low two bits of a u8 mask select hand slots 0 and 1. The sender omits the whole message if neither is valid. In slot order, each active hand carries two 48-byte pose blocks followed by three normalized u8 channels, totaling 99 bytes. Pose frames and finger mappings remain unresolved. The receiver keeps previous and current samples and adds 0.1 to the local replay clock for the new sample time. No timestamp is encoded here."
   },
   {
    "code": "D171",
