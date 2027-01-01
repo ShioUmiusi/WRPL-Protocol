@@ -252,6 +252,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 特效编号 i32、位置三元组、缩放、方向三元组，后七项均为 f32。已核发送分支要求 explosionInAir 关闭、selfDestructionInAir 开启且缩放为正，方向写零。接收端将方向交给基向量计算，未见其读取缩放。缺少特效覆盖项时此分支使用编号 8。
 
+### D0AD · 单位延迟状态同步
+
+2.63.0.54 · 一位 delayed，置位为真。发送端合并特殊状态条件与三个位，接收端只替换其中的位 24。重算综合状态后仅在变化时调用 onDelayedStatusChange。收到零仍可能维持延迟状态。这一位不表示网络延迟量。
+
 ### D11B · 连杀奖励规则开关
 
 2.63.0.54 · 字段 1 为一位。接收端直接覆盖任务设置 useKillStreaks。任务加载时该设置还要求 gt_versus 成立。收到消息时不重新计算该条件。空袭警报路径会读取同一标志，另有独立状态和计时检查。
@@ -523,6 +527,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F0E2 · 地面载具修理请求
 
 2.63.0.54 · 两位分别为 start 和 withMedkit。接收日志还记录单位标识和 isBurn，两者都从本机单位读取。请求可被单位状态检查拦截。
+
+### F0E6 · 坦克局部冲量与作用点
+
+2.63.0.54 · 两组三分量 f32。坦克实现把第一组当局部冲量 J，第二组当局部作用点 p。R 的列是车体基向量，t 是车体位置。冲量原样旋转入队，作用点变换到世界后还要经过几何处理。该队列也由 tank.add_impulse 填充。缺少所需配置、队列已有 10 项或矩阵退化时跳过。基类空实现不产生冲量，来源未限定为爆炸。
 
 ### F0E7 · 地面模型毁伤效果触发与空间裁切
 
@@ -2637,6 +2645,31 @@ pos = (f32(x + f32(ux*D)), y, f32(z + f32(uz*D)))
 duration = showUpObjToTeamIconBlinkTime  # default 5
 if kind <= 7:
     markers.append((kind, pos, duration))
+```
+
+### D0AD
+
+单位延迟状态同步
+
+```text
+def delayed(state32, kind16, flags):
+    return (state32 == 0 and kind16 != 13) or bool(flags & 0x01000014)
+wire = delayed(sender.state32, sender.kind16, sender.flags)
+old = delayed(state32, kind16, flags)
+flags = (flags & 0xfeffffff) | (int(wire) << 24)
+if old != delayed(state32, kind16, flags):
+    onDelayedStatusChange()
+```
+
+### F0E6
+
+坦克局部冲量与作用点
+
+```text
+if configured and count < 10 and abs(det(R)) >= f32(1e-12):
+    Jworld = R @ J
+    pointInput = t + R @ p
+    # pointInput precedes geometric adjustment
 ```
 
 ### F12A

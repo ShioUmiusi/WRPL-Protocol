@@ -1976,5 +1976,23 @@
     "en": "Team position marker response",
     "detailZh": "2.63.0.54 · 依次为来源索引 u32、类别 u32、散布后位置 3×f32 和闪烁时长 f32。来源索引由发送方信封的一字节扩展。此处显示路径只收类别 0 至 7，存储标记时不保留索引。",
     "detailEn": "2.63.0.54 · Fields in order are source index u32 widened from the sender envelope byte, kind u32, dispersed position 3×f32 and blink duration f32. This display path accepts only kinds 0 through 7 and omits the index from the stored marker."
+  },
+  "D0AD": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "单位延迟状态同步",
+    "en": "Unit delayed-state synchronization",
+    "detailZh": "2.63.0.54 · 一位 delayed，置位为真。发送端合并特殊状态条件与三个位，接收端只替换其中的位 24。重算综合状态后仅在变化时调用 onDelayedStatusChange。收到零仍可能维持延迟状态。这一位不表示网络延迟量。",
+    "detailEn": "2.63.0.54 · One bit, delayed, set for true. The sender combines a special state predicate with three flag bits. The receiver replaces only bit 24 and invokes onDelayedStatusChange only on a change of the combined predicate. A clear bit can leave the unit delayed. This is not a latency measurement."
+  },
+  "F0E6": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "坦克局部冲量与作用点",
+    "en": "Tank local impulse and application point",
+    "detailZh": "2.63.0.54 · 两组三分量 f32。坦克实现把第一组当局部冲量 J，第二组当局部作用点 p。R 的列是车体基向量，t 是车体位置。冲量原样旋转入队，作用点变换到世界后还要经过几何处理。该队列也由 tank.add_impulse 填充。缺少所需配置、队列已有 10 项或矩阵退化时跳过。基类空实现不产生冲量，来源未限定为爆炸。",
+    "detailEn": "2.63.0.54 · Two f32 triples. The tank implementation takes local impulse J and local application point p. R contains the vehicle basis columns and t is its position. The rotated impulse enters the queue unchanged. The world point undergoes further geometry processing. The same queue is populated by tank.add_impulse. Missing configuration, ten queued items or a degenerate basis can prevent insertion. The base no-op has no effect. An explosion source is not required by the layout."
   }
 }

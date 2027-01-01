@@ -102,7 +102,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D079|W046 / R046|0x6|1=32 2=1|associated · Asynchronous unit change notification|
 |D089|W036 / R036|0x6|1=B 2=32|associated · Decal list processing mode|
 |D08E|W004 / R004|0x1e|1=32 2=96 3=32 4=96|associated · Oriented self-destruction effect|
-|D0AD|W028 / R027|0x2|1=1|hypothesis · Delayed unit status change|
+|D0AD|W028 / R027|0x2|1=1|associated · Unit delayed-state synchronization|
 |D0FE|W033 / R033|0x2|1=S|associated · Hit replay record|
 |D11B|W028 / R027|0x2|1=1|associated · Kill streak rule flag|
 |D136|W001 / R001|stub|helper|associated · Replay reflectable object updates|
@@ -218,7 +218,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0E1|W028 / R027|0x2|1=1|candidate · GmRequestChangeCrew|
 |F0E2|W029 / R028|0x6|1=1 2=1|associated · Ground vehicle repair request|
 |F0E3|W115 / R115|custom|8 → 32 → 32 → S|candidate · RocketAuthorityApprovedState|
-|F0E6|W020 / R016|0x6|1=96 2=96|hypothesis · Apply explosion impulse|
+|F0E6|W020 / R016|0x6|1=96 2=96|associated · Tank local impulse and application point|
 |F0E7|W021 / R017|0xe|1=96 2=96 3=96|associated · Ground model kill effect and spatial clipping|
 |F0E8|W022 / R018|0x1e|1=96 2=96 3=96 4=384|associated · Ground-model transform update|
 |F0E9|W033 / R033|0x2|1=S|associated · Unit hit effect notification|

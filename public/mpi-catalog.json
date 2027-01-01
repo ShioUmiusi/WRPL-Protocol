@@ -2208,9 +2208,15 @@
      1
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "UnitDelayedStatusChange",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "单位延迟状态同步",
+   "en": "Unit delayed-state synchronization",
+   "detailZh": "2.63.0.54 · 一位 delayed，置位为真。发送端合并特殊状态条件与三个位，接收端只替换其中的位 24。重算综合状态后仅在变化时调用 onDelayedStatusChange。收到零仍可能维持延迟状态。这一位不表示网络延迟量。",
+   "detailEn": "2.63.0.54 · One bit, delayed, set for true. The sender combines a special state predicate with three flag bits. The receiver replaces only bit 24 and invokes onDelayedStatusChange only on a change of the combined predicate. A clear bit can leave the unit delayed. This is not a latency measurement."
   },
   {
    "code": "D0FE",
@@ -5130,9 +5136,15 @@
      96
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "GmApplyExplosionImpulse",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "坦克局部冲量与作用点",
+   "en": "Tank local impulse and application point",
+   "detailZh": "2.63.0.54 · 两组三分量 f32。坦克实现把第一组当局部冲量 J，第二组当局部作用点 p。R 的列是车体基向量，t 是车体位置。冲量原样旋转入队，作用点变换到世界后还要经过几何处理。该队列也由 tank.add_impulse 填充。缺少所需配置、队列已有 10 项或矩阵退化时跳过。基类空实现不产生冲量，来源未限定为爆炸。",
+   "detailEn": "2.63.0.54 · Two f32 triples. The tank implementation takes local impulse J and local application point p. R contains the vehicle basis columns and t is its position. The rotated impulse enters the queue unchanged. The world point undergoes further geometry processing. The same queue is populated by tank.add_impulse. Missing configuration, ten queued items or a degenerate basis can prevent insertion. The base no-op has no effect. An explosion source is not required by the layout."
   },
   {
    "code": "F0E7",

@@ -54,5 +54,5 @@ title: Research fields and counterexamples
 
 ## D0AD and D048
 
-- `D0AD` has a one-bit field: its width descriptor is at the declared offset and its data bits follow the mask. Zero, one and transitions do not establish a delayed-status meaning, polarity or unit subject.
+- `D0AD` The single bit synchronizes a unit delayed state. The combined state may remain true after a clear bit. See the receiver predicate in the MPI member dictionary for the distinction.
 - `D048` has an outer count byte `b` and a body of `1 + 24 × b` bytes. This boundary constrains only the envelope; it does not attribute individual 24-byte records or establish their field types or semantics.

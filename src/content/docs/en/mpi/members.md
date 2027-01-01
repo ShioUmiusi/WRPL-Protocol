@@ -252,6 +252,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · Effect ID i32, position triple, scale and direction triple (seven f32 components). The traced sender requires explosionInAir off, selfDestructionInAir on and positive scale. It writes a zero direction. The receiver passes direction to a basis routine without loading scale. This branch uses fallback effect ID 8.
 
+### D0AD · Unit delayed-state synchronization
+
+2.63.0.54 · One bit, delayed, set for true. The sender combines a special state predicate with three flag bits. The receiver replaces only bit 24 and invokes onDelayedStatusChange only on a change of the combined predicate. A clear bit can leave the unit delayed. This is not a latency measurement.
+
 ### D11B · Kill streak rule flag
 
 2.63.0.54 · Field 1 is a single bit replacing mission setting useKillStreaks. Mission loading gates this setting on gt_versus. The message handler does not reapply that gate. The air raid alarm logic reads the same flag alongside separate state and timing checks.
@@ -523,6 +527,10 @@ No additional payload. After object checks and a matching record, healingCrewPar
 ### F0E2 · Ground vehicle repair request
 
 2.63.0.54 · The two bits are start and withMedkit. The receiver also logs a unit identifier and isBurn, both read from the local unit. Unit state checks can block the request.
+
+### F0E6 · Tank local impulse and application point
+
+2.63.0.54 · Two f32 triples. The tank implementation takes local impulse J and local application point p. R contains the vehicle basis columns and t is its position. The rotated impulse enters the queue unchanged. The world point undergoes further geometry processing. The same queue is populated by tank.add_impulse. Missing configuration, ten queued items or a degenerate basis can prevent insertion. The base no-op has no effect. An explosion source is not required by the layout.
 
 ### F0E7 · Ground model kill effect and spatial clipping
 
@@ -2637,6 +2645,31 @@ Team position marker response
 duration = showUpObjToTeamIconBlinkTime  # default 5
 if kind <= 7:
     markers.append((kind, pos, duration))
+```
+
+### D0AD
+
+Unit delayed-state synchronization
+
+```text
+def delayed(state32, kind16, flags):
+    return (state32 == 0 and kind16 != 13) or bool(flags & 0x01000014)
+wire = delayed(sender.state32, sender.kind16, sender.flags)
+old = delayed(state32, kind16, flags)
+flags = (flags & 0xfeffffff) | (int(wire) << 24)
+if old != delayed(state32, kind16, flags):
+    onDelayedStatusChange()
+```
+
+### F0E6
+
+Tank local impulse and application point
+
+```text
+if configured and count < 10 and abs(det(R)) >= f32(1e-12):
+    Jworld = R @ J
+    pointInput = t + R @ p
+    # pointInput precedes geometric adjustment
 ```
 
 ### F12A
