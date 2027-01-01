@@ -254,7 +254,7 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 ### D137 · 回放单位分型快照
 
-2.63.0.54 · 直接解压，读 u16 单位数。每项为变长单位槽、1 位状态、u32 位长、u16 类型和分型内容。位长含类型。状态写回单位标志位 2，清零时另清位 24。类型不符或对象缺失时按长度跳过内容。单位列表后还有独立槽表，不能把余量都当填充。槽表的业务名称待定。
+2.63.0.54 · 直接解压，读 u16 单位数。每项为变长单位槽、1 位状态、u32 位长、u16 类型和分型内容。位长含类型。状态写回单位标志位 2，清零时另清位 24。类型不符或对象缺失时按长度跳过内容。单位列表后还有独立槽表，不能把余量都当填充。尾表保存地面模型同步使用的单位增量历史，以槽号索引。活跃槽写入 13 位序号及 32 个独立位流，空流也写长度。槽表长度不要求等于前面的单位数。
 
 ### D146 · 回放 VR 双手姿态
 
@@ -2387,6 +2387,19 @@ Zstandard envelope -> u16 count, repeat count without alignment:
   next = start + recordBits
 then varU16 slotCount, one presence bit per slot interleaved with present bodies
 slot 128, 3 payload bits: 16 + 1 + 32 + 16 + 3 = 68 bits
+for each slot in ascending order:
+  bit present
+  if present:
+    bit active
+    if active:
+      sequence = readU8() + (readBits(5) << 8)
+      currentIndex = sequence & 31
+      for j in 0..31:
+        varU32 validBits
+        align to next byte boundary of decompressed body
+        read ceil(validBits / 8) bytes, retain first validBits bits
+sequence = updateCounter & 8191
+example: sequence 8191 selects 31, next sequence 0 selects 0
 ```
 
 ### F12A

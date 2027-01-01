@@ -254,7 +254,7 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 ### D137 · Replay per-unit typed snapshot
 
-2.63.0.54 · Decompress directly and read a u16 unit count. Each entry carries a variable slot, a state bit, a u32 bit length, a u16 type and typed data. The length includes the type. State updates unit flag bit 2. Zero also clears bit 24. Skip the body by length on a missing unit or type mismatch. A separate slot table follows the unit list. Its purpose remains open.
+2.63.0.54 · Decompress directly and read a u16 unit count. Each entry carries a variable slot, a state bit, a u32 bit length, a u16 type and typed data. The length includes the type. State updates unit flag bit 2. Zero also clears bit 24. Skip the body by length on a missing unit or type mismatch. A separate slot table follows the unit list. It stores per-unit delta history used by ground model synchronization. Active slots hold a 13-bit sequence and 32 individual streams, including lengths for empty streams. Slot count is independent of the earlier unit count.
 
 ### D146 · Replay VR hand poses
 
@@ -2387,6 +2387,19 @@ Zstandard envelope -> u16 count, repeat count without alignment:
   next = start + recordBits
 then varU16 slotCount, one presence bit per slot interleaved with present bodies
 slot 128, 3 payload bits: 16 + 1 + 32 + 16 + 3 = 68 bits
+for each slot in ascending order:
+  bit present
+  if present:
+    bit active
+    if active:
+      sequence = readU8() + (readBits(5) << 8)
+      currentIndex = sequence & 31
+      for j in 0..31:
+        varU32 validBits
+        align to next byte boundary of decompressed body
+        read ceil(validBits / 8) bytes, retain first validBits bits
+sequence = updateCounter & 8191
+example: sequence 8191 selects 31, next sequence 0 selects 0
 ```
 
 ### F12A

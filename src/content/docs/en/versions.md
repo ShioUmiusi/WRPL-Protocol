@@ -24,7 +24,7 @@ In 101431, consecutive packets at a shared timestamp follow the order `D136 → 
 | F13B | ULEB128 valid bit count N, then `ceil(N / 8)` bytes. Consume only the first N bits |
 | D137 | Read C and U from offset zero, followed by C bytes of Zstandard data |
 
-Check that C equals the remaining byte count, the frame starts with `28 B5 2F FD`, and decoding produces exactly U bytes. Bound the output size before decompression. Decode D136 as a [reflection batch](../framing/). The D137 body and the relationship remain open. See the [MPI index](../reference/mpi-index/).
+Check that C equals the remaining byte count, the frame starts with `28 B5 2F FD`, and decoding produces exactly U bytes. Bound the output size before decompression. Decode D136 as a [reflection batch](../framing/). The checked 101431 sequence also follows the [typed unit list and delta history](../mpi/members/#d137) and the [F13B damage snapshot](../mpi/members/#f13b). D137 starts with the unit count. Its trailing slot count is independent. Packet proximity does not establish shared object identity. See the [MPI index](../reference/mpi-index/).
 
 For F13B, only the first N bits are payload. The remaining bits in the final byte are padding and do not carry fields. In checked 101431 records, the same F13B payload occurs with different D137 decompressed lengths and contents, so the F13B payload alone does not determine the D137 length or content. The leading `u16` of D137 is not a monotonically increasing counter: checked records include decreases. The first MSB of D137 is bit 7 of that little-endian `u16`, not an independent flag.
 
