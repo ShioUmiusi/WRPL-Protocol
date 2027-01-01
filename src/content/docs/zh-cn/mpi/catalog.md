@@ -30,7 +30,7 @@ title: MPI 静态类型目录
 |B040|W001 / R001|stub|直接写入|关联 · 航空命中统计提交|
 |B042|W001 / R001|stub|辅助写入|关联 · 航空位置统计提交|
 |B060|W001 / R001|stub|直接写入|关联 · 按玩家清除模型同步重试计时|
-|B062|W011 / R020|0x2|1=32|候选 · SpectateRequestId|
+|B062|W011 / R020|0x2|1=32|关联 · 观战请求|
 |B063|W033 / R033|0x2|1=S|候选 · ControlsConfirmation|
 |B065|W017 / R012|custom|8 → S|候选 · FmwControlsPacket|
 |B066|W018 / R013|custom|8 → 8 → 32 → S|候选 · FmwAuthorityApprovedState|
@@ -50,7 +50,7 @@ title: MPI 静态类型目录
 |B090|W097 / R097|0x6|1=T 2=32|关联 · 按名称更新整数属性|
 |B091|W075 / R075|0xe|1=16 2=8 3=8|候选 · AppUnitVersionMismatch|
 |B092|W039 / R039|0x6|1=16 2=8|候选 · AppUnitVersionMatch|
-|B095|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|候选 · GmDesyncStats|
+|B095|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|关联 · 地面载具失同步统计|
 |B097|W001 / R001|stub|未见写入|候选 · GmDoEscape|
 |B098|W096 / R096|0x1fe|1=32 2=32 3=V 4=32 5=1 6=32 7=1 8=32|关联 · 重生信息与槽栏刷新|
 |B0A2|W001 / R001|stub|未见写入|关联 · 请求重生基地重新同步|
@@ -190,8 +190,8 @@ title: MPI 静态类型目录
 |F0B3|W049 / R049|0x1fe|1=96 2=32 3=8 4=8 5=8 6=8 7=8 8=32|关联 · 调试绘制球体|
 |F0B6|W001 / R001|stub|未见写入|候选 · SmartCutsceneFinished|
 |F0B8|W008 / R008|stream|—|候选 · PlayAreaEffects|
-|F0BB|W001 / R001|stub|路径未定|候选 · UnitRequestDamageModelEvents|
-|F0BC|W111 / R111|0x6|1=16 2=S|假设 · 损伤模型事件响应|
+|F0BB|W001 / R001|stub|路径未定|关联 · 损伤模型事件请求（此分派未使用）|
+|F0BC|W111 / R111|0x6|1=16 2=S|关联 · 损伤模型事件数据|
 |F0BD|W007 / R007|0xe|1=8 2=8 3=32|关联 · 武器弹量绝对值更新|
 |F0BF|W121 / R121|0xe|1=8 2=16 3=32|关联 · 竞速记录增量|
 |F0C0|W029 / R028|0x6|1=1 2=1|关联 · 个人任务结果|
@@ -216,7 +216,7 @@ title: MPI 静态类型目录
 |F0DF|W009 / R009|0x1e|1=B 2=B 3=32 4=1|关联 · 天气与天光参数同步|
 |F0E0|W001 / R001|stub|未见写入|关联 · 选择治疗部位并更新乘员治疗时间|
 |F0E1|W028 / R027|0x2|1=1|候选 · GmRequestChangeCrew|
-|F0E2|W029 / R028|0x6|1=1 2=1|候选 · GmRequestRepair|
+|F0E2|W029 / R028|0x6|1=1 2=1|关联 · 地面载具修理请求|
 |F0E3|W115 / R115|custom|8 → 32 → 32 → S|候选 · RocketAuthorityApprovedState|
 |F0E6|W020 / R016|0x6|1=96 2=96|假设 · 施加爆炸冲量|
 |F0E7|W021 / R017|0xe|1=96 2=96 3=96|关联 · 地面模型毁伤效果触发与空间裁切|

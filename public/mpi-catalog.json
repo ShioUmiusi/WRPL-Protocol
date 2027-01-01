@@ -383,9 +383,15 @@
      32
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "SpectateRequestId",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "观战请求",
+   "en": "Spectate request",
+   "detailZh": "2.63.0.54 · 单个 32 位请求值，零与非零分支不同。失败日志中的单位、玩家和真人标志来自接收上下文。该字段的具体标识空间未定。",
+   "detailEn": "2.63.0.54 · One 32-bit request value with distinct zero and nonzero paths. The failure diagnostic obtains unit, player and human status from context. The identifier namespace remains unresolved."
   },
   {
    "code": "B063",
@@ -884,9 +890,15 @@
      8
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "GmDesyncStats",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "地面载具失同步统计",
+   "en": "Ground vehicle desynchronization statistics",
+   "detailZh": "2.63.0.54 · 前六项依次为已处理、未匹配、不可测试、小偏差、大偏差、重复计数（u32）。第七项 u8 在一条发送路径中为 0x46，此统计分支未读取，含义未定。日志首项来自本机单位。比例以 1 表示 100%。",
+   "detailEn": "2.63.0.54 · The first six u32 counts are processed, unmatched, untestable, small, large and duplicates. Field 7 (u8) is 0x46 on one sender path. Its meaning remains open and this statistics branch does not read it. The leading log identifier comes from the local unit. A ratio of 1 represents 100%."
   },
   {
    "code": "B097",
@@ -4125,9 +4137,15 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "candidate",
+   "status": "associated",
    "alias": "UnitRequestDamageModelEvents",
    "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "损伤模型事件请求（此分派未使用）",
+   "en": "Damage model event request (unused in this dispatch)",
+   "detailZh": "2.63.0.54 · 此入口只记录 UNIT_REQUEST_DAMAGE_MODEL_EVENTS is unused。无法由此推断载荷长度，也不能把它视为 F0BC 的必要前序。",
+   "detailEn": "2.63.0.54 · This entry only reports UNIT_REQUEST_DAMAGE_MODEL_EVENTS is unused. Its payload length remains open. F0BC does not establish a required preceding request.",
    "payloadEvidence54": [
     "unresolved"
    ]
@@ -4148,9 +4166,15 @@
      "S"
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "UnitResponseDamageModelEvents",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "损伤模型事件数据",
+   "en": "Damage model event data",
+   "detailZh": "2.63.0.54 · 字段 1 为 16 位对象引用，字段 2 为嵌套事件流。接收端先读取事件，成功且引用解析非空才继续调用引用相关处理。引用不等于完整 UID。",
+   "detailEn": "2.63.0.54 · Field 1 is a 16-bit object reference and field 2 a nested event stream. The receiver decodes events first. Reference-dependent processing requires successful decoding and a resolved object. The reference is distinct from a full UID."
   },
   {
    "code": "F0BD",
@@ -4778,9 +4802,15 @@
      1
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "GmRequestRepair",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "地面载具修理请求",
+   "en": "Ground vehicle repair request",
+   "detailZh": "2.63.0.54 · 两位分别为 start 和 withMedkit。接收日志还记录单位标识和 isBurn，两者都从本机单位读取。请求可被单位状态检查拦截。",
+   "detailEn": "2.63.0.54 · The two bits are start and withMedkit. The receiver also logs a unit identifier and isBurn, both read from the local unit. Unit state checks can block the request."
   },
   {
    "code": "F0E3",

@@ -48,6 +48,10 @@ This layout alone does not identify the event represented by F14B.
 
 2.63.0.54 · Read u8 H and u8 T followed by as many u16 entries as the low six bits of H specify. The top two bits select a table. Senders use modes 0 and 1. Removal requires a valid index and a matching timestamp byte. Time t is promoted from f32 to f64. Mode 0 shares a table with remote aircraft updates. Mode 1 shares another with ground model updates. A matching index and time tag disable the retry threshold and zero the counter while retaining the record and timestamp.
 
+### B062 · Spectate request
+
+2.63.0.54 · One 32-bit request value with distinct zero and nonzero paths. The failure diagnostic obtains unit, player and human status from context. The identifier namespace remains unresolved.
+
 ### B069 · Unit delta compression packet confirmation and reset
 
 2.63.0.54 · A temporary stream is transferred before submission. The u16 index uses low seven-bit groups first, with continuation in the top bit of each of the first two bytes. The third byte is at most 3 on this path. A set bit clears the entry. A zero bit reads value at the configured width, preserving the old top bit and setting validity. The record index and sender select the confirmation state. This build initializes historyBits = 5 and indexBits = 13. Control bit 1 resets confirmation. Bit 0 reads a 13-bit confirmedPacketNo. Entries follow one another until the stream ends. The record index and confirmed packet number are distinct.
@@ -71,6 +75,10 @@ This layout alone does not identify the event represented by F14B.
 ### B090 · Named integer property update
 
 2.63.0.54 · Field 1 is a runtime name and field 2 is a u32. After name lookup, bounds and object checks, the receiver stores the arithmetic negation of field 2 with 32-bit wraparound. The target property depends on the name.
+
+### B095 · Ground vehicle desynchronization statistics
+
+2.63.0.54 · The first six u32 counts are processed, unmatched, untestable, small, large and duplicates. Field 7 (u8) is 0x46 on one sender path. Its meaning remains open and this statistics branch does not read it. The leading log identifier comes from the local unit. A ratio of 1 represents 100%.
 
 ### B0A2 · Request respawn base resynchronization
 
@@ -272,6 +280,14 @@ The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies
 
 2.63.0.54 · Field 1 is the center, 2 the f32 radius, 3–7 five separate bytes and 8 a 32-bit display parameter. Shares the scouting debug switch with F0B2.
 
+### F0BB · Damage model event request (unused in this dispatch)
+
+2.63.0.54 · This entry only reports UNIT_REQUEST_DAMAGE_MODEL_EVENTS is unused. Its payload length remains open. F0BC does not establish a required preceding request.
+
+### F0BC · Damage model event data
+
+2.63.0.54 · Field 1 is a 16-bit object reference and field 2 a nested event stream. The receiver decodes events first. Reference-dependent processing requires successful decoding and a resolved object. The reference is distinct from a full UID.
+
 ### F0BD · Absolute weapon ammunition count update
 
 2.63.0.54 · Mask field 1 is the weapon slot (u8), 2 the ammunition entry index within that slot (u8), and 3 the 32-bit count. The indexed path bounds-checks the slot and entry before overwriting the count. Another weapon implementation delegates the count to the weapon without reading the entry index. A separate local gate controls onBulletsAmountChanged. This notification alone does not prove replenishment. An extra sender-side flag is outside these three wire fields.
@@ -315,6 +331,10 @@ Both fields are one bit. After mode and mission checks, add one to #2 to obtain 
 ### F0E0 · Select crew healing part and update healing time
 
 No additional payload. After object checks and a matching record, healingCrewPart receives the selected 16-bit part ID, initially 0xFFFF. timeToHealingCrew starts at −1. Base b comes from an indexed table or a fallback. Coefficients u and v share a part row and m comes from the healing object. The formula applies only for b above f32(4e−19). Time unit unresolved.
+
+### F0E2 · Ground vehicle repair request
+
+2.63.0.54 · The two bits are start and withMedkit. The receiver also logs a unit identifier and isBurn, both read from the local unit. Unit state checks can block the request.
 
 ### F0E7 · Ground model kill effect and spatial clipping
 
@@ -1454,6 +1474,32 @@ Sign-extend base from one byte. A negative onPlayer skips this player index look
 ```text
 base = rawBase if rawBase < 128 else rawBase - 256
 lookupPlayer = onPlayer >= 0
+```
+
+### F0BC
+
+Check for null before splitting the reference. Other values still require lookup.
+
+```text
+if ref == 0xffff:
+    obj = None
+else:
+    slot = ref & 0x7ff
+    group = ref >> 11
+```
+
+### B095
+
+Receiver statistics path using f32 arithmetic. Counts are checked separately. The remaining sample count uses unsigned 32-bit subtraction.
+
+```text
+if processed == 50 and max(unmatched, untestable, small, large) <= 50:
+    unmatchedRatio = unmatched * 0.02
+    untestableRatio = untestable * 0.02
+    n = (50 - unmatched - untestable) & 0xffffffff
+    smallRatio = small * (1 / n) if n else 0
+    largeRatio = large * (1 / n) if n else 0
+    duplicateRatio = duplicates / (50 - unmatched) if unmatched != 50 else 0
 ```
 
 ### F12A

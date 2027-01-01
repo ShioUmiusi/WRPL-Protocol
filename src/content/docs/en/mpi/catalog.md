@@ -30,7 +30,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B040|W001 / R001|stub|direct|associated · Air hit statistics submission|
 |B042|W001 / R001|stub|helper|associated · Air position statistics submission|
 |B060|W001 / R001|stub|direct|associated · Per-player model sync retry reset|
-|B062|W011 / R020|0x2|1=32|candidate · SpectateRequestId|
+|B062|W011 / R020|0x2|1=32|associated · Spectate request|
 |B063|W033 / R033|0x2|1=S|candidate · ControlsConfirmation|
 |B065|W017 / R012|custom|8 → S|candidate · FmwControlsPacket|
 |B066|W018 / R013|custom|8 → 8 → 32 → S|candidate · FmwAuthorityApprovedState|
@@ -50,7 +50,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B090|W097 / R097|0x6|1=T 2=32|associated · Named integer property update|
 |B091|W075 / R075|0xe|1=16 2=8 3=8|candidate · AppUnitVersionMismatch|
 |B092|W039 / R039|0x6|1=16 2=8|candidate · AppUnitVersionMatch|
-|B095|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|candidate · GmDesyncStats|
+|B095|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|associated · Ground vehicle desynchronization statistics|
 |B097|W001 / R001|stub|no write found|candidate · GmDoEscape|
 |B098|W096 / R096|0x1fe|1=32 2=32 3=V 4=32 5=1 6=32 7=1 8=32|associated · Respawn information and slot refresh|
 |B0A2|W001 / R001|stub|no write found|associated · Request respawn base resynchronization|
@@ -190,8 +190,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0B3|W049 / R049|0x1fe|1=96 2=32 3=8 4=8 5=8 6=8 7=8 8=32|associated · Debug sphere drawing|
 |F0B6|W001 / R001|stub|no write found|candidate · SmartCutsceneFinished|
 |F0B8|W008 / R008|stream|—|candidate · PlayAreaEffects|
-|F0BB|W001 / R001|stub|unresolved|candidate · UnitRequestDamageModelEvents|
-|F0BC|W111 / R111|0x6|1=16 2=S|hypothesis · Damage model event response|
+|F0BB|W001 / R001|stub|unresolved|associated · Damage model event request (unused in this dispatch)|
+|F0BC|W111 / R111|0x6|1=16 2=S|associated · Damage model event data|
 |F0BD|W007 / R007|0xe|1=8 2=8 3=32|associated · Absolute weapon ammunition count update|
 |F0BF|W121 / R121|0xe|1=8 2=16 3=32|associated · Race record increment|
 |F0C0|W029 / R028|0x6|1=1 2=1|associated · Personal mission result|
@@ -216,7 +216,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0DF|W009 / R009|0x1e|1=B 2=B 3=32 4=1|associated · Weather and skylight parameter synchronization|
 |F0E0|W001 / R001|stub|no write found|associated · Select crew healing part and update healing time|
 |F0E1|W028 / R027|0x2|1=1|candidate · GmRequestChangeCrew|
-|F0E2|W029 / R028|0x6|1=1 2=1|candidate · GmRequestRepair|
+|F0E2|W029 / R028|0x6|1=1 2=1|associated · Ground vehicle repair request|
 |F0E3|W115 / R115|custom|8 → 32 → 32 → S|candidate · RocketAuthorityApprovedState|
 |F0E6|W020 / R016|0x6|1=96 2=96|hypothesis · Apply explosion impulse|
 |F0E7|W021 / R017|0xe|1=96 2=96 3=96|associated · Ground model kill effect and spatial clipping|
