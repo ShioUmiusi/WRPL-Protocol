@@ -1886,5 +1886,32 @@
     "en": "Damage model snapshot",
     "detailZh": "2.63.0.54 · 与 F13B 共用损伤模型写入和应用函数。内层依次为单位版本、可选元部件与致损者、常规部件。按 F13B 读，不能套用 F09A 增量。共享格式不能确定接收者的裁判身份。",
     "detailEn": "2.63.0.54 · Shares the damage model writer and application function with F13B. Read a unit version, optional meta-parts and offender, then regular parts as in F13B. No F09A delta wrapper. A common layout does not establish a referee recipient."
+  },
+  "F125": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "地面武器锁定请求",
+    "en": "Ground weapon lock request",
+    "detailZh": "2.63.0.54 · CmdLockOn。第 1 位请求开启或解除，紧接 i32 触发器编号。先把触发器映射到本机导引头槽。有效槽 0..7 上，仅当请求与当前状态大于零的判定不同，才翻转相对已应用输入的待处理值。正状态包括准备阶段，不能据此认定已跟踪。消息没有目标引用。F125 与 F126 共用处理逻辑。",
+    "detailEn": "2.63.0.54 · CmdLockOn. A request bit followed immediately by a signed 32-bit weapon trigger. Map the trigger to a local seeker slot. For valid slots 0..7, set pending input opposite to the applied input only when the request differs from the positive-state test. Positive includes preparation states. This is no proof of tracking and carries no target reference. F125 and F126 share a handler."
+  },
+  "F126": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "地面武器锁定请求",
+    "en": "Ground weapon lock request",
+    "detailZh": "2.63.0.54 · CmdLockOn。第 1 位请求开启或解除，紧接 i32 触发器编号。先把触发器映射到本机导引头槽。有效槽 0..7 上，仅当请求与当前状态大于零的判定不同，才翻转相对已应用输入的待处理值。正状态包括准备阶段，不能据此认定已跟踪。消息没有目标引用。F125 与 F126 共用处理逻辑。",
+    "detailEn": "2.63.0.54 · CmdLockOn. A request bit followed immediately by a signed 32-bit weapon trigger. Map the trigger to a local seeker slot. For valid slots 0..7, set pending input opposite to the applied input only when the request differs from the positive-state test. Positive includes preparation states. This is no proof of tracking and carries no target reference. F125 and F126 share a handler."
+  },
+  "F0A0": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "地面武器组单次射击请求",
+    "en": "Single-shot request for a ground weapon group",
+    "detailZh": "2.63.0.54 · CmdSingleShot 的武器槽先查配置，再发送其触发器编号 i32。按该编号遍历组内非空武器，逐个请求射击。与 F01A 成员选择为 −1 的分支相同，线上没有第二字段。编号可大于 18，不能假定等于配置名称表的行号。请求数不能换算为弹丸数。",
+    "detailEn": "2.63.0.54 · CmdSingleShot resolves a weapon slot to its configured i32 trigger before transmission. The receiver requests a shot from each non-null group member. Equivalent to the F01A traversal with selector −1, without a second wire field. Values above 18 occur. Do not assume a direct row in the configuration name table or count projectiles from requests."
   }
 }

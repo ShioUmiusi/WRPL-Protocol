@@ -21,7 +21,7 @@ For [F117](../reference/mpi-0xf117/), P is 24, W is 48 + 8 + 32 = 88 and T is 14
 
 ## Sensors and weapon state
 
-- **F126** carries a one-bit flag immediately followed by 32 bits. Flag resets cluster near launches on some air defence vehicles. The trailing value was zero. Weapon controls, target tracking and launch require separate evidence.
+- **F126** The [lock command](../mpi/members/#f126) carries a request bit and weapon trigger. The original zero-trigger observation does not cover other vehicles. A reset near a launch cannot establish a target or prove that tracking succeeded.
 - **F09A** has a 21-byte layout on aircraft, tanks and ships. Match the source aircraft by full EID, lifetime and packet order, then compare time-shifted windows. Including rocket+arh_shell changes the population. Its sources lack corresponding messages, confounding source and template effects.
 - [Ground radar lists](../systems/radar/) show opposing aircraft and range counterexamples. Scan direction, terrain masking and map visibility remain open.
 

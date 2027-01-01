@@ -408,6 +408,10 @@ The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies
 
 2.63.0.54 · The sender identifies an airfield rearm request. It carries no ammo count and does not establish completion.
 
+### F0A0 · Single-shot request for a ground weapon group
+
+2.63.0.54 · CmdSingleShot resolves a weapon slot to its configured i32 trigger before transmission. The receiver requests a shot from each non-null group member. Equivalent to the F01A traversal with selector −1, without a second wire field. Values above 18 occur. Do not assume a direct row in the configuration name table or count projectiles from requests.
+
 ### F0A1 · Weapon reload schedule update
 
 #1 is an i8 trigger group. #2 is a 32-bit reload time value used for scheduling and cancellation. For a valid index, store the time and increment the counter before continuing only if it exceeds a second time in the same group in signed comparison. F09F can reset this time to −1.
@@ -615,6 +619,14 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 ### F124 · Requested dozer blade state
 
 2.63.0.54 · ID_GM_TERRAFORM_TOGGLE sends the inverse of the current Boolean state. Bit #1 requests shovelOn when set and shovelOff when clear. The receiver checks availability, a change of state and cooldown expiry. Repeating the same value does not toggle the blade again.
+
+### F125 · Ground weapon lock request
+
+2.63.0.54 · CmdLockOn. A request bit followed immediately by a signed 32-bit weapon trigger. Map the trigger to a local seeker slot. For valid slots 0..7, set pending input opposite to the applied input only when the request differs from the positive-state test. Positive includes preparation states. This is no proof of tracking and carries no target reference. F125 and F126 share a handler.
+
+### F126 · Ground weapon lock request
+
+2.63.0.54 · CmdLockOn. A request bit followed immediately by a signed 32-bit weapon trigger. Map the trigger to a local seeker slot. For valid slots 0..7, set pending input opposite to the applied input only when the request differs from the positive-state test. Positive includes preparation states. This is no proof of tracking and carries no target reference. F125 and F126 share a handler.
 
 ### F127 · Prepare to assist extinguishing
 
@@ -2466,6 +2478,46 @@ Damage model snapshot
 F0CB inner = F13B inner
 part absent -> (65535,0)
 part present -> (readBits(4) << 12, readBits(2))
+```
+
+### F125
+
+Ground weapon lock request
+
+```text
+CmdLockOn: bit requested, i32 trigger
+if 0 <= trigger < mapCount:
+  slot = triggerToSeeker[trigger]
+  if 0 <= slot < 8 and seekerExists(slot):
+    if requested != (lockState[slot] > 0):
+      pending[slot] = applied[slot] XOR 1
+requested = 1, state = 0x20 -> unchanged
+requested = 0, state = 0x20 -> schedule toggle
+```
+
+### F126
+
+Ground weapon lock request
+
+```text
+CmdLockOn: bit requested, i32 trigger
+if 0 <= trigger < mapCount:
+  slot = triggerToSeeker[trigger]
+  if 0 <= slot < 8 and seekerExists(slot):
+    if requested != (lockState[slot] > 0):
+      pending[slot] = applied[slot] XOR 1
+requested = 1, state = 0x20 -> unchanged
+requested = 0, state = 0x20 -> schedule toggle
+```
+
+### F0A0
+
+Single-shot request for a ground weapon group
+
+```text
+CmdSingleShot: i32 trigger = weaponSlots[slot].trigger
+for weapon in groups[trigger]:
+  if weapon exists: requestSingleShot(weapon)
 ```
 
 ### F12A

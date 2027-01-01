@@ -408,6 +408,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 发送日志明确指定机场装填。请求本身不携带弹量，不能据此判定装填完成。
 
+### F0A0 · 地面武器组单次射击请求
+
+2.63.0.54 · CmdSingleShot 的武器槽先查配置，再发送其触发器编号 i32。按该编号遍历组内非空武器，逐个请求射击。与 F01A 成员选择为 −1 的分支相同，线上没有第二字段。编号可大于 18，不能假定等于配置名称表的行号。请求数不能换算为弹丸数。
+
 ### F0A1 · 武器装填计划更新
 
 #1 为 i8 扳机组，#2 为 32 位装填时刻值。安排和取消共用此消息。索引有效时先覆盖时刻并递增计数，再与另一组内时刻作有符号比较，仅严格大于时继续。F09F 可将该时刻重置为 −1。
@@ -615,6 +619,14 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F124 · 推土铲目标状态
 
 2.63.0.54 · ID_GM_TERRAFORM_TOGGLE 发送当前布尔状态的反值。#1 是请求状态，1 对应 shovelOn，0 对应 shovelOff。接收端检查功能是否可用、当前状态是否不同及冷却是否结束。相同值不会再次翻转状态。
+
+### F125 · 地面武器锁定请求
+
+2.63.0.54 · CmdLockOn。第 1 位请求开启或解除，紧接 i32 触发器编号。先把触发器映射到本机导引头槽。有效槽 0..7 上，仅当请求与当前状态大于零的判定不同，才翻转相对已应用输入的待处理值。正状态包括准备阶段，不能据此认定已跟踪。消息没有目标引用。F125 与 F126 共用处理逻辑。
+
+### F126 · 地面武器锁定请求
+
+2.63.0.54 · CmdLockOn。第 1 位请求开启或解除，紧接 i32 触发器编号。先把触发器映射到本机导引头槽。有效槽 0..7 上，仅当请求与当前状态大于零的判定不同，才翻转相对已应用输入的待处理值。正状态包括准备阶段，不能据此认定已跟踪。消息没有目标引用。F125 与 F126 共用处理逻辑。
 
 ### F127 · 协助灭火的准备请求
 
@@ -2466,6 +2478,46 @@ stored: ackSequence = seq
 F0CB inner = F13B inner
 part absent -> (65535,0)
 part present -> (readBits(4) << 12, readBits(2))
+```
+
+### F125
+
+地面武器锁定请求
+
+```text
+CmdLockOn: bit requested, i32 trigger
+if 0 <= trigger < mapCount:
+  slot = triggerToSeeker[trigger]
+  if 0 <= slot < 8 and seekerExists(slot):
+    if requested != (lockState[slot] > 0):
+      pending[slot] = applied[slot] XOR 1
+requested = 1, state = 0x20 -> unchanged
+requested = 0, state = 0x20 -> schedule toggle
+```
+
+### F126
+
+地面武器锁定请求
+
+```text
+CmdLockOn: bit requested, i32 trigger
+if 0 <= trigger < mapCount:
+  slot = triggerToSeeker[trigger]
+  if 0 <= slot < 8 and seekerExists(slot):
+    if requested != (lockState[slot] > 0):
+      pending[slot] = applied[slot] XOR 1
+requested = 1, state = 0x20 -> unchanged
+requested = 0, state = 0x20 -> schedule toggle
+```
+
+### F0A0
+
+地面武器组单次射击请求
+
+```text
+CmdSingleShot: i32 trigger = weaponSlots[slot].trigger
+for weapon in groups[trigger]:
+  if weapon exists: requestSingleShot(weapon)
 ```
 
 ### F12A
