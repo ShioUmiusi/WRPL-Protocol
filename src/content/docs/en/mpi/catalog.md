@@ -51,7 +51,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B091|W075 / R075|0xe|1=16 2=8 3=8|candidate · AppUnitVersionMismatch|
 |B092|W039 / R039|0x6|1=16 2=8|candidate · AppUnitVersionMatch|
 |B095|W015 / R015|0xfe|1=32 2=32 3=32 4=32 5=32 6=32 7=8|associated · Ground vehicle desynchronization statistics|
-|B097|W001 / R001|stub|no write found|candidate · GmDoEscape|
+|B097|W001 / R001|stub|no write found|associated · Ground vehicle exit request|
 |B098|W096 / R096|0x1fe|1=32 2=32 3=V 4=32 5=1 6=32 7=1 8=32|associated · Respawn information and slot refresh|
 |B0A2|W001 / R001|stub|no write found|associated · Request respawn base resynchronization|
 |B0A3|W019 / R014|custom|8 → 32 → S|associated · Partial unit physics snapshot|
@@ -134,7 +134,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F04D|W101 / R101|0x3e|1=1 2=32 3=96 4=96 5=96|associated · Aircraft explosion event and fuel scaling|
 |F04E|W055 / R055|0x2|1=96|associated · Unit death position|
 |F04F|W007 / R007|0xe|1=8 2=8 3=32|associated · Damage fragment version check|
-|F050|W001 / R001|stub|no write found|hypothesis · Vehicle abandonment or bailout response|
+|F050|W001 / R001|stub|no write found|associated · Unit bailout handling|
 |F052|W094 / R094|0x1e|1=8 2=16 3=16 4=16|associated · Weapon slot azimuth and elevation|
 |F053|W001 / R001|stub|unresolved|candidate · UnitRequestRearm|
 |F054|W001 / R001|stub|no write found|associated · Unit resupply notification|
@@ -152,7 +152,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F071|W001 / R001|stub|no write found|associated · In-air rearm request|
 |F073|W008 / R008|stream|—|associated · Batch position synchronization for ground units|
 |F074|W008 / R008|stream|—|associated · Ground unit movement synchronization variant|
-|F075|W001 / R001|stub|no write found|hypothesis · Start of a logistics sequence|
+|F075|W001 / R001|stub|no write found|associated · Aircraft service fade trigger|
 |F076|W001 / R001|stub|no write found|associated · Logistics action summary trigger|
 |F077|W025 / R023|0x2|1=8|associated · Logistics action mask|
 |F078|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|associated · Streak unlock reward notification|

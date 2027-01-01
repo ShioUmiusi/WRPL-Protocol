@@ -124,6 +124,10 @@ This layout alone does not identify the event represented by F14B.
 
 2.63.0.54 · The first six u32 counts are processed, unmatched, untestable, small, large and duplicates. Field 7 (u8) is 0x46 on one sender path. Its meaning remains open and this statistics branch does not read it. The leading log identifier comes from the local unit. A ratio of 1 represents 100%.
 
+### B097 · Ground vehicle exit request
+
+2.63.0.54 · The producer references leaveVehicle. No extra fields. The receiver takes the F050 path if the service is absent or its unit check is false. A positive check selects a different handler. A request does not establish that the crew left.
+
 ### B0A2 · Request respawn base resynchronization
 
 No additional payload. The sender logs a request for respawn base resynchronization and sets a local request flag. The receiving path remains unresolved. This does not prove completion.
@@ -336,6 +340,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 
 2.63.0.54 · Three f32 components supply the death callback position. Subtract surface or water height h from the second component y. Only y − h above 10 can reach the F04D explosion path. Equality and unordered comparisons skip it.
 
+### F050 · Unit bailout handling
+
+2.63.0.54 · No extra payload. Dispatches doBailout when the combined delayed state is false. Aircraft and ground models have distinct implementations and the base slot can return immediately. Sources include B085 timer expiry and one B097 branch. No reason, damage amount or player input is encoded.
+
 ### F052 · Weapon slot azimuth and elevation
 
 2.63.0.54 · #1 unit version, #2 unsigned slot index requiring a valid table and index below count. #3 azimuth and #4 elevation are signed 16-bit values in 1/64 degree steps. The caller supplies 0 (diagnostic label Amaranth) outside the payload. Receipt caches both values and sets a timer to 0.5. A set D041 flag for this slot skips cache reload on the verified update path. Actual barrel alignment is not guaranteed.
@@ -359,6 +367,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 ### F071 · In-air rearm request
 
 2.63.0.54 · No extra fields. The sender identifies in-air rearming. Airfield rearming uses F09E. The receiver combines isLimitedAmmo with other local conditions. A request establishes neither completion nor amount.
+
+### F075 · Aircraft service fade trigger
+
+2.63.0.54 · The sender enters service mode 2 and sets a five-second deadline. No additional payload. A local unit gate allows the receiver to write transition parameter 0.5 and set a pending flag. At maximum blackness the callback clears the flag before checking the unit for F076. A timeout can invoke the same service handler directly. Mode reset precedes F077. The unit of 0.5 is unresolved.
 
 ### F076 · Logistics action summary trigger
 
@@ -2780,6 +2792,47 @@ Friendly fire warning hint
 if hud and unit.flags & 0x100:
     event = hudTable[149]  # hint:friendly_fire_warning
     lifeTime = 5.0
+```
+
+### F050
+
+Unit bailout handling
+
+```text
+delayed = (state32 == 0 and kind16 != 13) or bool(flags & 0x01000014)
+if not delayed:
+    unit.doBailout()
+```
+
+### B097
+
+Ground vehicle exit request
+
+```text
+if not service or not service.check(unit):
+    send(F050)
+```
+
+### F075
+
+Aircraft service fade trigger
+
+```text
+# sender
+mode = 2
+deadline = f32(now + 5.0)
+# receiver
+if flags & 0x100:
+    transition = 0.5
+    pending = True
+# maximum blackness callback
+if pending:
+    pending = False
+    if validAircraft and not delayed:
+        send(F076)
+# sender fallback
+if mode == 2 and now > deadline:
+    handleService()
 ```
 
 ### F12A

@@ -2039,5 +2039,32 @@
     "en": "Friendly fire warning hint",
     "detailZh": "2.63.0.54 · 无独立载荷。触发友军误伤 HUD 警告，脚本提示持续 5 秒。该事件没有伤害量、受害者或处罚字段。",
     "detailEn": "2.63.0.54 · No separate payload. Triggers the friendly fire HUD warning with a five-second script lifetime. No damage amount, victim or penalty field is carried."
+  },
+  "F050": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "单位弃车或跳伞处理",
+    "en": "Unit bailout handling",
+    "detailZh": "2.63.0.54 · 无额外载荷。综合延迟状态为假时分派 doBailout。飞机和地面模型各有实现，基类可直接返回。来源包括 B085 计时到期和 B097 的一条分支。消息本身没有原因、伤害量或玩家按键。",
+    "detailEn": "2.63.0.54 · No extra payload. Dispatches doBailout when the combined delayed state is false. Aircraft and ground models have distinct implementations and the base slot can return immediately. Sources include B085 timer expiry and one B097 branch. No reason, damage amount or player input is encoded."
+  },
+  "B097": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "地面载具离车请求",
+    "en": "Ground vehicle exit request",
+    "detailZh": "2.63.0.54 · 发送端关联 leaveVehicle。无附加字段。接收端在服务对象缺失或其单位检查为假时走 F050，检查为真时改走另一处理路径。请求本身不能证明已离车。",
+    "detailEn": "2.63.0.54 · The producer references leaveVehicle. No extra fields. The receiver takes the F050 path if the service is absent or its unit check is false. A positive check selects a different handler. A request does not establish that the crew left."
+  },
+  "F075": {
+    "group": "logistics",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "飞机后勤黑屏过渡触发",
+    "en": "Aircraft service fade trigger",
+    "detailZh": "2.63.0.54 · 发送端进入后勤模式 2，设置 5 秒期限。无附加载荷。接收端在本地单位门通过后写入画面过渡参数 0.5 并置待处理位。黑屏达到最大值时先清位，单位条件通过才发 F076。发送端超时可直接进入同一后勤处理器，模式复位后发 F077。0.5 的单位未定。",
+    "detailEn": "2.63.0.54 · The sender enters service mode 2 and sets a five-second deadline. No additional payload. A local unit gate allows the receiver to write transition parameter 0.5 and set a pending flag. At maximum blackness the callback clears the flag before checking the unit for F076. A timeout can invoke the same service handler directly. Mode reset precedes F077. The unit of 0.5 is unresolved."
   }
 }
