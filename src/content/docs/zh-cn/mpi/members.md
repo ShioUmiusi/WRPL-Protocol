@@ -52,6 +52,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 单个 32 位请求值，零与非零分支不同。失败日志中的单位、玩家和真人标志来自接收上下文。该字段的具体标识空间未定。
 
+### B066 · 飞行模型权威状态
+
+2.63.0.54 · 依次为单位版本 u8、缓冲版本 u8、排序时间值 f32、嵌套差分流。与 B08C 共用外层算法。时间必须严格递增，版本最高位表示完整基线。B0E5 确认更新后的缓冲版本，之后才进行单位版本等应用检查。内层物理数据依载具而异。
+
 ### B069 · 单位差分同步的包号确认与重置
 
 2.63.0.54 · 提交前移交临时流。发送索引为 u16，低七位组在前，前两字节各以最高位续接，第三字节最多为 3。随后一位为 1 走清除支，为 0 按配置位宽读取 value，保留旧值最高位并置有效标记。 按记录索引与发送者选择确认状态。此构建初始化 historyBits = 5、indexBits = 13。控制位 1 清除确认状态，0 读取 13 位 confirmedPacketNo。每项紧接下一项，直到流结束。记录索引和确认包号属于不同空间。
@@ -67,6 +71,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### B088 · 预设语音指令请求
 
 字段共 177 位。#1 为一位标志，#2 为类别 1 至 4，#3 为带标志的指令标识，#4 选择值为 0 至 3，#5 为 16 位对象句柄，空引用写 0xFFFF。#6、#7 各 32 位。接收路径分离 #3 的第 16 位并检查标识范围。详见 B072。
+
+### B08C · 载具权威状态
+
+2.63.0.54 · 依次为单位版本 u8、缓冲版本 u8、排序时间值 f32、嵌套差分流。与 B066 共用外层算法。时间必须严格递增，版本最高位表示完整基线。B0E5 确认更新后的缓冲版本，之后才进行单位版本等应用检查。内层物理数据依载具而异。
 
 ### B08D · 含武器状态的序列批次
 
@@ -99,6 +107,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### B0C6 · 绳索连接对象创建
 
 2.63.0.54 · u16 对象句柄，空值为 0xffff，另有三个 f32。接收端在条件通过后调用与 tank.debug_ropes 共用的创建函数。向量保存在连接对象上。距离由两端变换后的点计算，不能把向量长度直接当作绳长。具体连接用途未定。
+
+### B0E5 · 权威状态缓冲版本确认
+
+2.63.0.54 · 单个 u8 写入 confirmedVersion。B066 和 B08C 在恢复缓冲区后回传下一版本。发送新快照时若确认值与本地版本不符，则清空基线并标记完整状态。确认值不能证明物理对象已应用快照。
 
 ### B0F5 · 侦察请求与视向校验
 
@@ -1500,6 +1512,34 @@ if processed == 50 and max(unmatched, untestable, small, large) <= 50:
     smallRatio = small * (1 / n) if n else 0
     largeRatio = large * (1 / n) if n else 0
     duplicateRatio = duplicates / (50 - unmatched) if unmatched != 50 else 0
+```
+
+### B066 / B08C / B0E5
+
+发送时，确认值不符则令 version = ((version + 1) & 127) | 128 并清空基线。接收端按下式恢复。异或时短侧补零，保留较长长度。时间单位未定。
+
+```text
+full = (version & 128) != 0
+if stamp > previousStamp and (full or version == expected):
+    delta = decodeRle0ki(stream)
+    base = delta if full else xorZeroExtended(base, delta)
+    expected = (version + 1) & 127
+    previousStamp = stamp
+    ack = expected
+```
+
+非空 RLE0KI 流末字节 0x6f 表示最后一个数据字节仅低半字节有效，0xde 表示两半均有效。从低半字节读起，按低位优先输出 2 位单元。例 06 de 解得 01。
+
+```text
+tag = readNibble()
+op, x = tag & 3, tag >> 2
+if op == 0: emitZeros(3 + x)
+if op == 3: emitZeros(7 + x)
+if op == 2: emitUnit(x)
+if op == 1:
+    v = x | (readNibble() << 2)
+    if v == 0: emitZeros(40)
+    else: emitUnits(v & 3, (v >> 2) & 3, v >> 4)
 ```
 
 ### F12A

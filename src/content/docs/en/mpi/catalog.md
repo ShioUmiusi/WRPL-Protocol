@@ -33,7 +33,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B062|W011 / R020|0x2|1=32|associated · Spectate request|
 |B063|W033 / R033|0x2|1=S|candidate · ControlsConfirmation|
 |B065|W017 / R012|custom|8 → S|candidate · FmwControlsPacket|
-|B066|W018 / R013|custom|8 → 8 → 32 → S|candidate · FmwAuthorityApprovedState|
+|B066|W018 / R013|custom|8 → 8 → 32 → S|associated · Flight model authority-approved state|
 |B067|W039 / R039|0x6|1=16 2=8|associated · Reflection variable selection|
 |B068|W061 / R061|0xe|1=32 2=32 3=32|candidate · MissionEvent|
 |B069|W001 / R001|stub|buffer handoff|associated · Unit delta compression packet confirmation and reset|
@@ -45,7 +45,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B085|W001 / R001|stub|no write found|associated · Bailout timer expiry notification|
 |B088|W064 / R064|0xfe|1=1 2=32 3=32 4=32 5=16 6=32 7=32|associated · Preset voice message request|
 |B08B|W017 / R012|custom|8 → S|candidate · VehicleControlsPacket|
-|B08C|W018 / R013|custom|8 → 8 → 32 → S|candidate · VehicleAuthorityApprovedState|
+|B08C|W018 / R013|custom|8 → 8 → 32 → S|associated · Vehicle authority-approved state|
 |B08D|W008 / R008|stream|—|associated · Sequenced batch with weapon states|
 |B090|W097 / R097|0x6|1=T 2=32|associated · Named integer property update|
 |B091|W075 / R075|0xe|1=16 2=8 3=8|candidate · AppUnitVersionMismatch|
@@ -67,7 +67,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B0D3|W071 / R071|0x1e|1=32 2=32 3=96 4=32|candidate · ShowUpObjToTeamResponse|
 |B0D4|W070 / R070|0x6|1=32 2=96|candidate · ShowUpObjToTeamRequest|
 |B0DC|W019 / R014|custom|8 → 32 → S|candidate · RocketControlsPacket|
-|B0E5|W025 / R023|0x2|1=8|candidate · ConfirmAuthorityApprovedState|
+|B0E5|W025 / R023|0x2|1=8|associated · Authority state buffer version acknowledgment|
 |B0F5|W077 / R077|0xe|1=16 2=16 3=96|associated · Scouting request and view direction check|
 |B106|W042 / R042|0x6|1=S 2=8|unknown · Mode-gated nested byte stream|
 |B107|W042 / R042|0x6|1=S 2=8|candidate · EACClientToServerMsg|

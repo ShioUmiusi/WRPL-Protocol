@@ -431,7 +431,7 @@
    "kind": "custom",
    "mask": null,
    "fields": [],
-   "status": "candidate",
+   "status": "associated",
    "alias": "FmwAuthorityApprovedState",
    "observedLayout": null,
    "sequence": [
@@ -439,7 +439,13 @@
     8,
     32,
     "S"
-   ]
+   ],
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "飞行模型权威状态",
+   "en": "Flight model authority-approved state",
+   "detailZh": "2.63.0.54 · 依次为单位版本 u8、缓冲版本 u8、排序时间值 f32、嵌套差分流。与 B08C 共用外层算法。时间必须严格递增，版本最高位表示完整基线。B0E5 确认更新后的缓冲版本，之后才进行单位版本等应用检查。内层物理数据依载具而异。",
+   "detailEn": "2.63.0.54 · Unit version u8, buffer version u8, ordering timestamp f32 and nested delta stream, in order. The envelope algorithm is shared with B08C. Time must increase strictly. The top version bit marks a full baseline. B0E5 acknowledges the updated buffer version before further application checks including the unit version. Inner physics data varies by vehicle."
   },
   {
    "code": "B067",
@@ -757,7 +763,7 @@
    "kind": "custom",
    "mask": null,
    "fields": [],
-   "status": "candidate",
+   "status": "associated",
    "alias": "VehicleAuthorityApprovedState",
    "observedLayout": null,
    "sequence": [
@@ -765,7 +771,13 @@
     8,
     32,
     "S"
-   ]
+   ],
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "载具权威状态",
+   "en": "Vehicle authority-approved state",
+   "detailZh": "2.63.0.54 · 依次为单位版本 u8、缓冲版本 u8、排序时间值 f32、嵌套差分流。与 B066 共用外层算法。时间必须严格递增，版本最高位表示完整基线。B0E5 确认更新后的缓冲版本，之后才进行单位版本等应用检查。内层物理数据依载具而异。",
+   "detailEn": "2.63.0.54 · Unit version u8, buffer version u8, ordering timestamp f32 and nested delta stream, in order. The envelope algorithm is shared with B066. Time must increase strictly. The top version bit marks a full baseline. B0E5 acknowledges the updated buffer version before further application checks including the unit version. Inner physics data varies by vehicle."
   },
   {
    "code": "B08D",
@@ -1262,9 +1274,15 @@
      8
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "ConfirmAuthorityApprovedState",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "权威状态缓冲版本确认",
+   "en": "Authority state buffer version acknowledgment",
+   "detailZh": "2.63.0.54 · 单个 u8 写入 confirmedVersion。B066 和 B08C 在恢复缓冲区后回传下一版本。发送新快照时若确认值与本地版本不符，则清空基线并标记完整状态。确认值不能证明物理对象已应用快照。",
+   "detailEn": "2.63.0.54 · One u8 sets confirmedVersion. B066 and B08C return the next version after reconstructing the buffer. When sending a new snapshot, a confirmation mismatch resets the baseline and marks a full state. The acknowledgment alone does not establish application to the physics object."
   },
   {
    "code": "B0F5",

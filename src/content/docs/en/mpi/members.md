@@ -52,6 +52,10 @@ This layout alone does not identify the event represented by F14B.
 
 2.63.0.54 · One 32-bit request value with distinct zero and nonzero paths. The failure diagnostic obtains unit, player and human status from context. The identifier namespace remains unresolved.
 
+### B066 · Flight model authority-approved state
+
+2.63.0.54 · Unit version u8, buffer version u8, ordering timestamp f32 and nested delta stream, in order. The envelope algorithm is shared with B08C. Time must increase strictly. The top version bit marks a full baseline. B0E5 acknowledges the updated buffer version before further application checks including the unit version. Inner physics data varies by vehicle.
+
 ### B069 · Unit delta compression packet confirmation and reset
 
 2.63.0.54 · A temporary stream is transferred before submission. The u16 index uses low seven-bit groups first, with continuation in the top bit of each of the first two bytes. The third byte is at most 3 on this path. A set bit clears the entry. A zero bit reads value at the configured width, preserving the old top bit and setting validity. The record index and sender select the confirmation state. This build initializes historyBits = 5 and indexBits = 13. Control bit 1 resets confirmation. Bit 0 reads a 13-bit confirmedPacketNo. Entries follow one another until the stream ends. The record index and confirmed packet number are distinct.
@@ -67,6 +71,10 @@ This layout alone does not identify the event represented by F14B.
 ### B088 · Preset voice message request
 
 177 field bits. #1 is a flag, #2 a category from 1 to 4, #3 a flagged command ID, #4 a selector from 0 to 3, and #5 a 16-bit object handle with 0xFFFF for null. #6 and #7 are 32 bits each. The receiver separates bit 16 of #3 and checks the ID range. See B072.
+
+### B08C · Vehicle authority-approved state
+
+2.63.0.54 · Unit version u8, buffer version u8, ordering timestamp f32 and nested delta stream, in order. The envelope algorithm is shared with B066. Time must increase strictly. The top version bit marks a full baseline. B0E5 acknowledges the updated buffer version before further application checks including the unit version. Inner physics data varies by vehicle.
 
 ### B08D · Sequenced batch with weapon states
 
@@ -99,6 +107,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 ### B0C6 · Rope connection creation
 
 2.63.0.54 · A u16 object handle with null 0xffff accompanies three f32 values. The accepted path invokes the same constructor as tank.debug_ropes. The connection stores the vector. Distance uses transformed endpoints, so the vector magnitude alone is insufficient. The specific use of the rope remains open.
+
+### B0E5 · Authority state buffer version acknowledgment
+
+2.63.0.54 · One u8 sets confirmedVersion. B066 and B08C return the next version after reconstructing the buffer. When sending a new snapshot, a confirmation mismatch resets the baseline and marks a full state. The acknowledgment alone does not establish application to the physics object.
 
 ### B0F5 · Scouting request and view direction check
 
@@ -1500,6 +1512,34 @@ if processed == 50 and max(unmatched, untestable, small, large) <= 50:
     smallRatio = small * (1 / n) if n else 0
     largeRatio = large * (1 / n) if n else 0
     duplicateRatio = duplicates / (50 - unmatched) if unmatched != 50 else 0
+```
+
+### B066 / B08C / B0E5
+
+On send, a confirmation mismatch sets version = ((version + 1) & 127) | 128 and clears the baseline. Receive as follows. XOR zero-extends the shorter side to the longer length. Timestamp units are unresolved.
+
+```text
+full = (version & 128) != 0
+if stamp > previousStamp and (full or version == expected):
+    delta = decodeRle0ki(stream)
+    base = delta if full else xorZeroExtended(base, delta)
+    expected = (version + 1) & 127
+    previousStamp = stamp
+    ack = expected
+```
+
+In a nonempty RLE0KI stream, trailer 0x6f uses only the low nibble of the last data byte and 0xde uses both. Read low nibble first and pack output in 2-bit units, least significant first. Example 06 de decodes to 01.
+
+```text
+tag = readNibble()
+op, x = tag & 3, tag >> 2
+if op == 0: emitZeros(3 + x)
+if op == 3: emitZeros(7 + x)
+if op == 2: emitUnit(x)
+if op == 1:
+    v = x | (readNibble() << 2)
+    if v == 0: emitZeros(40)
+    else: emitUnits(v & 3, (v >> 2) & 3, v >> 4)
 ```
 
 ### F12A

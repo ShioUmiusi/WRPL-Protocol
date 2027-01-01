@@ -33,7 +33,7 @@ title: MPI 静态类型目录
 |B062|W011 / R020|0x2|1=32|关联 · 观战请求|
 |B063|W033 / R033|0x2|1=S|候选 · ControlsConfirmation|
 |B065|W017 / R012|custom|8 → S|候选 · FmwControlsPacket|
-|B066|W018 / R013|custom|8 → 8 → 32 → S|候选 · FmwAuthorityApprovedState|
+|B066|W018 / R013|custom|8 → 8 → 32 → S|关联 · 飞行模型权威状态|
 |B067|W039 / R039|0x6|1=16 2=8|关联 · 反射对象变量选择|
 |B068|W061 / R061|0xe|1=32 2=32 3=32|候选 · MissionEvent|
 |B069|W001 / R001|stub|缓冲区移交|关联 · 单位差分同步的包号确认与重置|
@@ -45,7 +45,7 @@ title: MPI 静态类型目录
 |B085|W001 / R001|stub|未见写入|关联 · 弃机计时器到期通知|
 |B088|W064 / R064|0xfe|1=1 2=32 3=32 4=32 5=16 6=32 7=32|关联 · 预设语音指令请求|
 |B08B|W017 / R012|custom|8 → S|候选 · VehicleControlsPacket|
-|B08C|W018 / R013|custom|8 → 8 → 32 → S|候选 · VehicleAuthorityApprovedState|
+|B08C|W018 / R013|custom|8 → 8 → 32 → S|关联 · 载具权威状态|
 |B08D|W008 / R008|stream|—|关联 · 含武器状态的序列批次|
 |B090|W097 / R097|0x6|1=T 2=32|关联 · 按名称更新整数属性|
 |B091|W075 / R075|0xe|1=16 2=8 3=8|候选 · AppUnitVersionMismatch|
@@ -67,7 +67,7 @@ title: MPI 静态类型目录
 |B0D3|W071 / R071|0x1e|1=32 2=32 3=96 4=32|候选 · ShowUpObjToTeamResponse|
 |B0D4|W070 / R070|0x6|1=32 2=96|候选 · ShowUpObjToTeamRequest|
 |B0DC|W019 / R014|custom|8 → 32 → S|候选 · RocketControlsPacket|
-|B0E5|W025 / R023|0x2|1=8|候选 · ConfirmAuthorityApprovedState|
+|B0E5|W025 / R023|0x2|1=8|关联 · 权威状态缓冲版本确认|
 |B0F5|W077 / R077|0xe|1=16 2=16 3=96|关联 · 侦察请求与视向校验|
 |B106|W042 / R042|0x6|1=S 2=8|未知 · 按模式转交嵌套字节流|
 |B107|W042 / R042|0x6|1=S 2=8|候选 · EACClientToServerMsg|
