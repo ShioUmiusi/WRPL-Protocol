@@ -2075,5 +2075,32 @@
     "en": "Support unit activation state and catapult",
     "detailZh": "2.63.0.54 · 一位启用状态、i32 支援槽、i32 弹射器、一位切换请求、f32 支援对象状态值。F11E 常规路径转发字段 1、2、3、6。负弹射器号跳过弹射器索引。启用时接收端按槽写入冷却，另在对象条件满足时复制第五字段。后者的单位未知，不能当作槽冷却时间。",
     "detailEn": "2.63.0.54 · Activation bit, i32 support slot, i32 catapult, switch request bit and f32 support object value. The regular F11E path forwards fields 1, 2, 3 and 6. A negative catapult skips indexed catapult handling. On activation the receiver sets a slot cooldown and separately copies field five under object gates. Its unit is unknown. It is not the slot cooldown input."
+  },
+  "F123": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "地形修改分块游程",
+    "en": "Terrain modification patch runs",
+    "detailZh": "2.63.0.54 · 内层首字节为零时直读，否则依次读取压缩字节数、原始字节数和 Zstandard 数据。两长度均为压缩 u32，各小于 1 MiB。发送端非空数据超过 255 字节才压缩。每块重置基索引，差量相对前一段起点。块位长包含长度字自身，不含块号。地形尚未就绪时可以缓存游程。",
+    "detailEn": "2.63.0.54 · The first inner byte selects raw data for zero. Otherwise two compressed u32 byte counts give compressed then original size, followed by Zstandard data. Both sizes must be below 1 MiB. The sender compresses above 255 bytes. A patch resets the base. Deltas are relative to the previous run start. The bit length includes its own word and excludes the patch number. Runs can be deferred until terrain is ready."
+  },
+  "B12E": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "地形高度核对请求",
+    "en": "Terrain height comparison request",
+    "detailZh": "2.63.0.54 · 处理器依据请求来源查玩家和单位。地形、启用开关、冷却、玩家和单位条件均可阻止 F12F 回复。这条路径未见独立请求参数，写入器状态仍保留原目录标注。",
+    "detailEn": "2.63.0.54 · The handler resolves a player and unit from the request source. Terrain availability, enablement, cooldown, player and unit checks can suppress F12F. No separate request parameters are evident on this path. The catalog retains the writer qualification."
+  },
+  "F12F": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "地形核对位置和双高度网格",
+    "en": "Terrain comparison position and two elevation grids",
+    "detailZh": "2.63.0.54 · 内层前缀 99 字节。单位位置 3×f32、变换 12×f32、宽高 2×i32、最低层级、最低挖掘层级、最高层级各 f32、未命名 32 位字、零高度码 u8、最低挖掘高度 f32、网格中心 2×i32、半径和间隔各 u8。中心取单位 x、z 分别缩放加偏移后向下取整。两网格均先固定第一坐标，内层递增第二坐标。间隔只作用于第一张。按包内值计算尺寸。",
+    "detailEn": "2.63.0.54 · The 99-byte inner prefix holds unit position 3×f32, transform 12×f32, width and height 2×i32, minLevel, minDigLevel and maxLevel as f32, an unnamed 32-bit word, zero-altitude code u8, minimum dig altitude f32, grid center 2×i32, radius and interval u8 each. Floor the scaled and offset unit x and z to obtain the center. Both grids vary the second coordinate fastest. Only the first uses interval. Size from transmitted values."
   }
 }

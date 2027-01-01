@@ -172,6 +172,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · #1 references the scouting unit and #2 the candidate target. Both use 16 bits with 0xFFFF for null. #3 carries three f32 direction components. One sender normalizes the unit view direction. Receiver checks include scouting ability, timer, range and target state. A request does not establish successful spotting.
 
+### B12E · Terrain height comparison request
+
+2.63.0.54 · The handler resolves a player and unit from the request source. Terrain availability, enablement, cooldown, player and unit checks can suppress F12F. No separate request parameters are evident on this path. The catalog retains the writer qualification.
+
 ### B13F · Tracked mine detonation request
 
 2.63.0.54 · Empty payload. The native action ID_MINE_DETONATION maps to the mine_detonation HUD action. Both endpoints check canMineDetonation and unitState ≤ 1. The receiver looks up the context unit UID and can queue a local event. No countdown, position or damage value is transmitted. The request alone cannot establish the explosion outcome.
@@ -676,6 +680,10 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 
 2.63.0.54 · A leading u8 of zero selects a raw body. Otherwise read compressed and original byte counts (unsigned low-group-first varints, each below 1 MiB) followed by Zstd data. This sender compresses bodies of at least 256 bytes. A varint group count precedes groups of little-endian u16 patch number, u8 deformation q, varint cell count and unsigned varint cell deltas. Restart accumulation at zero per group. Out-of-grid patches are skipped on application.
 
+### F123 · Terrain modification patch runs
+
+2.63.0.54 · The first inner byte selects raw data for zero. Otherwise two compressed u32 byte counts give compressed then original size, followed by Zstandard data. Both sizes must be below 1 MiB. The sender compresses above 255 bytes. A patch resets the base. Deltas are relative to the previous run start. The bit length includes its own word and excludes the patch number. Runs can be deferred until terrain is ready.
+
 ### F124 · Requested dozer blade state
 
 2.63.0.54 · ID_GM_TERRAFORM_TOGGLE sends the inverse of the current Boolean state. Bit #1 requests shovelOn when set and shovelOff when clear. The receiver checks availability, a change of state and cooldown expiry. Repeating the same value does not toggle the blade again.
@@ -703,6 +711,10 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 ### F12A · Sight distance setting
 
 #1 is f32 sightDistance, initially 0. The receiver checks unit state and rejects NaN and unchanged values. See the producer threshold below. Physical units are unresolved.
+
+### F12F · Terrain comparison position and two elevation grids
+
+2.63.0.54 · The 99-byte inner prefix holds unit position 3×f32, transform 12×f32, width and height 2×i32, minLevel, minDigLevel and maxLevel as f32, an unnamed 32-bit word, zero-altitude code u8, minimum dig altitude f32, grid center 2×i32, radius and interval u8 each. Floor the scaled and offset unit x and z to obtain the center. Both grids vary the second coordinate fastest. Only the first uses interval. Size from transmitted values.
 
 ### F130 · Countermeasure trigger and smoke feedback
 
@@ -2864,6 +2876,51 @@ One control-switch condition on the regular path. Player gates and current-objec
 ```text
 requestSwitch = field1 and field6
 responsePrefix = (field1, field2, field3, field6)
+```
+
+### F123
+
+Terrain modification patch runs
+
+```text
+while bitsLeft():
+    patch = readU16LE()
+    lengthStart = bitCursor()
+    end = lengthStart + readU32LE()
+    start = 0
+    while bitCursor() < end:
+        altitudeCode = readU8()
+        start = (start + readVarU16()) & 65535
+        count = readU8()
+        for i in range(count):
+            store(patch, (start+i) & 65535, altitudeCode)
+    assert bitCursor() == end
+```
+
+### B12E
+
+Terrain height comparison request
+
+```text
+if terrain and enabled and cooldownReady and player and unit:
+    prepare(F12F)
+```
+
+### F12F
+
+Terrain comparison position and two elevation grids
+
+```text
+# writer defaults 128 and 8
+r = (terraformCheckIntegrityCountPoints >> 1) & 255
+s = terraformCheckIntegrityPointsInterval & 255
+# reader uses r and s from the prefix
+assert s > 0
+patchSide = (2*r)//s + 1
+hmapSide = 2*(r >> 3) + 1
+innerBytes = 99 + 4*(patchSide**2 + hmapSide**2)
+# r=64, s=1 gives 67819 bytes
+# r=64, s=8 gives 2411 bytes
 ```
 
 ### F12A

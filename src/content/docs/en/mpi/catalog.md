@@ -73,7 +73,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B107|W042 / R042|0x6|1=S 2=8|candidate · EACClientToServerMsg|
 |B10B|W043 / R043|0x6|1=T 2=8|associated · Session kick reason and message|
 |B11D|W081 / R081|0x6|1=16 2=S|candidate · CloudsTracesData|
-|B12E|W001 / R001|stub|unresolved|candidate · TerraformIntegrityCheckDataRequest|
+|B12E|W001 / R001|stub|unresolved|associated · Terrain height comparison request|
 |B13F|W001 / R001|stub|no write found|associated · Tracked mine detonation request|
 |B145|W017 / R012|custom|8 → S|associated · Human control state|
 |B16B|W032 / R032|0x6|1=96 2=32|associated · Spatial reference point for direction calculation|
@@ -258,7 +258,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F120|W001 / R001|stub|no write found|associated · Friendly fire warning hint|
 |F121|W070 / R070|0x6|1=32 2=96|associated · Active protection entry and world position|
 |F122|W008 / R008|stream|—|associated · Terrain deformation cell update|
-|F123|W008 / R008|stream|—|candidate · TerraformData|
+|F123|W008 / R008|stream|—|associated · Terrain modification patch runs|
 |F124|W028 / R027|0x2|1=1|associated · Requested dozer blade state|
 |F125|W030 / R029|0x6|1=1 2=32|associated · Ground weapon lock request|
 |F126|W030 / R029|0x6|1=1 2=32|associated · Ground weapon lock request|
@@ -266,7 +266,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F128|W104 / R104|0x6|1=16 2=1|associated · Request extinguishing help|
 |F129|W109 / R109|0x3e|1=1 2=32 3=32 4=1 5=32|associated · Support unit activation state and catapult|
 |F12A|W011 / R020|0x2|1=32|associated · Sight distance setting|
-|F12F|W008 / R008|stream|—|candidate · TerraformIntegrityCheckDataResponce|
+|F12F|W008 / R008|stream|—|associated · Terrain comparison position and two elevation grids|
 |F130|W001 / R001|stub|no write found|associated · Countermeasure trigger and smoke feedback|
 |F131|W011 / R020|0x2|1=32|associated · Current action bar selection|
 |F132|W001 / R001|stub|no write found|associated · Shot failed while active protection was working|

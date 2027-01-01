@@ -172,6 +172,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · #1 侦察单位引用，#2 候选目标引用，各为 16 位，空引用写 0xFFFF。#3 是三个 f32 组成的视向，发送端的一条路径将单位观察方向归一化。接收端检查侦察能力、计时器、距离和目标状态。收到请求不代表目标已被点亮。
 
+### B12E · 地形高度核对请求
+
+2.63.0.54 · 处理器依据请求来源查玩家和单位。地形、启用开关、冷却、玩家和单位条件均可阻止 F12F 回复。这条路径未见独立请求参数，写入器状态仍保留原目录标注。
+
 ### B13F · 履带式爆破车引爆请求
 
 2.63.0.54 · 空载荷。原生动作 ID_MINE_DETONATION 对应 HUD 的 mine_detonation。发送端和接收端均检查 canMineDetonation 与 unitState ≤ 1。接收端按上下文单位 UID 查表，在条件满足时排入本地事件。报文没有倒计时、坐标或伤害字段，不能单凭请求判定爆炸结果。
@@ -676,6 +680,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 流首 u8 为 0 时直接读取正文。非零时先读压缩字节数和原始字节数（均为低组在前的无符号变长整数，均须小于 1 MiB），再解开 Zstd 数据。此发送路径在正文达到 256 字节时选择压缩。正文先读变长组数，每组包含地块号 u16 小端、变形量 q u8、变长格点数和逐点无符号变长差值。每组从零开始累计。地块越界时跳过应用。
 
+### F123 · 地形修改分块游程
+
+2.63.0.54 · 内层首字节为零时直读，否则依次读取压缩字节数、原始字节数和 Zstandard 数据。两长度均为压缩 u32，各小于 1 MiB。发送端非空数据超过 255 字节才压缩。每块重置基索引，差量相对前一段起点。块位长包含长度字自身，不含块号。地形尚未就绪时可以缓存游程。
+
 ### F124 · 推土铲目标状态
 
 2.63.0.54 · ID_GM_TERRAFORM_TOGGLE 发送当前布尔状态的反值。#1 是请求状态，1 对应 shovelOn，0 对应 shovelOff。接收端检查功能是否可用、当前状态是否不同及冷却是否结束。相同值不会再次翻转状态。
@@ -703,6 +711,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F12A · 瞄具距离设置
 
 #1 为 f32 sightDistance，初始值 0。接收端先检查单位状态，再拒绝 NaN 和未变化的值。一条发送路径的变化门限见下方公式，物理单位待核。
+
+### F12F · 地形核对位置和双高度网格
+
+2.63.0.54 · 内层前缀 99 字节。单位位置 3×f32、变换 12×f32、宽高 2×i32、最低层级、最低挖掘层级、最高层级各 f32、未命名 32 位字、零高度码 u8、最低挖掘高度 f32、网格中心 2×i32、半径和间隔各 u8。中心取单位 x、z 分别缩放加偏移后向下取整。两网格均先固定第一坐标，内层递增第二坐标。间隔只作用于第一张。按包内值计算尺寸。
 
 ### F130 · 对抗措施触发与烟幕反馈
 
@@ -2864,6 +2876,51 @@ if active and not (support.flagsByte & 4):
 ```text
 requestSwitch = field1 and field6
 responsePrefix = (field1, field2, field3, field6)
+```
+
+### F123
+
+地形修改分块游程
+
+```text
+while bitsLeft():
+    patch = readU16LE()
+    lengthStart = bitCursor()
+    end = lengthStart + readU32LE()
+    start = 0
+    while bitCursor() < end:
+        altitudeCode = readU8()
+        start = (start + readVarU16()) & 65535
+        count = readU8()
+        for i in range(count):
+            store(patch, (start+i) & 65535, altitudeCode)
+    assert bitCursor() == end
+```
+
+### B12E
+
+地形高度核对请求
+
+```text
+if terrain and enabled and cooldownReady and player and unit:
+    prepare(F12F)
+```
+
+### F12F
+
+地形核对位置和双高度网格
+
+```text
+# writer defaults 128 and 8
+r = (terraformCheckIntegrityCountPoints >> 1) & 255
+s = terraformCheckIntegrityPointsInterval & 255
+# reader uses r and s from the prefix
+assert s > 0
+patchSide = (2*r)//s + 1
+hmapSide = 2*(r >> 3) + 1
+innerBytes = 99 + 4*(patchSide**2 + hmapSide**2)
+# r=64, s=1 gives 67819 bytes
+# r=64, s=8 gives 2411 bytes
 ```
 
 ### F12A
