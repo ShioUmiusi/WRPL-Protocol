@@ -652,6 +652,14 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 
 2.63.0.54 · Field 1 requests stealthEnabled. After the unit gate, a positive timer or an unchanged state blocks switching. Enabling also requires positive stealthCharge. Disabling has no charge requirement. This request does not establish visibility to other players.
 
+### F120 · Friendly fire warning hint
+
+2.63.0.54 · No separate payload. Triggers the friendly fire HUD warning with a five-second script lifetime. No damage amount, victim or penalty field is carried.
+
+### F121 · Active protection entry and world position
+
+2.63.0.54 · A signed 32-bit index and an f32 world point. Both the send path and the local path use the same protection entry and point. The receiver reaches that same handler. An effect path builds a direction from the unit to the point. Entry access has its own bounds check. The index belongs to the unit’s active protection array and does not identify the incoming projectile.
+
 ### F122 · Terrain deformation cell update
 
 2.63.0.54 · A leading u8 of zero selects a raw body. Otherwise read compressed and original byte counts (unsigned low-group-first varints, each below 1 MiB) followed by Zstd data. This sender compresses bodies of at least 256 bytes. A varint group count precedes groups of little-endian u16 patch number, u8 deformation q, varint cell count and unsigned varint cell deltas. Restart accumulation at zero per group. Out-of-grid patches are skipped on application.
@@ -687,6 +695,10 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 ### F131 · Current action bar selection
 
 2.63.0.54 · Field 1 is an i32. selectActionBarAction converts shortcut strings using the table below with −1 for no match. This send path checks vehicle eligibility and a changed selection. The receiver directly replaces the current selection. Selection does not imply firing. Other sources may use additional values.
+
+### F132 · Shot failed while active protection was working
+
+2.63.0.54 · No separate payload. After active protection processing the sender attempts to resolve a notification recipient. The receiver triggers a HUD event with a three-second hint lifetime. This gives no interception position or guarantee of a paired F121.
 
 ### F134 · Support aircraft change request slot
 
@@ -2736,6 +2748,38 @@ lo, hi = config.get('fuelExplosionRange', (3,10))
 rangePair = (lo * scale, hi * scale)
 hitPower = config.get('fuelExplosionHitPower',100) * scale
 armorPower = config.get('fuelExplosionArmorPower',5)
+```
+
+### F121
+
+Active protection entry and world position
+
+```text
+delta = worldPoint - unit.position
+d = norm(delta)
+direction = delta / d if d > f32(4e-19) else (0,0,0)
+if 0 <= index < len(aps.entries):
+    entry = aps.entries[index]
+```
+
+### F132
+
+Shot failed while active protection was working
+
+```text
+if hud and unit.flags & 0x100:
+    event = hudTable[190]  # hint:shot_failed_aps_working:show
+    lifeTime = 3.0
+```
+
+### F120
+
+Friendly fire warning hint
+
+```text
+if hud and unit.flags & 0x100:
+    event = hudTable[149]  # hint:friendly_fire_warning
+    lifeTime = 5.0
 ```
 
 ### F12A

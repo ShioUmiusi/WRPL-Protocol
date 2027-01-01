@@ -6030,9 +6030,15 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "candidate",
+   "status": "associated",
    "alias": "UnitFriendlyFire",
    "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "友军误伤警告提示",
+   "en": "Friendly fire warning hint",
+   "detailZh": "2.63.0.54 · 无独立载荷。触发友军误伤 HUD 警告，脚本提示持续 5 秒。该事件没有伤害量、受害者或处罚字段。",
+   "detailEn": "2.63.0.54 · No separate payload. Triggers the friendly fire HUD warning with a five-second script lifetime. No damage amount, victim or penalty field is carried.",
    "payloadEvidence54": [
     "no-write-seen"
    ]
@@ -6053,9 +6059,15 @@
      96
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "ActiveProtectionSystemTriggering",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "主动防护条目与世界位置",
+   "en": "Active protection entry and world position",
+   "detailZh": "2.63.0.54 · 有符号 32 位索引和三分量 f32 世界位置。发送与本地直达路径使用同一防护条目和点，接收端进入相同处理器。效果路径先从单位到该点求方向，条目访问另有边界检查。索引属于该单位的主动防护数组，不能当成来袭弹药引用。",
+   "detailEn": "2.63.0.54 · A signed 32-bit index and an f32 world point. Both the send path and the local path use the same protection entry and point. The receiver reaches that same handler. An effect path builds a direction from the unit to the point. Entry access has its own bounds check. The index belongs to the unit’s active protection array and does not identify the incoming projectile."
   },
   {
    "code": "F122",
@@ -6333,9 +6345,15 @@
    "kind": "stub",
    "mask": null,
    "fields": [],
-   "status": "candidate",
+   "status": "associated",
    "alias": "ShotFailedApsWorking",
    "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "主动防护导致射击失败的提示",
+   "en": "Shot failed while active protection was working",
+   "detailZh": "2.63.0.54 · 无独立载荷。主动防护处理后另行解析通知对象，成功才走这条发送路径。接收端触发 HUD 事件，脚本提示持续 3 秒。不能用它推算拦截位置或认定必有配对的 F121。",
+   "detailEn": "2.63.0.54 · No separate payload. After active protection processing the sender attempts to resolve a notification recipient. The receiver triggers a HUD event with a three-second hint lifetime. This gives no interception position or guarantee of a paired F121.",
    "payloadEvidence54": [
     "no-write-seen"
    ]

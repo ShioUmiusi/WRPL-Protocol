@@ -255,8 +255,8 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F11A|W008 / R008|stream|—|associated · Grouped replay projectile state|
 |F11E|W105 / R105|0xfe|1=1 2=32 3=32 4=8 5=1 6=1 7=384|associated · Support unit activation and initial transform|
 |F11F|W028 / R027|0x2|1=1|associated · Stealth state request|
-|F120|W001 / R001|stub|no write found|candidate · UnitFriendlyFire|
-|F121|W070 / R070|0x6|1=32 2=96|hypothesis · Active protection system activation|
+|F120|W001 / R001|stub|no write found|associated · Friendly fire warning hint|
+|F121|W070 / R070|0x6|1=32 2=96|associated · Active protection entry and world position|
 |F122|W008 / R008|stream|—|associated · Terrain deformation cell update|
 |F123|W008 / R008|stream|—|candidate · TerraformData|
 |F124|W028 / R027|0x2|1=1|associated · Requested dozer blade state|
@@ -269,7 +269,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F12F|W008 / R008|stream|—|candidate · TerraformIntegrityCheckDataResponce|
 |F130|W001 / R001|stub|no write found|associated · Countermeasure trigger and smoke feedback|
 |F131|W011 / R020|0x2|1=32|associated · Current action bar selection|
-|F132|W001 / R001|stub|no write found|candidate · ShotFailedApsWorking|
+|F132|W001 / R001|stub|no write found|associated · Shot failed while active protection was working|
 |F133|W003 / R003|0x1e|1=48 2=1 3=1 4=32|associated · Unit-related explosion notification|
 |F134|W011 / R020|0x2|1=32|associated · Support aircraft change request slot|
 |F139|W028 / R027|0x2|1=1|associated · Ship primary and secondary trigger coupling|

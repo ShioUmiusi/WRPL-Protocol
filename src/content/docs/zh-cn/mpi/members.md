@@ -652,6 +652,14 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 字段 1 请求 stealthEnabled。通过单位条件后，正值计时门或状态相同会阻止切换。开启还要求 stealthCharge 为正，关闭没有此电量要求。只描述状态请求，不能据此推出其他玩家是否可见。
 
+### F120 · 友军误伤警告提示
+
+2.63.0.54 · 无独立载荷。触发友军误伤 HUD 警告，脚本提示持续 5 秒。该事件没有伤害量、受害者或处罚字段。
+
+### F121 · 主动防护条目与世界位置
+
+2.63.0.54 · 有符号 32 位索引和三分量 f32 世界位置。发送与本地直达路径使用同一防护条目和点，接收端进入相同处理器。效果路径先从单位到该点求方向，条目访问另有边界检查。索引属于该单位的主动防护数组，不能当成来袭弹药引用。
+
 ### F122 · 地形变形格点更新
 
 2.63.0.54 · 流首 u8 为 0 时直接读取正文。非零时先读压缩字节数和原始字节数（均为低组在前的无符号变长整数，均须小于 1 MiB），再解开 Zstd 数据。此发送路径在正文达到 256 字节时选择压缩。正文先读变长组数，每组包含地块号 u16 小端、变形量 q u8、变长格点数和逐点无符号变长差值。每组从零开始累计。地块越界时跳过应用。
@@ -687,6 +695,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F131 · 动作栏当前快捷动作
 
 2.63.0.54 · 字段 1 为 i32。selectActionBarAction 将快捷动作字符串转换为下表编号，未匹配返回 −1。满足载具条件且编号变化时才走该发送分支。接收端直接替换当前选择。选择不代表开火，表也不限制其他来源的值。
+
+### F132 · 主动防护导致射击失败的提示
+
+2.63.0.54 · 无独立载荷。主动防护处理后另行解析通知对象，成功才走这条发送路径。接收端触发 HUD 事件，脚本提示持续 3 秒。不能用它推算拦截位置或认定必有配对的 F121。
 
 ### F134 · 支援飞机切换请求的槽号
 
@@ -2736,6 +2748,38 @@ lo, hi = config.get('fuelExplosionRange', (3,10))
 rangePair = (lo * scale, hi * scale)
 hitPower = config.get('fuelExplosionHitPower',100) * scale
 armorPower = config.get('fuelExplosionArmorPower',5)
+```
+
+### F121
+
+主动防护条目与世界位置
+
+```text
+delta = worldPoint - unit.position
+d = norm(delta)
+direction = delta / d if d > f32(4e-19) else (0,0,0)
+if 0 <= index < len(aps.entries):
+    entry = aps.entries[index]
+```
+
+### F132
+
+主动防护导致射击失败的提示
+
+```text
+if hud and unit.flags & 0x100:
+    event = hudTable[190]  # hint:shot_failed_aps_working:show
+    lifeTime = 3.0
+```
+
+### F120
+
+友军误伤警告提示
+
+```text
+if hud and unit.flags & 0x100:
+    event = hudTable[149]  # hint:friendly_fire_warning
+    lifeTime = 5.0
 ```
 
 ### F12A
