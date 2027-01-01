@@ -292,7 +292,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F151|W001 / R001|stub|no write found|associated · Firework use event|
 |F152|W001 / R001|stub|no write found|associated · Firework sequence follow-up|
 |F153|W082 / R082|0x7e|1=8 2=16 3=16 4=16 5=32 6=1|unknown · Client message with unresolved purpose|
-|F154|W001 / R001|stub|no write found|unknown · Trigger for related-object container maintenance|
+|F154|W001 / R001|stub|no write found|associated · Shared submarine acoustic decoy and ship IRCM trigger|
 |F155|W108 / R108|0x6|1=32 2=S|associated · Strategy order queue snapshot for a slot|
 |F156|W033 / R033|0x2|1=S|associated · Unit damage visual state and offender reference|
 |F157|W035 / R035|0x3e|1=16 2=32 3=V 4=16 5=8|associated · Severe damage report|

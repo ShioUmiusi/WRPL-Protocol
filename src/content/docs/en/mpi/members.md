@@ -396,6 +396,10 @@ After object checks, isPeriscopeEnabled = bool(#1) AND periscopeCanBeEnabled. Bo
 
 2.63.0.54 · The positive-count branch of F151 invokes this sender. No extra payload. The receiver computes geometry from local data. This packet provides no coordinates and does not prove a visible effect.
 
+### F154 · Shared submarine acoustic decoy and ship IRCM trigger
+
+2.63.0.54 · Both ID_SUBMARINE_ACOUSTIC_DECOY and ID_IRCM_SWITCH_SHIP can submit this empty message. Both paths require a positive available count in the associated collection. The receiver selects a collection by object state and checks the count again. No action ID is carried. The message alone cannot distinguish the two inputs or confirm decoy creation or effective countermeasures.
+
 ### F155 · Strategy order queue snapshot for a slot
 
 2.63.0.54 · Field 1 is a 32-bit slot and field 2 carries the order queue. Both F14F insertion and F150 cleanup can trigger a snapshot. The identified producer looks for a matching object among four associated slots. The receiver checks the back-reference, slot bound and ownership. The slot is local to the owner.
@@ -529,10 +533,6 @@ A nonzero #1 selects −1 for a downstream argument. Otherwise the value comes f
 ### F153 · Client message with unresolved purpose
 
 2.63.0.54 · ClientOnlyMessage family. Read 8, 16, 16, 16, 32 and 1 bits in mask order. Zero initialization in the factory does not imply a constant payload.
-
-### F154 · Trigger for related-object container maintenance
-
-2.63.0.54 · The verified submission path has no additional payload. The receiver checks identity before maintaining a related container. The index in the neighboring F160 handler does not apply here.
 
 ### F160 · Set object flag by index
 
