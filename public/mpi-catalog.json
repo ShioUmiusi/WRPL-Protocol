@@ -224,9 +224,15 @@
      32
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "SemChangeAircraftRequest",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "更换载机及武器请求",
+   "en": "Aircraft and weapon change request",
+   "detailZh": "2.63.0.54 · 载机和武器请求路径及维修结果检查后的发送路径共用此构造器。诊断标识 SemChangeAircraftRequest。21 个表字段。第 10、11 项取自浮点寄存器，最后的 96 位块由连续 8 和 4 字节复制。尚不能把它命名为位置。请求本身不表示服务器已接受。",
+   "detailEn": "2.63.0.54 · The aircraft and weapon request path and the repair-result path share this sender. Its diagnostic identifies SemChangeAircraftRequest. There are 21 table fields. Fields 10 and 11 come from float registers. The last 96-bit block is copied in 8 and 4 byte pieces. Its meaning remains open. A request does not imply acceptance."
   },
   {
    "code": "B01E",
@@ -1114,9 +1120,15 @@
    "kind": "stream",
    "mask": null,
    "fields": [],
-   "status": "candidate",
+   "status": "associated",
    "alias": "UnitDesyncData",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "单位权威状态更新中的回传流",
+   "en": "Return stream during unit authority updates",
+   "detailZh": "2.63.0.54 · 载机、舰船等权威状态更新路径可提交暂存的非空位流。载机路径还受本地条件限制。下式为其中一段有限值检查，A 与 B 的单位待核。发送路径与跳过路径都可进入清空暂存长度的公共尾部。不能仅凭发送确认发生失同步。",
+   "detailEn": "2.63.0.54 · Aircraft and ship authority updates can submit a nonempty staging stream. The aircraft path has additional gates. The formula gives one test on finite local values A and B with unknown units. Send and skip paths can reach the same staging-length reset. A message alone does not establish desynchronization."
   },
   {
    "code": "B0B4",
@@ -1527,9 +1539,15 @@
      "S"
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "CloudsTracesData",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "探测更新中的单位对位表",
+   "en": "Unit pair bitset in detection updates",
+   "detailZh": "2.63.0.54 · 字段 1 是发送端取低 11 位的单位键 i。字段 2 为嵌套流。解包后按本地单位表容量限制位数。每个 j 跳过自身，按无序单位对索引读写一位。输入 1 清位，0 置位。越界不更新。这个对称表本身无法区分观察方向，不能直接当成最终可见列表或云层判定。",
+   "detailEn": "2.63.0.54 · Field 1 carries a low 11-bit unit key i. Field 2 is a nested stream. After unpacking, cap the bit count by the local unit table size. Skip self and update the unordered pair bit. Input 1 clears it and 0 sets it. Out-of-range pairs are skipped. The symmetric table alone cannot encode observer direction or establish final visibility or cloud occlusion."
   },
   {
    "code": "B12E",

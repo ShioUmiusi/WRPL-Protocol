@@ -48,6 +48,10 @@ This layout alone does not identify the event represented by F14B.
 
 2.63.0.54 · Position triple, u16 unit reference, u16 packed index and a projectile flag. Resolve the unit before selecting the gun with the high byte and a projectile entry in its active ammunition set with the low byte. The flag is copied to the new projectile. Its purpose remains open. The position feeds both creation position arguments. The high byte is signed for bounds checking.
 
+### B01D · Aircraft and weapon change request
+
+2.63.0.54 · The aircraft and weapon request path and the repair-result path share this sender. Its diagnostic identifies SemChangeAircraftRequest. There are 21 table fields. Fields 10 and 11 come from float registers. The last 96-bit block is copied in 8 and 4 byte pieces. Its meaning remains open. A request does not imply acceptance.
+
 ### B01E · Aircraft change result from host
 
 2.63.0.54 · Field 1 is resultReason u8. Zero means accepted. Only then are selection strings 2 and 3 and a 32-bit value 4 copied into pending state. Nonzero reasons still reach the result handler. String subtypes and the unit of field 4 remain open. The mask controls wire presence.
@@ -156,6 +160,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · The envelope carries a unit version check byte (u8), a 32-bit copy of atTick and a nested stream with a varint bit length rounded up for byte storage. Its CommonPhysPartialState prefix contains little-endian position (3×f64), orientation quaternion (4×f32), velocity (3×f64), atTick (i32), unitVersion (u8), then a control delta flag and an optional 7-bit delta. Two verified receivers update the cache only on successful decoding and a strictly newer signed inner tick. Continue at the exact bit cursor for derived data.
 
+### B0A8 · Return stream during unit authority updates
+
+2.63.0.54 · Aircraft and ship authority updates can submit a nonempty staging stream. The aircraft path has additional gates. The formula gives one test on finite local values A and B with unknown units. Send and skip paths can reach the same staging-length reset. A message alone does not establish desynchronization.
+
 ### B0B4 · Client module inventory report
 
 2.63.0.54 · The sender passes the message and its embedded stream to a shared helper in mode 1. This is a call argument. It does not establish a wire field. This path uses a fresh process module inventory. The shared sender writes a 32-bit digest, an unsigned low-seven-bit-first length, text bytes and the length-prefixed five-byte string win64. The length prefix uses the low 16 bits while the body uses the original length. Dynamic keys and receiver use remain unresolved.
@@ -199,6 +207,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 ### B107 · AC client queue message
 
 2.63.0.54 · Direct send and drain paths of the AC client-to-server queue use the same message ID. Field 1 is a nested stream and field 2 is a byte from the queue entry. The byte enum and inner contents remain opaque.
+
+### B11D · Unit pair bitset in detection updates
+
+2.63.0.54 · Field 1 carries a low 11-bit unit key i. Field 2 is a nested stream. After unpacking, cap the bit count by the local unit table size. Skip self and update the unordered pair bit. Input 1 clears it and 0 sets it. Out-of-range pairs are skipped. The symmetric table alone cannot encode observer direction or establish final visibility or cloud occlusion.
 
 ### B12E · Terrain height comparison request
 
@@ -3215,6 +3227,37 @@ Console command text
 
 ```text
 displayText = text if text is not None else ""
+```
+
+### B01D
+
+Aircraft and weapon change request
+
+```text
+field20 = sourceBytes[0:8] + sourceBytes[8:12]
+```
+
+### B0A8
+
+Return stream during unit authority updates
+
+```text
+if eligible and bitLength and abs(A) < f32(0.5 * B):
+    submitNested(staged)
+if stagedExists: lengthWord &= 0x80000000
+```
+
+### B11D
+
+Unit pair bitset in detection updates
+
+```text
+for j in range(min(unpackedBits, unitCount)):
+    if i == j: continue
+    lo, hi = sorted((i, j))
+    index = hi * (hi - 1) // 2 + lo
+    if index < pairCapacity:
+        pairs[index] = 1 - inputBit[j]
 ```
 
 ### F12A

@@ -65,6 +65,7 @@ from mpi_field_links import apply
 apply(entries,facts,nested)
 links=read('definitions/mpi-field-evidence.json')
 omissions=read('definitions/mpi-omission.json')
+diffs=read('definitions/mpi-differential.json')
 out=[];seen=set()
 for a in entries:
  k=a['code'];kind=a['kind'];fields=[]
@@ -92,10 +93,13 @@ for a in entries:
     f['decode']='null if q==65535 else resolve(q>>11,q&2047)'
     if not f['role']:f['role']='objectReference'
     if not f['encode']:f['encode']='u16'
+   diff=diffs.pop(identity)
+   assert (diff['width'],diff['mask'])==(w,a['mask'])
+   f['differential']=diff
    fields.append(f)
  elif k in nested:fields=nested[k]
  out.append(dict(**{q:a.get(q) for q in ['code','kind','status','writer','reader','mask','zh','en','detailZh','detailEn']},scope='table' if kind=='table' else 'partial' if fields else 'unsegmented',fields=fields))
-assert not omissions and not links and seen==set(facts)
+assert not diffs and not omissions and not links and seen==set(facts)
 emit('public/mpi-field-audit.json',json.dumps(out,ensure_ascii=False,indent=1)+'\n')
 for lang in ['en','zh-cn']:
  def tr(z,e):return z if lang=='zh-cn' else e
@@ -115,12 +119,19 @@ for lang in ['en','zh-cn']:
  for a in out:
   items=[str(f['id'])+'='+str(f['role'] or '?') for f in a['fields'] if f['role'] or f['encode'] or f['decode']]
   if items:lines.append('- '+a['code']+' ('+a['status']+') · `'+', '.join(items)+'`')
- lines+=['',tr('## 字段证据与计算','## Field evidence and calculations'),'',tr('JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入组，R 是独立读取分支，A 是处理器字段流，P 是提交链上的同偏移写入候选。W/R/A 来自 2.63.0.50，P 来自 2.63.0.54，需匹配整组原语。P 不能单独证明赋值生效。位宽和原始位读写不代表已知物理单位或量化。','JSON keys combine ID, writer, reader and field number. W denotes a write group, R a direct reader case, A a handler trace and P a candidate store on a submit path. W/R/A use 2.63.0.50. P uses 2.63.0.54 and requires matching primitive signatures. P alone cannot establish the reaching value. Raw bit transfers do not establish units or quantization.'),'',tr('| 字段 | 用途 | 证据 | 编码 → 解码 | 生效条件或效果 | 初始字节 |','| Field | Role | Evidence | Encode → decode | Gate or effect | Initial bytes |'),'|---|---|---|---|---|---|']
+ lines+=['',tr('## 处理器单字段测试','## Single-field handler tests'),'',
+ tr('从分派入口执行时，只改动一个字段，比较两次指令轨迹。对象和全局量使用测试值。读取器的缺位测试另列。JSON 中 sharedLoad 表示静态索引与入口轨迹命中同一读取指令。checks 列出额外断言，不代表整个公式或所有条件均已验证。','Change one field at a time and compare handler traces with synthetic objects and globals. Reader omission tests are separate. In JSON, sharedLoad identifies a load seen in both static and dispatch traces. The checks list identifies specific assertions, without implying every condition or formula was validated.'),'',
+ tr('入口表示从分派函数实际读到该字段。局部表示从候选读取指令单独执行，未证明入口可达。未读表示入口路径提前结束、被条件挡住或传递地址后停止。无入口表示尚未定位处理器。','Dispatch means the field was read from the handler entry. Local means a separate load-site test without proof of reachability. Unread includes early returns, unmet conditions and calls that pass an address without reading it. No entry means the handler is unresolved.'),'',
+ tr('差异标记包括写入轨迹、分支、算术或位运算，以及调用现场。调用现场含寄存器和栈快照，不能单凭变化认定产生了脚本事件。未知调用处停止。F114 的 atan2 使用替代函数。F0C8 的模拟在提交前停止，未发送消息。','Differences cover writes, branches, arithmetic or bit operations and call snapshots. A changed register or stack snapshot does not establish script execution. Probes stop at unknown calls. F114 uses a substitute atan2. F0C8 stops before submission and sends nothing.')]
+ lines+=['',tr('## 字段证据与计算','## Field evidence and calculations'),'',tr('JSON 身份键由编号、写入器、读取器及字段号组成。W 是写入组，R 是独立读取分支，A 是处理器字段流，P 是提交链上的同偏移写入候选。W/R/A 来自 2.63.0.50，P 来自 2.63.0.54，需匹配整组原语。P 不能单独证明赋值生效。位宽和原始位读写不代表已知物理单位或量化。','JSON keys combine ID, writer, reader and field number. W denotes a write group, R a direct reader case, A a handler trace and P a candidate store on a submit path. W/R/A use 2.63.0.50. P uses 2.63.0.54 and requires matching primitive signatures. P alone cannot establish the reaching value. Raw bit transfers do not establish units or quantization.'),'',tr('| 字段 | 用途 | 证据 | 编码 → 解码 | 生效条件或效果 | 初始字节 | 处理路径与差异 |','| Field | Role | Evidence | Encode → decode | Gate or effect | Initial bytes | Probe and differences |'),'|---|---|---|---|---|---|---|']
  for a in out:
   if a['kind']!='table':continue
   for f in a['fields']:
    ev=f['evidence']
    flags=''.join(l for l,x in zip('WRAP',['writerGroup','readerCase','argumentTrace','producerTrace']) if ev[x])
-   cells=[a['code']+' #'+str(f['id']),f['role'] or '?',flags,(f['encode'] or '?')+' → '+(f['decode'] or '?'),' · '.join(str(f[k]) for k in ['consumerGate','effect','scriptUse'] if f.get(k)) or '—',f['factoryBytesLE'] or '?']
+   probe=f['differential']
+   terms={'dispatch':'入口','local':'局部','gated':'未读','no entry':'无入口','write':'写入','math':'运算','branch':'分支','calls':'调用现场'}
+   evidence=' · '.join(tr(terms[x], 'unread' if x=='gated' else x) for x in [probe['scope'],*probe['changes']])
+   cells=[a['code']+' #'+str(f['id']),f['role'] or '?',flags,(f['encode'] or '?')+' → '+(f['decode'] or '?'),' · '.join(str(f[k]) for k in ['consumerGate','effect','scriptUse'] if f.get(k)) or '—',f['factoryBytesLE'] or '?',evidence]
    lines.append('| '+' | '.join(c.replace('|','&#124;').replace('<','&lt;') for c in cells)+' |')
  emit('src/content/docs/'+lang+'/mpi/field-audit.md','\n'.join(lines)+'\n')

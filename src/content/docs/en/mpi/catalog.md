@@ -23,7 +23,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B00D|W122 / R122|custom|B → 1 → 1 → B?|associated · Player results processing|
 |B00E|W001 / R001|stub|direct / helper / buffer handoff|associated · Replicated object batch|
 |B013|W056 / R056|0x1e|1=96 2=16 3=16 4=1|associated · Airburst projectile reconstruction|
-|B01D|W083 / R083|0x3ffffe|1=T 2=T 3=B 4=T 5=B 6=8 7=S 8=32 9=32 10=32 11=32 12=1 13=32 14=16 15=1 16=1 17=T 18=T 19=32 20=96 21=32|candidate · SemChangeAircraftRequest|
+|B01D|W083 / R083|0x3ffffe|1=T 2=T 3=B 4=T 5=B 6=8 7=S 8=32 9=32 10=32 11=32 12=1 13=32 14=16 15=1 16=1 17=T 18=T 19=32 20=96 21=32|associated · Aircraft and weapon change request|
 |B01E|W084 / R084|0x1e|1=8 2=T 3=T 4=32|associated · Aircraft change result from host|
 |B02C|W046 / R046|0x6|1=32 2=1|associated · Mission time scale and trigger clock|
 |B03D|W095 / R095|0x3fe|1=8 2=8 3=32 4=32 5=32 6=16 7=32 8=32 9=V|associated · Score and reward notification|
@@ -55,7 +55,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B098|W096 / R096|0x1fe|1=32 2=32 3=V 4=32 5=1 6=32 7=1 8=32|associated · Respawn information and slot refresh|
 |B0A2|W001 / R001|stub|no write found|associated · Request respawn base resynchronization|
 |B0A3|W019 / R014|custom|8 → 32 → S|associated · Partial unit physics snapshot|
-|B0A8|W008 / R008|stream|—|candidate · UnitDesyncData|
+|B0A8|W008 / R008|stream|—|associated · Return stream during unit authority updates|
 |B0B4|W001 / R001|stub|delegated|associated · Client module inventory report|
 |B0B7|W038 / R037|custom|32 → 32 → 1 → 32 → 32 → 32 → 32 → 32 → S|associated · Host player ES update|
 |B0BA|W001 / R001|stub|delegated|associated · Client module inventory baseline|
@@ -72,7 +72,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |B106|W042 / R042|0x6|1=S 2=8|unknown · Mode-gated nested byte stream|
 |B107|W042 / R042|0x6|1=S 2=8|associated · AC client queue message|
 |B10B|W043 / R043|0x6|1=T 2=8|associated · Session kick reason and message|
-|B11D|W081 / R081|0x6|1=16 2=S|candidate · CloudsTracesData|
+|B11D|W081 / R081|0x6|1=16 2=S|associated · Unit pair bitset in detection updates|
 |B12E|W001 / R001|stub|unresolved|associated · Terrain height comparison request|
 |B13F|W001 / R001|stub|no write found|associated · Tracked mine detonation request|
 |B145|W017 / R012|custom|8 → S|associated · Human control state|
