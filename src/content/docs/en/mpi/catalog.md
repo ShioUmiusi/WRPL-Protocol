@@ -2,7 +2,7 @@
 title: Static MPI type catalog
 ---
 
-Look up hexadecimal IDs from construction paths in client 2.63.0.50, including types without replay validation. Locate the ID using the [object reference rules](../encoding/) and compare the [replay index](../../reference/mpi-index/). [Download JSON](/WRPL-Protocol/mpi-catalog.json).
+Look up hexadecimal IDs from construction paths in client 2.63.0.50, including types without replay validation. Locate the ID using the [object reference rules](../encoding/) and compare the [replay index](../../reference/mpi-index/). [Field audit](../field-audit/) · [Download JSON](/WRPL-Protocol/mpi-catalog.json).
 
 **Reading a row** — W/R identify shared writer and reader functions within this catalog build. The mask is the integer constructed by the writer. For table messages, read a little-endian u16 table offset and a ULEB128 mask, then visit set bits in ascending order. Entries show field number=width in bits. For example, F13A has mask 0xC and only fields #2 and #3, totaling 24 data bits. Use the packet width table for actual sizes. V, S, T, B and E identify distinct codec pairs with no implied fixed width. D043 uses E for a 16- or 24-bit object reference.
 
@@ -136,7 +136,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F04F|W007 / R007|0xe|1=8 2=8 3=32|associated · Damage fragment version check|
 |F050|W001 / R001|stub|no write found|associated · Unit bailout handling|
 |F052|W094 / R094|0x1e|1=8 2=16 3=16 4=16|associated · Weapon slot azimuth and elevation|
-|F053|W001 / R001|stub|unresolved|candidate · UnitRequestRearm|
+|F053|W001 / R001|stub|unresolved|associated · Unit resupply notification request|
 |F054|W001 / R001|stub|no write found|associated · Unit resupply notification|
 |F055|W029 / R028|0x6|1=1 2=1|associated · Mission outcomes by team|
 |F056|W010 / R010|0x7e|1=16 2=32 3=V 4=16 5=8 6=8|associated · Critical hit report|
@@ -161,7 +161,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F07E|W025 / R023|0x2|1=8|associated · Aircraft radio speech request|
 |F07F|W085 / R085|0xe|1=16 2=96 3=32|associated · Target selection and view update|
 |F082|W016 / R026|0x1e|1=32 2=64 3=96 4=64|associated · Unit damage effect parameters|
-|F08F|W087 / R086|0x1e|1=96 2=128 3=32 4=32|candidate · UnitAttachEffectRelative|
+|F08F|W087 / R086|0x1e|1=96 2=128 3=32 4=32|associated · Indexed unit transform registration|
 |F091|W012 / R011|0x6|1=32 2=32|candidate · GmCutPartResponse|
 |F092|W001 / R001|stub|no write found|associated · Base destroyed|
 |F093|W076 / R076|0x1fe|1=16 2=32 3=96 4=128 5=96 6=8 7=1 8=1|associated · Unit version resynchronization|
@@ -210,7 +210,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0D5|W046 / R046|0x6|1=32 2=1|associated · Gunner and ship CIWS modes|
 |F0D6|W024 / R022|0xe|1=8 2=8 3=16|associated · Ground weapon start fire with a travel limit|
 |F0D7|W072 / R072|0x77e|1=96 2=32 3=8 4=8 5=32 6=8 8=8 9=32 10=32|associated · Hit position indicator and two-object branch|
-|F0D8|W073 / R073|0xe|1=96 2=32 3=8|candidate · HudMarkMapSquare|
+|F0D8|W073 / R073|0xe|1=96 2=32 3=8|associated · Map cell scalar enqueue|
 |F0DB|W008 / R008|stream|—|associated · Batch of weapon positions|
 |F0DD|W011 / R020|0x2|1=32|associated · Ground vehicle trigger selection request|
 |F0DF|W009 / R009|0x1e|1=B 2=B 3=32 4=1|associated · Weather and skylight parameter synchronization|

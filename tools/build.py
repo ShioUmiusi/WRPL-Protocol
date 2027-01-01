@@ -81,3 +81,5 @@ def build():
 
 if __name__ == "__main__":
     build()
+    import runpy
+    runpy.run_path(str(ROOT / "tools/mpi_field_audit.py"), run_name="__main__")

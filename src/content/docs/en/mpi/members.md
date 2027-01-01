@@ -360,6 +360,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 
 2.63.0.54 · #1 unit version, #2 unsigned slot index requiring a valid table and index below count. #3 azimuth and #4 elevation are signed 16-bit values in 1/64 degree steps. The caller supplies 0 (diagnostic label Amaranth) outside the payload. Receipt caches both values and sets a timer to 0.5. A set D041 flag for this slot skips cache reload on the verified update path. Actual barrel alignment is not guaranteed.
 
+### F053 · Unit resupply notification request
+
+2.63.0.54 · An envelope discriminator of 255 enters the F054 resupply notification builder. This byte is outside the request payload. Neither an ammunition delta nor successful resupply follows from the request.
+
 ### F055 · Mission outcomes by team
 
 2.63.0.54 · Bit one is success for team 1 and bit two is success for team 2. The ordinary path converts a failure input to complementary bits. Another path emits two zeros. The receiver selects by team, so the first bit alone does not identify a local victory.
@@ -415,6 +419,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 ### F082 · Unit damage effect parameters
 
 2.63.0.54 · One unitDamage path sends countEffects (signed 32-bit, script default 1), delay (two f32), offset (three f32) and radiusOffset (two f32), in order. doExplosion is a separate local argument. The receiver copies the four fields and requires a positive count to continue generation. The sender time estimate is not another field.
+
+### F08F · Indexed unit transform registration
+
+2.63.0.54 · An aircraft explosion path emits this message. Field 1 is translation and 2 is a quaternion. All zero components select the identity basis. A negative signed index in 3 skips registration. This sender writes 1.0 in 4. Its use is unresolved.
 
 ### F092 · Base destroyed
 
@@ -555,6 +563,10 @@ Both fields are one bit. After mode and mission checks, add one to #2 to obtain 
 ### F0D7 · Hit position indicator and two-object branch
 
 2.63.0.54 · One producer adds the three components returned by the native unit__invulnerabilityOffset lookup to a unit vector component by component and writes three f32 values in #1. This does not establish a protection toggle. Field 4 selects the indicator jitter range. Field 5 is passed as f32. When field 8 is 7, fields 9 and 10 resolve two objects. The first must pass validity checks. The second may be null. Other types pass the point to the marker handler.
+
+### F0D8 · Map cell scalar enqueue
+
+2.63.0.54 · After entry checks, skip a matching local discriminator in field 3. Project x and z of field 1 onto the map and enqueue the float in 2 with the cell. Missing map parameters or a zero step select the origin cell. Formula assumes finite values in conversion range. Scalar unit and discriminator enum remain open.
 
 ### F0DD · Ground vehicle trigger selection request
 
@@ -3022,6 +3034,36 @@ elif not eligible(driver):
     driver.timer = localDuration()
 elif not eligible(gunner):
     gunner.timer = localDuration()
+```
+
+### F053
+
+Unit resupply notification request
+
+```text
+if envelope.discriminator == 255: enter_F054_builder()
+```
+
+### F08F
+
+Indexed unit transform registration
+
+```text
+basis = identity if all_zero(q) else quaternion_basis(q)
+if index >= 0: register_transform(basis, translation, index)
+```
+
+### F0D8
+
+Map cell scalar enqueue
+
+```text
+if tag != localTag:
+    i = j = 0
+    if mapReady and dx != 0 and dz != 0:
+        i = max(0, trunc(f32(f32(x - originX) / dx)))
+        j = max(0, trunc(f32(f32(originZ - z) / dz)))
+    enqueue(i, j, scalar)
 ```
 
 ### F12A

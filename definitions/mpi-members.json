@@ -2147,5 +2147,32 @@
     "en": "Driver and gunner replacement timer request",
     "detailZh": "2.63.0.54 · 一位请求。通过单位和乘员状态检查后，零将驾驶员及炮手的计时均置为 −1。一按岗位状态选择驾驶员或炮手计时，也可能不改动。下式中 A、B 是两个原始状态字节。写入值由本地倍率与乘员参数计算，消息没有岗位编号或时长。",
     "detailEn": "2.63.0.54 · One request bit. After unit and crew checks, zero sets both driver and gunner timers to −1. One selects a timer by slot state and may leave both unchanged. A and B below are raw status bytes. A local multiplier and crew parameters determine the value. No role number or duration is transmitted."
+  },
+  "F053": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "单位补给通知请求",
+    "en": "Unit resupply notification request",
+    "detailZh": "2.63.0.54 · 信封判别字节为 255 时进入 F054 补给通知构造路径。该字节不属于请求载荷。无法据此推断弹药增量或补给成功。",
+    "detailEn": "2.63.0.54 · An envelope discriminator of 255 enters the F054 resupply notification builder. This byte is outside the request payload. Neither an ammunition delta nor successful resupply follows from the request."
+  },
+  "F08F": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "单位变换与索引登记",
+    "en": "Indexed unit transform registration",
+    "detailZh": "2.63.0.54 · 航空爆炸处理路径可发送此项。字段 1 为三轴平移，2 为四元数，全零时使用单位基。3 为有符号索引，负数跳过登记。4 在该发送路径写入 1.0，消费含义待核。",
+    "detailEn": "2.63.0.54 · An aircraft explosion path emits this message. Field 1 is translation and 2 is a quaternion. All zero components select the identity basis. A negative signed index in 3 skips registration. This sender writes 1.0 in 4. Its use is unresolved."
+  },
+  "F0D8": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "地图格点标量入队",
+    "en": "Map cell scalar enqueue",
+    "detailZh": "2.63.0.54 · 通过前置检查后，字段 3 与本地判别字节相等则跳过。字段 1 的 x、z 投影到地图，字段 2 的浮点数随格点入队。地图参数不可用或步长为零时使用原点格。下式针对有限且转换不溢出的值。标量单位与判别枚举待核。",
+    "detailEn": "2.63.0.54 · After entry checks, skip a matching local discriminator in field 3. Project x and z of field 1 onto the map and enqueue the float in 2 with the cell. Missing map parameters or a zero step select the origin cell. Formula assumes finite values in conversion range. Scalar unit and discriminator enum remain open."
   }
 }
