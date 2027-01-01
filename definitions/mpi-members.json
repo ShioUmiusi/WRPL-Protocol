@@ -877,12 +877,12 @@
     "nativeMembers": []
   },
   "F160": {
-    "group": "unknown",
-    "zh": "按索引置对象标志",
-    "en": "Set object flag by index",
-    "detailZh": "2.63.0.54 · u32 索引。接口存在、对象解析成功并通过谓词才置位。与 F16D 共用编码器，数值解释不同。",
-    "detailEn": "2.63.0.54 · A u32 index. Requires an available interface, a resolved object and a successful predicate. The same codec carries a different value type in F16D.",
-    "status": "unknown",
+    "group": "unit",
+    "zh": "舰船电子战 · 按索引标记受抑制投射物",
+    "en": "Ship electronic warfare · mark a projectile for suppression",
+    "detailZh": "2.63.0.54 · u32 投射物对象索引。接收舰船须有电子战接口且 isElectronicWarfareActive 为真。解析对象并通过引用、双方属性、类型及空间检查后，将投射物侧标志置为 1。该标志也可由其他状态同步路径写入。F15B 更新舰船状态，F160 指明作用对象。不能仅凭这条消息判定导弹已脱锁或被摧毁。",
+    "detailEn": "2.63.0.54 · A u32 projectile object index. The receiving ship needs an electronic warfare interface and an active isElectronicWarfareActive flag. After object resolution and reference, unit attribute, type and range checks, the receiver sets a projectile flag to one. Other state synchronization paths can also write it. F15B updates ship state and F160 identifies the affected object. Lock loss or destruction cannot be inferred from this message alone.",
+    "status": "associated",
     "nativeMembers": []
   },
   "B001": {

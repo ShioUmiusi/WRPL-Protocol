@@ -302,7 +302,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F15D|W025 / R023|0x2|1=8|associated · Fuse mode index|
 |F15E|W012 / R011|0x6|1=32 2=32|associated · Ship critical event and crew loss delta|
 |F15F|W119 / R119|0xe|1=16 2=S 3=16|associated · Projectile hit and explosion replay snapshot|
-|F160|W011 / R020|0x2|1=32|unknown · Set object flag by index|
+|F160|W011 / R020|0x2|1=32|associated · Ship electronic warfare · mark a projectile for suppression|
 |F161|W001 / R001|stub|no write found|associated · Set rearm group flags|
 |F162|W028 / R027|0x2|1=1|associated · Ship hit feedback · ricochet or non-penetration|
 |F163|W028 / R027|0x2|1=1|associated · Press-to-rearm hint visibility|

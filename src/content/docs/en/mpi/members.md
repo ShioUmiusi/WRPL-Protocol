@@ -464,6 +464,10 @@ Sign-extend #1 as i8 and accept 0 through 3. fuseModeIndex starts at 0. Skip unc
 
 2.63.0.54 · The full mask carries a u16 handle, a nested stream and another u16 handle. The handler can emit D0FE. This producer uses snapshot version 10. Both references may resolve to null. The receiver can supplement identity data and re-encode the stream. Failed gates suppress D0FE. Both projectile impact and explosion processing can populate the pending record. This path requires a nonzero record key matching the callback key and clears it after the handler returns. The snapshot alone gives neither a kill count nor a damage amount.
 
+### F160 · Ship electronic warfare · mark a projectile for suppression
+
+2.63.0.54 · A u32 projectile object index. The receiving ship needs an electronic warfare interface and an active isElectronicWarfareActive flag. After object resolution and reference, unit attribute, type and range checks, the receiver sets a projectile flag to one. Other state synchronization paths can also write it. F15B updates ship state and F160 identifies the affected object. Lock loss or destruction cannot be inferred from this message alone.
+
 ### F161 · Set rearm group flags
 
 2.63.0.54 · After a unit state check the receiver sets all 29 group flags to one. The group count is local. No array of flags travels on the wire.
@@ -577,10 +581,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 ### F153 · Client message with unresolved purpose
 
 2.63.0.54 · ClientOnlyMessage family. Read 8, 16, 16, 16, 32 and 1 bits in mask order. Zero initialization in the factory does not imply a constant payload.
-
-### F160 · Set object flag by index
-
-2.63.0.54 · A u32 index. Requires an available interface, a resolved object and a successful predicate. The same codec carries a different value type in F16D.
 
 ## Calculation rules
 
@@ -1419,6 +1419,15 @@ Receiver-derived HUD category. The group time check does not apply to the first 
 hudType = 8 - bit
 label = {7: "ship_ricochet", 8: "ship_nonpenetration"}[hudType]
 timeGate = newGroup or now - lastTime > interval
+```
+
+### F160
+
+Spatial condition for finite coordinates. K is the comparison parameter supplied by the EW interface, in squared distance units. Equality fails the check.
+
+```text
+dx, dy, dz = projectilePosition - shipPosition
+inRange = dx*dx + dy*dy + dz*dz < 4*K
 ```
 
 ### F12A
