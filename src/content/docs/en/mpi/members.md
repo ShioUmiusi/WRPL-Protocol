@@ -432,6 +432,10 @@ No additional payload. After object checks and a matching record, healingCrewPar
 
 #1 is a u8 record index. #2 is a nested bitstream read in 16-bit increments. Successful reads sign-extend i16 to i32. The receiving object supplies the loop bound. 2.63.0.54 · After a successful −1, fill remaining positions with −1 without further reads. A failed read skips the current position. The record selection domain is shared with F0BF. raceRangeEnable can generate the sequence via setRangeEnabled. Entries cannot be treated as simple enable flags.
 
+### F0F0 · Time fuse distance setting
+
+2.63.0.54 · Field 1 is an f32 distance in metres. For each eligible weapon the current ammunition supplies timeFuseDistanceError (default −1) and timeFuseDistanceOffset (default 0). Negative steps skip the weapon. Zero applies the offset alone. Positive steps use truncation toward zero after adding the offset and half a step and dividing. One PGZ 625 configuration has step 5 and offset −15, so 1003 yields 990. Storage and change notification are separate.
+
 ### F0FA · Conditional rewrite of the refueling summary flag
 
 2.63.0.54 · No extra payload. A local flag must already equal one, with additional checks. The handler writes one again. The same flag contributes to the F0F9 condition and F077 bit 2. This path cannot switch zero to one or establish a fuel increment.
@@ -439,6 +443,10 @@ No additional payload. After object checks and a matching record, healingCrewPar
 ### F0FB · Ship single-shot request with turret grouping
 
 2.63.0.54 · The bit comes from the ship option USEROPT_SINGLE_SHOT_BY_TURRET (singleShotByTurret). After state checks and weapon selection, the receiver can issue F01A. A set bit requests the selected trigger group and a clear bit specifies a member. No target, ammunition type or actual shot count is encoded.
+
+### F0FD · Alternate rate of fire
+
+2.63.0.54 · Field 1 requests isAlternativeShotFreq. Only matching weapons with positive alternativeShotFreq enter the switch. The configuration defaults here for shotFreq, alternativeShotFreq and bulletsCluster are 100, −1 and 0. After a frequency change is accepted the interval is in seconds. For cannon2a42 the values 9.1, 5 and 1 give about 0.110 and 0.200 seconds.
 
 ### F0FF · Ship steam effect state
 
@@ -459,6 +467,10 @@ No additional payload. After object checks and a matching record, healingCrewPar
 ### F108 · IR projector switch
 
 #1 requests irProjectorEnabled in one bit, initially false. Unit and availability checks apply. Unchanged values skip notification. One sender inverts the old value, while the receiver assigns the transmitted value.
+
+### F10A · Night vision mode change
+
+2.63.0.54 · Two i32 values hold the requested and previous mode indices. −1 turns the mode off. Updating curNightVisionMode requires range and availability checks with a separate off path. Slot flags then use range checks alone, so even a rejected selection can mark a slot. Equal valid indices end at 1.
 
 ### F10C · Visual torpedo reconstruction
 
@@ -492,9 +504,17 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 
 #1 is a 32-bit input. This handler maps only 2 to MISSION_STATUS_SUCCESS and all other inputs to MISSION_STATUS_FAIL. A direct enum cast would be incorrect. Skip the update if unchanged.
 
+### F119 · Raise or lower optics
+
+2.63.0.54 · Field 1 is the desired state. This sender requires a nonnegative device index and negates the current state. An eligible receiver assigns isOpticRaised directly. Repeated equal values do not invert it.
+
 ### F11E · Support unit activation and initial transform
 
 2.63.0.54 · Support aircraft and unmanned ground vehicle start actions can share this message. A verified constructor sets #1=0, #2 to a 32-bit slot selector, #3=−1 and #4=0. Fields #5 and #6 are one bit each. Field #7 holds twelve f32 values. Nonzero #4 selects another handler. With #4 zero and object checks satisfied, #5 can select insertion or removal of a type-4 record. The separate purpose of #6 remains open. No shortcut ID is encoded.
+
+### F11F · Stealth state request
+
+2.63.0.54 · Field 1 requests stealthEnabled. After the unit gate, a positive timer or an unchanged state blocks switching. Enabling also requires positive stealthCharge. Disabling has no charge requirement. This request does not establish visibility to other players.
 
 ### F122 · Terrain deformation cell update
 
@@ -1953,6 +1973,68 @@ Request extinguishing help
 outgoing = not isNeedExtinguishHelp
 if eligible:
     isNeedExtinguishHelp = receivedBit
+```
+
+### F0F0
+
+Time fuse distance setting
+
+```text
+from struct import pack, unpack
+def f32(x):
+    return unpack('<f', pack('<f', x))[0]
+def fuse(distance, step=-1, offset=0):
+    step = f32(step)
+    if step < 0:
+        return None  # skip
+    d = f32(f32(distance) + f32(offset))
+    if step == 0:
+        return d
+    q = int(f32(f32(d + f32(step*0.5)) / step))
+    return f32(q * step)
+```
+
+### F0FD
+
+Alternate rate of fire
+
+```text
+if alternativeShotFreq > 0:
+    frequency = alternativeShotFreq if requested else shotFreq
+    interval = bulletsCluster / max(0.001, frequency)
+```
+
+### F10A
+
+Night vision mode change
+
+```text
+if new == -1 or (0 <= new < count and available(new)):
+    curNightVisionMode = new
+if 0 <= old < count:
+    marked[old] = 0
+if 0 <= new < count:
+    marked[new] = 1
+```
+
+### F119
+
+Raise or lower optics
+
+```text
+outgoing = not isOpticRaised
+if eligible:
+    isOpticRaised = receivedBit
+```
+
+### F11F
+
+Stealth state request
+
+```text
+if eligible and timer <= 0 and requested != stealthEnabled:
+    if not requested or stealthCharge > 0:
+        stealthEnabled = requested
 ```
 
 ### F12A

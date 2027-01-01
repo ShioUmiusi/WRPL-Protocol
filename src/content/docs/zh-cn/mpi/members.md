@@ -432,6 +432,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 #1 为 u8 记录索引。#2 为嵌套位流，读取操作每次消费 16 位，成功时将 i16 符号扩展为 i32。接收对象提供循环上限。 2.63.0.54 · 成功读到 −1 后余下位置也填 −1，不再读取。读取失败则跳过当前位置。记录索引与 F0BF 共用选择域。 raceRangeEnable 经 setRangeEnabled 路径可生成该序列。不能把数组项直接当作启用布尔值。
 
+### F0F0 · 定时引信距离设置
+
+2.63.0.54 · 字段 1 为 f32 距离，单位米。接收端按合格武器的当前弹种读取 timeFuseDistanceError（默认 −1）和 timeFuseDistanceOffset（默认 0）。负步长跳过该武器，零步长只加偏移。正步长先加偏移与半步，再除以步长并向零截断。例：PGZ 625 的一组配置步长 5、偏移 −15，输入 1003 得到 990。实际写回和变化通知分别计算。
+
 ### F0FA · 加油汇总标志的条件重写
 
 2.63.0.54 · 无附加载荷。该路径要求本地标志原本为 1，另有状态条件。通过后重新写 1。同一标志参与 F0F9 条件及 F077 的 bit2。不能靠此消息把 0 变为 1，不能推断燃油增量。
@@ -439,6 +443,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F0FB · 舰船单发请求的按炮塔选项
 
 2.63.0.54 · 一位载荷来自舰船设置 USEROPT_SINGLE_SHOT_BY_TURRET（singleShotByTurret）。接收端通过对象状态检查并选出候选武器后，可继续生成 F01A。置位时请求所选触发组，清零时指定组内成员。报文不携带目标、弹种或实际发射数。
+
+### F0FD · 切换备用射速
+
+2.63.0.54 · 字段 1 为期望的 isAlternativeShotFreq。只有 alternativeShotFreq 为正的匹配武器进入切换。shotFreq、alternativeShotFreq 和 bulletsCluster 的此处配置默认值依次为 100、−1、0。接受频率更新后按下式得到发射间隔（秒）。例如 cannon2a42 的 9.1、5、1 对应约 0.110 秒和 0.200 秒。
 
 ### F0FF · 舰船蒸汽特效状态
 
@@ -459,6 +467,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 ### F108 · 红外投射器开关
 
 #1 是一位请求，写入 irProjectorEnabled，初始为假。接收端先检查单位状态和可用性，值未改变时跳过通知。一条发送路径将旧值取反，接收端按收到的值赋值。
+
+### F10A · 夜视模式切换
+
+2.63.0.54 · 两个 i32 依次是请求模式和先前模式。−1 关闭。更新 curNightVisionMode 需要索引及可用性检查，关闭路径单独处理。随后只按索引范围清除旧槽标志、设置新槽标志，即使可用性检查失败也可能设置新槽标志。相同有效索引最终为 1。
 
 ### F10C · 鱼雷可视对象重建
 
@@ -492,9 +504,17 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 #1 是 32 位输入。在该处理分支中，仅 2 映射到 MISSION_STATUS_SUCCESS，其他值映射到 MISSION_STATUS_FAIL。不能按枚举直接强制转换。状态相同则跳过更新。
 
+### F119 · 升降光学装置
+
+2.63.0.54 · 字段 1 是目标状态。该发送分支要求装置索引非负，并取当前值的反值。接收端通过单位条件后直接设置 isOpticRaised，重复同值不会反转。
+
 ### F11E · 支援单位启动与初始变换
 
 2.63.0.54 · 支援飞机与无人地面载具等启动入口可共用此消息。已核实的构造路径写 #1=0、#2 为 32 位槽选择值、#3=−1、#4=0、#5 和 #6 各一位、#7 为 12 个 f32。#4 非零走另一路径。#4 为零时，满足对象条件后，#5 可控制追加或移除类型 4 记录。#6 另行传入，具体用途未定。消息不含按键编号。
+
+### F11F · 隐身状态请求
+
+2.63.0.54 · 字段 1 请求 stealthEnabled。通过单位条件后，正值计时门或状态相同会阻止切换。开启还要求 stealthCharge 为正，关闭没有此电量要求。只描述状态请求，不能据此推出其他玩家是否可见。
 
 ### F122 · 地形变形格点更新
 
@@ -1953,6 +1973,68 @@ if eligible:
 outgoing = not isNeedExtinguishHelp
 if eligible:
     isNeedExtinguishHelp = receivedBit
+```
+
+### F0F0
+
+定时引信距离设置
+
+```text
+from struct import pack, unpack
+def f32(x):
+    return unpack('<f', pack('<f', x))[0]
+def fuse(distance, step=-1, offset=0):
+    step = f32(step)
+    if step < 0:
+        return None  # skip
+    d = f32(f32(distance) + f32(offset))
+    if step == 0:
+        return d
+    q = int(f32(f32(d + f32(step*0.5)) / step))
+    return f32(q * step)
+```
+
+### F0FD
+
+切换备用射速
+
+```text
+if alternativeShotFreq > 0:
+    frequency = alternativeShotFreq if requested else shotFreq
+    interval = bulletsCluster / max(0.001, frequency)
+```
+
+### F10A
+
+夜视模式切换
+
+```text
+if new == -1 or (0 <= new < count and available(new)):
+    curNightVisionMode = new
+if 0 <= old < count:
+    marked[old] = 0
+if 0 <= new < count:
+    marked[new] = 1
+```
+
+### F119
+
+升降光学装置
+
+```text
+outgoing = not isOpticRaised
+if eligible:
+    isOpticRaised = receivedBit
+```
+
+### F11F
+
+隐身状态请求
+
+```text
+if eligible and timer <= 0 and requested != stealthEnabled:
+    if not requested or stealthCharge > 0:
+        stealthEnabled = requested
 ```
 
 ### F12A

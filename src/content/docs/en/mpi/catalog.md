@@ -225,14 +225,14 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0EC|W074 / R074|0x2|1=B|associated · Show or hide a mission prompt|
 |F0ED|W006 / R006|custom|32 → 8 → 8|associated · Local item pickup notification|
 |F0EF|W040 / R040|0x6|1=8 2=S|associated · Race range record sequence|
-|F0F0|W011 / R020|0x2|1=32|candidate · UnitSetTimeFuseDistance|
+|F0F0|W011 / R020|0x2|1=32|associated · Time fuse distance setting|
 |F0F6|W029 / R028|0x6|1=1 2=1|hypothesis · Scouting result|
 |F0F7|W019 / R014|custom|8 → 32 → S|associated · Object physics state (long layout)|
 |F0F8|W019 / R014|custom|8 → 32 → S|associated · Object physics state (short layout)|
 |F0F9|W001 / R001|stub|no write found|associated · Refueling-related notification|
 |F0FA|W001 / R001|stub|no write found|associated · Conditional rewrite of the refueling summary flag|
 |F0FB|W028 / R027|0x2|1=1|associated · Ship single-shot request with turret grouping|
-|F0FD|W028 / R027|0x2|1=1|candidate · UnitRequestChangeShotFreq|
+|F0FD|W028 / R027|0x2|1=1|associated · Alternate rate of fire|
 |F0FF|W011 / R020|0x2|1=32|associated · Ship steam effect state|
 |F100|W028 / R027|0x2|1=1|associated · Separate engine controls|
 |F101|W104 / R104|0x6|1=16 2=1|associated · Prepare to request repair help|
@@ -240,7 +240,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F103|W041 / R041|0x2|1=T|candidate · ConsoleUnitCommand|
 |F104|W067 / R067|0x1e|1=16 2=16 3=8 4=8|candidate · TextHitReport|
 |F108|W028 / R027|0x2|1=1|associated · IR projector switch|
-|F10A|W012 / R011|0x6|1=32 2=32|candidate · UnitChangeNightVision|
+|F10A|W012 / R011|0x6|1=32 2=32|associated · Night vision mode change|
 |F10C|W008 / R008|stream|—|associated · Visual torpedo reconstruction|
 |F10F|W055 / R055|0x2|1=96|associated · Mission-scoped target designation request|
 |F111|W001 / R001|stub|unresolved|associated · Mission result notification|
@@ -251,10 +251,10 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F116|W011 / R020|0x2|1=32|associated · Mission success or failure|
 |F117|W102 / R102|0xe|1=48 2=8 3=32|associated · Hit feedback and event sequence|
 |F118|W080 / R080|0x6|1=16 2=16|hypothesis · Part destruction|
-|F119|W028 / R027|0x2|1=1|candidate · GmToggleOptics|
+|F119|W028 / R027|0x2|1=1|associated · Raise or lower optics|
 |F11A|W008 / R008|stream|—|candidate · ShellsDataServerReplay|
 |F11E|W105 / R105|0xfe|1=1 2=32 3=32 4=8 5=1 6=1 7=384|associated · Support unit activation and initial transform|
-|F11F|W028 / R027|0x2|1=1|candidate · GmRequestToggleStealth|
+|F11F|W028 / R027|0x2|1=1|associated · Stealth state request|
 |F120|W001 / R001|stub|no write found|candidate · UnitFriendlyFire|
 |F121|W070 / R070|0x6|1=32 2=96|hypothesis · Active protection system activation|
 |F122|W008 / R008|stream|—|associated · Terrain deformation cell update|
