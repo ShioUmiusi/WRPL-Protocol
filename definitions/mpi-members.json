@@ -1832,5 +1832,14 @@
     "en": "Replay damage model part snapshot",
     "detailZh": "2.63.0.54 · DamageableVisualModel。先读 u8 对象标签，再读 1 位元部件段存在标志。存在时读 i16 元部件数和 u16 致损者 UID，每项先读 1 位，有值读 u16，否则还原 65535。UID 非 65535 且与原值不同时才进入致损者更新路径。随后必读 i16 常规部件数，每项 0 还原 (65535,0)，1 则读 4 位状态和 2 位附加状态。计数按非负值解析，段间不对齐。标签高四位不同会跳过相应部件写回。附加状态枚举未定。",
     "detailEn": "2.63.0.54 · DamageableVisualModel. Read a u8 object tag and a one-bit meta-part gate. If set, read an i16 meta-part count and a u16 offender UID. Each entry has a presence bit and a u16 if present, otherwise 65535. A changed UID other than 65535 enters offender processing. Always read an i16 regular part count. A zero flag restores (65535,0), a one introduces a four-bit state and two auxiliary bits. Use nonnegative counts without realignment. A high-nibble tag mismatch skips corresponding part writes. Auxiliary enum names remain open."
+  },
+  "F11A": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "回放投射物分组状态",
+    "en": "Grouped replay projectile state",
+    "detailZh": "2.63.0.54 · 依次为 rockets、bombs、torpedoes 三段，每段先读 u8 数量再读对应条数，空段保留零计数。每条以两个标志位、u32 实体句柄及位置宽度位起始。第二标志为 1 时该条止于位置，为 0 时还要读动态尾段。句柄高 22 位为实体槽，低 10 位用于代际校验。不可按固定宽度跳过动态尾段。",
+    "detailEn": "2.63.0.54 · Three sections in order, rockets, bombs and torpedoes. Each starts with a u8 count followed by that many entries, including a zero count for an empty section. Entries begin with two flags, a u32 entity handle and a position width bit. Flag two ends the entry after position when set. Otherwise a variable tail follows. The handle uses a 22-bit slot above a 10-bit generation check. No fixed stride applies to the variable tail."
   }
 }

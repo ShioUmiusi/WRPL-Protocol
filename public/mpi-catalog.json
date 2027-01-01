@@ -5846,9 +5846,15 @@
    "kind": "stream",
    "mask": null,
    "fields": [],
-   "status": "candidate",
+   "status": "associated",
    "alias": "ShellsDataServerReplay",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "回放投射物分组状态",
+   "en": "Grouped replay projectile state",
+   "detailZh": "2.63.0.54 · 依次为 rockets、bombs、torpedoes 三段，每段先读 u8 数量再读对应条数，空段保留零计数。每条以两个标志位、u32 实体句柄及位置宽度位起始。第二标志为 1 时该条止于位置，为 0 时还要读动态尾段。句柄高 22 位为实体槽，低 10 位用于代际校验。不可按固定宽度跳过动态尾段。",
+   "detailEn": "2.63.0.54 · Three sections in order, rockets, bombs and torpedoes. Each starts with a u8 count followed by that many entries, including a zero count for an empty section. Entries begin with two flags, a u32 entity handle and a position width bit. Flag two ends the entry after position when set. Otherwise a variable tail follows. The handle uses a 22-bit slot above a 10-bit generation check. No fixed stride applies to the variable tail."
   },
   {
    "code": "F11E",

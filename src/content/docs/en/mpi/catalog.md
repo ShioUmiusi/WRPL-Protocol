@@ -252,7 +252,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F117|W102 / R102|0xe|1=48 2=8 3=32|associated · Hit feedback and event sequence|
 |F118|W080 / R080|0x6|1=16 2=16|hypothesis · Part destruction|
 |F119|W028 / R027|0x2|1=1|associated · Raise or lower optics|
-|F11A|W008 / R008|stream|—|candidate · ShellsDataServerReplay|
+|F11A|W008 / R008|stream|—|associated · Grouped replay projectile state|
 |F11E|W105 / R105|0xfe|1=1 2=32 3=32 4=8 5=1 6=1 7=384|associated · Support unit activation and initial transform|
 |F11F|W028 / R027|0x2|1=1|associated · Stealth state request|
 |F120|W001 / R001|stub|no write found|candidate · UnitFriendlyFire|

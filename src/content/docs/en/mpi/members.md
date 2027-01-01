@@ -576,6 +576,10 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 
 2.63.0.54 · Field 1 is the desired state. This sender requires a nonnegative device index and negates the current state. An eligible receiver assigns isOpticRaised directly. Repeated equal values do not invert it.
 
+### F11A · Grouped replay projectile state
+
+2.63.0.54 · Three sections in order, rockets, bombs and torpedoes. Each starts with a u8 count followed by that many entries, including a zero count for an empty section. Entries begin with two flags, a u32 entity handle and a position width bit. Flag two ends the entry after position when set. Otherwise a variable tail follows. The handle uses a 22-bit slot above a 10-bit generation check. No fixed stride applies to the variable tail.
+
 ### F11E · Support unit activation and initial transform
 
 2.63.0.54 · Support aircraft and unmanned ground vehicle start actions can share this message. A verified constructor sets #1=0, #2 to a 32-bit slot selector, #3=−1 and #4=0. Fields #5 and #6 are one bit each. Field #7 holds twelve f32 values. Nonzero #4 selects another handler. With #4 zero and object checks satisfied, #5 can select insertion or removal of a type-4 record. The separate purpose of #6 remains open. No shortcut ID is encoded.
@@ -2298,6 +2302,30 @@ aux = a & 3
 decoded = present ? (q << 12, aux) : (65535, 0)
 v = 1 or 8191 -> q = 1 -> 4096
 v = 65535, a = 1 -> q = 15 -> (61440, 1)
+```
+
+### F11A
+
+Grouped replay projectile state
+
+```text
+rockets, bombs, torpedoes: each u8 count + count records
+record = bit flagA, bit positionOnly, u32 entity, bit wide, position, [dynamicTail]
+slot = entity >> 10
+generation = entity & 1023
+wide = forceWide or max(abs(x),abs(y),abs(z)) > 15000
+wide 1: f32 x, f32 y, f32 z
+wide 0: u32 A, u32 B (little endian each, no alignment)
+n = (22,20,22), M = (1 << n) - 1
+t = f32(v * f32(1/30000))
+q = t >= 0.5 ? M : trunc(f32(max(0,f32(t+0.5))*M))
+A = (qx << 10) + (qy >> 10)
+B = ((qy & 1023) << 22) + qz
+qx = A >> 10
+qy = ((A & 1023) << 10) + (B >> 22)
+qz = B & 4194303
+v = f32(15000 * clamp(f32(f32(q * f32(2/M)) - 1), -1, 1))
+positionOnly: 99 bits compact, 131 bits wide
 ```
 
 ### F12A
