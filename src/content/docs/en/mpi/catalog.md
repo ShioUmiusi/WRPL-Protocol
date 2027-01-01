@@ -129,7 +129,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F033|W001 / R001|stub|no write found|associated · Repair-related notification|
 |F037|W059 / R059|0x6|1=16 2=16|hypothesis · Unit spotted|
 |F038|W001 / R001|stub|direct|candidate · OwnerPlayerViewDirection|
-|F03B|W060 / R060|0x2|1=V|candidate · HintPlayFromScript|
+|F03B|W060 / R060|0x2|1=V|associated · Scripted HUD hint|
 |F04B|W001 / R001|stub|no write found|associated · Unit death event. Death alone does not establish entity destruction.|
 |F04D|W101 / R101|0x3e|1=1 2=32 3=96 4=96 5=96|hypothesis · Unit-triggered explosion|
 |F04E|W055 / R055|0x2|1=96|associated · Unit death position|
@@ -145,7 +145,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F05D|W001 / R001|stub|no write found|associated · End-of-match notification|
 |F05E|W001 / R001|stub|no write found|associated · Server quit notice|
 |F061|W086 / R087|0x7e|1=8 2=1 3=1 4=1 5=1 6=1|associated · Gear-related state and three selectors|
-|F06A|W062 / R062|0x1e|1=V 2=V 3=32 4=1|candidate · DialogMessageAction|
+|F06A|W062 / R062|0x1e|1=V 2=V 3=32 4=1|associated · Mission dialogue and team filter|
 |F06B|W001 / R001|stub|unresolved|candidate · ResetGroundModelPositionDeltas|
 |F06F|W028 / R027|0x2|1=1|unknown · Receipt marker and latest flag|
 |F070|W094 / R094|0x1e|1=8 2=16 3=16 4=16|associated · Weapon slot azimuth and elevation|
@@ -155,7 +155,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F075|W001 / R001|stub|no write found|hypothesis · Start of a logistics sequence|
 |F076|W001 / R001|stub|no write found|associated · Logistics action summary trigger|
 |F077|W025 / R023|0x2|1=8|associated · Logistics action mask|
-|F078|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|hypothesis · Streak or award notification|
+|F078|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|associated · Streak unlock reward notification|
 |F07A|W065 / R065|0xe|1=8 2=8 3=S|hypothesis · Mission progress data|
 |F07C|W040 / R040|0x6|1=8 2=S|hypothesis · Mission progress timer|
 |F07E|W025 / R023|0x2|1=8|associated · Aircraft radio speech request|
@@ -206,7 +206,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F0CB|W008 / R008|stream|—|candidate · DvmDamageDataForReferee|
 |F0CC|W112 / R112|0xfe|1=128 2=96 3=96 4=16 5=32 6=1 7=E|associated · Unit view directions and reference state|
 |F0CF|W124 / R124|0x1e|1=8 2=96 3=1 4=1|associated · Recovery state and per-slot geometry update|
-|F0D2|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|candidate · OrderResult|
+|F0D2|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|associated · Order winner result|
 |F0D5|W046 / R046|0x6|1=32 2=1|associated · Gunner and ship CIWS modes|
 |F0D6|W024 / R022|0xe|1=8 2=8 3=16|candidate · GmDoStartFireWithDist|
 |F0D7|W072 / R072|0x77e|1=96 2=32 3=8 4=8 5=32 6=8 8=8 9=32 10=32|associated · Hit position indicator and two-object branch|
@@ -283,7 +283,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |F142|W078 / R078|0xe|1=96 2=32 3=1|associated · Timed HUD and tactical map marker|
 |F143|W028 / R027|0x2|1=1|associated · Benchmark mode setting|
 |F144|W110 / R110|0x1e|1=8 2=8 3=8 4=8|hypothesis · Unit hit|
-|F148|W060 / R060|0x2|1=V|candidate · ForceMusic|
+|F148|W060 / R060|0x2|1=V|associated · Mission music event selection|
 |F14B|W118 / R118|0x7e|1=1 2=1 3=1 4=32 5=32 6=48|associated · Damage model entry state and effect selection|
 |F14C|W031 / R031|0x3a|1=8 3=1 4=1 5=1|associated · Ship part damage effect control|
 |F14D|W028 / R027|0x2|1=1|associated · Periscope enable request|

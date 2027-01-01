@@ -260,6 +260,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 
 2.63.0.54 · A zero u32 part key can resolve to body_dm. The second u32 feeds a downstream hash. Old states 2 through 15 skip the update. Two single bits follow. The first selects the new state and the second goes separately to the callback.
 
+### F03B · Scripted HUD hint
+
+2.63.0.54 · Field 1 is a V string carried into the HUD notification as hintId. Known senders include hints/one_minute_left and hints/spawn_on_backup_zone. These are hint keys. Display text depends on the client.
+
 ### F04E · Unit death position
 
 2.63.0.54 · Three f32 components supply the death callback position. Subtract surface or water height h from the second component y. Only y − h above 10 can reach the F04D explosion path. Equality and unordered comparisons skip it.
@@ -276,6 +280,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 
 #1 is the unit version. Each of #2–#4 sets one of two state slots. Under the object-state gate #5 selects 0.0 or 1.0. #6 invokes an update when set and otherwise assigns directly. Decode five individual bits. Field 5 is gear-related. On one path the flight controller clears the control value and sets the event byte used to trigger onGearStateChange. Fields 2–4 select three independent pairs of slots. Their component identities remain open.
 
+### F06A · Mission dialogue and team filter
+
+2.63.0.54 · Fields 1 and 2 are message and speaker as V strings. Field 3 is teamIdx. Zero passes all teams and nonzero requires a local team match. Field 4 is showInGame, default false in the mission action. False still allows mode 1 processing.
+
 ### F070 · Weapon slot azimuth and elevation
 
 2.63.0.54 · #1 unit version, #2 unsigned slot index requiring a valid table and index below count. #3 azimuth and #4 elevation are signed 16-bit values in 1/64 degree steps. The caller supplies 1 (diagnostic label Daisy) outside the payload. Receipt caches both values and sets a timer to 0.5. A set D041 flag for this slot skips cache reload on the verified update path. Actual barrel alignment is not guaranteed.
@@ -291,6 +299,10 @@ Interpret #1 as i32. #2 combines a 16-bit selector and 32 data bits. Only zero i
 ### F077 · Logistics action mask
 
 2.63.0.54 · Field 1 is a u8. The F076 handler packs three local action flags. After state checks the receiver tests the low three bits independently, allowing combinations. Upper bits remain unresolved. The mask does not establish quantities, duration or the trigger conditions of every sender.
+
+### F078 · Streak unlock reward notification
+
+2.63.0.54 · Fields in order are playerId, unlock lookup key (V text), stage (integer), wp and exp. Each non-text field occupies 32 bits. A failed lookup suppresses this notification. The receiver takes unlockId from the matched entry and adds type 12 to the HUD message. F0D2 shares this layout but interprets field 3 differently.
 
 ### F07E · Aircraft radio speech request
 
@@ -403,6 +415,10 @@ Both fields are one bit. After mode and mission checks, add one to #2 to obtain 
 ### F0CF · Recovery state and per-slot geometry update
 
 2.63.0.54 · Read a u8 slot, a point of three f32 values, a transform bit and a history-update bit. Reject out-of-range slots. The history bit saves the previous geometry and resets an accumulator. Transform bit 0 selects the geometry solver and 1 selects the direction transform. Both regular refreshes and recovery transitions can send this message. The local timeToRestore countdown is not on the wire.
+
+### F0D2 · Order winner result
+
+2.63.0.54 · Fields in order are player (i32), orderId (V text), param (f32 score), wp and exp (32 bits each). The on_order_result_received script indexes its winner cache by the active order identifier. Preserve the transmitted orderId separately.
 
 ### F0D5 · Gunner and ship CIWS modes
 
@@ -575,6 +591,10 @@ No additional payload. Start only when speedBoosterActivated is false and speedB
 ### F143 · Benchmark mode setting
 
 2.63.0.54 · Mission action missionSetBenchmarkMode reads value and sends one bit. The receiver replaces the forceBenchmark setting. This is not a benchmark score.
+
+### F148 · Mission music event selection
+
+2.63.0.54 · Field 1 is evName (V text) from the missionForceMusic action. It carries an event name without audio. F03B uses the same string codec. The message ID selects the consumer.
 
 ### F14B · Damage model entry state and effect selection
 
@@ -2035,6 +2055,49 @@ Stealth state request
 if eligible and timer <= 0 and requested != stealthEnabled:
     if not requested or stealthCharge > 0:
         stealthEnabled = requested
+```
+
+### F078
+
+Streak unlock reward notification
+
+```text
+hud = dict(type=12, playerId=f1, unlockId=resolved.unlockId, stage=f3, wp=f4, exp=f5)
+```
+
+### F0D2
+
+Order winner result
+
+```text
+event = dict(player=f1, orderId=f2, param=f3, wp=f4, exp=f5)
+winnerScoreDataByOrderId[activeOrderId] = dict(playerId=f1, score=f3)
+```
+
+### F06A
+
+Mission dialogue and team filter
+
+```text
+if teamIdx == 0 or teamIdx == localTeam:
+    mode = 18 if showInGame else 1
+    dialogue(message, mode, speaker)
+```
+
+### F03B
+
+Scripted HUD hint
+
+```text
+payload = dict(hintId=f1)
+```
+
+### F148
+
+Mission music event selection
+
+```text
+evName = f1
 ```
 
 ### F12A

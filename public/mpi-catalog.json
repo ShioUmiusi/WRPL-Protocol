@@ -2739,9 +2739,15 @@
      "V"
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "HintPlayFromScript",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "mission",
+   "nativeMembers": [],
+   "zh": "脚本 HUD 提示",
+   "en": "Scripted HUD hint",
+   "detailZh": "2.63.0.54 · 字段 1 为 V 文本 hintId。已有发送点包括 hints/one_minute_left 与 hints/spawn_on_backup_zone。它们是提示键，显示文本依赖客户端。",
+   "detailEn": "2.63.0.54 · Field 1 is a V string carried into the HUD notification as hintId. Known senders include hints/one_minute_left and hints/spawn_on_backup_zone. These are hint keys. Display text depends on the client."
   },
   {
    "code": "F04B",
@@ -3169,9 +3175,15 @@
      1
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "DialogMessageAction",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "mission",
+   "nativeMembers": [],
+   "zh": "任务对话及阵营筛选",
+   "en": "Mission dialogue and team filter",
+   "detailZh": "2.63.0.54 · 字段 1、2 分别是 message、speaker 两段 V 文本。字段 3 为 teamIdx，零不筛选，非零要求与本地阵营相同。字段 4 为 showInGame，任务配置默认假。假值仍能走模式 1 的对话处理。",
+   "detailEn": "2.63.0.54 · Fields 1 and 2 are message and speaker as V strings. Field 3 is teamIdx. Zero passes all teams and nonzero requires a local team match. Field 4 is showInGame, default false in the mission action. False still allows mode 1 processing."
   },
   {
    "code": "F06B",
@@ -3369,9 +3381,15 @@
      32
     ]
    ],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "TextStreak",
-   "observedLayout": "table"
+   "observedLayout": "table",
+   "group": "mission",
+   "nativeMembers": [],
+   "zh": "连击解锁奖励通知",
+   "en": "Streak unlock reward notification",
+   "detailZh": "2.63.0.54 · 五项依次为 playerId、解锁查找键（V 文本）、stage（整数）、wp、exp。文本外各占 32 位。查找失败时不发此通知。HUD 消息的 unlockId 来自匹配记录，type=12 由接收端补入。与 F0D2 共用布局，第三项的解释不同。",
+   "detailEn": "2.63.0.54 · Fields in order are playerId, unlock lookup key (V text), stage (integer), wp and exp. Each non-text field occupies 32 bits. A failed lookup suppresses this notification. The receiver takes unlockId from the matched entry and adds type 12 to the HUD message. F0D2 shares this layout but interprets field 3 differently."
   },
   {
    "code": "F07A",
@@ -4689,9 +4707,15 @@
      32
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "OrderResult",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "mission",
+   "nativeMembers": [],
+   "zh": "订单获胜结果",
+   "en": "Order winner result",
+   "detailZh": "2.63.0.54 · 五项依次为 player（i32）、orderId（V 文本）、param（f32 得分）、wp 和 exp（各 32 位）。on_order_result_received 的脚本消费者用当前活动订单号作索引。保留线上 orderId，二者需要分别记录。",
+   "detailEn": "2.63.0.54 · Fields in order are player (i32), orderId (V text), param (f32 score), wp and exp (32 bits each). The on_order_result_received script indexes its winner cache by the active order identifier. Preserve the transmitted orderId separately."
   },
   {
    "code": "F0D5",
@@ -6467,9 +6491,15 @@
      "V"
     ]
    ],
-   "status": "candidate",
+   "status": "associated",
    "alias": "ForceMusic",
-   "observedLayout": null
+   "observedLayout": null,
+   "group": "mission",
+   "nativeMembers": [],
+   "zh": "任务指定音乐事件",
+   "en": "Mission music event selection",
+   "detailZh": "2.63.0.54 · 字段 1 为任务动作 missionForceMusic 的 evName（V 文本）。这是事件名，线上不含音频。和 F03B 共用字符串编解码，消息编号决定消费位置。",
+   "detailEn": "2.63.0.54 · Field 1 is evName (V text) from the missionForceMusic action. It carries an event name without audio. F03B uses the same string codec. The message ID selects the consumer."
   },
   {
    "code": "F14B",
