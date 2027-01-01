@@ -98,7 +98,7 @@ Custom rows list widths and codecs in sequence. B? in B00D occurs only when a wr
 |D046|W114 / R114|0x6|1=16 2=16|associated · Unit weapon reload event|
 |D047|W008 / R008|stream|—|associated · Per-slot aircraft engine state; RPM interpretation is a candidate, exact units undetermined|
 |D048|W001 / R001|stub|direct|associated · Aircraft collision-point effect batch|
-|D04A|W008 / R008|stream|—|hypothesis · Batch synchronization of replay cockpit parameters. Only batched key-value updates are established. The properties remain unidentified.|
+|D04A|W008 / R008|stream|—|associated · Cockpit instrument input snapshot|
 |D079|W046 / R046|0x6|1=32 2=1|associated · Asynchronous unit change notification|
 |D089|W036 / R036|0x6|1=B 2=32|associated · Decal list processing mode|
 |D08E|W004 / R004|0x1e|1=32 2=96 3=32 4=96|associated · Oriented self-destruction effect|

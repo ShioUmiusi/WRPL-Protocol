@@ -1814,5 +1814,14 @@
     "en": "Airburst projectile reconstruction",
     "detailZh": "2.63.0.54 · 位置三元组、单位引用 u16、打包索引 u16、弹丸标志一位。解引用后以高字节选火炮，低字节选当前弹药组中的弹丸条目。标志复制到新弹丸，具体用途待定。位置作为创建函数的两个位置参数。高字节按有符号值做边界检查。",
     "detailEn": "2.63.0.54 · Position triple, u16 unit reference, u16 packed index and a projectile flag. Resolve the unit before selecting the gun with the high byte and a projectile entry in its active ammunition set with the low byte. The flag is copied to the new projectile. Its purpose remains open. The position feeds both creation position arguments. The high byte is signed for bounds checking."
+  },
+  "D04A": {
+    "group": "unit",
+    "status": "associated",
+    "nativeMembers": [],
+    "zh": "座舱仪表输入快照",
+    "en": "Cockpit instrument input snapshot",
+    "detailZh": "2.63.0.54 · 按配置次序发送绝对值严格大于 f32(1e-5) 的输入。接收时先清零。编号与取值规则见 D04A 座舱参数索引。",
+    "detailEn": "2.63.0.54 · Configured inputs in order with magnitude strictly above f32(1e-5). Reset on receipt. See the D04A cockpit parameter index for keys and sampling rules."
   }
 }

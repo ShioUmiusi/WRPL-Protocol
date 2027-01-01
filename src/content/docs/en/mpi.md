@@ -46,7 +46,7 @@ Pair `F075` † (empty start) with `F077` † (end) by full object reference in 
 ## Replay and replication
 
 - `D039` carries deferred object construction data. The runway marker branch exposes model and direction. `D043` carries camera parameters. Read four `f32` values at +4 as a possible quaternion and three each at +20, +36 and +48 as vectors. Component order and frame remain open.
-- `D04A` † batches properties on object `0x5803`. Read N at `+2 u16`, then N pairs from +4 (`u16` key and 32 raw bits). Cockpit attribution, names and units remain tentative.
+- `D04A` † [Cockpit snapshot](./cockpit/) on object `0x5803`. `+2 u16 N, +4 N × (u16 index, f32 value)`.
 - `F02D` on object `0x5802` begins with a compression byte. Zero leads directly to a reflection batch; checked value 1 skips two ULEB128 values and decompresses with Zstandard. Other values remain undetermined. `F0AA` starts directly with a batch; observed batches contain one record, without fixing the count at one. Read a `u16` count, then a `u16` byte length per record excluding itself. Each record begins with an object reference. Slot records are one subtype.
 
 ### D043 camera parameters and entity reference

@@ -228,6 +228,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 2.63.0.54 · The count uses up to five low-first seven-bit varuint32 groups. Require a positive count no greater than floor(remainingBits / 192). Each record contains u32, a four-byte gap, f64, u8 and a seven-byte gap. The receiver narrows f64 to f32. Preserve gaps without assuming zeros. The first word indexes the aircraft collision-point table. The regular path matches an existing effect or transforms the local collision point into world coordinates. The effect slot retains the narrowed scalar. The final byte affects effect selection. A deferred path also exists. The record count cannot establish a hit count.
 
+### D04A · Cockpit instrument input snapshot
+
+2.63.0.54 · Configured inputs in order with magnitude strictly above f32(1e-5). Reset on receipt. See the D04A cockpit parameter index for keys and sampling rules.
+
 ### D079 · Asynchronous unit change notification
 
 2.63.0.54 · One Unit::changeUnitAsyncImpl producer zero-extends a 16-bit unit identifier to 32-bit #1 and sets #2. Generic construction can initialize both to zero. Receive effects remain open. Do not require #2 to be set.
@@ -2253,6 +2257,18 @@ if gun >= 128:
     gun -= 256
 entry = packed & 255
 valid = 0 <= gun < gunCount and entry < entryCount[gun]
+```
+
+### D04A
+
+Cockpit instrument input snapshot
+
+```text
+D04A: u16 count + count × (u16 index, f32 value)
+abs(value) > f32(1e-5)
+slots[0..521] = 0
+for (index, value) in first min(count,522) pairs:
+    if index < 522: slots[index] = value
 ```
 
 ### F12A

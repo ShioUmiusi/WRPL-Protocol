@@ -2088,9 +2088,15 @@
    "kind": "stream",
    "mask": null,
    "fields": [],
-   "status": "hypothesis",
+   "status": "associated",
    "alias": "ReplayCockpitParams",
-   "observedLayout": "counted"
+   "observedLayout": "counted",
+   "group": "unit",
+   "nativeMembers": [],
+   "zh": "座舱仪表输入快照",
+   "en": "Cockpit instrument input snapshot",
+   "detailZh": "2.63.0.54 · 按配置次序发送绝对值严格大于 f32(1e-5) 的输入。接收时先清零。编号与取值规则见 D04A 座舱参数索引。",
+   "detailEn": "2.63.0.54 · Configured inputs in order with magnitude strictly above f32(1e-5). Reset on receipt. See the D04A cockpit parameter index for keys and sampling rules."
   },
   {
    "code": "D079",
