@@ -193,3 +193,20 @@ C_next[i] = C[i] + 20.293798446655273 × dt × driftSpeed × (a + w × (b - a))
 The one-dimensional gradient table has period 256. Start with s = 0x42c5ffb1. Each draw updates `s = (1103515245 × s + 12345) mod 2³²` and returns `r = s >> 16`. Draw six times per entry in order for 256 entries, using only the first draw of each group for `g[i] = ((r mod 512) - 256) / 256`. Start with the identity permutation p. For i from 255 down to 1, draw once and swap p[i] with p[r mod 256]. Use `gradient(j) = g[p[j mod 256]]`. inertialNavigationDriftSpeed defaults to 0.5 and the AIM-54C+ configuration uses 2. When gnss is omitted its default tests whether the absolute drift speed is below approximately 4e-19. Exact reconstruction needs timing, position and intermediate state at every update.
 
 **Replay interpretation.** Both correction and inertial extrapolation can accumulate C. A change in B rules out uninterrupted constant-B propagation. Equal B cannot exclude a refresh with the same velocity. Treat 00→11 with C clearing, 11→00 with renewed drift and a subsequent 00→11 as candidate acquisition, tracking exit and reacquisition. These fields alone cannot confirm the same target was reacquired.
+
+## Projectile clock and velocity refresh
+
+The 2.63.0.54 radar update uses the difference between successive physics clocks. Let f round to float32. The default step is h = f(1/48) seconds. An object can override h, including a branch using f(1/24). The sync time code still uses d = f(1/48) seconds.
+
+```text
+tick = trunc(f64(T) / f64(d)) + 1
+Tnext = f(T + h)
+dt = f(Tnext - T)
+A_next[i] = f(A[i] + f(B[i] * dt))
+```
+
+The last line applies only to substeps that retain B without resetting A. Advance T at every step. A difference between quantized time codes can disagree with the number of steps. For the 101404 creation layout above, the little-endian f32 at byte offset 62 within the 99-byte fixed block is a candidate initial clock in seconds. Generate codes from that origin and compare only uniquely mapped endpoints. Preserve ambiguity if the step is unknown, the clock resets or codes repeat.
+
+In the 607-bit layout above, when bit 307 is set, skip eight i16 values and one 16-bit scalar. Bits 452 and 453 are booleans. The second selects a calculation path once tracking input is present. A separate switch for directly replacing A and B is fixed to zero at this radar call site. Neither flag reports a datalink hit.
+
+B can change between two 00 snapshots even while valid aircraft frames carry empty designation tables. This rules out constant-B propagation across the entire interval. A designation refresh and brief tracking between snapshots may yield identical endpoints. Leave the last reception and link loss times unresolved.
