@@ -209,7 +209,7 @@ title: MPI 静态类型目录
 |F0D2|W068 / R068|0x3e|1=32 2=V 3=32 4=32 5=32|候选 · OrderResult|
 |F0D5|W046 / R046|0x6|1=32 2=1|候选 · UnitToggleGunners|
 |F0D6|W024 / R022|0xe|1=8 2=8 3=16|候选 · GmDoStartFireWithDist|
-|F0D7|W072 / R072|0x77e|1=96 2=32 3=8 4=8 5=32 6=8 8=8 9=32 10=32|未知 · 首字段的三个分量|
+|F0D7|W072 / R072|0x77e|1=96 2=32 3=8 4=8 5=32 6=8 8=8 9=32 10=32|关联 · 命中位置标记与双对象分支|
 |F0D8|W073 / R073|0xe|1=96 2=32 3=8|候选 · HudMarkMapSquare|
 |F0DB|W008 / R008|stream|—|关联 · 武器位置批次|
 |F0DD|W011 / R020|0x2|1=32|候选 · GmRequestToggleCurWeapon|

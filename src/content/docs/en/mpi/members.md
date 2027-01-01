@@ -252,6 +252,10 @@ Both fields are one bit. After mode and mission checks, add one to #2 to obtain 
 
 2.63.0.54 · Read a u8 slot, a point of three f32 values, a transform bit and a history-update bit. Reject out-of-range slots. The history bit saves the previous geometry and resets an accumulator. Transform bit 0 selects the geometry solver and 1 selects the direction transform. Both regular refreshes and recovery transitions can send this message. The local timeToRestore countdown is not on the wire.
 
+### F0D7 · Hit position indicator and two-object branch
+
+2.63.0.54 · One producer adds the three components returned by the native unit__invulnerabilityOffset lookup to a unit vector component by component and writes three f32 values in #1. This does not establish a protection toggle. Field 4 selects the indicator jitter range. Field 5 is passed as f32. When field 8 is 7, fields 9 and 10 resolve two objects. The first must pass validity checks. The second may be null. Other types pass the point to the marker handler.
+
 ### F0E0 · Select crew healing part and update healing time
 
 No additional payload. After object checks and a matching record, healingCrewPart receives the selected 16-bit part ID, initially 0xFFFF. timeToHealingCrew starts at −1. Base b comes from an indexed table or a fallback. Coefficients u and v share a part row and m comes from the healing object. The formula applies only for b above f32(4e−19). Time unit unresolved.
@@ -1025,6 +1029,17 @@ handleA = encode(resolveLink(second) if hasLinkContainer(second) else second)
 streamPrefix = concat(u16(10), f32(clock), varuint32(propertyCode),
                       u32(matchKey), raw32, raw32, raw32, raw96)
 fullFields = (handleA, nestedStream, handleB)
+```
+
+### F0D7
+
+Marker path for field 8 other than 7 and ordinary positive B. A missing reference gives zero amplitude. Example settings are (10,200) and (0,200) for the default and Humans ranges. At distance 100 the horizontal amplitudes are 5 and 0. Display jitter cannot establish the true impact point.
+
+```text
+A, B = hitSpawnIndicatorRandomRangeHumans if field4 == 14 else hitSpawnIndicatorRandomRange
+d = norm(referencePosition - field1) if haveReference else 0
+w = 0 if d <= 0 else A if d >= B else (d*A)/B
+displayPoint = field1 + (rx*w, 0, rz*w)  # -1 <= rx, rz < 1
 ```
 
 ### F12A

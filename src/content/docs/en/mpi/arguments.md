@@ -77,7 +77,3 @@ With E=100 and flags=0x83 the calls receive 98, 99 and 100 with offsets near 0, 
 ### F070 · Version, entry index and fixed-point pair
 
 #1 is the unit version and #2 the entry index with index < count. For representable inputs #3 and #4 use q = trunc(float32(x × 64)), sign-extended as i16. Reconstruct q/64 with absolute truncation error below 1/64. The caller supplies implicit constant 1 for diagnostic label Daisy. It consumes no payload bit. Quantity and units remain open.
-
-### F0D7 · First-field components
-
-One producer adds the three components returned by the native unit__invulnerabilityOffset lookup to a unit vector component by component and writes three f32 values in #1. This does not establish a protection toggle.

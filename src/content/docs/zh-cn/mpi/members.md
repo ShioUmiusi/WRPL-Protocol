@@ -252,6 +252,10 @@ F015 字段 2、F117 字段 1、F133 字段 1、F13C 字段 1、F14B 字段 6 �
 
 2.63.0.54 · 依次读取 u8 槽号、三 f32 空间点、变换位和历史更新位。越界槽号退出。历史更新位置 1 时先保存上一组几何结果并重置累积量。变换位为 0 时进入几何求解路径，为 1 时走方向变换。常规刷新和恢复状态变化都可发送。timeToRestore 是本地触发条件，线上没有倒计时字段。
 
+### F0D7 · 命中位置标记与双对象分支
+
+2.63.0.54 · 一条构造路径将单位三分量值与 unit__invulnerabilityOffset 的查询结果逐分量相加，以三个 f32 写入 #1。该键来自原生查询。没有证据把整个消息解释为开启或关闭保护。 字段 4 选择命中标记随机范围，字段 5 以 f32 传入。字段 8 为 7 时改用字段 9、10 查找两个对象，第一对象须通过有效性检查，第二对象可为空。其他类型将点交给标记处理函数。
+
 ### F0E0 · 选择治疗部位并更新乘员治疗时间
 
 无额外载荷。通过对象检查并找到匹配记录后，healingCrewPart 取所选记录的 16 位部位编号，初值 0xFFFF。timeToHealingCrew 初值 −1。基值 b 取索引表项或备用值，u、v 是部位表同一行的两个系数，m 来自治疗对象。仅在 b 大于 f32(4e−19) 时执行下式。时间单位待核。
@@ -1025,6 +1029,17 @@ handleA = encode(resolveLink(second) if hasLinkContainer(second) else second)
 streamPrefix = concat(u16(10), f32(clock), varuint32(propertyCode),
                       u32(matchKey), raw32, raw32, raw32, raw96)
 fullFields = (handleA, nestedStream, handleB)
+```
+
+### F0D7
+
+下式适用于字段 8 不等于 7 且 B 为正常正数的标记路径。缺少参考对象时幅度为零。配置示例中普通范围为 (10,200)，Humans 为 (0,200)。距离为 100 时对应水平偏移幅度为 5 和 0。该偏移只用于显示，不能反推真实命中点。
+
+```text
+A, B = hitSpawnIndicatorRandomRangeHumans if field4 == 14 else hitSpawnIndicatorRandomRange
+d = norm(referencePosition - field1) if haveReference else 0
+w = 0 if d <= 0 else A if d >= B else (d*A)/B
+displayPoint = field1 + (rx*w, 0, rz*w)  # -1 <= rx, rz < 1
 ```
 
 ### F12A

@@ -4596,14 +4596,15 @@
      32
     ]
    ],
-   "status": "unknown",
+   "status": "associated",
    "alias": null,
    "observedLayout": "table",
-   "group": "unknown",
-   "zh": "首字段的三个分量",
-   "en": "First-field components",
-   "detailZh": "一条构造路径将单位三分量值与 unit__invulnerabilityOffset 的查询结果逐分量相加，以三个 f32 写入 #1。该键来自原生查询。没有证据把整个消息解释为开启或关闭保护。",
-   "detailEn": "One producer adds the three components returned by the native unit__invulnerabilityOffset lookup to a unit vector component by component and writes three f32 values in #1. This does not establish a protection toggle."
+   "group": "unit",
+   "zh": "命中位置标记与双对象分支",
+   "en": "Hit position indicator and two-object branch",
+   "detailZh": "2.63.0.54 · 一条构造路径将单位三分量值与 unit__invulnerabilityOffset 的查询结果逐分量相加，以三个 f32 写入 #1。该键来自原生查询。没有证据把整个消息解释为开启或关闭保护。 字段 4 选择命中标记随机范围，字段 5 以 f32 传入。字段 8 为 7 时改用字段 9、10 查找两个对象，第一对象须通过有效性检查，第二对象可为空。其他类型将点交给标记处理函数。",
+   "detailEn": "2.63.0.54 · One producer adds the three components returned by the native unit__invulnerabilityOffset lookup to a unit vector component by component and writes three f32 values in #1. This does not establish a protection toggle. Field 4 selects the indicator jitter range. Field 5 is passed as f32. When field 8 is 7, fields 9 and 10 resolve two objects. The first must pass validity checks. The second may be null. Other types pass the point to the marker handler.",
+   "nativeMembers": []
   },
   {
    "code": "F0D8",

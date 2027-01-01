@@ -110,13 +110,5 @@
     "detailZh": "2.63.0.54 的 setNewTarget 将目标引用编码为 16 位 #1，空引用编码为 0xFFFF。#2 取自对象的方向块，#3 为发送端尺度值。不能据此推断雷达锁定。2.63.0.50 接收规则如下。#2 为三个 f32。对有限且平方和可表示的向量 v，若 dot(v,v) < 0.001 则退出，否则使用 v / sqrt(dot(v,v))。#3 为 f32，拒绝 NaN，结果为 clamp(#3,0.5,4.0)。轴系和用途待核。",
     "detailEn": "In 2.63.0.54 setNewTarget encodes the target reference as 16-bit #1, with 0xFFFF for null. #2 comes from a direction block and #3 is a sender-side scale. This does not establish radar lock. The following receive rules are from 2.63.0.50. #2 contains three f32 values. For finite v with representable squared norm, reject dot(v,v) < 0.001 and otherwise use v / sqrt(dot(v,v)). Reject NaN for f32 #3 and store clamp(#3,0.5,4.0). Frame and purpose remain open.",
     "status": "associated"
-  },
-  "F0D7": {
-    "group": "unknown",
-    "zh": "首字段的三个分量",
-    "en": "First-field components",
-    "detailZh": "一条构造路径将单位三分量值与 unit__invulnerabilityOffset 的查询结果逐分量相加，以三个 f32 写入 #1。该键来自原生查询。没有证据把整个消息解释为开启或关闭保护。",
-    "detailEn": "One producer adds the three components returned by the native unit__invulnerabilityOffset lookup to a unit vector component by component and writes three f32 values in #1. This does not establish a protection toggle.",
-    "status": "unknown"
   }
 }
