@@ -132,6 +132,10 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 #1 supplies the local player number as a signed 32-bit value. #2 is a separate 32-bit companion value with unresolved meaning. A player number alone does not identify a unit.
 
+### D048 · Aircraft collision-point effect batch
+
+2.63.0.54 · The count uses up to five low-first seven-bit varuint32 groups. Require a positive count no greater than floor(remainingBits / 192). Each record contains u32, a four-byte gap, f64, u8 and a seven-byte gap. The receiver narrows f64 to f32. Preserve gaps without assuming zeros. The first word indexes the aircraft collision-point table. The regular path matches an existing effect or transforms the local collision point into world coordinates. The effect slot retains the narrowed scalar. The final byte affects effect selection. A deferred path also exists. The record count cannot establish a hit count.
+
 ### D079 · Asynchronous unit change notification
 
 2.63.0.54 · One Unit::changeUnitAsyncImpl producer zero-extends a 16-bit unit identifier to 32-bit #1 and sets #2. Generic construction can initialize both to zero. Receive effects remain open. Do not require #2 to be set.
@@ -493,10 +497,6 @@ fpvShellCameraControlEnabled starts false. It takes #1 when the capability check
 ### D041 · Signed slot and three-component state
 
 2.63.0.54 · Fields are a signed 16-bit index, one flag bit and three f32 components. Update the slot only for a nonnegative index strictly below the local count. Component meaning and units remain open. One verified producer copies all three components from the indexed slot and sets the flag. The receiver overwrites the components and flag without normalization. A same-slot update path also checks this flag. A set flag skips reloading the F052/F070 fixed-point cache while retaining the timer update.
-
-### D048 · Fixed-stride batch
-
-2.63.0.54 · The count uses up to five low-first seven-bit varuint32 groups. Require a positive count no greater than floor(remainingBits / 192). Each record contains u32, a four-byte gap, f64, u8 and a seven-byte gap. The receiver narrows f64 to f32. Preserve gaps without assuming zeros.
 
 ### F06F · Receipt marker and latest flag
 
@@ -1160,6 +1160,21 @@ for i in range(count):
         index = read_u16_le()
     # ORBIT (4), RETURN (5) have no suffix
 bits = 8 + 24*count + 96*pointCount + 16*referenceCount
+```
+
+### D048
+
+Byte offsets are relative to each record. Position reconstruction requires the matching aircraft collision-point table and pose at that instant. In the regular path a nonzero selector can yield the following candidate subject to additional gates. Zero may use an object-specific effect instead.
+
+```text
+index = u32le(record[0:4])
+scalar = float32(f64le(record[8:16]))
+selector = record[16]
+if index < len(collisionPoints):
+    p = collisionPoints[index].localPosition
+    world = origin + axisX*p.x + axisY*p.y + axisZ*p.z
+if selector != 0:
+    candidate = (selector - 1) | 0x3D
 ```
 
 ### F12A
