@@ -277,6 +277,51 @@ The index separates native names from codecs. Raw values retain the stated bit w
 - A resolved receiver detaches the stream before callbacks. The drain removes only empty entries for h. An unresolved receiver skips delivery and its nonempty buffer may survive until cleanup. Creation failure and object cleanup can purge all routes for h while preserving other generations in the slot. No elapsed-time expiry check was found in these append, drain and purge paths. This does not establish unlimited retention.
 - Track receipt, creation and application separately. Apply property-specific callbacks on successful dispatch. For example, #114 receiving 1 followed by 255 notifies on the first write and only stores the second. Keeping the final value alone loses the notification. A pre-creation observation proves neither buffering nor successful delivery.
 
+### Custom callbacks and state updates
+
+Select by receiver and property ID. V16 and V32 are unsigned variable integers with low seven-bit groups first. Multibyte numbers are little-endian. 1b denotes one bit. These paths refer to 2.63.0.54. Check older versions separately.
+
+[JSON](/WRPL-Protocol/mpi-reflection-updates.json) · [Python](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/reflection_updates.py)
+
+| Receiver and ID | Name | Layout | Update rule |
+|---|---|---|---|
+| unit #2 | `dummyVarForCrewLayout` | `u8 N → V16, F:1, N × (8+1+1+32F), u32` | Stop after zero N. Otherwise update crew entries in order. F enables one float per entry. |
+| unit #5 | `dummyVarForMissionAddText` | `2 × (V16 L + L bytes)` | Replace two mission strings in sequence. A second-string failure does not undo the first. |
+| unit #11 | `dummyForDeathInfo` | `u8,u8,u16,1b,1b` | Replace reason, reasonInner, report UID (0xffff is null) and two flags. Local production sets 1 s for reason 4 or 12 s otherwise. The timer is not transmitted. |
+| unit #12 | `lastContactFrom` | `96 bits` | Compare and replace each contact endpoint separately. Frame unresolved. |
+| unit #13 | `lastContactTo` | `96 bits` | Compare and replace each contact endpoint separately. Frame unresolved. |
+| unit #15 | `repairAssistee` | `unitRef: 16/24/32` | Update assistance or parent/child links. Equal IDs skip notification. Notify before commit on change. Preserve width conflicts. |
+| unit #16 | `repairAssistant` | `unitRef: 16/24/32` | Update assistance or parent/child links. Equal IDs skip notification. Notify before commit on change. Preserve width conflicts. |
+| unit #30 | `killer` | `u64,u16,V16 L,L bytes` | Composite killer record with handle and text. Later writes can revise it. |
+| unit #45 | `extinguishAssistee` | `unitRef: 16/24/32` | Update assistance or parent/child links. Equal IDs skip notification. Notify before commit on change. Preserve width conflicts. |
+| unit #46 | `extinguishAssistant` | `unitRef: 16/24/32` | Update assistance or parent/child links. Equal IDs skip notification. Notify before commit on change. Preserve width conflicts. |
+| unit #54 | `brokenTurretDriveJammedTime` | `64 bits` | Compare raw bytes before replacing. Component units unresolved. |
+| surface #126 | `dummyVarForRearmState` | `24 × (u8,f32,u8,u8)` | Overwrite rearm slots in order. Memory padding is omitted. |
+| surface #127 | `dummyVarForIndependentRearm` | `u32 N,N × f32` | Rebuild the independent rearm array by count. |
+| tank #135 | `dummyVarForTerraform` | `1b,1b,f32 d` | Overwrite terrain-work state. A positive finite d derives a deadline from the current clock. |
+| tank #137 | `dummyVarForWeaponCooldown` | `u32 N,N × (i32 i, [f32 a,f32 b] if i≥0)` | Overwrite two floats per indexed weapon. Skip absent or out-of-range slots. |
+| tank #138 | `dummyVarForTrackDamage` | `1b,1b` | Overwrite both track flags. With nonzero UID each zero can enqueue again. |
+| ship #148 | `dummyVarForPatches` | `V32 N,N × (u32,V32,V16,3×i16,24b,1b)` | Rebuild the patch list, then apply entries. The final bit tests positivity. |
+| ship #152 | `dummyVarForCrewLayoutInit` | `u16` | Zero-extend into an available linked object. Otherwise consume only. |
+| ship #154 | `dummyVarForCapturers` | `u8 N,N × unitRef` | Release the previous capturer list before reading references. Zero count clears it. |
+| aircraft #89 | `childUnit` | `unitRef: 16/24/32` | Update assistance or parent/child links. Equal IDs skip notification. Notify before commit on change. Preserve width conflicts. |
+| aircraft #90 | `parentUnit` | `unitRef: 16/24/32` | Update assistance or parent/child links. Equal IDs skip notification. Notify before commit on change. Preserve width conflicts. |
+| aircraft #92 | `droppedPlaneYawPitch` | `64 bits` | Compare raw bytes before replacing. Component units unresolved. |
+| aircraft #93 | `dummyVarForCrashDeformImpacts` | `u8 N,N × 64 bits` | Rebuild impact records as a batch. A suppression flag selects consume-only handling. |
+| damage #3 | `dummyVarForDamagedStateReflection` | `u8 H,i16 N,N × (16(H&1)+8)` | Dense or indexed patch. Changed mapped nibbles mark dirty state and may trigger events. |
+| damage #4 | `dummyVarForDecorMask` | `u8,V16 L,L bits` | Call setVisualNodeState only for changed bits. A mismatched leading tag skips application. |
+| damage #5 | `dummyVarForEnergyShieldHits` | `u8 + 4 × (5 × 32 bits)` | Four slots named for shield hits. The reader ignores the tag. Replace the oldest float timestamp. Equal values can still notify. Native only, no observed body. |
+| handler #2 | `reflectionHandlerVariable` | `u32 0x42555453` | Write constant STUB and discard on read. No event is implied. |
+
+#### Replaying repeated writes
+
+- **Commit gates**　The common reader temporarily sets 0x80 on a selected descriptor. Testing registration flags alone can produce a consume-only result. Eligible raw blocks and references update on change. Flags intersecting 0x820 can notify before commit. An unchanged reference does not refresh its local version. Preserve conflicting width tags without borrowing bits from the next field.
+- **Partial patches**　For damage #3, use consecutive i starting at zero when H bit 0 is clear. Otherwise read i16 i before each byte. Map its low and high nibbles through entries 2i and 2i+1. For valid mapped slot j, set s=4×(j&1) and replace the addressed nibble with `new=(old & ~(15<<s)) | (value<<s)`. Equal values may still refresh cache. A change marks dirty state and notifies. A nonnegative associated event ID enables the event call. The wire index cannot substitute for the object map.
+- **Timers**　On the ordinary surface #126 update path state 2 uses `D−E−dt` and states 0/1 use `R−dt`, with base duration D, elapsed amount E and prior remainder R. New #127 timers start at −1. Negative values take a separate path. Do not subtract local time twice when applying a snapshot. For finite positive d, tank #135 derives `deadline=f32(clock64+f64(d))`. Nonpositive d skips this write. Tank #137 emits −1 for an empty slot. Other slots carry an index and two floats. With the gate enabled and a in [0,bound], a flag is set. This branch does not clear it.
+- **Repeated events**　Any nonzero damage nibble in a component group can set its #138 flag. A separate local path checks a rising edge. The receiver queues on current zero bits. Aircraft #93 packs three 13-bit sign-magnitude values with magnitude min(trunc(128×abs(x)+0.5),4095). Restore the sign and multiply by 32/4095. The time component uses `q=clamp(trunc(256t+0.5),0,255)` and decodes to `q/255`. Absolute units remain unresolved.
+- **Ship patches**　The second variable number per #148 entry uses `trunc(clamp(x,0,20)×65535/20)`. Each vector component uses `trunc(clamp(x,−500,500)×32767/500)`. Apply reciprocal scales to reconstruct. Round each multiply and divide to single precision. Preserve the following 24 bits and final flag.
+- **Drain limits**　An unresolved receiver leaves its key available for retry while other routes proceed. Callback failure does not ensure retention. A zero-length record ends that key early. Drain success cannot certify per-field application.
+
 ## Reading one reflection record
 
 A dependency-free Python reference reader is provided in `examples/python/reflection.py`, with synthetic tests in `examples/python/test_reflection.py`. From `examples/python`, run:

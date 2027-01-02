@@ -277,6 +277,51 @@ def selected(f, I, E, all_i, all_e):
 - 成功解析对象后先移出该键的位流，再执行回调。回灌函数末尾只移除该 h 下已空的条目。仍找不到对象时跳过正文，非空条目可能留到后续清理。创建失败和对象清理路径也能按 h 丢弃全部路由，保留同槽其他代际。已追踪的追加、回灌和清理路径未见按时间过期的比较，不能据此假定无限保留。
 - 分开记录接收顺序、创建顺序与实际应用顺序。只有成功分派后才按属性回调更新状态。举例，#114 依次收到 1、255 时，第一次触发通知，第二次仅保存。只取末值会遗漏通知。创建前观测本身无法证明入队或回灌成功。
 
+### 自定义回调与状态更新
+
+按接收对象和属性号选择回调。V16、V32 表示以低七位组优先的变长无符号整数。多字节数值使用小端序，1b 为单个位。以下为 2.63.0.54 路径，旧版本须独立核对。
+
+[JSON](/WRPL-Protocol/mpi-reflection-updates.json) · [Python](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/reflection_updates.py)
+
+| 对象与编号 | 注册名 | 位布局 | 更新规则 |
+|---|---|---|---|
+| unit #2 | `dummyVarForCrewLayout` | `u8 N → V16, F:1, N × (8+1+1+32F), u32` | N=0 到此结束。非空时按序更新乘员布局，F 控制每项额外浮点数。 |
+| unit #5 | `dummyVarForMissionAddText` | `2 × (V16 L + L bytes)` | 依次替换两串任务文本，第二串失败不会回滚第一串。 |
+| unit #11 | `dummyForDeathInfo` | `u8,u8,u16,1b,1b` | 依次写 reason、reasonInner、报告 UID（0xffff 为空）及两标志。本地生成时 reason=4 取 1 秒，否则 12 秒。计时器不随字段传输。 |
+| unit #12 | `lastContactFrom` | `96 bits` | 接触起点和终点各自比较整块字节后覆盖，坐标系待定。 |
+| unit #13 | `lastContactTo` | `96 bits` | 接触起点和终点各自比较整块字节后覆盖，坐标系待定。 |
+| unit #15 | `repairAssistee` | `unitRef: 16/24/32` | 按引用更新协助或亲子关系，相同引用不重发通知，通知先于提交。保留宽度冲突。 |
+| unit #16 | `repairAssistant` | `unitRef: 16/24/32` | 按引用更新协助或亲子关系，相同引用不重发通知，通知先于提交。保留宽度冲突。 |
+| unit #30 | `killer` | `u64,u16,V16 L,L bytes` | 击杀者复合记录，含句柄及文本。允许再次更新。 |
+| unit #45 | `extinguishAssistee` | `unitRef: 16/24/32` | 按引用更新协助或亲子关系，相同引用不重发通知，通知先于提交。保留宽度冲突。 |
+| unit #46 | `extinguishAssistant` | `unitRef: 16/24/32` | 按引用更新协助或亲子关系，相同引用不重发通知，通知先于提交。保留宽度冲突。 |
+| unit #54 | `brokenTurretDriveJammedTime` | `64 bits` | 按原始字节比较后覆盖。分量单位未定。 |
+| surface #126 | `dummyVarForRearmState` | `24 × (u8,f32,u8,u8)` | 逐槽覆盖补给状态，内存填充不在线上传输。 |
+| surface #127 | `dummyVarForIndependentRearm` | `u32 N,N × f32` | 独立补给数组按数量重建。 |
+| tank #135 | `dummyVarForTerraform` | `1b,1b,f32 d` | 覆盖整地状态。有限 d>0 时以当前时钟计算截止值。 |
+| tank #137 | `dummyVarForWeaponCooldown` | `u32 N,N × (i32 i, [f32 a,f32 b] if i≥0)` | 仅写存在且有效的武器槽。两个浮点数按索引覆盖。 |
+| tank #138 | `dummyVarForTrackDamage` | `1b,1b` | 履带损伤两位覆盖。UID 非零时，每个零位都可再次入队。 |
+| ship #148 | `dummyVarForPatches` | `V32 N,N × (u32,V32,V16,3×i16,24b,1b)` | 舰船补片整表重建，再逐项应用。末位为正值判定。 |
+| ship #152 | `dummyVarForCrewLayoutInit` | `u16` | 关联对象存在时零扩展写入，否则只读。 |
+| ship #154 | `dummyVarForCapturers` | `u8 N,N × unitRef` | 先释放旧占领者列表，再读引用。零数量清空。 |
+| aircraft #89 | `childUnit` | `unitRef: 16/24/32` | 按引用更新协助或亲子关系，相同引用不重发通知，通知先于提交。保留宽度冲突。 |
+| aircraft #90 | `parentUnit` | `unitRef: 16/24/32` | 按引用更新协助或亲子关系，相同引用不重发通知，通知先于提交。保留宽度冲突。 |
+| aircraft #92 | `droppedPlaneYawPitch` | `64 bits` | 按原始字节比较后覆盖。分量单位未定。 |
+| aircraft #93 | `dummyVarForCrashDeformImpacts` | `u8 N,N × 64 bits` | 碰撞变形记录按批重建。对象抑制位开启时只消费。 |
+| damage #3 | `dummyVarForDamagedStateReflection` | `u8 H,i16 N,N × (16(H&1)+8)` | 稠密或索引式局部覆盖。映射后按半字节变化置脏并有条件触发事件。 |
+| damage #4 | `dummyVarForDecorMask` | `u8,V16 L,L bits` | 视觉部件位图只对变化位调用 setVisualNodeState。首字节标签不符时消费正文但跳过应用。 |
+| damage #5 | `dummyVarForEnergyShieldHits` | `u8 + 4 × (5 × 32 bits)` | 注册名指向护盾命中。四槽快照，读端不比较标签。生产端替换最早的单精度时间槽，同值仍可通知。原生验证，暂无实录。 |
+| handler #2 | `reflectionHandlerVariable` | `u32 0x42555453` | 写固定 STUB，读取后丢弃。不能当作事件。 |
+
+#### 如何重放同一属性的多次写入
+
+- **接收与提交**　通用读取器选中描述符后临时设置 0x80。单独以注册初值测试会误判为只读不写。原始块和引用在可提交且值改变时更新，标志与 0x820 相交时可以先通知再提交。引用相同不刷新本地版本。引用宽度与标签矛盾时保留原始位，不能跨字段借位。
+- **局部修正**　损伤 #3 的 H 低位为 0 时依次取 i=0…N−1，为 1 时每项先读 i16 索引 i。每个字节的低、高四位分别送到映射项 2i、2i+1。对有效目标槽 j，令 s=4×(j&1)，在对应字节上计算 `new=(old & ~(15<<s)) | (value<<s)`。这是指定位置的绝对值覆盖。相同值仍可写缓存，变化时置脏并通知，关联事件编号非负时才进入事件调用。不得用线上序号替代对象映射表。
+- **计时**　地面和水面 #126 的常规更新分支中，状态 2 取 `D−E−dt`，状态 0/1 取 `R−dt`。D 为基础时长，E 为已用量，R 为原剩余量。#127 新计时槽以 −1 初始化，负值走独立分支。这些是本地推进规则，收到快照时不要重复扣减。坦克 #135 对有限正 d 计算 `deadline=f32(clock64+f64(d))`，非正值跳过截止值写入。#137 空槽写 −1，非空槽写索引及两个浮点数。门开启且 a 在闭区间 [0,bound] 时置位，此处分支不负责清零。
+- **重复事件**　#138 每组部件任一损伤半字节非零即可产生对应置位。本地另一路径检查 0→1，接收回调按当前零位入队。两种触发条件不可互换。#93 的三分量各用 13 位符号与幅值，幅值 min(trunc(128×abs(x)+0.5),4095)，解码乘 32/4095 后恢复符号。#93 的时间分量按 `q=clamp(trunc(256t+0.5),0,255)` 编码，恢复为 `q/255`。未确认其绝对时间单位。
+- **舰船补片**　#148 的第二个变长数值 V16 按 `trunc(clamp(x,0,20)×65535/20)` 编码。三分量各按 `trunc(clamp(x,−500,500)×32767/500)` 编码，按相反比例还原。乘除逐步使用单精度。保留后续 24 位和末位标志。
+- **回灌边界**　查不到接收者时继续处理其他路由，未清空的键可重试。回调返回失败不保证原文仍在队列中。零长度会提前终止该键的读取。回灌函数返回成功不能证明每项已应用。
+
 ## 读取单条反射记录
 
 `examples/python/reflection.py` 提供仅依赖标准库的 Python 参考读取器，合成测试位于 `examples/python/test_reflection.py`。在 `examples/python` 目录运行：

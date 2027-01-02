@@ -1,0 +1,218 @@
+[
+  {
+    "group": "unit",
+    "id": 2,
+    "name": "dummyVarForCrewLayout",
+    "layout": "u8 N → V16, F:1, N × (8+1+1+32F), u32",
+    "zh": "N=0 到此结束。非空时按序更新乘员布局，F 控制每项额外浮点数。",
+    "en": "Stop after zero N. Otherwise update crew entries in order. F enables one float per entry."
+  },
+  {
+    "group": "unit",
+    "id": 5,
+    "name": "dummyVarForMissionAddText",
+    "layout": "2 × (V16 L + L bytes)",
+    "zh": "依次替换两串任务文本，第二串失败不会回滚第一串。",
+    "en": "Replace two mission strings in sequence. A second-string failure does not undo the first."
+  },
+  {
+    "group": "unit",
+    "id": 11,
+    "name": "dummyForDeathInfo",
+    "layout": "u8,u8,u16,1b,1b",
+    "zh": "依次写 reason、reasonInner、报告 UID（0xffff 为空）及两标志。本地生成时 reason=4 取 1 秒，否则 12 秒。计时器不随字段传输。",
+    "en": "Replace reason, reasonInner, report UID (0xffff is null) and two flags. Local production sets 1 s for reason 4 or 12 s otherwise. The timer is not transmitted."
+  },
+  {
+    "group": "unit",
+    "id": 12,
+    "name": "lastContactFrom",
+    "layout": "96 bits",
+    "zh": "接触起点和终点各自比较整块字节后覆盖，坐标系待定。",
+    "en": "Compare and replace each contact endpoint separately. Frame unresolved."
+  },
+  {
+    "group": "unit",
+    "id": 13,
+    "name": "lastContactTo",
+    "layout": "96 bits",
+    "zh": "接触起点和终点各自比较整块字节后覆盖，坐标系待定。",
+    "en": "Compare and replace each contact endpoint separately. Frame unresolved."
+  },
+  {
+    "group": "unit",
+    "id": 15,
+    "name": "repairAssistee",
+    "layout": "unitRef: 16/24/32",
+    "zh": "按引用更新协助或亲子关系，相同引用不重发通知，通知先于提交。保留宽度冲突。",
+    "en": "Update assistance or parent/child links. Equal IDs skip notification. Notify before commit on change. Preserve width conflicts."
+  },
+  {
+    "group": "unit",
+    "id": 16,
+    "name": "repairAssistant",
+    "layout": "unitRef: 16/24/32",
+    "zh": "按引用更新协助或亲子关系，相同引用不重发通知，通知先于提交。保留宽度冲突。",
+    "en": "Update assistance or parent/child links. Equal IDs skip notification. Notify before commit on change. Preserve width conflicts."
+  },
+  {
+    "group": "unit",
+    "id": 30,
+    "name": "killer",
+    "layout": "u64,u16,V16 L,L bytes",
+    "zh": "击杀者复合记录，含句柄及文本。允许再次更新。",
+    "en": "Composite killer record with handle and text. Later writes can revise it."
+  },
+  {
+    "group": "unit",
+    "id": 45,
+    "name": "extinguishAssistee",
+    "layout": "unitRef: 16/24/32",
+    "zh": "按引用更新协助或亲子关系，相同引用不重发通知，通知先于提交。保留宽度冲突。",
+    "en": "Update assistance or parent/child links. Equal IDs skip notification. Notify before commit on change. Preserve width conflicts."
+  },
+  {
+    "group": "unit",
+    "id": 46,
+    "name": "extinguishAssistant",
+    "layout": "unitRef: 16/24/32",
+    "zh": "按引用更新协助或亲子关系，相同引用不重发通知，通知先于提交。保留宽度冲突。",
+    "en": "Update assistance or parent/child links. Equal IDs skip notification. Notify before commit on change. Preserve width conflicts."
+  },
+  {
+    "group": "unit",
+    "id": 54,
+    "name": "brokenTurretDriveJammedTime",
+    "layout": "64 bits",
+    "zh": "按原始字节比较后覆盖。分量单位未定。",
+    "en": "Compare raw bytes before replacing. Component units unresolved."
+  },
+  {
+    "group": "surface",
+    "id": 126,
+    "name": "dummyVarForRearmState",
+    "layout": "24 × (u8,f32,u8,u8)",
+    "zh": "逐槽覆盖补给状态，内存填充不在线上传输。",
+    "en": "Overwrite rearm slots in order. Memory padding is omitted."
+  },
+  {
+    "group": "surface",
+    "id": 127,
+    "name": "dummyVarForIndependentRearm",
+    "layout": "u32 N,N × f32",
+    "zh": "独立补给数组按数量重建。",
+    "en": "Rebuild the independent rearm array by count."
+  },
+  {
+    "group": "tank",
+    "id": 135,
+    "name": "dummyVarForTerraform",
+    "layout": "1b,1b,f32 d",
+    "zh": "覆盖整地状态。有限 d>0 时以当前时钟计算截止值。",
+    "en": "Overwrite terrain-work state. A positive finite d derives a deadline from the current clock."
+  },
+  {
+    "group": "tank",
+    "id": 137,
+    "name": "dummyVarForWeaponCooldown",
+    "layout": "u32 N,N × (i32 i, [f32 a,f32 b] if i≥0)",
+    "zh": "仅写存在且有效的武器槽。两个浮点数按索引覆盖。",
+    "en": "Overwrite two floats per indexed weapon. Skip absent or out-of-range slots."
+  },
+  {
+    "group": "tank",
+    "id": 138,
+    "name": "dummyVarForTrackDamage",
+    "layout": "1b,1b",
+    "zh": "履带损伤两位覆盖。UID 非零时，每个零位都可再次入队。",
+    "en": "Overwrite both track flags. With nonzero UID each zero can enqueue again."
+  },
+  {
+    "group": "ship",
+    "id": 148,
+    "name": "dummyVarForPatches",
+    "layout": "V32 N,N × (u32,V32,V16,3×i16,24b,1b)",
+    "zh": "舰船补片整表重建，再逐项应用。末位为正值判定。",
+    "en": "Rebuild the patch list, then apply entries. The final bit tests positivity."
+  },
+  {
+    "group": "ship",
+    "id": 152,
+    "name": "dummyVarForCrewLayoutInit",
+    "layout": "u16",
+    "zh": "关联对象存在时零扩展写入，否则只读。",
+    "en": "Zero-extend into an available linked object. Otherwise consume only."
+  },
+  {
+    "group": "ship",
+    "id": 154,
+    "name": "dummyVarForCapturers",
+    "layout": "u8 N,N × unitRef",
+    "zh": "先释放旧占领者列表，再读引用。零数量清空。",
+    "en": "Release the previous capturer list before reading references. Zero count clears it."
+  },
+  {
+    "group": "aircraft",
+    "id": 89,
+    "name": "childUnit",
+    "layout": "unitRef: 16/24/32",
+    "zh": "按引用更新协助或亲子关系，相同引用不重发通知，通知先于提交。保留宽度冲突。",
+    "en": "Update assistance or parent/child links. Equal IDs skip notification. Notify before commit on change. Preserve width conflicts."
+  },
+  {
+    "group": "aircraft",
+    "id": 90,
+    "name": "parentUnit",
+    "layout": "unitRef: 16/24/32",
+    "zh": "按引用更新协助或亲子关系，相同引用不重发通知，通知先于提交。保留宽度冲突。",
+    "en": "Update assistance or parent/child links. Equal IDs skip notification. Notify before commit on change. Preserve width conflicts."
+  },
+  {
+    "group": "aircraft",
+    "id": 92,
+    "name": "droppedPlaneYawPitch",
+    "layout": "64 bits",
+    "zh": "按原始字节比较后覆盖。分量单位未定。",
+    "en": "Compare raw bytes before replacing. Component units unresolved."
+  },
+  {
+    "group": "aircraft",
+    "id": 93,
+    "name": "dummyVarForCrashDeformImpacts",
+    "layout": "u8 N,N × 64 bits",
+    "zh": "碰撞变形记录按批重建。对象抑制位开启时只消费。",
+    "en": "Rebuild impact records as a batch. A suppression flag selects consume-only handling."
+  },
+  {
+    "group": "damage",
+    "id": 3,
+    "name": "dummyVarForDamagedStateReflection",
+    "layout": "u8 H,i16 N,N × (16(H&1)+8)",
+    "zh": "稠密或索引式局部覆盖。映射后按半字节变化置脏并有条件触发事件。",
+    "en": "Dense or indexed patch. Changed mapped nibbles mark dirty state and may trigger events."
+  },
+  {
+    "group": "damage",
+    "id": 4,
+    "name": "dummyVarForDecorMask",
+    "layout": "u8,V16 L,L bits",
+    "zh": "视觉部件位图只对变化位调用 setVisualNodeState。首字节标签不符时消费正文但跳过应用。",
+    "en": "Call setVisualNodeState only for changed bits. A mismatched leading tag skips application."
+  },
+  {
+    "group": "damage",
+    "id": 5,
+    "name": "dummyVarForEnergyShieldHits",
+    "layout": "u8 + 4 × (5 × 32 bits)",
+    "zh": "注册名指向护盾命中。四槽快照，读端不比较标签。生产端替换最早的单精度时间槽，同值仍可通知。原生验证，暂无实录。",
+    "en": "Four slots named for shield hits. The reader ignores the tag. Replace the oldest float timestamp. Equal values can still notify. Native only, no observed body."
+  },
+  {
+    "group": "handler",
+    "id": 2,
+    "name": "reflectionHandlerVariable",
+    "layout": "u32 0x42555453",
+    "zh": "写固定 STUB，读取后丢弃。不能当作事件。",
+    "en": "Write constant STUB and discard on read. No event is implied."
+  }
+]
