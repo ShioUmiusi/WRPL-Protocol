@@ -280,3 +280,23 @@ Let M1 be the configured source mask. Pass one requires v13. Pass two drops that
 Both `permanentlyActivated` and `lockAfterLaunch` are guidance-level flags defaulting to false. The initial states are LOCKING (0x30) and LOCK_AFTER_LAUNCH (0x50), respectively. Continuing does not guarantee a lock.
 
 For AIM-54C+ in Datamine 2.63.0.47, M1 = 0x0040 and M2 = 0. Mandatory designation and lock after launch are enabled, permanent activation is disabled. The carrier slot requires a selected RADAR entry. After launch, the separate projectile datalink lookup uses the saved identifier or illumination condition, checks source, range and trigger compatibility, and does not require v13. Changing the selection alone cannot establish link loss for an earlier launch.
+
+## Datalink counters and release
+
+On 2.63.0.54 the lookup result and inertial refresh use the same gate. E and L are descriptive names for internal projectile counters. E counts existing entries at creation. L accumulates later creations that count this projectile. Read configuration from inertialGuidance, falling back to the parent when the block is absent.
+
+```text
+N = datalinkChannelsMax           # default 32
+k = L if keepDatalinkChannelsForLast else E
+canScan = datalink and (k < N)
+```
+
+The signed comparison rejects equality. Passing still requires an eligible designation. Failure skips datalink refresh without forcing a reset of inertial history or triggering autonomous acquisition.
+
+The traced creation branch clears L on the new projectile. It scans a vehicle list, ignoring unresolved handles and entries without a guidance runtime. Each qualifying entry increments E on the new projectile and L on that older projectile. The loop neither deduplicates target identifiers nor checks whether the older projectile's lookup succeeded.
+
+Only if every projectile joins in sequence without removals, zero-based launch index i among m projectiles gives `E[i] = i` and `L[i] = m - 1 - i`. The default false keeps the earliest N eligible. True keeps the latest N eligible, displacing an older projectile when its L reaches N. With N = 2 and three sequential admissions, the default admits shots 1 and 2, while true admits shots 2 and 3.
+
+**List and release.** The examined removal path deletes a handle, affecting future creation scans without renumbering survivors. The list has separate capacity eviction and age cleanup rules. Destruction, lock loss or autonomous tracking alone cannot establish renewed eligibility.
+
+**Replay limits.** The traced admission path requires capability flag 0x20. The examined radar configuration flag getter does not produce it. Do not substitute all airborne radar missiles into the sequential admission formula. AIM-54C+ uses the default limit and ordering. Creation, destruction and track IDs alone cannot recover actual E and L or establish displacement.
