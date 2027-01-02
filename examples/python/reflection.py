@@ -13,6 +13,7 @@ from typing import Iterable
 
 __all__ = [
     "ReflectionFormatError",
+    "read_reflection_batch",
     "ReflectionField",
     "ReflectionRecord",
     "read_reflection_fields",
@@ -256,3 +257,40 @@ def iter_fields(
     """Yield parsed fields with indices, widths, bits, and exact integers."""
 
     yield from read_reflection_record(record).fields
+
+def read_reflection_batch(
+    batch: bytes, version: int
+) -> list[tuple[int, bytes, ReflectionRecord]]:
+    """Read unwrapped F02D/F0AA bytes. Keep the reference word and extension raw."""
+    legacy = version in (101279, 101286)
+    if not legacy and version not in (
+        101163, 101196, 101201, 101233, 101345, 101356, 101359,
+        101374, 101387, 101404, 101421, 101431,
+    ):
+        raise ReflectionFormatError("reference_version")
+    if len(batch) < 2:
+        raise ReflectionFormatError("batch_count")
+    pos = 2
+    result = []
+    for _ in range(int.from_bytes(batch[:2], "little")):
+        size = int.from_bytes(batch[pos:pos + 2], "little")
+        pos += 2
+        end = pos + size
+        if size < 2 or end > len(batch):
+            raise ReflectionFormatError("record_size")
+        word = int.from_bytes(batch[pos:pos + 2], "little")
+        pos += 2
+        start = pos
+        extended = bool(word & 0x400) if legacy else (word & 0x7FF) == 0x7FF
+        if word != 0xFFFF and extended:
+            while pos < end:
+                pos += 1
+                if batch[pos - 1] < 128:
+                    break
+            else:
+                raise ReflectionFormatError("reference_end")
+        result.append((word, batch[start:pos], read_reflection_record(batch[pos:end])))
+        pos = end
+    if pos != len(batch):
+        raise ReflectionFormatError("batch_tail")
+    return result

@@ -122,6 +122,25 @@ D = (cos(a)cos(b), sin(b), −sin(a)cos(b))
 
 三类均按上述 `off`、`cnt`、宽度表、索引区和数据区共同校验。索引给出字段编号及其值的位置，但仅凭编号集合或值出现变化的频率不能确定该集合表示存在、刷新还是增量。
 
+### F02D 与 F0AA 的属性选择
+
+在 2.63.0.54 的共用单记录路径中，写入器沿对象的属性链表依次检查描述符。令 f 为属性标志，I 和 E 为包含及排除掩码。两个掩码各有自己的全匹配开关。
+
+```python
+def matches(f, mask, require_all):
+    return mask != 0 and ((f & mask) == mask if require_all else bool(f & mask))
+
+def selected(f, I, E, all_i, all_e):
+    return (not (f & 2) and not matches(f, E, all_e)
+            and (I == 0 or matches(f, I, all_i)))
+```
+
+已追踪的共用入口取 I = 1、E = 0 并开启写后清除。因此只有待同步位 0 置位且跳过位 1 清除的属性参与。标志 1 入选，标志 3 跳过。没有入选项时该对象不写记录。清除模式下，每次字段回调结束就清除该描述符的位 0。扫描所有描述符后，若没有残留的位 0，再清除对象标志 0x10。跳过项也能保留待同步状态。关闭清除模式时不执行这些清除操作。写后清除不表示对端已确认。
+
+索引来自描述符的编号字节，保留链表顺序。不要排序。索引位宽为 `max(1, max(indices).bit_length())`。每个值的位宽等于对应回调后、前的位游标之差。按索引与位宽表的相同序位配对。筛选标志不作为独立掩码写入正文。缺项表示这条记录没有给出新值，不能据此把旧值清零。字段名称仍依赖对象类型和属性注册。
+
+**版本边界**　[Python 批次读取器](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/reflection.py) 的 `read_reflection_batch(batch, version)` 接收已经解除封装的批次，返回原始引用字、扩展字节和字段记录。在已核对的 101279、101286 样本中，当引用字不等于 0xFFFF 且位 0x0400 置位时，继续读取至首个最高位为零的字节。示例支持的其他版本在引用字不等于 0xFFFF 且低 11 位全为 1 时读取扩展。旧版本规则仅验证了长度边界，扩展值的身份含义未定。不要跨版本自动尝试多种偏移。
+
 ## 读取单条反射记录
 
 `examples/python/reflection.py` 提供仅依赖标准库的 Python 参考读取器，合成测试位于 `examples/python/test_reflection.py`。在 `examples/python` 目录运行：

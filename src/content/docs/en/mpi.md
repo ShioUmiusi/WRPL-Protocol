@@ -122,6 +122,25 @@ The inner payload is laid out from byte zero as follows. Within each byte, the b
 
 Validate `off`, `cnt`, the width table, index region, and data region together in all three messages. The indices locate fields and their values, but the set of identifiers or how often values change cannot establish whether that set means presence, refresh, or delta.
 
+### Property selection in F02D and F0AA
+
+On the shared single-record path in 2.63.0.54, the writer visits descriptors in object list order. Let f denote property flags, I the inclusion mask and E the exclusion mask. Each mask has its own all-bits switch.
+
+```python
+def matches(f, mask, require_all):
+    return mask != 0 and ((f & mask) == mask if require_all else bool(f & mask))
+
+def selected(f, I, E, all_i, all_e):
+    return (not (f & 2) and not matches(f, E, all_e)
+            and (I == 0 or matches(f, I, all_i)))
+```
+
+The examined caller uses I = 1 and E = 0 with clearing enabled. A property must have pending bit 0 set and skip bit 1 clear. Flags 1 qualify and flags 3 do not. No eligible properties means no record for this object. In clearing mode the writer clears bit 0 after each selected callback. It clears object flag 0x10 only if a second pass over all descriptors finds no pending bit. Skipped properties can keep the object pending. Disabling clearing suppresses both operations. Clearing does not imply acknowledgment.
+
+Indices come from descriptor ID bytes in list order. Do not sort them. The index width is `max(1, max(indices).bit_length())`. Each field width is the bit cursor after its callback minus the cursor before it. Pair indices and widths by position. The selection flags do not form a separate wire mask. An omitted property supplies no new value. Do not reset it to zero on that basis. Names still require the object type and property registration.
+
+**Version boundary**　The [Python batch reader](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/reflection.py) takes an unwrapped batch in `read_reflection_batch(batch, version)` and returns raw reference words, extension bytes and field records. In checked 101279 and 101286 samples, a word other than 0xFFFF with bit 0x0400 set is followed by bytes through the first byte with a clear high bit. Other supported versions read the extension when the word differs from 0xFFFF and its low 11 bits are all set. Only the legacy length boundary is verified. The extension identity remains unresolved. Do not probe alternative offsets across versions.
+
 ## Reading one reflection record
 
 A dependency-free Python reference reader is provided in `examples/python/reflection.py`, with synthetic tests in `examples/python/test_reflection.py`. From `examples/python`, run:

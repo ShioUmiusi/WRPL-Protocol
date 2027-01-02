@@ -8,6 +8,7 @@ import unittest
 from reflection import (
     ReflectionFormatError,
     iter_fields,
+    read_reflection_batch,
     read_reflection_fields,
     read_reflection_record,
 )
@@ -294,6 +295,26 @@ class ReflectionReaderTests(unittest.TestCase):
                 with self.assertRaises(ReflectionFormatError) as caught:
                     read_reflection_record(record)
                 self.assertEqual(caught.exception.code, expected)
+
+
+class BatchTests(unittest.TestCase):
+    def test_reference_modes(self):
+        body = _build_record([1], [0], 1, "1")
+        for version, word, ext in [(101279, 1024, b"\x81\x52"),
+                                   (101286, 1, b""), (101404, 1024, b""),
+                                   (101404, 2047, b"\x82\x01"), (101404, 65535, b"")]:
+            record = word.to_bytes(2, "little") + ext + body
+            batch = b"\x02\x00" + 2 * (len(record).to_bytes(2, "little") + record)
+            self.assertEqual(read_reflection_batch(batch, version),
+                             [(word, ext, read_reflection_record(body))] * 2)
+
+    def test_batch_bounds(self):
+        for raw in (b"", bytes(3), bytes.fromhex("0100 0300 ff07 80"),
+                    bytes.fromhex("0100 0800 0000")):
+            with self.assertRaises(ReflectionFormatError):
+                read_reflection_batch(raw, 101404)
+        with self.assertRaises(ReflectionFormatError):
+            read_reflection_batch(bytes(2), 0)
 
 
 if __name__ == "__main__":
