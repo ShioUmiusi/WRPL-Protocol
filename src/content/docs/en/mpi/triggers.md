@@ -14,6 +14,21 @@ The [bilingual JSON](/WRPL-Protocol/mpi-triggers.json) includes meanings, [recor
 - **F0E7 and F0E8** share a path requiring both comparison values to reach the same threshold. A clear selector chooses F0E7 and a set selector F0E8. Physical units remain unresolved.
 - **F143** is associated with the registered editor action missionSetBenchmarkMode. Setting false can itself be an action. A registered setting, a disabled feature and an absent notification are distinct observations.
 
+## Conditional construction and forwarding
+
+**F02D and F0AA** share a constructor path. After the entry checks, the low selector byte chooses both the ID and the virtual table. Dispatch requires a nonzero result from the payload helper. The initial headers below apply to this path. Other batch paths can produce different counts.
+
+| Low selector byte | ID | Initial bytes | Replay decoding |
+|---|---|---|---|
+| Zero | F02D | `00 01 00` | Read a wrapper flag. For 0 continue directly. For 1 read compressed and original lengths and decompress with Zstandard |
+| Nonzero | F0AA | `01 00` | Read the little-endian u16 count directly, without a wrapper flag |
+
+In both cases the record area starts with a little-endian u16 count. Each record has a little-endian u16 byte length followed by that many bytes. The length excludes its own field. F02D can carry one record too. The leading 01 of F0AA belongs to the count.
+
+**B0BA and B0B4** share a virtual table. The caller passes the message object and payload buffer to a helper for dispatch. Preserve the original ID. The index marks this path with delegatedDispatch.
+
+**Playback forwarding** reuses decoded objects. Normal playback sets internal source FE. A separate selective playback path forwards only D039. Both convert milliseconds to seconds using t = ms × 0.001. The ID restriction applies only to the selective path. Other receive paths set FA before testing a message predicate or obtain a source byte from the stream. Keep internal source tags outside the body. Forwarding alone does not establish local production.
+
 ## Batch dispatch and stack objects
 
 The [direct dispatch index](/WRPL-Protocol/mpi-dispatch.json) covers the MPI catalog. Its three flags indicate a matching ID and virtual table on the stack object passed to local dispatch, dispatch inside a loop, and a table address loaded outside that loop. Each flag needs only one matching path. False means no witness was found. Delegated calls, heap objects and playback forwarding may fall outside the test. A loop can also process a single item.
