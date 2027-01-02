@@ -2,6 +2,8 @@
 title: Object references and field encoding
 ---
 
+[Look up MPI recording rules, playback dispatch and state writes](../replay/)
+
 For type 4, B is the body after the [frame header](../../frames/). Look up the [message ID](../../reference/mpi-index/) before choosing the [body layout](../../framing/).
 
 Read the object reference starting with a little-endian `u16 r` at `B[0]`. Consume one additional ULEB128 value only when `(r & 0x7FF) == 0x7FF` and `r != 0xFFFF`. Read the next `u16` as the message ID. Parameters follow the ID.
