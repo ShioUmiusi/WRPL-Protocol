@@ -300,3 +300,24 @@ Only if every projectile joins in sequence without removals, zero-based launch i
 **List and release.** The examined removal path deletes a handle, affecting future creation scans without renumbering survivors. The list has separate capacity eviction and age cleanup rules. Destruction, lock loss or autonomous tracking alone cannot establish renewed eligibility.
 
 **Replay limits.** The traced admission path requires capability flag 0x20. The examined radar configuration flag getter does not produce it. Do not substitute all airborne radar missiles into the sequential admission formula. AIM-54C+ uses the default limit and ordering. Creation, destruction and track IDs alone cannot recover actual E and L or establish displacement.
+
+## Admission to the vehicle remote guidance list
+
+The 2.63.0.54 projectile creation path tests `flags & 0x20` on the guidance configuration result. This runtime capability flag is separate from WRPL lock states and designation source masks.
+
+| Configuration | Admission bit | Counter use during updates |
+| --- | --- | --- |
+| SACLOS | Set | Requires `L < channelsMax` and uses E for first-missile selection |
+| MCLOS | Set | No direct E or L read found in the examined update function |
+| radar | Clear | Datalink checks E or L as described above |
+| optical, opticalFlow, laser, sonar, sns | Clear | Excluded from this admission path |
+
+SACLOS returns `0x20 + 8 × int(beamRider) + 1024 × int(distanceProximityFuse)`. Both options default to false. MCLOS returns 0x60. Both require a vehicle list object and positive capacity. The list stores generation-qualified entity handles. The confirmed append path removes stale handles first. In-place and reallocating appends share these rules.
+
+1. Capacity `remotelyGuidedWeaponsMax` defaults to 2147483647. At exactly full capacity, clear the oldest entry's membership flag and remove it.
+2. After the capacity check, even if an entry was evicted, when `maxMissileSalvoTimeInterval > 0`, clear and remove entries satisfying `oldTime + interval < newTime`. Equality retains the entry. The interval is in seconds and defaults to −1.
+3. Append the new handle and mark it as admitted. For a projectile requiring membership, a cleared flag bypasses the normal guidance update path.
+
+**Counting and admission have different gates.** A new projectile with a guidance configuration scans existing entries when it takes the creation counting branch. That scan does not require 0x20 on the new projectile. A radar projectile taking this branch with remote-controlled entries present can count them and increment their L without joining through this path. Airborne radar missile count does not give list length.
+
+SACLOS `channelsMax` defaults to 1000000, separate from vehicle capacity and the radar datalink limit. In the normal designation path with `opticAimForFirstMissileOnly` enabled, E = 0 tries the tracking group before the camera group. Nonzero E reverses that order. The option defaults to false. E = 0 means no older entries counted at creation, independent of the overall launch number.
