@@ -225,3 +225,20 @@ R = up(f(R + f(scale * f(0.46))))
 If `max(abs(C)) > R` at the right endpoint, even the entire interval cannot regenerate that much drift from zero. This excludes a tracking takeover that cleared C. The converse does not hold. If both states are 00 and B changes, a designation refresh remains the explanation in a model limited to retention, designation refresh and tracking with reset. This cannot identify packet reception time or target identity.
 
 Require the applicable clock, gradient table and drift speed, continuous updates of the same entity and no external state replacement. Use speed 2 only for matching configurations. Tracking clears C, exit permits renewed accumulation, and another clear on entry to 11 suggests reacquisition. Interpolating missing positions is a diagnostic only. The exclusion test needs no interpolation.
+
+## Source of B during datalink refresh
+
+On the examined 2.63.0.54 radar path, the launching vehicle supplies two references. One provides reference velocity U through a motion interface. The other points to the vehicle's published designation table descriptor. The projectile copies the references and reads the table pointer and count for lookup. This entry point does not select a separate onboard datalink table. The projectile can retain A, B and C across updates.
+
+When onboard tracking has not taken over and a ranged designation matches, compute each component as follows. Here f rounds to float32 and q is a signed i16 from the compressed replay branch.
+
+```text
+U[i] = f(referenceVelocity64[i])
+B[i] = f(U[i] + v9[i])
+v9_replay[i] = f(q[i] * f(4000 / 32767))
+v9_implied[i] = f(B[i] - U[i])
+```
+
+The native update uses the in-memory v9. Replay decoding loses precision through quantization, and reverse subtraction also incurs rounding. Use U from the same update for the inverse check. A miss without tracking takeover retains B. Tracking takeover instead uses the tracking solution and clears C.
+
+Select the first entry passing the source mask, trigger, range and identifier or illumination checks. Read its v1 to identify the source. CAMERA and RADAR can share v14, v15 and compressed v9 while differing in v5. Compare B with entity velocity by explicit reference and lifetime, preserving sampling offsets. Without the matched record, similar velocities cannot identify the producer.
