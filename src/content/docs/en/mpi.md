@@ -268,6 +268,15 @@ The [extended property index](/WRPL-Protocol/mpi-reflection-extended.json) group
 
 The index separates native names from codecs. Raw values retain the stated bit width. Custom entries still need their own callback interpretation. Check the version independently.
 
+### Timing of deferred reflection
+
+**Each key retains arrivals in order.** In the 2.63.0.54 extended path a failed primary lookup can return a buffering object when deferral is enabled. Route 13 also supports deferral on secondary lookup failure. Do not enqueue every type mismatch or null reference.
+
+- Look up `K = (uint64(h) << 32) | w`. Preserve the previous buffer. For L existing bits and n payload bytes, `L′ = 8 × ceil(L / 8) + 40 + 8n`. Append 0xff, little-endian u32 `0x20000000 | n`, then the body. These five header bytes belong to memory only. Do not consume extra bytes from WRPL.
+- Creation visits the contiguous group for h in ascending unsigned w order. Resolve each w again with deferral disabled. For an available receiver, read successive length-delimited bodies and dispatch reflection separately from nested MPI. Given A₁, B₁, A₂ with wA below wB, normal delivery is A₁, A₂, B₁. Global arrival order across routes is not guaranteed.
+- A resolved receiver detaches the stream before callbacks. The drain removes only empty entries for h. An unresolved receiver skips delivery and its nonempty buffer may survive until cleanup. Creation failure and object cleanup can purge all routes for h while preserving other generations in the slot. No elapsed-time expiry check was found in these append, drain and purge paths. This does not establish unlimited retention.
+- Track receipt, creation and application separately. Apply property-specific callbacks on successful dispatch. For example, #114 receiving 1 followed by 255 notifies on the first write and only stores the second. Keeping the final value alone loses the notification. A pre-creation observation proves neither buffering nor successful delivery.
+
 ## Reading one reflection record
 
 A dependency-free Python reference reader is provided in `examples/python/reflection.py`, with synthetic tests in `examples/python/test_reflection.py`. From `examples/python`, run:
