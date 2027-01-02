@@ -1,0 +1,1332 @@
+{
+ "build": "2.63.0.54",
+ "scope": "Selected paths only. Submission means local dispatch. It does not guarantee recording.",
+ "entries": [
+  {
+   "code": "B00C",
+   "name": [
+    "步兵同步环更新与游标答复",
+    "Infantry sync ring update and cursor reply"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "步兵成员同步环的游标答复，进入帮助函数的条件未定。",
+    "Infantry ring cursor reply. Caller condition unresolved."
+   ],
+   "meaning": [
+    "2.63.0.54 · 两个 u8 后接嵌套流。若第一个游标不为 255 且当前游标为零，处理器直接返回 255。否则先把第二个游标写入本地同步环，再处理流。非零返回值的低八位用于构造 B001。内层记录类型待核。",
+    "2.63.0.54 · Two u8 cursors followed by a nested stream. If the first is not 255 and the current cursor is zero, the handler returns 255 immediately. Otherwise it stores the second cursor before processing the stream. A nonzero result supplies the low byte for B001. Inner records remain open."
+   ]
+  },
+  {
+   "code": "B00D",
+   "name": [
+    "玩家结算结果处理",
+    "Player results processing"
+   ],
+   "gate": "source",
+   "submission": false,
+   "path": [
+    "只定位接收构造，发送条件未定。",
+    "Receive construction located. Sender unresolved."
+   ],
+   "meaning": [
+    "接收路径处理玩家结算和会话统计，受本地玩家与会话状态限制。保留 Block、两个布尔位和条件 Block 的专用布局。统计键列表不能直接充当字段顺序。",
+    "Player results and session statistics are processed subject to local-player and session checks. Preserve the custom block, two booleans and conditional block. Statistic key order does not establish wire order."
+   ]
+  },
+  {
+   "code": "B00E",
+   "name": [
+    "复制对象数据批次",
+    "Replicated object batch"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "一条批次路径要求有效目标条目、非空位流且标签不为 FE。",
+    "One batch path requires a valid target entry, nonempty stream and a tag other than FE."
+   ],
+   "meaning": [
+    "2.63.0.54 · 消息直接携带位流。全量复制路径写入一字节标记及置最高位的 16 位计数，后续使用向上取整的字节数。另一条单对象路径写入 0、1、对象类型字节，再调用对象写入器并移交缓冲区。单凭空桩无法判断载荷为空。",
+    "2.63.0.54 · The message carries a direct stream. The full replication path emits a byte tag and a 16-bit count with the high bit set, using a rounded byte length for the body. A single-object path emits zero, one, a type byte and object data before buffer handoff. The stub does not mean empty payload."
+   ]
+  },
+  {
+   "code": "B013",
+   "name": [
+    "空爆弹丸重建",
+    "Airburst projectile reconstruction"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "空爆重建路径要求分支标志为真，不能仅凭弹种判定。",
+    "The airburst path requires a set branch flag. Ammunition identity alone is insufficient."
+   ],
+   "meaning": [
+    "2.63.0.54 · 位置三元组、单位引用 u16、打包索引 u16、弹丸标志一位。解引用后以高字节选火炮，低字节选当前弹药组中的弹丸条目。标志复制到新弹丸，具体用途待定。位置作为创建函数的两个位置参数。高字节按有符号值做边界检查。",
+    "2.63.0.54 · Position triple, u16 unit reference, u16 packed index and a projectile flag. Resolve the unit before selecting the gun with the high byte and a projectile entry in its active ammunition set with the low byte. The flag is copied to the new projectile. Its purpose remains open. The position feeds both creation position arguments. The high byte is signed for bounds checking."
+   ]
+  },
+  {
+   "code": "B01E",
+   "name": [
+    "主机换机结果",
+    "Aircraft change result from host"
+   ],
+   "gate": "source",
+   "submission": false,
+   "path": [
+    "只定位接收构造，发送条件未定。",
+    "Receive construction located. Sender unresolved."
+   ],
+   "meaning": [
+    "2.63.0.54 · 字段 1 为 resultReason u8。零表示接受，此时才把字段 2、3 的两段选择文本和字段 4 的 32 位值写入待应用状态。非零仍通知结果处理器。文本子类型与第四项的单位未定。掩码决定实际读取哪些字段。",
+    "2.63.0.54 · Field 1 is resultReason u8. Zero means accepted. Only then are selection strings 2 and 3 and a 32-bit value 4 copied into pending state. Nonzero reasons still reach the result handler. String subtypes and the unit of field 4 remain open. The mask controls wire presence."
+   ]
+  },
+  {
+   "code": "B02C",
+   "name": [
+    "任务时间倍率及触发器时基",
+    "Mission time scale and trigger clock"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "任务时间倍率变更路径，未确定所有调用方。",
+    "Mission time scale change path. Caller coverage is incomplete."
+   ],
+   "meaning": [
+    "2.63.0.54 · missionSetTimeSpeed 路径把首个浮点参数 speed 写入字段 1，字段 2 为 realtimeTriggers，缺键默认假。该脚本路径无有效浮点参数时使用零。对有限倍率，接收端在全局禁止位清除且 0 ≤ speed < 10 时保存两项。接近零时，触发器是否使用实时时基会影响暂停处理。例：speed=0.01 且 realtimeTriggers=true 表示模拟以百分之一速运行，触发器使用实时。",
+    "2.63.0.54 · The missionSetTimeSpeed path sends its first float argument speed in field 1 and realtimeTriggers in field 2 (default false). This path falls back to zero without a valid float argument. For finite inputs the receiver stores both values when the global inhibit flag is clear and 0 ≤ speed < 10. Near zero, the clock flag affects trigger pausing. Example: 0.01 and true select one percent simulation speed with real-time triggers."
+   ]
+  },
+  {
+   "code": "B03D",
+   "name": [
+    "得分与奖励消息",
+    "Score and reward notification"
+   ],
+   "gate": "source",
+   "submission": false,
+   "path": [
+    "只定位接收构造，发送条件未定。",
+    "Receive construction located. Sender unresolved."
+   ],
+   "meaning": [
+    "得分消费者的前五个参数按顺序取 #1 et、#2 messageType、#3 XP、#4 WP、#5 delay。前两项各 8 位，后三项各 32 位。delay 的时间单位和 et 枚举待核。",
+    "The first five score consumer arguments are #1 et, #2 messageType, #3 XP, #4 WP and #5 delay. Widths are 8, 8, 32, 32 and 32 bits. The delay unit and et enum remain open."
+   ]
+  },
+  {
+   "code": "B063",
+   "name": [
+    "载具控制历史确认或重置",
+    "Vehicle control history confirmation or reset"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "控制确认或状态同步帮助函数。调用方调度条件未定。",
+    "Control acknowledgment or state synchronization helper. Scheduling remains unresolved."
+   ],
+   "meaning": [
+    "2.63.0.54 · B08B 对应路径的嵌套流首位为 1 时清除确认状态，只有这一位。为 0 时再读 13 位包号，低 8 位在前。确认候选必须仍在历史窗口且槽位有效。没有有效历史时不能凭编号恢复内容。",
+    "2.63.0.54 · In the B08B path, a leading one clears confirmation state and ends the nested stream. A zero precedes a 13-bit packet number, low byte first. A confirmation candidate must still be in the history window with a valid slot. The number alone cannot reconstruct missing history."
+   ]
+  },
+  {
+   "code": "B066",
+   "name": [
+    "飞行模型权威状态",
+    "Flight model authority-approved state"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "控制确认或状态同步帮助函数。调用方调度条件未定。",
+    "Control acknowledgment or state synchronization helper. Scheduling remains unresolved."
+   ],
+   "meaning": [
+    "2.63.0.54 · 依次为单位版本 u8、缓冲版本 u8、排序时间值 f32、嵌套差分流。与 B08C 共用外层算法。时间必须严格递增，版本最高位表示完整基线。B0E5 确认更新后的缓冲版本，之后才进行单位版本等应用检查。内层物理数据依载具而异。",
+    "2.63.0.54 · Unit version u8, buffer version u8, ordering timestamp f32 and nested delta stream, in order. The envelope algorithm is shared with B08C. Time must increase strictly. The top version bit marks a full baseline. B0E5 acknowledges the updated buffer version before further application checks including the unit version. Inner physics data varies by vehicle."
+   ]
+  },
+  {
+   "code": "B068",
+   "name": [
+    "任务事件分派",
+    "Mission event dispatch"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "多条任务事件路径分派，单一事件条件不能通用。",
+    "Multiple mission events dispatch here. No single event condition covers all paths."
+   ],
+   "meaning": [
+    "2.63.0.54 · 三个 32 位字。字段 1 为任务事件号，2 与 3 是按事件解释的参数。接收端按 0 至 13 分派，超界进入未知事件路径。事件 6 在下列条件下改为 3。此分支用字段 2 索引双方的本地值，不能把它在所有事件中都解释为阵营。N 和 C 是本地无符号量，非额外载荷。",
+    "2.63.0.54 · Three 32-bit words. Field 1 is the mission event code. Fields 2 and 3 depend on the event. The receiver dispatches codes 0 through 13 and handles other codes as unrecognized. Event 6 can become 3. Only this branch uses argument 2 to index opposing sides. N and C are local unsigned values outside the payload."
+   ]
+  },
+  {
+   "code": "B06E",
+   "name": [
+    "损伤部件累计命中数",
+    "Cumulative damage-part hit count"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "部件命中累计更新，提交前的调用条件未定。",
+    "Component hit accumulation update. Caller condition unresolved."
+   ],
+   "meaning": [
+    "2.63.0.54 · 字段 1 是部件名称表引用。零先解析 body_dm。接收端查表取得有符号 16 位本地部件索引。字段 2 为 32 位累计值。伤害处理端增加本地计数后发送新值，接收端直接覆盖对应计数。发送端索引无效时可传零。",
+    "2.63.0.54 · Field 1 references a part name. Zero resolves to body_dm first. The receiver maps that reference to a signed 16-bit local part index. Field 2 is the 32-bit total. Damage processing increments a valid counter and sends the result, or sends zero for an invalid local index. Reception replaces the count."
+   ]
+  },
+  {
+   "code": "B072",
+   "name": [
+    "中继的预设语音指令",
+    "Relayed preset voice message"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "消息中继或答复路径，需区分请求与回送。",
+    "Relay or reply path. Distinguish the request from its response."
+   ],
+   "meaning": [
+    "字段共 209 位。#1 来自入站消息信封中的发送者索引，扩展为 32 位。#2 至 #8 依次对应 B088 的 #1 至 #7，标识在转发前经过处理。接收端检查静音状态并使用语音提示资源。",
+    "209 field bits. #1 is a sender index from the incoming envelope widened to 32 bits. #2 through #8 correspond to B088 fields #1 through #7, with the ID processed before relay. The consumer checks mute state and uses voice prompt resources."
+   ]
+  },
+  {
+   "code": "B08D",
+   "name": [
+    "含武器状态的序列批次",
+    "Sequenced batch with weapon states"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "控制确认或状态同步帮助函数。调用方调度条件未定。",
+    "Control acknowledgment or state synchronization helper. Scheduling remains unresolved."
+   ],
+   "meaning": [
+    "2.63.0.54 · 内层前导依次为 320、192、32、8 位及一位标志和条件七位。游标复位重读同一前导。两个 u8 计数分别限制到 64、3，尾块 192 位。标签可提前终止，旧序列或相同序列不会提交。 第一个计数对应 WeaponState 数组。下列规则仅适用于其中一条记录，第二组使用另一套编解码。",
+    "2.63.0.54 · The inner prefix has 320, 192, 32 and 8 bits, a flag and a conditional seven bits. The cursor resets to reread the same prefix. Two u8 counts are capped at 64 and 3. The tail has 192 bits. A tag can end parsing early. Older or equal sequences do not commit. The first count covers the WeaponState array. The following rules describe one entry. The second array has its own codec."
+   ]
+  },
+  {
+   "code": "B098",
+   "name": [
+    "重生信息与槽栏刷新",
+    "Respawn information and slot refresh"
+   ],
+   "gate": "source",
+   "submission": false,
+   "path": [
+    "只定位接收构造，发送条件未定。",
+    "Receive construction located. Sender unresolved."
+   ],
+   "meaning": [
+    "#3 提供单位名称查找文本。接收端发布 respawnInfoUpdated。respawn.nut 取得 unitName 和重生控制器后重新计算费用、刷新按钮文字，并在找到乘员时更新对应槽位。不能由刷新动作推出每个整数字段都是费用。",
+    "#3 supplies the unit-name lookup text. The receiver publishes respawnInfoUpdated. With unitName and a controller, respawn.nut recalculates cost, refreshes button text and updates the matching crew slot if present. The refresh alone does not identify a cost field."
+   ]
+  },
+  {
+   "code": "B0A3",
+   "name": [
+    "单位部分物理状态快照",
+    "Partial unit physics snapshot"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "控制确认或状态同步帮助函数。调用方调度条件未定。",
+    "Control acknowledgment or state synchronization helper. Scheduling remains unresolved."
+   ],
+   "meaning": [
+    "2.63.0.54 · 外层依次为单位版本检查字节 u8、atTick 的 32 位副本、以变长整数标明位长的嵌套流（占用字节数向上取整）。CommonPhysPartialState 公共前缀按小端写入位置 3×f64、姿态四元数 4×f32、速度 3×f64、atTick i32、unitVersion u8，随后是控制时差标志和可选的 7 位差值。已核对的两个接收实现用内层 atTick 做有符号比较，仅在解码成功且 tick 严格递增时更新缓存。按实际位游标继续解析派生数据。",
+    "2.63.0.54 · The envelope carries a unit version check byte (u8), a 32-bit copy of atTick and a nested stream with a varint bit length rounded up for byte storage. Its CommonPhysPartialState prefix contains little-endian position (3×f64), orientation quaternion (4×f32), velocity (3×f64), atTick (i32), unitVersion (u8), then a control delta flag and an optional 7-bit delta. Two verified receivers update the cache only on successful decoding and a strictly newer signed inner tick. Continue at the exact bit cursor for derived data."
+   ]
+  },
+  {
+   "code": "B0B7",
+   "name": [
+    "主机下发玩家 ES 更新",
+    "Host player ES update"
+   ],
+   "gate": "source",
+   "submission": false,
+   "path": [
+    "只定位接收构造，发送条件未定。",
+    "Receive construction located. Sender unresolved."
+   ],
+   "meaning": [
+    "本地玩家更新路径发布 on_update_es_from_host。脚本使乘员列表失效、重新初始化槽栏并广播 UpdateEsFromHost。无法由此给内层数据逐项命名。",
+    "The local player update path publishes on_update_es_from_host. The script invalidates the crews list, reinitializes slot bars and broadcasts UpdateEsFromHost. Inner field meanings remain open."
+   ]
+  },
+  {
+   "code": "B0D0",
+   "name": [
+    "响应触发字节",
+    "Response trigger byte"
+   ],
+   "gate": "source",
+   "submission": false,
+   "path": [
+    "只定位接收构造，发送条件未定。",
+    "Receive construction located. Sender unresolved."
+   ],
+   "meaning": [
+    "2.63.0.54 · 有一个 u8 字段。此接收路径忽略其值并生成 B0D1。",
+    "2.63.0.54 · One u8 field. This handler ignores its value and produces B0D1."
+   ]
+  },
+  {
+   "code": "B0D3",
+   "name": [
+    "队伍位置标记回复",
+    "Team position marker response"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "消息中继或答复路径，需区分请求与回送。",
+    "Relay or reply path. Distinguish the request from its response."
+   ],
+   "meaning": [
+    "2.63.0.54 · 依次为来源索引 u32、类别 u32、散布后位置 3×f32 和闪烁时长 f32。来源索引由发送方信封的一字节扩展。此处显示路径只收类别 0 至 7，存储标记时不保留索引。",
+    "2.63.0.54 · Fields in order are source index u32 widened from the sender envelope byte, kind u32, dispersed position 3×f32 and blink duration f32. This display path accepts only kinds 0 through 7 and omits the index from the stored marker."
+   ]
+  },
+  {
+   "code": "B106",
+   "name": [
+    "按模式转交嵌套字节流",
+    "Mode-gated nested byte stream"
+   ],
+   "gate": "source",
+   "submission": false,
+   "path": [
+    "只定位接收构造，发送条件未定。",
+    "Receive construction located. Sender unresolved."
+   ],
+   "meaning": [
+    "2.63.0.54 · 字段 1 是嵌套流，字段 2 为 u8 模式。此处理分支仅在 mode == 2 且 (config & 2) != 0 时转交数据。字节数为 (bitLength + 7) >> 3。配置来自本机，内层业务类型未确认。",
+    "2.63.0.54 · Field 1 is a nested stream and field 2 is a u8 mode. This handler forwards data only when mode == 2 and (config & 2) != 0. The byte count is (bitLength + 7) >> 3. Configuration is local. The payload purpose remains open."
+   ]
+  },
+  {
+   "code": "B10B",
+   "name": [
+    "移出会话原因和文本",
+    "Session kick reason and message"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "会话移除通知路径，未确认具体退出原因。",
+    "Session removal notification. Exact reason unresolved."
+   ],
+   "meaning": [
+    "#1 message 为文本，空指针回退到空文本。#2 kickReason 为 8 位原因码。原因码枚举尚未对应。",
+    "#1 message supplies text, with an empty fallback for a null pointer. #2 kickReason is an 8-bit reason code. Its enum is unresolved."
+   ]
+  },
+  {
+   "code": "D002",
+   "name": [
+    "步兵成员位置",
+    "Infantry member position"
+   ],
+   "gate": "ordinary",
+   "submission": true,
+   "path": [
+    "步兵成员更新中按成员索引发送三轴位置。",
+    "Infantry member update sends an indexed position."
+   ],
+   "meaning": [
+    "#1 选择成员，#2 为三轴 f32 位置。对进入清理分支的成员，若有限位置与对象参考点的距离平方大于 10000，则用参考点加成员偏移重建位置。接收赋值本身不执行此修正。",
+    "#1 selects a member and #2 holds three f32 position components. During cleanup, if finite squared distance from the object reference exceeds 10000, rebuild position as reference plus member offset. This correction is separate from reception."
+   ]
+  },
+  {
+   "code": "D005",
+   "name": [
+    "步兵目标指定",
+    "Infantry target assignment"
+   ],
+   "gate": "ordinary",
+   "submission": true,
+   "path": [
+    "一条成员循环路径跳过与缓存引用相同的指定。",
+    "One member loop skips designations matching the cached reference."
+   ],
+   "meaning": [
+    "#1 i 是 32 位成员索引，按无符号检查 i < count。#2 为 16 位编码的目标引用，解码后同时赋给该成员的两个目标槽。#3 为随同保存的 32 位值，单位未知。",
+    "#1 i is a 32-bit member index checked as unsigned i < count. The target reference encoded by #2 (16 bits) is resolved and copied to two target slots. #3 is a companion 32-bit value of unknown unit."
+   ]
+  },
+  {
+   "code": "D006",
+   "name": [
+    "步兵成员相位转换",
+    "Infantry member phase transition"
+   ],
+   "gate": "ordinary",
+   "submission": true,
+   "path": [
+    "成员阶段通知有对象状态、回放状态与计时限制。",
+    "Member phase notification checks object state, replay state and a timer."
+   ],
+   "meaning": [
+    "2.63.0.54 · #1 为成员索引。两状态均按有符号数不大于 11 时，该路径根据旧状态和内部序列更新两个状态槽。具体相位名未定。 2.63.0.54 · u32 索引与 D007 选择同一成员表。旧主状态为 7 或 8 时回调参数为 f32(0.05)，其余可更新状态使用 f32(0.01)。具体动作名未定。",
+    "2.63.0.54 · #1 is a member index. When both signed states are at most 11, this path updates both slots using the old state and an internal sequence. Phase labels unresolved. 2.63.0.54 · The u32 index selects the same member table as D007. Old primary states 7 and 8 use f32(0.05) as a callback parameter. Other eligible states use f32(0.01). The specific action remains unresolved."
+   ]
+  },
+  {
+   "code": "D007",
+   "name": [
+    "步兵成员槽清理通知",
+    "Infantry member slot cleanup"
+   ],
+   "gate": "ordinary",
+   "submission": true,
+   "path": [
+    "清理成员槽后按出口发送原因位 0 或 1。",
+    "Member slot cleanup sends reason bit 0 or 1 depending on exit."
+   ],
+   "meaning": [
+    "2.63.0.54 · #1 为 u32 成员索引，#2 为一位分支选择。发送路径先清理成员记录的一段状态。接收端按索引选取成员，再按 #2 分支。未将两个值分别命名为死亡或撤离。",
+    "2.63.0.54 · #1 is a u32 member index and #2 is a branch bit. One producer clears part of the record first. The receiver selects a member by index and branches on #2. Death and evacuation labels are unverified."
+   ]
+  },
+  {
+   "code": "D008",
+   "name": [
+    "步兵成员状态迁移",
+    "Infantry member state transition"
+   ],
+   "gate": "ordinary",
+   "submission": true,
+   "path": [
+    "多个成员状态分支写入不同状态码，不能由成员存在推断。",
+    "Several member branches emit different state codes. Presence alone is insufficient."
+   ],
+   "meaning": [
+    "#1 选择成员，#2 按有符号 32 位输入解释。结果写入两个状态槽。后续清理路径选择状态至少为 12 的成员。例：输入 1 在旧状态 7 得到 7，在旧状态 2 得到 1。枚举名待核。",
+    "#1 selects a member and #2 supplies a signed 32-bit input. Both state slots receive the result. A later cleanup path selects states of at least 12. Input 1 yields 7 from state 7 and 1 from state 2. Enum labels unresolved."
+   ]
+  },
+  {
+   "code": "D009",
+   "name": [
+    "步兵对象阶段与清理条件",
+    "Infantry object phase and cleanup gate"
+   ],
+   "gate": "ordinary",
+   "submission": true,
+   "path": [
+    "一条随机阈值分支发送 0，成员循环另一路发送 1。",
+    "A random threshold branch sends 0. A separate member loop sends 1."
+   ],
+   "meaning": [
+    "#1 覆盖对象级阶段码。后续清理路径在有符号阶段码至少为 12 时清零包含该码的 20 字节状态区。此条件与 D008 的逐成员筛选分开判断。",
+    "#1 replaces an object-level phase code. A later cleanup path clears a 20-byte state block including that code when the signed phase is at least 12. This gate is independent of per-member filtering in D008."
+   ]
+  },
+  {
+   "code": "D00A",
+   "name": [
+    "步兵成员参考位置",
+    "Infantry member reference position"
+   ],
+   "gate": "ordinary",
+   "submission": true,
+   "path": [
+    "多条参考位置更新路径，状态门限因路径而异。",
+    "Reference position updates have path-specific state thresholds."
+   ],
+   "meaning": [
+    "#1 选择成员。#2 为独立于 D002 的三轴 f32 向量。一条生成路径对状态小于 12 的成员逐轴计算输入向量加成员偏移。接收时直接复制，不再叠加偏移。具体用途待核。",
+    "#1 selects a member. #2 is a three-component f32 vector distinct from D002. One producer adds the member offset to the input vector for signed states below 12. Copy it directly on receipt without adding the offset twice. Exact use unresolved."
+   ]
+  },
+  {
+   "code": "D00B",
+   "name": [
+    "步兵成员运动乘数",
+    "Infantry member motion multiplier"
+   ],
+   "gate": "ordinary",
+   "submission": true,
+   "path": [
+    "一条运动乘数帮助路径只接受成员状态 4、5、6。",
+    "One movement multiplier helper accepts only states 4, 5 and 6."
+   ],
+   "meaning": [
+    "#1 选择成员。#2 以 f32 原样写入成员状态，单位待核。与 D008 的宽度相同但类型不同。 2.63.0.54 · 第二字段是位置积分使用的运动乘数。第一条发送路径按成员状态选择系数。不能直接标注为米每秒。",
+    "#1 selects a member. #2 is stored directly as f32 with unresolved units. It shares the width of D008 but differs in type. In 2.63.0.54 field two multiplies the position integration step. One sender selects a coefficient by member state. Units of metres per second are unconfirmed."
+   ]
+  },
+  {
+   "code": "D00F",
+   "name": [
+    "单位附加物配置",
+    "Unit attachable configuration"
+   ],
+   "gate": "ordinary",
+   "submission": false,
+   "path": [
+    "只定位接收构造，发送条件未定。",
+    "Receive construction located. Sender unresolved."
+   ],
+   "meaning": [
+    "#1 的块对象传入附加物更新函数，该函数读取 upgradedAttachables、defaultAttachables 和 attachables。三个键属于块内配置，不能拆成三个 MPI 字段。",
+    "#1 supplies a block to the attachable update path, which reads upgradedAttachables, defaultAttachables and attachables. These are configuration keys inside a block, not three MPI fields."
+   ]
+  },
+  {
+   "code": "D03E",
+   "name": [
+    "一组 32 位和三组 96 位",
+    "One 32-bit and three 96-bit fields"
+   ],
+   "gate": "ordinary",
+   "submission": false,
+   "path": [
+    "只定位接收构造，发送条件未定。",
+    "Receive construction located. Sender unresolved."
+   ],
+   "meaning": [
+    "2.63.0.54 · 该分派入口直接返回。字段宽度不能证明坐标系、单位或其他入口的行为。",
+    "2.63.0.54 · This dispatch entry returns immediately. Widths alone establish neither coordinates nor units nor the behavior of other routes."
+   ]
+  },
+  {
+   "code": "D03F",
+   "name": [
+    "过场动画计时状态",
+    "Cutscene timer state"
+   ],
+   "gate": "ordinary",
+   "submission": true,
+   "path": [
+    "计时状态跨越零的边沿，见下方公式。",
+    "Timer sign transition. See formula below."
+   ],
+   "meaning": [
+    "2.63.0.54 · 一位。missionStartCutscene 的一条路径将 duration（缺省 10）写入计时状态。showSmartCutscene 和 missionStopCutscene 也修改同一状态。发送端比较计时值与零，状态变化时可发送。接收端用该位覆盖本地标志，另有视角条件。线上不携带时长。",
+    "2.63.0.54 · One bit. A missionStartCutscene path puts duration (default 10) in the timer. showSmartCutscene and missionStopCutscene also modify it. A transition in the comparison with zero can cause transmission. The receiver replaces its flag and applies further view conditions. The duration is not sent."
+   ]
+  },
+  {
+   "code": "D146",
+   "name": [
+    "回放 VR 双手姿态",
+    "Replay VR hand poses"
+   ],
+   "gate": "ordinary",
+   "submission": true,
+   "path": [
+    "VR 手部检查到期、设备检查通过且有有效手部数据。",
+    "VR hand poll due, device checks passed and valid hand data available."
+   ],
+   "meaning": [
+    "2.63.0.54 · u8 掩码的低两位按槽 0、1 标记两只手。两槽都无效时发送端省略整条消息。按槽顺序为每个有效槽写两个 48 字节姿态块，再写三个归一化 u8。每槽 99 字节。各块坐标系和通道的手指映射未定。接收端维护前后两个样本，更新时间由本地回放时钟加 0.1 得到，消息里没有独立时间戳。",
+    "2.63.0.54 · The low two bits of a u8 mask select hand slots 0 and 1. The sender omits the whole message if neither is valid. In slot order, each active hand carries two 48-byte pose blocks followed by three normalized u8 channels, totaling 99 bytes. Pose frames and finger mappings remain unresolved. The receiver keeps previous and current samples and adds 0.1 to the local replay clock for the new sample time. No timestamp is encoded here."
+   ]
+  },
+  {
+   "code": "D171",
+   "name": [
+    "当前选定的锁定目标引用",
+    "Current selected target reference"
+   ],
+   "gate": "ordinary",
+   "submission": true,
+   "path": [
+    "候选引用和缓存不同的路径，不能等同于雷达锁定。",
+    "A candidate reference differs from the cache. This does not establish radar lock."
+   ],
+   "meaning": [
+    "2.63.0.54 · 一项 u16 对象引用，0xffff 为空。playerLockTarget 的目标选择路径向本机单位复制目标引用，回放记录器检测引用变化。接收时还原对象并按其标识更新选择状态。空引用或零标识清空选择。任务条件 isTargetLocked 将此引用与指定对象比较。该消息不能单独证明雷达跟踪或导引头锁定。",
+    "2.63.0.54 · One u16 reference, null 0xffff. The playerLockTarget selection path copies a target reference to the local unit. The recorder detects reference changes. The receiver resolves the object and updates selection using its identifier. Null or a zero identifier clears selection. Mission condition isTargetLocked compares the reference with a specified object. This alone establishes neither radar tracking nor seeker lock."
+   ]
+  },
+  {
+   "code": "D178",
+   "name": [
+    "飞行模型燃油位流",
+    "Flight-model fuel stream"
+   ],
+   "gate": "ordinary",
+   "submission": true,
+   "path": [
+    "周期检查到期后遍历合格飞行模型。",
+    "Periodic check expires and eligible flight models are visited."
+   ],
+   "meaning": [
+    "燃油读取器检查内层位流未消费的位数。燃油量单位尚未确定。",
+    "The fuel reader checks the inner stream for unread bits. Fuel units remain open."
+   ]
+  },
+  {
+   "code": "F03B",
+   "name": [
+    "脚本 HUD 提示",
+    "Scripted HUD hint"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "任务脚本通知、对话或答复入口，调用条件未完全解析。",
+    "Mission notification, dialogue or response entry. Caller gates are incomplete."
+   ],
+   "meaning": [
+    "2.63.0.54 · 字段 1 为 V 文本 hintId。已有发送点包括 hints/one_minute_left 与 hints/spawn_on_backup_zone。它们是提示键，显示文本依赖客户端。",
+    "2.63.0.54 · Field 1 is a V string carried into the HUD notification as hintId. Known senders include hints/one_minute_left and hints/spawn_on_backup_zone. These are hint keys. Display text depends on the client."
+   ]
+  },
+  {
+   "code": "F055",
+   "name": [
+    "双方任务结果",
+    "Mission outcomes by team"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "任务结算或退出分支。正常结束不证明该分支执行。",
+    "Result or exit branch. Normal completion alone does not establish execution."
+   ],
+   "meaning": [
+    "2.63.0.54 · 第一位对应队伍 1，第二位对应队伍 2，置位表示成功。普通分支输入为失败标志，输出互补。另一路径可发送两个零。接收端按队伍选择对应位，不能把第一位直接当成本机胜利。",
+    "2.63.0.54 · Bit one is success for team 1 and bit two is success for team 2. The ordinary path converts a failure input to complementary bits. Another path emits two zeros. The receiver selects by team, so the first bit alone does not identify a local victory."
+   ]
+  },
+  {
+   "code": "F05E",
+   "name": [
+    "服务器退出通知",
+    "Server quit notice"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "任务结算或退出分支。正常结束不证明该分支执行。",
+    "Result or exit branch. Normal completion alone does not establish execution."
+   ],
+   "meaning": [
+    "接收分支使用 SERVER_QUIT 通知。",
+    "The receiver uses the SERVER_QUIT notification."
+   ]
+  },
+  {
+   "code": "F06A",
+   "name": [
+    "任务对话及阵营筛选",
+    "Mission dialogue and team filter"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "任务脚本通知、对话或答复入口，调用条件未完全解析。",
+    "Mission notification, dialogue or response entry. Caller gates are incomplete."
+   ],
+   "meaning": [
+    "2.63.0.54 · 字段 1、2 分别是 message、speaker 两段 V 文本。字段 3 为 teamIdx，零不筛选，非零要求与本地阵营相同。字段 4 为 showInGame，任务配置默认假。假值仍能走模式 1 的对话处理。",
+    "2.63.0.54 · Fields 1 and 2 are message and speaker as V strings. Field 3 is teamIdx. Zero passes all teams and nonzero requires a local team match. Field 4 is showInGame, default false in the mission action. False still allows mode 1 processing."
+   ]
+  },
+  {
+   "code": "F06F",
+   "name": [
+    "接收标记和最近一次标志",
+    "Receipt marker and latest flag"
+   ],
+   "gate": "source",
+   "submission": false,
+   "path": [
+    "只定位接收构造，发送条件未定。",
+    "Receive construction located. Sender unresolved."
+   ],
+   "meaning": [
+    "2.63.0.54 · 字段 1 为一位。每次处理将接收标记置 1，另一个槽覆盖为当前位。收到 0 不清除接收标记。后续业务消费者待核。接收宿主为 FlightModelWrap。尚无证据将两个本地槽对应到具体发动机或螺旋桨状态。",
+    "2.63.0.54 · Field 1 is one bit. Each application sets a receipt marker and replaces a separate slot with the current bit. A zero bit leaves the receipt marker set. Its later use is unresolved. FlightModelWrap is the receiving object. No specific engine or propeller state has been established for either local slot."
+   ]
+  },
+  {
+   "code": "F07E",
+   "name": [
+    "航空无线电话音请求",
+    "Aircraft radio speech request"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "一条无线电路径要求全局标志为 1 且对象状态字节为 0。",
+    "One radio path requires a global flag of 1 and an object state byte of 0."
+   ],
+   "meaning": [
+    "2.63.0.54 · FlightModelWrap__sendSpeakRadio 发出一个 8 位参数。接收端另根据对象状态计算可用条件。未恢复话音编号表。",
+    "2.63.0.54 · FlightModelWrap__sendSpeakRadio sends one 8-bit argument. The receiver derives an additional condition from unit state. The speech ID table remains unresolved."
+   ]
+  },
+  {
+   "code": "F091",
+   "name": [
+    "未定",
+    "Unknown"
+   ],
+   "gate": "source",
+   "submission": false,
+   "path": [
+    "只定位接收构造，发送条件未定。",
+    "Receive construction located. Sender unresolved."
+   ],
+   "meaning": [
+    null,
+    null
+   ]
+  },
+  {
+   "code": "F094",
+   "name": [
+    "基地恢复",
+    "Base restored"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "基地或占领状态更新，未确定触发此类重置的全部任务条件。",
+    "Base or capture state update. Mission prerequisites remain incomplete."
+   ],
+   "meaning": [
+    "无额外载荷。清除基地状态中的 0x10 位。",
+    "No additional payload. Clear bit 0x10 in the base state."
+   ]
+  },
+  {
+   "code": "F095",
+   "name": [
+    "基地重置",
+    "Base reset"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "基地或占领状态更新，未确定触发此类重置的全部任务条件。",
+    "Base or capture state update. Mission prerequisites remain incomplete."
+   ],
+   "meaning": [
+    "#1 为 8 位队伍号 team，#2 为 有符号 32 位 disableAfter，时间单位待核。若基地已标记为摧毁，重置路径还会构造 F094。重置时有 flags = flags & 0xFFD7。",
+    "#1 is an 8-bit team number and #2 is the signed 32-bit disableAfter value with unresolved time unit. For a destroyed base the reset path also constructs F094. Reset applies flags = flags & 0xFFD7."
+   ]
+  },
+  {
+   "code": "F097",
+   "name": [
+    "占领状态重置",
+    "Capture-state reset"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "基地或占领状态更新，未确定触发此类重置的全部任务条件。",
+    "Base or capture state update. Mission prerequisites remain incomplete."
+   ],
+   "meaning": [
+    "处理器将 conqTeam 和 mpTimeX100 置零，两者也都初始化为零。另有状态快照复制。这里只确认接收效果，不应读取两个额外整数。",
+    "The handler clears conqTeam and mpTimeX100, both initialized to zero, and copies state snapshots. These are receiver effects. Do not consume two extra integers."
+   ]
+  },
+  {
+   "code": "F0B2",
+   "name": [
+    "调试绘制线段",
+    "Debug line drawing"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "部分调试绘制路径要求状态掩码 0x18008 或 0x18000 的选定位全清。",
+    "Some debug draw paths require all bits selected by 0x18008 or 0x18000 to be clear."
+   ],
+   "meaning": [
+    "2.63.0.54 · 字段 1、2 为三维端点 p0、p1，3–6 为颜色字节，7 为 32 位显示参数。侦察路径受 drawDebugSphere 控制，其他路径也会绘线。不能由此判定侦察成功。",
+    "2.63.0.54 · Fields 1 and 2 are 3D endpoints p0 and p1. Fields 3–6 carry color bytes and 7 a 32-bit display parameter. drawDebugSphere gates the scouting path. Other paths also draw lines. The line does not establish successful scouting."
+   ]
+  },
+  {
+   "code": "F0B3",
+   "name": [
+    "调试绘制球体",
+    "Debug sphere drawing"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "部分调试绘制路径要求状态掩码 0x18008 或 0x18000 的选定位全清。",
+    "Some debug draw paths require all bits selected by 0x18008 or 0x18000 to be clear."
+   ],
+   "meaning": [
+    "2.63.0.54 · 字段 1 为球心，2 为 f32 半径，3–7 为五个独立字节，8 为 32 位显示参数。与 F0B2 共用侦察调试开关。",
+    "2.63.0.54 · Field 1 is the center, 2 the f32 radius, 3–7 five separate bytes and 8 a 32-bit display parameter. Shares the scouting debug switch with F0B2."
+   ]
+  },
+  {
+   "code": "F0B6",
+   "name": [
+    "过场计时结束与飞行相机更新",
+    "Cutscene timer completion and flight camera update"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "过场计时降至零或以下，另有提前结束分支。",
+    "Cutscene timer expires or a separate early-exit branch fires."
+   ],
+   "meaning": [
+    "2.63.0.54 · 正计时器减去本地时间步，降至零或以下可触发发送。额外条件也可提前触发。接收端进入飞行相机列表更新路径。未见传送时长或相机编号。",
+    "2.63.0.54 · A positive cutscene timer is decremented by a local time step. Crossing zero can emit the message. Additional conditions can trigger it earlier. Receipt enters the flight camera list update path. No duration or camera ID was observed."
+   ]
+  },
+  {
+   "code": "F0B8",
+   "name": [
+    "区域效果重建批次",
+    "Area effect reconstruction batch"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "存在要求批次非空的提交路径，单个实体出现不充分。",
+    "A submission path requires a nonempty batch. Entity presence alone is insufficient."
+   ],
+   "meaning": [
+    "2.63.0.54 · 流内每项 160 位，依次为位置 3×f32、效果索引 i32、统一缩放 s（f32）。三项读取完整才提交。缩放写入三个基向量的对角分量，位置作为平移。",
+    "2.63.0.54 · Each 160-bit record contains a 3×f32 position, an i32 effect index and a uniform scale s (f32). All three must be read successfully. The scale fills the diagonal of the three basis vectors and the position provides translation."
+   ]
+  },
+  {
+   "code": "F0BF",
+   "name": [
+    "竞速记录增量",
+    "Race record increment"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "竞速记录查找与条目检查通过后提交增量。",
+    "Race record lookup and entry checks precede the delta."
+   ],
+   "meaning": [
+    "#1 为 u8 记录索引，#2 为 u16 范围号，#3 为 f32 增量。通过检查后计算 f32(记录值 + #3)。关联对象缺失或 #3 为有限负数时跳过调用。单位未定。 与 F0EF 共用竞速记录域，更新的是其他成员。",
+    "#1 is a u8 record index, #2 a u16 range selector and #3 an f32 increment. One accepted path computes f32(record value + #3). Skip the call for a missing object or a finite negative #3. Units unresolved. Shares the race record domain with F0EF but updates different members."
+   ]
+  },
+  {
+   "code": "F0C0",
+   "name": [
+    "个人任务结果",
+    "Personal mission result"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "个人任务更新路径要求相关状态非零。",
+    "A personal mission update requires a nonzero state."
+   ],
+   "meaning": [
+    "两个字段各一位。通过模式和任务状态检查后，#2 加 1 得到结果参数。#1 为真时走 MissionResult 通知路径，为假时走个人结果处理与 MISSION_FAIL_OR_SUCCESS_PERSONAL 事件路径。",
+    "Both fields are one bit. After mode and mission checks, add one to #2 to obtain the result argument. #1 selects the MissionResult notification when true or the personal-result path with MISSION_FAIL_OR_SUCCESS_PERSONAL when false."
+   ]
+  },
+  {
+   "code": "F0C9",
+   "name": [
+    "指令请求答复",
+    "Order request response"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "任务脚本通知、对话或答复入口，调用条件未完全解析。",
+    "Mission notification, dialogue or response entry. Caller gates are incomplete."
+   ],
+   "meaning": [
+    "#1 为 8 位答复码。OrderManager 的日志将零解释为接受，非零解释为拒绝。非零细分原因未定。",
+    "#1 is an 8-bit response code. OrderManager reports zero as accepted and nonzero as rejected. Specific rejection reasons remain unresolved."
+   ]
+  },
+  {
+   "code": "F0CF",
+   "name": [
+    "恢复状态与槽位几何同步",
+    "Recovery state and per-slot geometry update"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "恢复路径检查缓存计数非零。",
+    "A restoration path tests for a nonzero cached count."
+   ],
+   "meaning": [
+    "2.63.0.54 · 依次读取 u8 槽号、三 f32 空间点、变换位和历史更新位。越界槽号退出。历史更新位置 1 时先保存上一组几何结果并重置累积量。变换位为 0 时进入几何求解路径，为 1 时走方向变换。常规刷新和恢复状态变化都可发送。timeToRestore 是本地触发条件，线上没有倒计时字段。",
+    "2.63.0.54 · Read a u8 slot, a point of three f32 values, a transform bit and a history-update bit. Reject out-of-range slots. The history bit saves the previous geometry and resets an accumulator. Transform bit 0 selects the geometry solver and 1 selects the direction transform. Both regular refreshes and recovery transitions can send this message. The local timeToRestore countdown is not on the wire."
+   ]
+  },
+  {
+   "code": "F0E3",
+   "name": [
+    "按单位版本匹配的嵌套状态更新",
+    "Unit version gated state update"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "一条投射物更新路径要求类型值 5、关联项有效、计数为正并超过阈值。",
+    "A projectile update path requires type value 5, a valid entry, a positive count and a threshold crossing."
+   ],
+   "meaning": [
+    "2.63.0.54 · 自定义写入顺序为单位版本 u8、状态标量 f32、匹配键 32 位、嵌套位流 S。接收端遍历关联记录，先比较匹配键，再核对单位版本。版本不一致时该记录进入诊断分支。应用时保存版本与标量。标量单位、键的原生名称和内层布局待核。",
+    "2.63.0.54 · Custom order is unit version u8, state scalar f32, 32-bit match key and nested stream S. For each linked record compare the key before checking its unit version. Mismatches take a diagnostic path. Application stores both version and scalar. Scalar units, native key name and inner layout remain open."
+   ]
+  },
+  {
+   "code": "F0E7",
+   "name": [
+    "地面模型毁伤效果触发与空间裁切",
+    "Ground model kill effect and spatial clipping"
+   ],
+   "gate": "ordinary",
+   "submission": true,
+   "path": [
+    "共用两个比较量的门限，随后按布尔值二选一。",
+    "Two shared comparison thresholds precede a boolean choice between messages."
+   ],
+   "meaning": [
+    "2.63.0.54 · 依次读取三组 96 位。字段 1 是空间点 P，字段 2 复制到事件中，字段 3 在此处理路径未使用。状态条件满足且效果未激活时，可触发 doKillEffect 并设置效果门限。设 d 为 P 减对象位置后在对象局部轴上的投影，s = sign(d)。此路径存储 (s, 0, 0, −d·s)。对有限坐标，效果测试为 s·x − d·s > 0，x 是被测点的局部分量。d 为零时测试不通过。效果已激活时跳过重复设置。",
+    "2.63.0.54 · Read three successive 96-bit groups. Field 1 is a point P. Field 2 is copied into an event. This handler leaves field 3 unused. When state checks pass and the effect is inactive, the handler can invoke doKillEffect and set a threshold. Let d be the projection of P minus object position onto a local axis and s = sign(d). This path stores (s, 0, 0, −d·s). For finite coordinates the effect test is s·x − d·s > 0, where x is the tested local component. Zero d fails the test. An active effect skips repeated setup."
+   ]
+  },
+  {
+   "code": "F0E8",
+   "name": [
+    "地面模型变换更新",
+    "Ground-model transform update"
+   ],
+   "gate": "ordinary",
+   "submission": true,
+   "path": [
+    "共用两个比较量的门限，随后按布尔值二选一。",
+    "Two shared comparison thresholds precede a boolean choice between messages."
+   ],
+   "meaning": [
+    "#4 的 384 位作为变换传给地面模型。矩阵排列与轴向仍待核。",
+    "The ground model receives #4 as a 384-bit transform. Matrix ordering and axes remain open."
+   ]
+  },
+  {
+   "code": "F0EF",
+   "name": [
+    "竞速区段记录序列",
+    "Race range record sequence"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "竞速区段记录数为正，一条出口还要求标志位 0 置位。",
+    "Positive race segment count. One exit additionally requires bit 0."
+   ],
+   "meaning": [
+    "#1 为 u8 记录索引。#2 为嵌套位流，读取操作每次消费 16 位，成功时将 i16 符号扩展为 i32。接收对象提供循环上限。 2.63.0.54 · 成功读到 −1 后余下位置也填 −1，不再读取。读取失败则跳过当前位置。记录索引与 F0BF 共用选择域。 raceRangeEnable 经 setRangeEnabled 路径可生成该序列。不能把数组项直接当作启用布尔值。",
+    "#1 is a u8 record index. #2 is a nested bitstream read in 16-bit increments. Successful reads sign-extend i16 to i32. The receiving object supplies the loop bound. 2.63.0.54 · After a successful −1, fill remaining positions with −1 without further reads. A failed read skips the current position. The record selection domain is shared with F0BF. raceRangeEnable can generate the sequence via setRangeEnabled. Entries cannot be treated as simple enable flags."
+   ]
+  },
+  {
+   "code": "F102",
+   "name": [
+    "射击统计文本与关联位置",
+    "Shot statistics text and associated position"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "存在射击统计文本提交，尚未定位启用设置。",
+    "Shot statistics text has a submission site. Enabling option unresolved."
+   ],
+   "meaning": [
+    "2.63.0.54 · 发送侧证据。第一项为三分量位置，第二项为 V 文本。实产路径构造包括射击数、剩余数及连射剩余时间的统计文本，也可构造较短的组标签。随后四个字节和两个 32 位量用途未定。不能把文本中的数值当作独立二进制字段。接收效果未核实。",
+    "2.63.0.54 · Sender evidence. A three-component position precedes V text. A producer formats shot count, remaining shots and time left in a burst. It can also format a shorter group label. Four bytes and two 32-bit values follow with unresolved roles. Numbers inside the text are not separate binary fields. Receiver behavior remains unresolved."
+   ]
+  },
+  {
+   "code": "F104",
+   "name": [
+    "命中伤害文字报告",
+    "Hit damage text report"
+   ],
+   "gate": "ordinary",
+   "submission": true,
+   "path": [
+    "飞行模型伤害报告路径检查对象标志和目标条目。",
+    "The flight model damage report checks an object flag and a target entry."
+   ],
+   "meaning": [
+    "2.63.0.54 · FlightModelWrap 的报告路径写单位引用、i16 部件名称索引、u8 等级、u8 来源。接收端重置提示节流计时后尝试显示。文案取决于本地化、显示开关与变体选择，包中没有完整句子。",
+    "2.63.0.54 · FlightModelWrap supplies a unit reference, signed part name index, severity and source. The receiver resets the notification timer before trying to display the report. Localization, display gates and variant selection affect the text. The sentence is not transmitted."
+   ]
+  },
+  {
+   "code": "F10C",
+   "name": [
+    "鱼雷可视对象重建",
+    "Visual torpedo reconstruction"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "存在要求批次非空的提交路径，单个实体出现不充分。",
+    "A submission path requires a nonempty batch. Entity presence alone is insufficient."
+   ],
+   "meaning": [
+    "2.63.0.54 · 每项为对象查重索引 32 位、另一项 32 位状态值、长度前缀名称、两个 f32 状态量、位置 3×f32、航向角 f32（弧度）。名称长度为低组优先的 7/7/2 位变长字节数。已解析到现存对象时跳过创建。其余状态量的具体单位未定。",
+    "2.63.0.54 · Each entry contains a 32-bit duplicate lookup index, a second 32-bit state value, a length-prefixed name, two f32 state values, a 3×f32 position and an f32 heading in radians. Name length is a low-group-first 7/7/2-bit variable byte count. An existing object suppresses creation. Units of the other state values remain open."
+   ]
+  },
+  {
+   "code": "F111",
+   "name": [
+    "任务结果通知",
+    "Mission result notification"
+   ],
+   "gate": "source",
+   "submission": false,
+   "path": [
+    "只定位接收构造，发送条件未定。",
+    "Receive construction located. Sender unresolved."
+   ],
+   "meaning": [
+    "无额外载荷。在模式值 7 且任务状态非零等条件下，以常量 4 调用 MissionResult 通知路径。HUD 的 onMissionResult 读取 resultNum。4 来自处理器，不能从流中再读。",
+    "No additional payload. With mode value 7, a nonzero mission state and other guards met, the handler calls the MissionResult notification path with constant 4. The HUD onMissionResult consumes resultNum. Do not read 4 from the stream."
+   ]
+  },
+  {
+   "code": "F114",
+   "name": [
+    "炮塔瞄准方向更新",
+    "Turret aim direction update"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "炮塔方向路径检查记录范围与目标索引上界。",
+    "Turret direction checks a record range and target index bound."
+   ],
+   "meaning": [
+    "2.63.0.54 · 三个 f32 分量 x、y、z 转为偏航和俯仰，写入 turret_aim::getAimAngles() 所检查的角度对。分量是方向，不能据此还原距离。这些是瞄准输入，不能直接当作机械炮塔已经达到的角度。",
+    "2.63.0.54 · Three f32 components x, y and z yield the yaw and pitch checked by turret_aim::getAimAngles(). A direction does not determine range. Aim angles do not establish the current mechanical orientation."
+   ]
+  },
+  {
+   "code": "F115",
+   "name": [
+    "竞速倒计时重置",
+    "Race countdown reset"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "竞速倒计时小于参考值半数且一次性标志开启。",
+    "Race countdown below half the reference with a one-shot flag set."
+   ],
+   "meaning": [
+    "2.63.0.54 · 无附加字段。竞速上下文存在时把本地 f32 倒计时设为 5。更新时减去时间步长，下限为 0。不能由此确定倒计时对应哪一项比赛规则。",
+    "2.63.0.54 · No extra fields. With a race context, reset a local f32 countdown to 5. Updates subtract the time step and clamp at zero. The specific race rule remains open."
+   ]
+  },
+  {
+   "code": "F116",
+   "name": [
+    "任务成功或失败",
+    "Mission success or failure"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "任务成功路径要求关联对象存在。",
+    "Mission success path requires a linked object."
+   ],
+   "meaning": [
+    "#1 是 32 位输入。在该处理分支中，仅 2 映射到 MISSION_STATUS_SUCCESS，其他值映射到 MISSION_STATUS_FAIL。不能按枚举直接强制转换。状态相同则跳过更新。",
+    "#1 is a 32-bit input. This handler maps only 2 to MISSION_STATUS_SUCCESS and all other inputs to MISSION_STATUS_FAIL. A direct enum cast would be incorrect. Skip the update if unchanged."
+   ]
+  },
+  {
+   "code": "F120",
+   "name": [
+    "友军误伤警告提示",
+    "Friendly fire warning hint"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "已定位提交帮助函数，外层触发条件未闭合。",
+    "Submission helper located. Outer trigger unresolved."
+   ],
+   "meaning": [
+    "2.63.0.54 · 无独立载荷。触发友军误伤 HUD 警告，脚本提示持续 5 秒。该事件没有伤害量、受害者或处罚字段。",
+    "2.63.0.54 · No separate payload. Triggers the friendly fire HUD warning with a five-second script lifetime. No damage amount, victim or penalty field is carried."
+   ]
+  },
+  {
+   "code": "F123",
+   "name": [
+    "地形修改分块游程",
+    "Terrain modification patch runs"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "存在要求批次非空的提交路径，单个实体出现不充分。",
+    "A submission path requires a nonempty batch. Entity presence alone is insufficient."
+   ],
+   "meaning": [
+    "2.63.0.54 · 内层首字节为零时直读，否则依次读取压缩字节数、原始字节数和 Zstandard 数据。两长度均为压缩 u32，各小于 1 MiB。发送端非空数据超过 255 字节才压缩。每块重置基索引，差量相对前一段起点。块位长包含长度字自身，不含块号。地形尚未就绪时可以缓存游程。",
+    "2.63.0.54 · The first inner byte selects raw data for zero. Otherwise two compressed u32 byte counts give compressed then original size, followed by Zstandard data. Both sizes must be below 1 MiB. The sender compresses above 255 bytes. A patch resets the base. Deltas are relative to the previous run start. The bit length includes its own word and excludes the patch number. Runs can be deferred until terrain is ready."
+   ]
+  },
+  {
+   "code": "F125",
+   "name": [
+    "地面武器锁定请求",
+    "Ground weapon lock request"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "一条地面锁定请求路径要求相关对象存在且计数至少为 2。",
+    "One ground lock request path requires a linked object and a count of at least two."
+   ],
+   "meaning": [
+    "2.63.0.54 · CmdLockOn。第 1 位请求开启或解除，紧接 i32 触发器编号。先把触发器映射到本机导引头槽。有效槽 0..7 上，仅当请求与当前状态大于零的判定不同，才翻转相对已应用输入的待处理值。正状态包括准备阶段，不能据此认定已跟踪。消息没有目标引用。F125 与 F126 共用处理逻辑。",
+    "2.63.0.54 · CmdLockOn. A request bit followed immediately by a signed 32-bit weapon trigger. Map the trigger to a local seeker slot. For valid slots 0..7, set pending input opposite to the applied input only when the request differs from the positive-state test. Positive includes preparation states. This is no proof of tracking and carries no target reference. F125 and F126 share a handler."
+   ]
+  },
+  {
+   "code": "F12F",
+   "name": [
+    "地形核对位置和双高度网格",
+    "Terrain comparison position and two elevation grids"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "已定位提交帮助函数，外层触发条件未闭合。",
+    "Submission helper located. Outer trigger unresolved."
+   ],
+   "meaning": [
+    "2.63.0.54 · 内层前缀 99 字节。单位位置 3×f32、变换 12×f32、宽高 2×i32、最低层级、最低挖掘层级、最高层级各 f32、未命名 32 位字、零高度码 u8、最低挖掘高度 f32、网格中心 2×i32、半径和间隔各 u8。中心取单位 x、z 分别缩放加偏移后向下取整。两网格均先固定第一坐标，内层递增第二坐标。间隔只作用于第一张。按包内值计算尺寸。",
+    "2.63.0.54 · The 99-byte inner prefix holds unit position 3×f32, transform 12×f32, width and height 2×i32, minLevel, minDigLevel and maxLevel as f32, an unnamed 32-bit word, zero-altitude code u8, minimum dig altitude f32, grid center 2×i32, radius and interval u8 each. Floor the scaled and offset unit x and z to obtain the center. Both grids vary the second coordinate fastest. Only the first uses interval. Size from transmitted values."
+   ]
+  },
+  {
+   "code": "F143",
+   "name": [
+    "基准测试模式设置",
+    "Benchmark mode setting"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "missionSetBenchmarkMode 读取 value；一条全局标志非零时提前退出。",
+    "missionSetBenchmarkMode reads value. A nonzero global guard causes an early exit."
+   ],
+   "meaning": [
+    "2.63.0.54 · 任务动作 missionSetBenchmarkMode 读取 value，发送一位。处理器直接覆盖任务设置 forceBenchmark。该值不表示跑分结果。",
+    "2.63.0.54 · Mission action missionSetBenchmarkMode reads value and sends one bit. The receiver replaces the forceBenchmark setting. This is not a benchmark score."
+   ]
+  },
+  {
+   "code": "F152",
+   "name": [
+    "烟花使用流程的后续通知",
+    "Firework sequence follow-up"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "已定位提交帮助函数，外层触发条件未闭合。",
+    "Submission helper located. Outer trigger unresolved."
+   ],
+   "meaning": [
+    "2.63.0.54 · F151 的正计数分支调用该通知的发送器。无附加载荷。接收路径使用本地数据计算几何量，不能从包内读取三维坐标或认定实际效果已出现。",
+    "2.63.0.54 · The positive-count branch of F151 invokes this sender. No extra payload. The receiver computes geometry from local data. This packet provides no coordinates and does not prove a visible effect."
+   ]
+  },
+  {
+   "code": "F155",
+   "name": [
+    "指定槽的策略命令队列快照",
+    "Strategy order queue snapshot for a slot"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "槽位查找后检查关联对象与引用。",
+    "Slot lookup followed by object and reference checks."
+   ],
+   "meaning": [
+    "2.63.0.54 · 字段 1 为 32 位槽号，字段 2 为命令队列。F14F 插入和 F150 清理均可触发快照。已定位的发送路径在四个关联槽中查找匹配对象。接收端核对回指、槽上界和对象归属。槽号不是全局对象编号。",
+    "2.63.0.54 · Field 1 is a 32-bit slot and field 2 carries the order queue. Both F14F insertion and F150 cleanup can trigger a snapshot. The identified producer looks for a matching object among four associated slots. The receiver checks the back-reference, slot bound and ownership. The slot is local to the owner."
+   ]
+  },
+  {
+   "code": "F162",
+   "name": [
+    "舰船命中反馈 · 跳弹或未击穿",
+    "Ship hit feedback · ricochet or non-penetration"
+   ],
+   "gate": "source",
+   "submission": false,
+   "path": [
+    "只定位接收构造，发送条件未定。",
+    "Receive construction located. Sender unresolved."
+   ],
+   "meaning": [
+    "2.63.0.54 · 1 位 HUD 反馈选择值。0 对应未击穿（dmg_msg/ship_nonpenetration），1 对应跳弹（dmg_msg/ship_ricochet）。单位和显示位置取自接收上下文。已有单位分组仅在距最后记录的时间严格超过配置间隔时才追加。状态检查和显示条件仍适用。两者均可触发 hint:enemy_armored，不能据此区分结果。",
+    "2.63.0.54 · One HUD feedback bit. Zero selects non-penetration (dmg_msg/ship_nonpenetration) and one selects ricochet (dmg_msg/ship_ricochet). The receiver supplies the unit and position. An existing unit group accepts a new entry only when the elapsed time since its last entry strictly exceeds the configured interval. State and display checks still apply. Either value can trigger hint:enemy_armored."
+   ]
+  },
+  {
+   "code": "F163",
+   "name": [
+    "按键装填提示的可见性",
+    "Press-to-rearm hint visibility"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "一条按键装填路径仅在状态字节变化后发送。",
+    "One reload prompt path sends on a state byte change."
+   ],
+   "meaning": [
+    "2.63.0.54 · 一位标志。单位状态检查通过后更新本地字节。HUD 观察到变化时将其作为 isVisible 交给 hint:press_to_rearm。它没有装填组号，也不表示是否已经补满。",
+    "2.63.0.54 · One flag bit updates a local byte after unit checks. On change the HUD passes it as isVisible to hint:press_to_rearm. It carries no group index and does not establish that rearming has finished."
+   ]
+  },
+  {
+   "code": "F166",
+   "name": [
+    "舰船寻路目标记录列表",
+    "Ship navigation target list"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "舰船寻路要求关联对象和非零标志。联网时还要求角色开关开启。",
+    "Ship pathfinding requires a linked object and nonzero flag. A network session also requires the role flag."
+   ],
+   "meaning": [
+    "2.63.0.54 · 字段 1 的嵌套流先读 1 位更新标志和 u8 条数。每条读 u8 类型和有符号 16 位编号，只有类型 0 再读三个 f32。列表复制到上下文选中的对象。标志为真且列表非空时，首项的向量槽进入目标解算。非零类型不从流中补读坐标，也不能套用 F155 的对象引用布局。",
+    "2.63.0.54 · Field 1 contains a nested stream with a one-bit update flag and a u8 count. Each entry has a u8 type and a signed 16-bit identifier. Only type 0 adds three f32 values. The context selects the object receiving the list. A set flag and nonempty list feed the first vector slot to destination resolution. Do not read coordinates or F155 object references for other types."
+   ]
+  },
+  {
+   "code": "F170",
+   "name": [
+    "装填组计划值复位",
+    "Reload group schedule reset"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "装填组更新检查单位标志及时间门限。",
+    "Reload group update tests unit flags and a time threshold."
+   ],
+   "meaning": [
+    "2.63.0.54 · 首字段为有符号 8 位组号。发送时从栈上恢复 0 至 28 的循环索引。接收端校验索引，将 F0A1 写入的计划值 A 覆盖为同组比较值 B，并清除 F161 置位的标志 C。不能由此判断弹药数量或实际装填完成。",
+    "2.63.0.54 · The first field is a signed 8-bit group index. The sender restores loop index 0 through 28 from the stack. For an accepted index, replace the schedule value A written by F0A1 with the group comparison value B and clear flag C set by F161. This does not establish ammunition count or successful reloading."
+   ]
+  },
+  {
+   "code": "F172",
+   "name": [
+    "目标引用中继",
+    "Target reference relay"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "已定位提交帮助函数，外层触发条件未闭合。",
+    "Submission helper located. Outer trigger unresolved."
+   ],
+   "meaning": [
+    "2.63.0.54 · #1 为 16 位对象引用，空引用写 0xFFFF。接收端更新引用，通过额外检查时把同一对象传入 setNewTarget。该函数的一条路径可生成 F07F。不能据此认定为雷达锁定。",
+    "2.63.0.54 · #1 is a 16-bit object reference with 0xFFFF for null. The receiver updates a reference and conditionally forwards that object to setNewTarget. One path can produce F07F. This does not establish radar lock."
+   ]
+  },
+  {
+   "code": "F175",
+   "name": [
+    "导引头跟踪状态切换",
+    "Seeker tracking transitions"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "导引头跟踪更新的一条路径要求两个跟踪值不同。",
+    "One seeker update path tests two tracking values for inequality."
+   ],
+   "meaning": [
+    "2.63.0.54 · #1 为 32 位跟踪标识值，#2 是有符号 16 位武器触发组索引，#3 是 f32 时间值。接收端以 #2 查映射表再取导引头对象，负索引、越界、无映射或空对象均跳过。光学实现用全一位型清除跟踪，其他标识的命名空间尚未确定。不能直接当作单位 UID。 #2 指向组记录，F174 则按组记录的触发类别选择整个列表，二者不能互换。",
+    "2.63.0.54 · #1 carries a 32-bit tracking value, #2 a signed 16-bit weapon trigger group index and #3 an f32 time value. The receiver maps #2 to a seeker slot and skips negative or out-of-range indices, missing mappings and null objects. The optical implementation clears tracking for an all-ones value. The identifier namespace is unresolved. Do not assume a unit UID. Field #2 indexes a group record. F174 selects a list by the trigger category of those records. The two values are not interchangeable."
+   ]
+  },
+  {
+   "code": "F176",
+   "name": [
+    "舰船鱼雷命中特殊提示",
+    "Ship torpedo hit notification"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "舰船鱼雷命中提示有独立提示条件。鱼雷存在本身不充分。",
+    "Ship torpedo hit hints have a separate condition. A torpedo alone is insufficient."
+   ],
+   "meaning": [
+    "在提示开关允许且 #1 的 32 位值为 0 时，该路径发出 specialHitEvent，type 为 torpedoHit。shiphitnotification.nut 根据 type 选择效果。脚本另有 citadelHit 分支，不能据此给非零值分配枚举。",
+    "With the notification gate enabled and 32-bit #1 equal to 0, this path emits specialHitEvent with type torpedoHit. shiphitnotification.nut selects the effect by type. Its separate citadelHit branch does not identify any nonzero wire value."
+   ]
+  },
+  {
+   "code": "F179",
+   "name": [
+    "无线电探测界面通知",
+    "Radio detection HUD notification"
+   ],
+   "gate": "source",
+   "submission": true,
+   "path": [
+    "无线电通知有多条发送路径，包含计数、阈值或数值变化检查。",
+    "Radio notifications use multiple paths with count, threshold or change checks."
+   ],
+   "meaning": [
+    "单位标志满足掩码 0x100 且界面对象存在时进入 onRadioDetected 通知路径。该掩码来自单位状态，不能作为消息载荷解析。未确认同名脚本订阅。",
+    "A unit flag masked by 0x100 and an available HUD object gate onRadioDetected. The mask belongs to unit state, not the payload. No matching script subscription was verified."
+   ]
+  }
+ ]
+}

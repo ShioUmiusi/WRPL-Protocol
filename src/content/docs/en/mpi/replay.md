@@ -2,6 +2,8 @@
 title: MPI recording and playback index
 ---
 
+[Look up send conditions](../triggers/)
+
 Look up [recording and playback](../encoding/), receiver paths and write evidence by ID. The [bilingual JSON](/WRPL-Protocol/mpi-replay.json) includes field information and shared handlers. Predicates and routing refer to 2.63.0.54. Reader labels come from the [2.63.0.50 layout catalog](../catalog/). Verify field identity before applying them across builds.
 
 ## Recording conditions
