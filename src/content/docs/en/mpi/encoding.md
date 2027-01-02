@@ -25,3 +25,27 @@ The [Python table reader](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/
 | F058 | 0x3FE, 0x7FE, 0xFFE, 0x1FFE, 0x1FFFE | Ends at #9, #10, #11, #12 or #16 respectively. |
 
 These layouts span versions. Omission consumes no data bits and does not imply a zero reset. When a reader skips a write, the destination retains its value. Consult the field table for fresh object defaults. Historical consumer behavior needs separate verification.
+
+## Type 4 recording and playback
+
+In client build 2.63.0.54, **encoding a message does not guarantee its inclusion in WRPL**. The recorder checks a per-message predicate, an object exclusion condition and writer availability. The internal source tag occupies no byte in the type 4 body.
+
+| Recorder context | B065, B08B, B0CE, B0DC, B145 | F0DB |
+| --- | --- | --- |
+| No network context, ordinary mode | Pass the first check | 0xFF only |
+| Network context, role flag clear, ordinary mode | All rejected | 0xFA or 0xFF |
+| Network context, role flag set, ordinary mode | 0xFA passes directly, other tags require object checks | 0xFA or 0xFF |
+| Replay mode check active | 0xFE only | 0xFE only |
+
+Values in this table are internal source tags. In ordinary mode the local B065 and B0DC constructors use 0xFF without network context, 0xFA with the role flag set, or the local entry index with a fallback of 0xFF when the flag is clear. In the last case even a constructed input fails the second row. An absent message alone cannot identify the mode of an earlier recording.
+
+With the role flag set, B0CE, B0DC and B145 can match the short object reference against either of two units associated with the source entry. B08B compares the resolved entry. B065 can perform another object lookup after a failed standard match. A null lookup can pass directly, while a successful lookup leads to another association comparison. After the first check, an enabled exclusion rule still skips objects whose valid nonzero extended identifier equals the excluded value.
+
+### State restored during playback
+
+- **Type 4** follows the frame clock. After decoding, the player sets source 0xFE in memory and dispatch time to frame milliseconds × 0.001 seconds. It resets dispatch time to −1 afterwards. Do not consume an extra source byte from the file.
+- **Type 2** resolves the aircraft by unit index and applies motion state and a normalized attitude quaternion. The designation branch reads a four-bit count, rejects values above eight and reads the entries. This path provides no verified B065 weapon axes.
+- **F0DB** applies motion and guidance state by projectile reference. A nested guidance block goes to an existing runtime object only when the incoming time is at least the stored time. Consumption must match the declared bit length. Otherwise the block is skipped. In the inspected clock update, a negative previous time gives float32(1/48) seconds. Otherwise the interval is float32(new time − previous time). This is not a universal integration step.
+- **Automatic control** restores the four vectors only with the corresponding tail and an existing controller. When automatic aiming is enabled or the forced interval has not ended, the update can recompute two components from the vectors and projectile state. One operated branch also requires a valid carrier reference and active control and scales each component as command = f(axis × f(maxAxisValues / 128)), where f rounds to float32. This does not establish that a player sent those same manual commands.
+
+Distinguish received inputs, receiver interpolation, snapshots and automatic calculations. Missing control messages leave manual input unknown.
