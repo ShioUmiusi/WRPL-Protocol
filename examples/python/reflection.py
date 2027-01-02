@@ -14,6 +14,7 @@ from typing import Iterable
 __all__ = [
     "ReflectionFormatError",
     "read_reflection_batch",
+    "decode_reflected_unit_ref",
     "ReflectionField",
     "ReflectionRecord",
     "read_reflection_fields",
@@ -294,3 +295,18 @@ def read_reflection_batch(
     if pos != len(batch):
         raise ReflectionFormatError("batch_tail")
     return result
+
+def decode_reflected_unit_ref(bits: str) -> tuple[int, int]:
+    """Return (index, generation) from one complete MPlayer unit-reference field."""
+    if len(bits) not in (16, 24, 32) or set(bits) - {"0", "1"}:
+        raise ReflectionFormatError("unit_ref_bits")
+    x = int.from_bytes(int(bits, 2).to_bytes(len(bits) // 8, "big"), "little")
+    if x & 1:
+        size, index, generation = 16, x >> 2, (x >> 1) & 1
+    elif x & 2:
+        size, index, generation = 24, (x >> 2) & 0x3FFF, (x >> 16) + 2
+    else:
+        size, index, generation = 32, (x >> 2) & 0xFFFFF, x >> 22
+    if size != len(bits):
+        raise ReflectionFormatError("unit_ref_size")
+    return index, generation

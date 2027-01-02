@@ -9,6 +9,7 @@ from reflection import (
     ReflectionFormatError,
     iter_fields,
     read_reflection_batch,
+    decode_reflected_unit_ref,
     read_reflection_fields,
     read_reflection_record,
 )
@@ -298,6 +299,21 @@ class ReflectionReaderTests(unittest.TestCase):
 
 
 class BatchTests(unittest.TestCase):
+    def test_reflected_unit_ref(self):
+        for ix in (0, 1, 16383, 16384, 1048575):
+            for gen in (0, 1, 2, 257, 258, 1023):
+                if ix < 16384 and gen < 2:
+                    wire = (4 * ix + 2 * gen + 1).to_bytes(2, "little")
+                elif ix < 16384 and gen < 258:
+                    wire = (4 * ix + 2).to_bytes(2, "little") + bytes([gen - 2])
+                else:
+                    wire = (4 * ix + (gen << 22)).to_bytes(4, "little")
+                bits = "".join(f"{b:08b}" for b in wire)
+                self.assertEqual(decode_reflected_unit_ref(bits), (ix, gen))
+        for bits in ("", "0" * 16, "1" * 24, "0" * 31, "x" * 16):
+            with self.assertRaises(ReflectionFormatError):
+                decode_reflected_unit_ref(bits)
+
     def test_reference_modes(self):
         body = _build_record([1], [0], 1, "1")
         for version, word, ext in [(101279, 1024, b"\x81\x52"),

@@ -141,6 +141,103 @@ Indices come from descriptor ID bytes in list order. Do not sort them. The index
 
 **Version boundary**　The [Python batch reader](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/reflection.py) takes an unwrapped batch in `read_reflection_batch(batch, version)` and returns raw reference words, extension bytes and field records. In checked 101279 and 101286 samples, a word other than 0xFFFF with bit 0x0400 set is followed by bytes through the first byte with a clear high bit. Other supported versions read the extension when the word differs from 0xFFFF and its low 11 bits are all set. Only the legacy length boundary is verified. The extension identity remains unresolved. Do not probe alternative offsets across versions.
 
+### Reflection properties by object
+
+The [property index](/WRPL-Protocol/mpi-reflection.json) describes 2.63.0.54. Resolve object identity, lifetime and version before looking up an index. Short references are hexadecimal. Group titles describe usage. Only MPlayer is identified here as a native class name. Its short reference is `(0x7000 | player_id) & 0xffff`. The 70xx lookup covers byte-sized player slots. A prefix alone cannot prove identity. In scripts, ownedByPlr points to a player entity whose base_player_id provides the player number. Entity and account IDs cannot substitute for that number.
+
+The number after raw gives the little-endian bit width, with signedness left open. f32 denotes a little-endian single and bool1 denotes one bit. block720 carries a 90-byte block. Do not interpret the entire uid block as a 64-bit account. Preserve raw bits for custom entries. A dummy name can represent a composite callback. Do not apply this table to 101345 or earlier. Retain the raw 32 bits of player #27 in 101356. Check historical layouts field by field.
+
+**Receive and update**　Look up each ID on the object's descriptor list. Skip an unknown ID by its declared width. Mark a matching descriptor with temporary flag 0x80. A zero callback result logs a diagnostic and advances the current cursor by the declared width before continuing. A successful callback consuming a different width fails the object read. Do not assume rollback of earlier assignments. Success with 0x80 still set marks 0x04. Cleanup clears both bits. On assignment, object or descriptor flag 0x02 suppresses new pending entries. Marking an already pending entry does not enqueue it again. Notification callbacks have separate flag checks.
+
+**Player fields**　#9 team passes eight bits to the team setter. It compares the old value before notifying and storing a change. B0B7 can also update #17 brokenSlots and #20 ownedSlots. Test zero-based slot i with `(mask >> i) & 1`. Apply both update sources in packet order.
+
+**#32 stateRefl**　The writer packs `u16((aux << 8) | state)`. The low byte carries state. Local checks precede the ordinary update branch. An unchanged low byte leaves the auxiliary value alone. On a state change, the first update with initialization bit 0x2000 clear stores zero for the auxiliary value. Subsequent changes apply the high byte. The branch sets the initialization bit and invokes state change processing. The high byte's purpose remains unresolved. Descriptor parameter 8 does not give the wire width here.
+
+**unitRef**　Current player callbacks for #27, #34–37 and #46 encode unit references. Assemble little-endian integer x from the field bytes. If bit 0 is set, read 16 bits with index x >> 2 and generation (x >> 1) & 1. If the low two bits equal 2, read 24 bits with index (x >> 2) & 0x3fff and generation (x >> 16) + 2. Otherwise read 32 bits with index (x >> 2) & 0xfffff and generation x >> 22. Use `decode_reflected_unit_ref(field.bits)`. The outer reflection object reference uses a separate format.
+
+| Short reference and use | ID | Native property | Encoding |
+|---|---:|---|---|
+| 70xx · MPlayer | 2 | `uid` | block720 |
+| 70xx · MPlayer | 3 | `invitedNickName` | custom |
+| 70xx · MPlayer | 4 | `nickLocKey` | custom |
+| 70xx · MPlayer | 5 | `clanTag` | custom |
+| 70xx · MPlayer | 6 | `title` | custom |
+| 70xx · MPlayer | 7 | `publicFlags` | raw32 |
+| 70xx · MPlayer | 8 | `decals` | custom |
+| 70xx · MPlayer | 9 | `team` | team8 |
+| 70xx · MPlayer | 10 | `countryId` | raw8 |
+| 70xx · MPlayer | 11 | `memberId` | raw16 |
+| 70xx · MPlayer | 12 | `customState` | custom |
+| 70xx · MPlayer | 13 | `score` | raw16 |
+| 70xx · MPlayer | 14 | `dummyForSupportPlanes` | custom |
+| 70xx · MPlayer | 15 | `dummyForCrewUnitsList` | custom |
+| 70xx · MPlayer | 16 | `disabledByMatchingSlots` | raw32 |
+| 70xx · MPlayer | 17 | `brokenSlots` | raw32 |
+| 70xx · MPlayer | 18 | `wasReadySlots` | raw32 |
+| 70xx · MPlayer | 19 | `spareAircraftInSlots` | raw32 |
+| 70xx · MPlayer | 20 | `ownedSlots` | raw32 |
+| 70xx · MPlayer | 21 | `classinessMark` | raw8 |
+| 70xx · MPlayer | 22 | `timeToRespawn` | f32 |
+| 70xx · MPlayer | 23 | `timeToRespawnInCoop` | f32 |
+| 70xx · MPlayer | 24 | `forcedRespawn` | bool1 |
+| 70xx · MPlayer | 25 | `timeToKick` | f32 |
+| 70xx · MPlayer | 26 | `guiState` | raw8 |
+| 70xx · MPlayer | 27 | `spectatedModel` | unitRef |
+| 70xx · MPlayer | 28 | `dummyForCountUsedSlots` | custom |
+| 70xx · MPlayer | 29 | `dummyForSpawnCosts` | custom |
+| 70xx · MPlayer | 30 | `dummyForSpawnDelayTimes` | custom |
+| 70xx · MPlayer | 31 | `dummyForKillStreaksProgress` | custom |
+| 70xx · MPlayer | 32 | `stateRefl` | state16 |
+| 70xx · MPlayer | 33 | `squadScore` | raw32 |
+| 70xx · MPlayer | 34 | `ownedUnitRef` | unitRef |
+| 70xx · MPlayer | 35 | `controlledUnitRef` | unitRef |
+| 70xx · MPlayer | 36 | `supportUnitRef` | unitRef |
+| 70xx · MPlayer | 37 | `wreckedPartShipUnitRef` | unitRef |
+| 70xx · MPlayer | 38 | `dummyForRoundScore` | custom |
+| 70xx · MPlayer | 39 | `dummyForPlayerStat` | custom |
+| 70xx · MPlayer | 40 | `dummyForFootballStat` | custom |
+| 70xx · MPlayer | 41 | `realNick` | custom |
+| 70xx · MPlayer | 42 | `squadronId` | raw32 |
+| 70xx · MPlayer | 43 | `forceLockTarget` | custom |
+| 70xx · MPlayer | 44 | `cachedIsAutoSquad` | bool1 |
+| 70xx · MPlayer | 45 | `nickFrame` | custom |
+| 70xx · MPlayer | 46 | `missionSupportUnitRef` | unitRef |
+| 70xx · MPlayer | 47 | `missionSupportUnitEnabled` | bool1 |
+| 70xx · MPlayer | 48 | `rageTokens` | raw16 |
+| 70xx · MPlayer | 50 | `numFreeSpareUsed` | raw32 |
+| 70xx · MPlayer | 51 | `spawnScoreOverflow` | raw32 |
+| 5801 · Respawn and countdown | 2 | `timeToStayInRespawn` | f32 |
+| 5801 · Respawn and countdown | 3 | `countDownTimer` | f32 |
+| 5801 · Respawn and countdown | 4 | `state` | raw8 |
+| 5801 · Respawn and countdown | 5 | `defaultTeam` | raw8 |
+| 5804 · Battle and environment | 2 | `lastSuperArtilleryTime` | f32 |
+| 5804 · Battle and environment | 3 | `battleAreaChangeTime` | f32 |
+| 5804 · Battle and environment | 4 | `battleAreaChangeToId` | raw32 |
+| 5804 · Battle and environment | 5 | `useCustomSuperArtillery` | bool1 |
+| 5804 · Battle and environment | 6 | `timeLeft` | raw16 |
+| 5804 · Battle and environment | 7 | `dummyForBombingEvent` | custom |
+| 5804 · Battle and environment | 8 | `customState` | custom |
+| 5804 · Battle and environment | 9 | `forcedMapCellsAir` | raw8 |
+| 5804 · Battle and environment | 10 | `forcedMapCellsGround` | raw8 |
+| 5804 · Battle and environment | 11 | `dummyForUnlimitedControlEvent` | custom |
+| 5804 · Battle and environment | 12 | `waterWindStrengthClamp` | custom |
+| 5804 · Battle and environment | 13 | `weatherEffectsDummyVar` | custom |
+| 5804 · Battle and environment | 14 | `dummyForExitZonesSettings` | custom |
+| 5804 · Battle and environment | 15 | `dummyForMapTimers` | custom |
+| 5804 · Battle and environment | 16 | `totalDomTeam` | raw8 |
+| 5804 · Battle and environment | 17 | `totalDomTime` | raw16 |
+| 5804 · Battle and environment | 18 | `totalDomMult` | raw8 |
+| 7800–7802 · Team scoring | 2 | `score` | raw16 |
+| 7800–7802 · Team scoring | 3 | `tickets` | raw16 |
+| 7800–7802 · Team scoring | 4 | `orderCooldownTotal` | raw32 |
+| 7800–7802 · Team scoring | 5 | `orderCooldownLeft` | raw32 |
+| 7800–7802 · Team scoring | 6 | `spawnScore` | f32 |
+| 7800–7802 · Team scoring | 7 | `roundScore` | f32 |
+| 5805 · Race | 2 | `dummyVarForEnabledRanges` | custom |
+| 5805 · Race | 3 | `dummyVarForPenaltyTime` | custom |
+| 5805 · Race | 4 | `raceRefTime` | f32 |
+| 5808 · Team ratings | 2 | `teamAvgEloRatings` | custom |
+
 ## Reading one reflection record
 
 A dependency-free Python reference reader is provided in `examples/python/reflection.py`, with synthetic tests in `examples/python/test_reflection.py`. From `examples/python`, run:

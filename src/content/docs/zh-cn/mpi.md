@@ -141,6 +141,103 @@ def selected(f, I, E, all_i, all_e):
 
 **版本边界**　[Python 批次读取器](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/reflection.py) 的 `read_reflection_batch(batch, version)` 接收已经解除封装的批次，返回原始引用字、扩展字节和字段记录。在已核对的 101279、101286 样本中，当引用字不等于 0xFFFF 且位 0x0400 置位时，继续读取至首个最高位为零的字节。示例支持的其他版本在引用字不等于 0xFFFF 且低 11 位全为 1 时读取扩展。旧版本规则仅验证了长度边界，扩展值的身份含义未定。不要跨版本自动尝试多种偏移。
 
+### 按对象查反射属性
+
+[双语页面共用的属性索引](/WRPL-Protocol/mpi-reflection.json) 来自 2.63.0.54。先确定对象引用、生命周期和版本，再查编号。短引用均用十六进制表示。表中的分组标题是用途说明，只有 MPlayer 在此标为原生类名。已核对的短引用构造为 `(0x7000 | player_id) & 0xffff`。70xx 表示按单字节玩家槽号查找的范围，引用前缀本身不能证明对象身份。脚本中 `ownedByPlr` 指向玩家实体，可从其 `base_player_id` 取玩家号。不能直接拿实体编号或账号代替玩家号。
+
+表中 raw 数字表示按小端读取的原始位数，业务符号另判。f32 是小端单精度，bool1 是一位布尔值。block720 是 90 字节整体，不能把整个 uid 块解释成一个 64 位账号。custom 仅确认了注册名称，继续保留原始位串。dummy 前缀也可能对应多字段序列化回调。旧版编号可能移动，101345 及更早版本不套用此表。101356 的玩家 #27 保留原始 32 位。其他历史版本也需要逐字段检查。
+
+**接收与更新**　按对象描述符逐个查找编号。未知编号消耗声明位宽，后续字段仍可继续处理。命中项临时置 0x80，调用读回调后核对实际消耗。回调返回零时记录诊断，从当时的游标再前进声明位宽并继续。回调成功但消耗位宽不符才进入对象读取失败分支，不能假定已写字段自动回滚。成功且 0x80 仍置位时标记 0x04，收尾清除这两位。赋值通知路径中，对象或描述符设置 0x02 时不新增待同步项。重复置位不重复入队。通知回调另受标志控制。
+
+**玩家字段**　#9 team 读 8 位后交给队伍设置函数。该函数比较旧值，发生变化才通知并写回。#17 brokenSlots 和 #20 ownedSlots 也可由 B0B7 更新，分别表示损坏与拥有的槽位掩码。第 i 位的状态为 `(mask >> i) & 1`，i 从 0 开始。两种更新来源必须按包序处理。
+
+**#32 stateRefl**　写端取 `u16((aux << 8) | state)`，低字节是状态，高字节是附加值。读端另有本地状态检查。进入普通更新分支后，低字节未变就不应用高字节。若低字节改变，首次更新（初始化位 0x2000 未置位）将附加值置零，以后才应用高字节。更新设置初始化位并调用状态变更处理。高字节的具体业务含义未定。描述符参数 8 不代表这里的线上长度。
+
+**unitRef**　#27、#34–37、#46 的当前回调编码单位引用。先按线上顺序组成小端整数 x。若最低位为 1，读 16 位，索引为 x >> 2，代际为 (x >> 1) & 1。若低两位为 2，读 24 位，索引为 (x >> 2) & 0x3fff，代际为 (x >> 16) + 2。否则读 32 位，索引为 (x >> 2) & 0xfffff，代际为 x >> 22。使用 `decode_reflected_unit_ref(field.bits)`。该编码只适用于内部字段，外层反射对象引用有自己的格式。
+
+| 短引用与用途 | 编号 | 原生属性 | 编码 |
+|---|---:|---|---|
+| 70xx · MPlayer 玩家 | 2 | `uid` | block720 |
+| 70xx · MPlayer 玩家 | 3 | `invitedNickName` | custom |
+| 70xx · MPlayer 玩家 | 4 | `nickLocKey` | custom |
+| 70xx · MPlayer 玩家 | 5 | `clanTag` | custom |
+| 70xx · MPlayer 玩家 | 6 | `title` | custom |
+| 70xx · MPlayer 玩家 | 7 | `publicFlags` | raw32 |
+| 70xx · MPlayer 玩家 | 8 | `decals` | custom |
+| 70xx · MPlayer 玩家 | 9 | `team` | team8 |
+| 70xx · MPlayer 玩家 | 10 | `countryId` | raw8 |
+| 70xx · MPlayer 玩家 | 11 | `memberId` | raw16 |
+| 70xx · MPlayer 玩家 | 12 | `customState` | custom |
+| 70xx · MPlayer 玩家 | 13 | `score` | raw16 |
+| 70xx · MPlayer 玩家 | 14 | `dummyForSupportPlanes` | custom |
+| 70xx · MPlayer 玩家 | 15 | `dummyForCrewUnitsList` | custom |
+| 70xx · MPlayer 玩家 | 16 | `disabledByMatchingSlots` | raw32 |
+| 70xx · MPlayer 玩家 | 17 | `brokenSlots` | raw32 |
+| 70xx · MPlayer 玩家 | 18 | `wasReadySlots` | raw32 |
+| 70xx · MPlayer 玩家 | 19 | `spareAircraftInSlots` | raw32 |
+| 70xx · MPlayer 玩家 | 20 | `ownedSlots` | raw32 |
+| 70xx · MPlayer 玩家 | 21 | `classinessMark` | raw8 |
+| 70xx · MPlayer 玩家 | 22 | `timeToRespawn` | f32 |
+| 70xx · MPlayer 玩家 | 23 | `timeToRespawnInCoop` | f32 |
+| 70xx · MPlayer 玩家 | 24 | `forcedRespawn` | bool1 |
+| 70xx · MPlayer 玩家 | 25 | `timeToKick` | f32 |
+| 70xx · MPlayer 玩家 | 26 | `guiState` | raw8 |
+| 70xx · MPlayer 玩家 | 27 | `spectatedModel` | unitRef |
+| 70xx · MPlayer 玩家 | 28 | `dummyForCountUsedSlots` | custom |
+| 70xx · MPlayer 玩家 | 29 | `dummyForSpawnCosts` | custom |
+| 70xx · MPlayer 玩家 | 30 | `dummyForSpawnDelayTimes` | custom |
+| 70xx · MPlayer 玩家 | 31 | `dummyForKillStreaksProgress` | custom |
+| 70xx · MPlayer 玩家 | 32 | `stateRefl` | state16 |
+| 70xx · MPlayer 玩家 | 33 | `squadScore` | raw32 |
+| 70xx · MPlayer 玩家 | 34 | `ownedUnitRef` | unitRef |
+| 70xx · MPlayer 玩家 | 35 | `controlledUnitRef` | unitRef |
+| 70xx · MPlayer 玩家 | 36 | `supportUnitRef` | unitRef |
+| 70xx · MPlayer 玩家 | 37 | `wreckedPartShipUnitRef` | unitRef |
+| 70xx · MPlayer 玩家 | 38 | `dummyForRoundScore` | custom |
+| 70xx · MPlayer 玩家 | 39 | `dummyForPlayerStat` | custom |
+| 70xx · MPlayer 玩家 | 40 | `dummyForFootballStat` | custom |
+| 70xx · MPlayer 玩家 | 41 | `realNick` | custom |
+| 70xx · MPlayer 玩家 | 42 | `squadronId` | raw32 |
+| 70xx · MPlayer 玩家 | 43 | `forceLockTarget` | custom |
+| 70xx · MPlayer 玩家 | 44 | `cachedIsAutoSquad` | bool1 |
+| 70xx · MPlayer 玩家 | 45 | `nickFrame` | custom |
+| 70xx · MPlayer 玩家 | 46 | `missionSupportUnitRef` | unitRef |
+| 70xx · MPlayer 玩家 | 47 | `missionSupportUnitEnabled` | bool1 |
+| 70xx · MPlayer 玩家 | 48 | `rageTokens` | raw16 |
+| 70xx · MPlayer 玩家 | 50 | `numFreeSpareUsed` | raw32 |
+| 70xx · MPlayer 玩家 | 51 | `spawnScoreOverflow` | raw32 |
+| 5801 · 重生与倒计时 | 2 | `timeToStayInRespawn` | f32 |
+| 5801 · 重生与倒计时 | 3 | `countDownTimer` | f32 |
+| 5801 · 重生与倒计时 | 4 | `state` | raw8 |
+| 5801 · 重生与倒计时 | 5 | `defaultTeam` | raw8 |
+| 5804 · 战局与环境 | 2 | `lastSuperArtilleryTime` | f32 |
+| 5804 · 战局与环境 | 3 | `battleAreaChangeTime` | f32 |
+| 5804 · 战局与环境 | 4 | `battleAreaChangeToId` | raw32 |
+| 5804 · 战局与环境 | 5 | `useCustomSuperArtillery` | bool1 |
+| 5804 · 战局与环境 | 6 | `timeLeft` | raw16 |
+| 5804 · 战局与环境 | 7 | `dummyForBombingEvent` | custom |
+| 5804 · 战局与环境 | 8 | `customState` | custom |
+| 5804 · 战局与环境 | 9 | `forcedMapCellsAir` | raw8 |
+| 5804 · 战局与环境 | 10 | `forcedMapCellsGround` | raw8 |
+| 5804 · 战局与环境 | 11 | `dummyForUnlimitedControlEvent` | custom |
+| 5804 · 战局与环境 | 12 | `waterWindStrengthClamp` | custom |
+| 5804 · 战局与环境 | 13 | `weatherEffectsDummyVar` | custom |
+| 5804 · 战局与环境 | 14 | `dummyForExitZonesSettings` | custom |
+| 5804 · 战局与环境 | 15 | `dummyForMapTimers` | custom |
+| 5804 · 战局与环境 | 16 | `totalDomTeam` | raw8 |
+| 5804 · 战局与环境 | 17 | `totalDomTime` | raw16 |
+| 5804 · 战局与环境 | 18 | `totalDomMult` | raw8 |
+| 7800–7802 · 队伍计分 | 2 | `score` | raw16 |
+| 7800–7802 · 队伍计分 | 3 | `tickets` | raw16 |
+| 7800–7802 · 队伍计分 | 4 | `orderCooldownTotal` | raw32 |
+| 7800–7802 · 队伍计分 | 5 | `orderCooldownLeft` | raw32 |
+| 7800–7802 · 队伍计分 | 6 | `spawnScore` | f32 |
+| 7800–7802 · 队伍计分 | 7 | `roundScore` | f32 |
+| 5805 · 竞速 | 2 | `dummyVarForEnabledRanges` | custom |
+| 5805 · 竞速 | 3 | `dummyVarForPenaltyTime` | custom |
+| 5805 · 竞速 | 4 | `raceRefTime` | f32 |
+| 5808 · 队伍评级 | 2 | `teamAvgEloRatings` | custom |
+
 ## 读取单条反射记录
 
 `examples/python/reflection.py` 提供仅依赖标准库的 Python 参考读取器，合成测试位于 `examples/python/test_reflection.py`。在 `examples/python` 目录运行：

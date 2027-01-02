@@ -1,0 +1,482 @@
+{
+ "build": "2.63.0.54",
+ "scope": "Short references only. 70xx is a lookup family for confirmed player slots. Check class, lifetime and version before applying. Exclude player index 27 in 101356. No mapping assumed for earlier versions. Custom means the registered name alone does not specify the codec.",
+ "objects": {
+  "70xx": [
+   {
+    "index": 2,
+    "name": "uid",
+    "codec": "block720"
+   },
+   {
+    "index": 3,
+    "name": "invitedNickName",
+    "codec": "custom"
+   },
+   {
+    "index": 4,
+    "name": "nickLocKey",
+    "codec": "custom"
+   },
+   {
+    "index": 5,
+    "name": "clanTag",
+    "codec": "custom"
+   },
+   {
+    "index": 6,
+    "name": "title",
+    "codec": "custom"
+   },
+   {
+    "index": 7,
+    "name": "publicFlags",
+    "codec": "raw32"
+   },
+   {
+    "index": 8,
+    "name": "decals",
+    "codec": "custom"
+   },
+   {
+    "index": 9,
+    "name": "team",
+    "codec": "team8"
+   },
+   {
+    "index": 10,
+    "name": "countryId",
+    "codec": "raw8"
+   },
+   {
+    "index": 11,
+    "name": "memberId",
+    "codec": "raw16"
+   },
+   {
+    "index": 12,
+    "name": "customState",
+    "codec": "custom"
+   },
+   {
+    "index": 13,
+    "name": "score",
+    "codec": "raw16"
+   },
+   {
+    "index": 14,
+    "name": "dummyForSupportPlanes",
+    "codec": "custom"
+   },
+   {
+    "index": 15,
+    "name": "dummyForCrewUnitsList",
+    "codec": "custom"
+   },
+   {
+    "index": 16,
+    "name": "disabledByMatchingSlots",
+    "codec": "raw32"
+   },
+   {
+    "index": 17,
+    "name": "brokenSlots",
+    "codec": "raw32"
+   },
+   {
+    "index": 18,
+    "name": "wasReadySlots",
+    "codec": "raw32"
+   },
+   {
+    "index": 19,
+    "name": "spareAircraftInSlots",
+    "codec": "raw32"
+   },
+   {
+    "index": 20,
+    "name": "ownedSlots",
+    "codec": "raw32"
+   },
+   {
+    "index": 21,
+    "name": "classinessMark",
+    "codec": "raw8"
+   },
+   {
+    "index": 22,
+    "name": "timeToRespawn",
+    "codec": "f32"
+   },
+   {
+    "index": 23,
+    "name": "timeToRespawnInCoop",
+    "codec": "f32"
+   },
+   {
+    "index": 24,
+    "name": "forcedRespawn",
+    "codec": "bool1"
+   },
+   {
+    "index": 25,
+    "name": "timeToKick",
+    "codec": "f32"
+   },
+   {
+    "index": 26,
+    "name": "guiState",
+    "codec": "raw8"
+   },
+   {
+    "index": 27,
+    "name": "spectatedModel",
+    "codec": "unitRef"
+   },
+   {
+    "index": 28,
+    "name": "dummyForCountUsedSlots",
+    "codec": "custom"
+   },
+   {
+    "index": 29,
+    "name": "dummyForSpawnCosts",
+    "codec": "custom"
+   },
+   {
+    "index": 30,
+    "name": "dummyForSpawnDelayTimes",
+    "codec": "custom"
+   },
+   {
+    "index": 31,
+    "name": "dummyForKillStreaksProgress",
+    "codec": "custom"
+   },
+   {
+    "index": 32,
+    "name": "stateRefl",
+    "codec": "state16"
+   },
+   {
+    "index": 33,
+    "name": "squadScore",
+    "codec": "raw32"
+   },
+   {
+    "index": 34,
+    "name": "ownedUnitRef",
+    "codec": "unitRef"
+   },
+   {
+    "index": 35,
+    "name": "controlledUnitRef",
+    "codec": "unitRef"
+   },
+   {
+    "index": 36,
+    "name": "supportUnitRef",
+    "codec": "unitRef"
+   },
+   {
+    "index": 37,
+    "name": "wreckedPartShipUnitRef",
+    "codec": "unitRef"
+   },
+   {
+    "index": 38,
+    "name": "dummyForRoundScore",
+    "codec": "custom"
+   },
+   {
+    "index": 39,
+    "name": "dummyForPlayerStat",
+    "codec": "custom"
+   },
+   {
+    "index": 40,
+    "name": "dummyForFootballStat",
+    "codec": "custom"
+   },
+   {
+    "index": 41,
+    "name": "realNick",
+    "codec": "custom"
+   },
+   {
+    "index": 42,
+    "name": "squadronId",
+    "codec": "raw32"
+   },
+   {
+    "index": 43,
+    "name": "forceLockTarget",
+    "codec": "custom"
+   },
+   {
+    "index": 44,
+    "name": "cachedIsAutoSquad",
+    "codec": "bool1"
+   },
+   {
+    "index": 45,
+    "name": "nickFrame",
+    "codec": "custom"
+   },
+   {
+    "index": 46,
+    "name": "missionSupportUnitRef",
+    "codec": "unitRef"
+   },
+   {
+    "index": 47,
+    "name": "missionSupportUnitEnabled",
+    "codec": "bool1"
+   },
+   {
+    "index": 48,
+    "name": "rageTokens",
+    "codec": "raw16"
+   },
+   {
+    "index": 50,
+    "name": "numFreeSpareUsed",
+    "codec": "raw32"
+   },
+   {
+    "index": 51,
+    "name": "spawnScoreOverflow",
+    "codec": "raw32"
+   }
+  ],
+  "5804": [
+   {
+    "index": 2,
+    "name": "lastSuperArtilleryTime",
+    "codec": "f32"
+   },
+   {
+    "index": 3,
+    "name": "battleAreaChangeTime",
+    "codec": "f32"
+   },
+   {
+    "index": 4,
+    "name": "battleAreaChangeToId",
+    "codec": "raw32"
+   },
+   {
+    "index": 5,
+    "name": "useCustomSuperArtillery",
+    "codec": "bool1"
+   },
+   {
+    "index": 6,
+    "name": "timeLeft",
+    "codec": "raw16"
+   },
+   {
+    "index": 7,
+    "name": "dummyForBombingEvent",
+    "codec": "custom"
+   },
+   {
+    "index": 8,
+    "name": "customState",
+    "codec": "custom"
+   },
+   {
+    "index": 9,
+    "name": "forcedMapCellsAir",
+    "codec": "raw8"
+   },
+   {
+    "index": 10,
+    "name": "forcedMapCellsGround",
+    "codec": "raw8"
+   },
+   {
+    "index": 11,
+    "name": "dummyForUnlimitedControlEvent",
+    "codec": "custom"
+   },
+   {
+    "index": 12,
+    "name": "waterWindStrengthClamp",
+    "codec": "custom"
+   },
+   {
+    "index": 13,
+    "name": "weatherEffectsDummyVar",
+    "codec": "custom"
+   },
+   {
+    "index": 14,
+    "name": "dummyForExitZonesSettings",
+    "codec": "custom"
+   },
+   {
+    "index": 15,
+    "name": "dummyForMapTimers",
+    "codec": "custom"
+   },
+   {
+    "index": 16,
+    "name": "totalDomTeam",
+    "codec": "raw8"
+   },
+   {
+    "index": 17,
+    "name": "totalDomTime",
+    "codec": "raw16"
+   },
+   {
+    "index": 18,
+    "name": "totalDomMult",
+    "codec": "raw8"
+   }
+  ],
+  "7800": [
+   {
+    "index": 2,
+    "name": "score",
+    "codec": "raw16"
+   },
+   {
+    "index": 3,
+    "name": "tickets",
+    "codec": "raw16"
+   },
+   {
+    "index": 4,
+    "name": "orderCooldownTotal",
+    "codec": "raw32"
+   },
+   {
+    "index": 5,
+    "name": "orderCooldownLeft",
+    "codec": "raw32"
+   },
+   {
+    "index": 6,
+    "name": "spawnScore",
+    "codec": "f32"
+   },
+   {
+    "index": 7,
+    "name": "roundScore",
+    "codec": "f32"
+   }
+  ],
+  "7801": [
+   {
+    "index": 2,
+    "name": "score",
+    "codec": "raw16"
+   },
+   {
+    "index": 3,
+    "name": "tickets",
+    "codec": "raw16"
+   },
+   {
+    "index": 4,
+    "name": "orderCooldownTotal",
+    "codec": "raw32"
+   },
+   {
+    "index": 5,
+    "name": "orderCooldownLeft",
+    "codec": "raw32"
+   },
+   {
+    "index": 6,
+    "name": "spawnScore",
+    "codec": "f32"
+   },
+   {
+    "index": 7,
+    "name": "roundScore",
+    "codec": "f32"
+   }
+  ],
+  "7802": [
+   {
+    "index": 2,
+    "name": "score",
+    "codec": "raw16"
+   },
+   {
+    "index": 3,
+    "name": "tickets",
+    "codec": "raw16"
+   },
+   {
+    "index": 4,
+    "name": "orderCooldownTotal",
+    "codec": "raw32"
+   },
+   {
+    "index": 5,
+    "name": "orderCooldownLeft",
+    "codec": "raw32"
+   },
+   {
+    "index": 6,
+    "name": "spawnScore",
+    "codec": "f32"
+   },
+   {
+    "index": 7,
+    "name": "roundScore",
+    "codec": "f32"
+   }
+  ],
+  "5801": [
+   {
+    "index": 2,
+    "name": "timeToStayInRespawn",
+    "codec": "f32"
+   },
+   {
+    "index": 3,
+    "name": "countDownTimer",
+    "codec": "f32"
+   },
+   {
+    "index": 4,
+    "name": "state",
+    "codec": "raw8"
+   },
+   {
+    "index": 5,
+    "name": "defaultTeam",
+    "codec": "raw8"
+   }
+  ],
+  "5808": [
+   {
+    "index": 2,
+    "name": "teamAvgEloRatings",
+    "codec": "custom"
+   }
+  ],
+  "5805": [
+   {
+    "index": 2,
+    "name": "dummyVarForEnabledRanges",
+    "codec": "custom"
+   },
+   {
+    "index": 3,
+    "name": "dummyVarForPenaltyTime",
+    "codec": "custom"
+   },
+   {
+    "index": 4,
+    "name": "raceRefTime",
+    "codec": "f32"
+   }
+  ]
+ }
+}
