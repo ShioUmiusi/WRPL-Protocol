@@ -238,6 +238,36 @@ The number after raw gives the little-endian bit width, with signedness left ope
 | 5805 · Race | 4 | `raceRefTime` | f32 |
 | 5808 · Team ratings | 2 | `teamAvgEloRatings` | custom |
 
+### Extended references and entity lifetimes
+
+The [extended property index](/WRPL-Protocol/mpi-reflection-extended.json) groups descriptors by constructor. The [Python history example](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/reflection_history.py) takes decoded creation and destruction events and extended references. These lookup rules describe 2.63.0.54. Older layouts can allocate different numbers of generation bits.
+
+1. Exclude null reference 0xffff. If the low 11 bits of word w are all ones, read ULEB128 extension h. Retain route `w >> 11`. This path rejects h equal to 0 or 0xffffffff.
+2. The ten-bit layout was checked on 101387, 101404, 101421 and 101431. Earlier files may use eight generation bits. The transition version is unknown. Look up slot `i = h >> 10` and compare generation `g = h & 1023`. Reject invalid slots, out-of-range indices and stale generations. The variable-length ECS construction encoding is separate.
+3. ECS controls 0x24 and 0x25 create entities in plain and compressed form. Control 0x26 destroys them. Use packet order and a half-open interval from creation up to destruction. Even a full key can recur. Include replay identity, i, g and creation ordinal in a persistent identity. Carry templates and live objects across contiguous parts. Preserve uncertainty across gaps.
+4. The key identifies the host. The route selects the receiving object. Resolve property indices within that object. Template additions do not imply another creation. Verify the actual class from template or constructor evidence.
+
+| Decimal route | Receiver | Groups |
+|---|---|---|
+| 0 | Host passing the aircraft check | unit and aircraft |
+| 1 | Host passing the ground or surface check | unit and surface, then tank or ship only for a confirmed subclass |
+| 2 | Host with category value 7 | Dedicated mapping unresolved |
+| 12 | Aircraft subobject | Separate property table unresolved |
+| 13 | Secondary lookup by entity handle | May fail |
+| 16, 17 | Aircraft or surface damage object | damage |
+| 18 | Reflection handler object | handler |
+| 25 | Vehicle control-related object | Separate property table unresolved |
+
+**Deferred processing**　When buffering is enabled, a missing receiver can lead to a queue ordered by `(h << 32) | w`. Creation processing selects entries by h and resolves the receiver again using w. Internal tag 0x20000000 selects reflection processing and 0x10000000 selects nested messages. Neither belongs to the original field. Keep pre-creation observations separate from live updates. Application requires successful lookup and callback processing. Do not automatically transfer late updates to a new generation.
+
+**State updates**
+
+- Host #20 `dummyForUnitFlags` writes 32 bits. Merge with `new = (old & 0xC1323D31) | (wire & 0x3ECDC2CE)`. A clear 0x10000 bit in the result clears an associated cache. Eligible objects also compare `bool(flags & 0x01000014)` before and after the merge and may notify on change. Only 0x04 within that test mask can change through this merge. #21 `lowRateUnitFlags` is separate.
+- Surface #114 `sensorsExRefl` is an eight-bit value initialized to 0xff. After storing it, this path notifies only when `value < 128`. The byte alone does not identify radar lock, a sensor slot or a contact count.
+- Aircraft #68 is `repairTimer` and surface #68 is `underwaterTime`. Both use f32. Tank #134 is `irProjectorEnabled` and ship #134 is `periscopeCanBeEnabled`. Both use one bit. Width cannot resolve either ambiguity.
+
+The index separates native names from codecs. Raw values retain the stated bit width. Custom entries still need their own callback interpretation. Check the version independently.
+
 ## Reading one reflection record
 
 A dependency-free Python reference reader is provided in `examples/python/reflection.py`, with synthetic tests in `examples/python/test_reflection.py`. From `examples/python`, run:
