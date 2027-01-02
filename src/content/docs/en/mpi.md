@@ -277,6 +277,49 @@ The index separates native names from codecs. Raw values retain the stated bit w
 - A resolved receiver detaches the stream before callbacks. The drain removes only empty entries for h. An unresolved receiver skips delivery and its nonempty buffer may survive until cleanup. Creation failure and object cleanup can purge all routes for h while preserving other generations in the slot. No elapsed-time expiry check was found in these append, drain and purge paths. This does not establish unlimited retention.
 - Track receipt, creation and application separately. Apply property-specific callbacks on successful dispatch. For example, #114 receiving 1 followed by 255 notifies on the first write and only stores the second. Keeping the final value alone loses the notification. A pre-creation observation proves neither buffering nor successful delivery.
 
+### Attached objects and inherited properties
+
+[Supplemental index](/WRPL-Protocol/mpi-reflection-routes.json) · [Python decoders](https://github.com/ShioUmiusi/WRPL-Protocol/blob/main/examples/python/reflection_routes.py)
+
+Resolve the entity lifetime before selecting the receiver from the reference word. All three routes below carry property **#2**. Widths start at the property body. Multibyte integers are little-endian. These paths refer to 2.63.0.54. Check boundaries on older recordings.
+
+| Route | Registered name | Update unit |
+|---|---|---|
+| 12 | `dummyVarForEmitters` | Indexed aircraft effect writes and four state words |
+| 13 | `dummyVarForEvents` | 32 UnitFx effect slots |
+| 25 | `dummyVarForAmmoPartsMask` | Weapon controller ammunition-part enable masks |
+
+#### 12 · Aircraft effect emitters
+
+Read u8 N, then N u32 values and four u32 state words, totaling `136 + 32N` bits. For each value, `index = word >> 7` and `value = word & 127`. The writer scans 163 entries. Flag 0x10 selects all entries, otherwise only dirty entries are sent. Skip out-of-range targets and retain omitted indices. Even N=0 carries the trailing words.
+
+The first three words use 16+16, 16+16 and 10+10 bits. The last uses bit zero. For finite inputs, positive state sets a bit. The reader reconstructs 2147440000.0 for on and 0.0 for off. The large value acts as an enable marker. A later path compares local effect state before starting or stopping effects. These visual emitters do not establish radar emission.
+
+#### 13 · UnitFx slots
+
+Read one presence bit per slot from 0 through 31, immediately consuming each present body. The writer omits out-of-array slots and negative preset IDs. Each present slot carries an extinguishing bit, 32-bit preset ID, 16-bit auxiliary value, three f32 values, 24-bit direction, u8 bit count M and M extra state bits. Total width is `32 + Σ(177 + M)`. Absent slots participate in cleanup. A changed preset or auxiliary value, or an extinguishing flag, enters stop handling. Repeated presence alone does not count new events.
+
+Decode direction as little-endian u24 q. Angles are in radians. These equations use real arithmetic for clarity. The native path uses single precision.
+
+```python
+yaw = (1 if q & (1 << 23) else -1) * (q & 2047) * pi / 2047
+pitch = (-1 if q & (1 << 22) else 1) * ((q >> 11) & 2047) * pi / 4094
+```
+
+For a mapped extra effect with a valid preset, let t be the single-precision local clock, E the previous expiry and D the preset duration. Keep E when the incoming bit equals `t < E`. Otherwise set E to `f32(t+D)` for on or −1 for off. Repeated on bits do not extend an active timer. The body alone cannot supply the prior expiry, clock or duration.
+
+#### 25 · Ammunition parts
+
+Read low-group-first variable u16 weapon slots until 65535 (ff ff 03). Each ordinary slot carries a similarly encoded bit count L and exactly L bits. The next group may be unaligned. A terminator alone writes no parts. Preserve group order.
+
+The writer derives masks from weapon part mappings and damage flags. Resolve the local mapping on receipt. For a valid part, replace flag 0x02 with `new = (old & 0xfd) | (enabled << 1)`. Changes enter the corresponding update path. Reconstruct the local bitmap using engine bit order. The example preserves wire bits. These masks do not count ammunition.
+
+#### Body inheritance
+
+Resolve each component of composite templates. `rail_wagon` inherits `simple_tank` and uses tank storage, including in `unit_loader+rail_wagon`. The first template alone cannot select the receiver. `simple_ship` uses ship storage. For route 1 consult registered descriptors on the common unit, surface base and concrete subclass. Width alone cannot separate tank and ship properties sharing an ID.
+
+Body #6 and #44 and surface #107 and #108 have observed widths of 8, 32, 16 and 32 bits respectively. Their native names remain unresolved. Preserve the original bits and advance by declared width.
+
 ### Custom callbacks and state updates
 
 Select by receiver and property ID. V16 and V32 are unsigned variable integers with low seven-bit groups first. Multibyte numbers are little-endian. 1b denotes one bit. These paths refer to 2.63.0.54. Check older versions separately.

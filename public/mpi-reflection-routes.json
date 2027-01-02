@@ -1,0 +1,994 @@
+{
+  "build": "2.63.0.54",
+  "scope": "Attached objects and supplemental template bindings",
+  "templates": {
+    "simple_tank": "tank",
+    "rail_wagon": "tank",
+    "simple_ship": "ship"
+  },
+  "entries": [
+    {
+      "route": 12,
+      "id": 2,
+      "name": "dummyVarForEmitters",
+      "layout": "u8 N + N*u32 + 4*u32"
+    },
+    {
+      "route": 13,
+      "id": 2,
+      "name": "dummyVarForEvents",
+      "layout": "32 presence bits interleaved with optional (177 + M) bit bodies"
+    },
+    {
+      "route": 25,
+      "id": 2,
+      "name": "dummyVarForAmmoPartsMask",
+      "layout": "(V16 slot, V16 L, L bits)* + V16(65535)"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 132,
+      "name": "shouldDieAndFlip",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 133,
+      "name": "isPeriscopeEnabled",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 134,
+      "name": "periscopeCanBeEnabled",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 135,
+      "name": "timeToKraken",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 136,
+      "name": "curTriggerGroup",
+      "codec": "raw32"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 137,
+      "name": "isGrounded",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 138,
+      "name": "isSeparatedEnginesControl",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 139,
+      "name": "isVeryFewCrew",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 140,
+      "name": "speedBoosterTime",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 141,
+      "name": "speedBoosterCount",
+      "codec": "raw8"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 142,
+      "name": "speedBoosterActivated",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 143,
+      "name": "speedBoosterStartTime",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 144,
+      "name": "metapartsRepairProgress",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 145,
+      "name": "oxygenAmount",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 146,
+      "name": "isElectronicWarfareActive",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 147,
+      "name": "isAbovePeriscopeDepth",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 148,
+      "name": "dummyVarForPatches",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 149,
+      "name": "arePriSecTriggersCombined",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 150,
+      "name": "isCapturedByAsm",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 151,
+      "name": "selectedEnemyBuoyancy",
+      "codec": "raw32"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 152,
+      "name": "dummyVarForCrewLayoutInit",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 153,
+      "name": "isCoverDestroyed",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 154,
+      "name": "dummyVarForCapturers",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 155,
+      "name": "dcExplosionDepth",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "ship",
+      "id": 156,
+      "name": "lastCiwsActivateTime",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 67,
+      "name": "isUnderwater",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 68,
+      "name": "underwaterTime",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 69,
+      "name": "superArtilleryCount",
+      "codec": "raw8"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 70,
+      "name": "camoGamma",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 72,
+      "name": "scorched",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 73,
+      "name": "healingCrewPart",
+      "codec": "raw16"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 74,
+      "name": "timeToHealingCrew",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 75,
+      "name": "gunnerTargetingQuality",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 76,
+      "name": "gunnerTargetingSpeedYawMult",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 77,
+      "name": "gunnerTargetingSpeedPitchMult",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 78,
+      "name": "timeToRearmNextBullet",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 79,
+      "name": "timeToRearmNextSecondaryBullet",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 80,
+      "name": "timeToRearmNextRocket",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 81,
+      "name": "timeToRearmNextSmokeGrenade",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 85,
+      "name": "timeToRearmNextTorpedo",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 86,
+      "name": "timeToRearmNextBomb",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 87,
+      "name": "timeToRearmNextMine",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 88,
+      "name": "playAnimId",
+      "codec": "raw32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 89,
+      "name": "timeToRearmNextMachineGun",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 90,
+      "name": "timeToRearmNextCoaxialGun",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 91,
+      "name": "timeToRearmNextMortar",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 92,
+      "name": "engineBrokenCooldownTimer",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 93,
+      "name": "transmissonBrokenCooldownTimer",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 96,
+      "name": "batteryCharge",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 97,
+      "name": "deathEffectFireAmmo",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 98,
+      "name": "deathEffectOpenHatches",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 99,
+      "name": "deathEffectFireTotal",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 100,
+      "name": "deathEffectBarrelDown",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 101,
+      "name": "deathEffectCutAttaches",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 102,
+      "name": "isOpticRaised",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 103,
+      "name": "moveSysTraceRI",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 104,
+      "name": "stealthCharge",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 105,
+      "name": "stealthEnabled",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 106,
+      "name": "stealthAnimTimer",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 109,
+      "name": "maxSpeedMult",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 110,
+      "name": "maxPowerMult",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 111,
+      "name": "fullExploded",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 112,
+      "name": "currentTriggerNo",
+      "codec": "raw32"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 113,
+      "name": "isSpawnCamper",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 114,
+      "name": "sensorsExRefl",
+      "codec": "sensors8"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 115,
+      "name": "deathEffectDamaged",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 126,
+      "name": "dummyVarForRearmState",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 127,
+      "name": "dummyVarForIndependentRearm",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "surface",
+      "id": 129,
+      "name": "isEnableAlternativeTankControl",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "tank",
+      "id": 134,
+      "name": "irProjectorEnabled",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "tank",
+      "id": 135,
+      "name": "dummyVarForTerraform",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "tank",
+      "id": 136,
+      "name": "sightDistance",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "tank",
+      "id": 137,
+      "name": "dummyVarForWeaponCooldown",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "tank",
+      "id": 138,
+      "name": "dummyVarForTrackDamage",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "tank",
+      "id": 140,
+      "name": "gunnerAvailableTime",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "tank",
+      "id": 192,
+      "name": "rageScannerActive",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "tank",
+      "id": 193,
+      "name": "isCrewRegenerating",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 2,
+      "name": "dummyVarForCrewLayout",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 5,
+      "name": "dummyVarForMissionAddText",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 7,
+      "name": "briefMalfunctionState",
+      "codec": "raw16"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 8,
+      "name": "bombDelayExplosion",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 9,
+      "name": "delayWithFlightTime",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 10,
+      "name": "rocketFuseDist",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 11,
+      "name": "dummyForDeathInfo",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 12,
+      "name": "lastContactFrom",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 13,
+      "name": "lastContactTo",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 14,
+      "name": "lastContactTimeRel",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 15,
+      "name": "repairAssistee",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 16,
+      "name": "repairAssistant",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 17,
+      "name": "invulnerable",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 18,
+      "name": "enableGunners",
+      "codec": "raw8"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 19,
+      "name": "vulnerableByUnitUId",
+      "codec": "raw32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 20,
+      "name": "dummyForUnitFlags",
+      "codec": "flags32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 21,
+      "name": "lowRateUnitFlags",
+      "codec": "raw32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 22,
+      "name": "unitState",
+      "codec": "raw16"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 23,
+      "name": "unitArmyNo",
+      "codec": "raw8"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 24,
+      "name": "stealthRadiusSq",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 25,
+      "name": "stealthArmyMask",
+      "codec": "raw8"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 26,
+      "name": "scoutStartTime",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 27,
+      "name": "scoutCooldown",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 28,
+      "name": "prepareRepairAssisteeTime",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 29,
+      "name": "nextUseArtilleryTime",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 30,
+      "name": "killer",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 31,
+      "name": "lastContactTime",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 32,
+      "name": "maskingFactor",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 33,
+      "name": "isAlternativeShotFreq",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 34,
+      "name": "isNeedRepairHelp",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 35,
+      "name": "prepareRepairAssistantTime",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 37,
+      "name": "prepareRepairCooldownsTime",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 38,
+      "name": "repairCooldowns",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 39,
+      "name": "fpvShellCameraControlEnabled",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 40,
+      "name": "curNightVisionMode",
+      "codec": "raw32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 43,
+      "name": "allowBailout",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 45,
+      "name": "extinguishAssistee",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 46,
+      "name": "extinguishAssistant",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 47,
+      "name": "prepareExtinguishAssistantTime",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 48,
+      "name": "isNeedExtinguishHelp",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 49,
+      "name": "supportPlanesCount",
+      "codec": "raw32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 50,
+      "name": "supportPlaneCatapultsFuseMask",
+      "codec": "raw8"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 51,
+      "name": "timeToNextSmokeScreen",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 52,
+      "name": "smokeScreenCount",
+      "codec": "raw8"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 53,
+      "name": "smokeScreenActived",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 54,
+      "name": "brokenTurretDriveJammedTime",
+      "codec": "custom"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 55,
+      "name": "brokenTurretDriveSpeed",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 56,
+      "name": "brokenTurretDriveMult",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 57,
+      "name": "isBreechDamaged",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 58,
+      "name": "hasModuleEffectsToRepair",
+      "codec": "bool1"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 59,
+      "name": "moduleEffectsRepairAtTime",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 60,
+      "name": "farthestExitZoneId",
+      "codec": "raw32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 61,
+      "name": "fuseModeIndex",
+      "codec": "raw32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 62,
+      "name": "lastBuildingTime",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 63,
+      "name": "crewStatMult",
+      "codec": "f32"
+    },
+    {
+      "route": 1,
+      "group": "unit",
+      "id": 64,
+      "name": "enableCiwsGunners",
+      "codec": "raw8"
+    },
+    {
+      "routes": [
+        0,
+        1
+      ],
+      "id": 6,
+      "name": null,
+      "observedBits": 8
+    },
+    {
+      "routes": [
+        0,
+        1
+      ],
+      "id": 44,
+      "name": null,
+      "observedBits": 32
+    },
+    {
+      "routes": [
+        1
+      ],
+      "id": 107,
+      "name": null,
+      "observedBits": 16
+    },
+    {
+      "routes": [
+        1
+      ],
+      "id": 108,
+      "name": null,
+      "observedBits": 32
+    }
+  ]
+}
