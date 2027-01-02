@@ -318,7 +318,24 @@ The writer derives masks from weapon part mappings and damage flags. Resolve the
 
 Resolve each component of composite templates. `rail_wagon` inherits `simple_tank` and uses tank storage, including in `unit_loader+rail_wagon`. The first template alone cannot select the receiver. `simple_ship` uses ship storage. For route 1 consult registered descriptors on the common unit, surface base and concrete subclass. Width alone cannot separate tank and ship properties sharing an ID.
 
-Body #6 and #44 and surface #107 and #108 have observed widths of 8, 32, 16 and 32 bits respectively. Their native names remain unresolved. Preserve the original bits and advance by declared width.
+#### Historical properties and unknown-ID handling
+
+These IDs occur in older records and disappear in stages. A dash means comparable body records were available without this ID. Sample boundaries do not establish an exact removal build or a server-only role.
+
+| Receiver and ID | Observed bits | 101387 | 101404 | 101421 | 101431 |
+|---|---|---|---|---|---|
+| Unit #6 | 8 | Yes | Yes | Yes | — |
+| Unit #44 | 32 | Yes | Yes | — | — |
+| Surface #107 | 16, 80, 144, 272, 1104 | Yes | — | — | — |
+| Surface #108 | 32 | Yes | — | — | — |
+
+Across each adjacent sample group there are records with the same template and route whose remaining property order and widths match exactly after removing the corresponding IDs. The recovered constructor tables for both 2.63.0.54 client builds lack all four IDs. This supports a historical layout change. The original names, historical producers and business effects remain unresolved.
+
+**Historical #107 length**　Some tank bodies in 101345, 101356, 101359 and 101374 exceed 16 bits. All observed bodies satisfy `bits = 16 + 64 × first_u8`. Use this as a cross-check only. It does not establish the arrangement or meaning of the remaining byte and 64-bit portions.
+
+**Reading and state**　Bound the record first. Look for the ID in the actual receiver's descriptor chain. On a miss preserve the ID, declared width and raw bits, then advance with `cursor += declared_bits` without byte alignment or a property callback. Absence does not clear prior state. On a hit, a successful callback must consume the declared width or the reader fails. Cleanup restores the saved record end cursor and clears temporary flags. An offline reader should stop the record on an out-of-bounds declaration.
+
+Scope the table to the listed receivers. Never blacklist these IDs globally or borrow names from other receivers.
 
 ### Custom callbacks and state updates
 

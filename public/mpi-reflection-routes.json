@@ -963,6 +963,17 @@
       ],
       "id": 6,
       "name": null,
+      "observedBitWidths": [
+        8
+      ],
+      "observedRecentVersions": [
+        101387,
+        101404,
+        101421
+      ],
+      "firstSubsequentSampleWithoutField": 101431,
+      "policy": "preserve declared bits, no state assignment",
+      "status": "historical-layout evidence, native name unresolved",
       "observedBits": 8
     },
     {
@@ -972,6 +983,16 @@
       ],
       "id": 44,
       "name": null,
+      "observedBitWidths": [
+        32
+      ],
+      "observedRecentVersions": [
+        101387,
+        101404
+      ],
+      "firstSubsequentSampleWithoutField": 101421,
+      "policy": "preserve declared bits, no state assignment",
+      "status": "historical-layout evidence, native name unresolved",
       "observedBits": 32
     },
     {
@@ -980,7 +1001,27 @@
       ],
       "id": 107,
       "name": null,
-      "observedBits": 16
+      "observedBitWidths": [
+        16,
+        80,
+        144,
+        272,
+        1104
+      ],
+      "observedRecentVersions": [
+        101387
+      ],
+      "firstSubsequentSampleWithoutField": 101404,
+      "policy": "preserve declared bits, no state assignment",
+      "status": "historical-layout evidence, native name unresolved",
+      "observedLengthRule": "16 + 64 * first_u8",
+      "longBodyVersions": [
+        101345,
+        101356,
+        101359,
+        101374
+      ],
+      "observedBits": null
     },
     {
       "routes": [
@@ -988,6 +1029,15 @@
       ],
       "id": 108,
       "name": null,
+      "observedBitWidths": [
+        32
+      ],
+      "observedRecentVersions": [
+        101387
+      ],
+      "firstSubsequentSampleWithoutField": 101404,
+      "policy": "preserve declared bits, no state assignment",
+      "status": "historical-layout evidence, native name unresolved",
       "observedBits": 32
     }
   ]
