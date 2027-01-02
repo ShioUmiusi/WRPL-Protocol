@@ -217,6 +217,24 @@ X-4 and AGM-12B both configure g = 0.2, M = 1 and operationTimer = 0.01 seconds.
 
 With operated enabled, active control, a carrier and a controller, the projectile update checks carrier-to-projectile separation using `dot(delta, delta) < operatedDist²`. The default is 500 metres, X-4 uses 4000 metres and AGM-12B uses 8000 metres. Equality clears the active control flag. This check does not restore it automatically. When a guidance runtime exists, its handler runs first. The manual fallback applies when it does not take over. Control validity is separate from both B0DC presence bits.
 
+#### Recovering controls without B0DC
+
+On the aircraft path in 2.63.0.54, both the published carrier cache and the manual controller take (−u, v) from internal FM inputs (u, v) before sensitivity and quantization. The inspected FM writer and reader show no direct transfer of this pair. A designation direction cannot substitute for it.
+
+An optional F0DB tail carries controller vectors. Only read the presence bit below for record header bits 1 then 0 with the global tail switch enabled. Other branches can omit the entire section. E requires operated, valid control, a projectile handle in the carrier association list, and either no guidance configuration object or a clear controller exclusion flag. The tail body requires E and either automatic aiming for the current mode or a time strictly before start + forceAutoAimingTimer. The mode selects the regular or arcade switch. Valid manual control alone does not imply presence.
+
+| Order | Content | Bits |
+| --- | --- | --- |
+| H | Presence, stop if clear | 1 |
+| P | Carrier-local point | 24 |
+| D | Direction encoded as two angles | 24 |
+| B | Presence, followed by a vector if squared length exceeds 1 | 1 or 25 |
+| F | Presence, followed by a vector if squared length exceeds 3.04617424 × 10⁻⁶ | 1 or 25 |
+
+For carrier linear transform R and translation t, the writer uses P = R⁻¹(world − t). With a carrier transform available the reader writes world′ = R × decode(P) + t. B and F are local labels. The section takes 1 + H × (50 + 24 × (presentB + presentF)) bits. None of the four vectors writes the manual axis pair.
+
+Decode an explicitly omitted pair in a present B0DC control record as zero. Mark the axes unknown if the whole message is missing. With F0DB alone retain the available vectors and motion state. They cannot establish release, physical keys or original amplitude. Even a known quantized command can correspond to multiple inputs because of flooring and clipping.
+
 ### B0E5 · Authority state buffer version acknowledgment
 
 2.63.0.54 · One u8 sets confirmedVersion. B066 and B08C return the next version after reconstructing the buffer. When sending a new snapshot, a confirmation mismatch resets the baseline and marks a full state. The acknowledgment alone does not establish application to the physics object.
