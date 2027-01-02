@@ -16,27 +16,29 @@ The [bilingual JSON](/WRPL-Protocol/mpi-triggers.json) includes meanings, [recor
 
 ## By ID
 
+Receive factories test object state. Let n, k and f denote an unnamed 32-bit value, a 16-bit discriminator and 32-bit flags. A requires `(f & 0x10) == 0`. B requires `(n != 0 or k == 13) and (f & 0x01000014) == 0`. These values occupy no payload bits. A failed test prevents construction on this path. Receiver behavior alone cannot establish sender identity or retirement.
+
 | ID | Meaning | Evidence | Checked path or gap |
 |---|---|---|---|
 | B00C | Infantry sync ring update and cursor reply | Submit | Infantry ring cursor reply. Caller condition unresolved. |
-| B00D | Player results processing | Construct | Receive construction located. Sender unresolved. |
+| B00D | Player results processing | Construct | Settlement processing requires a local player, a clear inhibit bit and an enabled session flag. |
 | B00E | Replicated object batch | Submit | One batch path requires a valid target entry, nonempty stream and a tag other than FE. |
 | B013 | Airburst projectile reconstruction | Submit | The airburst path requires a set branch flag. Ammunition identity alone is insufficient. |
-| B01E | Aircraft change result from host | Construct | Receive construction located. Sender unresolved. |
+| B01E | Aircraft change result from host | Construct | A zero field 1 stages text and field 4. Successful decoding alone does not switch aircraft. |
 | B02C | Mission time scale and trigger clock | Submit | Mission time scale change path. Caller coverage is incomplete. |
-| B03D | Score and reward notification | Construct | Receive construction located. Sender unresolved. |
+| B03D | Score and reward notification | Construct | Scoring and the separate field cache each require their own destination object. |
 | B063 | Vehicle control history confirmation or reset | Submit | Control acknowledgment or state synchronization helper. Scheduling remains unresolved. |
 | B066 | Flight model authority-approved state | Submit | Control acknowledgment or state synchronization helper. Scheduling remains unresolved. |
 | B068 | Mission event dispatch | Submit | Multiple mission events dispatch here. No single event condition covers all paths. |
 | B06E | Cumulative damage-part hit count | Submit | Component hit accumulation update. Caller condition unresolved. |
 | B072 | Relayed preset voice message | Submit | Relay or reply path. Distinguish the request from its response. |
 | B08D | Sequenced batch with weapon states | Submit | Control acknowledgment or state synchronization helper. Scheduling remains unresolved. |
-| B098 | Respawn information and slot refresh | Construct | Receive construction located. Sender unresolved. |
+| B098 | Respawn information and slot refresh | Construct | Fields 1 and 2 update even on a unitName miss. Only field 7 equal to one applies field 8 and marks it valid. |
 | B0A3 | Partial unit physics snapshot | Submit | Control acknowledgment or state synchronization helper. Scheduling remains unresolved. |
-| B0B7 | Host player ES update | Construct | Receive construction located. Sender unresolved. |
-| B0D0 | Response trigger byte | Construct | Receive construction located. Sender unresolved. |
+| B0B7 | Host player ES update | Construct | Requires a local player. Intersect ES and player masks. The event path also requires the event byte to equal one. |
+| B0D0 | Response trigger byte | Construct | The receiver ignores the input byte and constructs a B0D1 reply. |
 | B0D3 | Team position marker response | Submit | Relay or reply path. Distinguish the request from its response. |
-| B106 | Mode-gated nested byte stream | Construct | Receive construction located. Sender unresolved. |
+| B106 | Mode-gated nested byte stream | Construct | Forward the nested stream when configuration bit 1 (zero-based) is set and mode equals 2. Bytes = ((bits & 0x7fffffff) + 7) >> 3. |
 | B10B | Session kick reason and message | Submit | Session removal notification. Exact reason unresolved. |
 | D002 | Infantry member position | Submit | Infantry member update sends an indexed position. |
 | D005 | Infantry target assignment | Submit | One member loop skips designations matching the cached reference. |
@@ -46,8 +48,8 @@ The [bilingual JSON](/WRPL-Protocol/mpi-triggers.json) includes meanings, [recor
 | D009 | Infantry object phase and cleanup gate | Submit | A random threshold branch sends 0. A separate member loop sends 1. |
 | D00A | Infantry member reference position | Submit | Reference position updates have path-specific state thresholds. |
 | D00B | Infantry member motion multiplier | Submit | One movement multiplier helper accepts only states 4, 5 and 6. |
-| D00F | Unit attachable configuration | Construct | Receive construction located. Sender unresolved. |
-| D03E | One 32-bit and three 96-bit fields | Construct | Receive construction located. Sender unresolved. |
+| D00F | Unit attachable configuration | Construct | Gate A. Attachment updates read upgradedAttachables and defaultAttachables. |
+| D03E | One 32-bit and three 96-bit fields | Construct | Gate A. The examined FM dispatch returns without consuming the body. |
 | D03F | Cutscene timer state | Submit | Timer sign transition. See formula below. |
 | D146 | Replay VR hand poses | Submit | VR hand poll due, device checks passed and valid hand data available. |
 | D171 | Current selected target reference | Submit | A candidate reference differs from the cache. This does not establish radar lock. |
@@ -56,9 +58,9 @@ The [bilingual JSON](/WRPL-Protocol/mpi-triggers.json) includes meanings, [recor
 | F055 | Mission outcomes by team | Submit | Result or exit branch. Normal completion alone does not establish execution. |
 | F05E | Server quit notice | Submit | Result or exit branch. Normal completion alone does not establish execution. |
 | F06A | Mission dialogue and team filter | Submit | Mission notification, dialogue or response entry. Caller gates are incomplete. |
-| F06F | Receipt marker and latest flag | Construct | Receive construction located. Sender unresolved. |
+| F06F | Receipt marker and latest flag | Construct | Gate B. Set the receipt marker and overwrite the latest flag with 1[input byte equals 1]. |
 | F07E | Aircraft radio speech request | Submit | One radio path requires a global flag of 1 and an object state byte of 0. |
-| F091 | Unknown | Construct | Receive construction located. Sender unresolved. |
+| F091 | Unknown | Construct | Gate B. Shares a return path with F06B but uses a different reader. Purpose unresolved. |
 | F094 | Base restored | Submit | Base or capture state update. Mission prerequisites remain incomplete. |
 | F095 | Base reset | Submit | Base or capture state update. Mission prerequisites remain incomplete. |
 | F097 | Capture-state reset | Submit | Base or capture state update. Mission prerequisites remain incomplete. |
@@ -77,7 +79,7 @@ The [bilingual JSON](/WRPL-Protocol/mpi-triggers.json) includes meanings, [recor
 | F102 | Shot statistics text and associated position | Submit | Shot statistics text has a submission site. Enabling option unresolved. |
 | F104 | Hit damage text report | Submit | The flight model damage report checks an object flag and a target entry. |
 | F10C | Visual torpedo reconstruction | Submit | A submission path requires a nonempty batch. Entity presence alone is insufficient. |
-| F111 | Mission result notification | Construct | Receive construction located. Sender unresolved. |
+| F111 | Mission result notification | Submit | Dispatch once per queued item and clear the count after the loop. Receiver checks include mode 7 and nonzero mission state before MissionResult(4). |
 | F114 | Turret aim direction update | Submit | Turret direction checks a record range and target index bound. |
 | F115 | Race countdown reset | Submit | Race countdown below half the reference with a one-shot flag set. |
 | F116 | Mission success or failure | Submit | Mission success path requires a linked object. |
@@ -88,7 +90,7 @@ The [bilingual JSON](/WRPL-Protocol/mpi-triggers.json) includes meanings, [recor
 | F143 | Benchmark mode setting | Submit | missionSetBenchmarkMode reads value. A nonzero global guard causes an early exit. |
 | F152 | Firework sequence follow-up | Submit | Submission helper located. Outer trigger unresolved. |
 | F155 | Strategy order queue snapshot for a slot | Submit | Slot lookup followed by object and reference checks. |
-| F162 | Ship hit feedback · ricochet or non-penetration | Construct | Receive construction located. Sender unresolved. |
+| F162 | Ship hit feedback · ricochet or non-penetration | Construct | Gate B. Ship HUD feedback selects non-penetration for 0 and ricochet for 1. |
 | F163 | Press-to-rearm hint visibility | Submit | One reload prompt path sends on a state byte change. |
 | F166 | Ship navigation target list | Submit | Ship pathfinding requires a linked object and nonzero flag. A network session also requires the role flag. |
 | F170 | Reload group schedule reset | Submit | Reload group update tests unit flags and a time threshold. |

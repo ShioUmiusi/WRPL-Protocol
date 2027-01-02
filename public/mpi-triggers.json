@@ -28,8 +28,8 @@
    "gate": "source",
    "submission": false,
    "path": [
-    "只定位接收构造，发送条件未定。",
-    "Receive construction located. Sender unresolved."
+    "本地玩家存在、阻止位清除且会话开关有效时处理结算统计。",
+    "Settlement processing requires a local player, a clear inhibit bit and an enabled session flag."
    ],
    "meaning": [
     "接收路径处理玩家结算和会话统计，受本地玩家与会话状态限制。保留 Block、两个布尔位和条件 Block 的专用布局。统计键列表不能直接充当字段顺序。",
@@ -79,8 +79,8 @@
    "gate": "source",
    "submission": false,
    "path": [
-    "只定位接收构造，发送条件未定。",
-    "Receive construction located. Sender unresolved."
+    "字段1为零时暂存文本及字段4，读取成功本身不保证换机。",
+    "A zero field 1 stages text and field 4. Successful decoding alone does not switch aircraft."
    ],
    "meaning": [
     "2.63.0.54 · 字段 1 为 resultReason u8。零表示接受，此时才把字段 2、3 的两段选择文本和字段 4 的 32 位值写入待应用状态。非零仍通知结果处理器。文本子类型与第四项的单位未定。掩码决定实际读取哪些字段。",
@@ -113,8 +113,8 @@
    "gate": "source",
    "submission": false,
    "path": [
-    "只定位接收构造，发送条件未定。",
-    "Receive construction located. Sender unresolved."
+    "计分调用和字段缓存分别检查各自的对象是否存在。",
+    "Scoring and the separate field cache each require their own destination object."
    ],
    "meaning": [
     "得分消费者的前五个参数按顺序取 #1 et、#2 messageType、#3 XP、#4 WP、#5 delay。前两项各 8 位，后三项各 32 位。delay 的时间单位和 et 枚举待核。",
@@ -232,8 +232,8 @@
    "gate": "source",
    "submission": false,
    "path": [
-    "只定位接收构造，发送条件未定。",
-    "Receive construction located. Sender unresolved."
+    "unitName 未命中仍更新字段1、2。字段7等于1才应用字段8并置有效。",
+    "Fields 1 and 2 update even on a unitName miss. Only field 7 equal to one applies field 8 and marks it valid."
    ],
    "meaning": [
     "#3 提供单位名称查找文本。接收端发布 respawnInfoUpdated。respawn.nut 取得 unitName 和重生控制器后重新计算费用、刷新按钮文字，并在找到乘员时更新对应槽位。不能由刷新动作推出每个整数字段都是费用。",
@@ -266,8 +266,8 @@
    "gate": "source",
    "submission": false,
    "path": [
-    "只定位接收构造，发送条件未定。",
-    "Receive construction located. Sender unresolved."
+    "需要本地玩家。ES 掩码与玩家掩码按位与，事件路径另要求事件字节等于1。",
+    "Requires a local player. Intersect ES and player masks. The event path also requires the event byte to equal one."
    ],
    "meaning": [
     "本地玩家更新路径发布 on_update_es_from_host。脚本使乘员列表失效、重新初始化槽栏并广播 UpdateEsFromHost。无法由此给内层数据逐项命名。",
@@ -283,8 +283,8 @@
    "gate": "source",
    "submission": false,
    "path": [
-    "只定位接收构造，发送条件未定。",
-    "Receive construction located. Sender unresolved."
+    "接收分支忽略输入字节，构造 B0D1 应答。",
+    "The receiver ignores the input byte and constructs a B0D1 reply."
    ],
    "meaning": [
     "2.63.0.54 · 有一个 u8 字段。此接收路径忽略其值并生成 B0D1。",
@@ -317,8 +317,8 @@
    "gate": "source",
    "submission": false,
    "path": [
-    "只定位接收构造，发送条件未定。",
-    "Receive construction located. Sender unresolved."
+    "配置第1位（从0起）置位且模式为2时转交嵌套流，字节数为 ((bits & 0x7fffffff) + 7) >> 3。",
+    "Forward the nested stream when configuration bit 1 (zero-based) is set and mode equals 2. Bytes = ((bits & 0x7fffffff) + 7) >> 3."
    ],
    "meaning": [
     "2.63.0.54 · 字段 1 是嵌套流，字段 2 为 u8 模式。此处理分支仅在 mode == 2 且 (config & 2) != 0 时转交数据。字节数为 (bitLength + 7) >> 3。配置来自本机，内层业务类型未确认。",
@@ -487,8 +487,8 @@
    "gate": "ordinary",
    "submission": false,
    "path": [
-    "只定位接收构造，发送条件未定。",
-    "Receive construction located. Sender unresolved."
+    "条件 A。附加物更新读取 upgradedAttachables 和 defaultAttachables。",
+    "Gate A. Attachment updates read upgradedAttachables and defaultAttachables."
    ],
    "meaning": [
     "#1 的块对象传入附加物更新函数，该函数读取 upgradedAttachables、defaultAttachables 和 attachables。三个键属于块内配置，不能拆成三个 MPI 字段。",
@@ -504,8 +504,8 @@
    "gate": "ordinary",
    "submission": false,
    "path": [
-    "只定位接收构造，发送条件未定。",
-    "Receive construction located. Sender unresolved."
+    "条件 A。当前 FM 分派直接返回，未消费正文。",
+    "Gate A. The examined FM dispatch returns without consuming the body."
    ],
    "meaning": [
     "2.63.0.54 · 该分派入口直接返回。字段宽度不能证明坐标系、单位或其他入口的行为。",
@@ -657,8 +657,8 @@
    "gate": "source",
    "submission": false,
    "path": [
-    "只定位接收构造，发送条件未定。",
-    "Receive construction located. Sender unresolved."
+    "条件 B。置接收标记，最近标志覆盖为 1[输入字节等于1]。",
+    "Gate B. Set the receipt marker and overwrite the latest flag with 1[input byte equals 1]."
    ],
    "meaning": [
     "2.63.0.54 · 字段 1 为一位。每次处理将接收标记置 1，另一个槽覆盖为当前位。收到 0 不清除接收标记。后续业务消费者待核。接收宿主为 FlightModelWrap。尚无证据将两个本地槽对应到具体发动机或螺旋桨状态。",
@@ -691,8 +691,8 @@
    "gate": "source",
    "submission": false,
    "path": [
-    "只定位接收构造，发送条件未定。",
-    "Receive construction located. Sender unresolved."
+    "条件 B。与 F06B 共用返回路径，读取器不同。具体用途未定。",
+    "Gate B. Shares a return path with F06B but uses a different reader. Purpose unresolved."
    ],
    "meaning": [
     null,
@@ -1012,10 +1012,10 @@
     "Mission result notification"
    ],
    "gate": "source",
-   "submission": false,
+   "submission": true,
    "path": [
-    "只定位接收构造，发送条件未定。",
-    "Receive construction located. Sender unresolved."
+    "队列非空时每项提交一次，循环结束清零计数。接收侧在模式7、任务状态非零等条件下调用 MissionResult(4)。",
+    "Dispatch once per queued item and clear the count after the loop. Receiver checks include mode 7 and nonzero mission state before MissionResult(4)."
    ],
    "meaning": [
     "无额外载荷。在模式值 7 且任务状态非零等条件下，以常量 4 调用 MissionResult 通知路径。HUD 的 onMissionResult 读取 resultNum。4 来自处理器，不能从流中再读。",
@@ -1201,8 +1201,8 @@
    "gate": "source",
    "submission": false,
    "path": [
-    "只定位接收构造，发送条件未定。",
-    "Receive construction located. Sender unresolved."
+    "条件 B。舰船 HUD 反馈位 0 表示未击穿，1 表示跳弹。",
+    "Gate B. Ship HUD feedback selects non-penetration for 0 and ricochet for 1."
    ],
    "meaning": [
     "2.63.0.54 · 1 位 HUD 反馈选择值。0 对应未击穿（dmg_msg/ship_nonpenetration），1 对应跳弹（dmg_msg/ship_ricochet）。单位和显示位置取自接收上下文。已有单位分组仅在距最后记录的时间严格超过配置间隔时才追加。状态检查和显示条件仍适用。两者均可触发 hint:enemy_armored，不能据此区分结果。",
@@ -1328,5 +1328,9 @@
     "A unit flag masked by 0x100 and an available HUD object gate onRadioDetected. The mask belongs to unit state, not the payload. No matching script subscription was verified."
    ]
   }
+ ],
+ "receiverConditions": [
+  "接收工厂的条件作用于对象状态。令 n、k、f 分别表示未命名的 32 位值、16 位类别值和 32 位标志。A 要求 `(f & 0x10) == 0`。B 要求 `(n != 0 or k == 13) and (f & 0x01000014) == 0`。这些值来自接收对象，不占正文位。条件失败时该路径不构造对应消息。表中接收行为不能单独确定发送方或停用状态。",
+  "Receive factories test object state. Let n, k and f denote an unnamed 32-bit value, a 16-bit discriminator and 32-bit flags. A requires `(f & 0x10) == 0`. B requires `(n != 0 or k == 13) and (f & 0x01000014) == 0`. These values occupy no payload bits. A failed test prevents construction on this path. Receiver behavior alone cannot establish sender identity or retirement."
  ]
 }
