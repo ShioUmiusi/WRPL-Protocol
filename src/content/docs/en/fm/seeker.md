@@ -258,3 +258,25 @@ sourceAllowed = (sourceMask & (1 << v1)) != 0
 The AIM-54C+ in Datamine 2.63.0.47 enables datalink and leaves these defaults intact. Only RADAR (v1 = 6) passes the source test. CAMERA (2) and RADAR_SS (7) fail. Even a selected CAMERA entry appearing first with the same identifier cannot substitute for RADAR. Without a qualifying RADAR entry, lookup misses.
 
 Take the first array entry passing the source, trigger, range and identifier or illumination checks. With all other checks satisfied, a hypothetical mask of `0x0044` takes whichever of CAMERA and RADAR occurs first. There is no fixed source priority or sorting by v5 or v13. When a snapshot is missing, eligibility alone cannot establish a refresh.
+
+## Radar slot transitions without a designation
+
+In the 2.63.0.54 carrier radar seeker slot update, `radarSeeker.mandatoryDesignationSources` defaults to true. It checks the returned source byte after both selection passes. Disabling it retains the source filters and does not make a rejected entry eligible.
+
+Let M1 be the configured source mask. Pass one requires v13. Pass two drops that requirement and narrows the mask by target signature. Both passes check trigger compatibility.
+
+| Target signature | Second pass M2 |
+| --- | --- |
+| radar | `M1 & 0xFF1F` |
+| radarIntercept | `M1 & 0xFEFF` |
+| Other | `M1 & 0xFF9F` |
+
+| Condition | Action at this check |
+| --- | --- |
+| Enabled, source 255 | Set both internal and output lock states to STANDBY (0) and return early |
+| Enabled, valid source, permanentlyActivated true and previous state 0 | Initialize to `0x30 + 0x20 × int(lockAfterLaunch)` and continue |
+| Otherwise | Skip this reset and initialization, then continue the state machine |
+
+Both `permanentlyActivated` and `lockAfterLaunch` are guidance-level flags defaulting to false. The initial states are LOCKING (0x30) and LOCK_AFTER_LAUNCH (0x50), respectively. Continuing does not guarantee a lock.
+
+For AIM-54C+ in Datamine 2.63.0.47, M1 = 0x0040 and M2 = 0. Mandatory designation and lock after launch are enabled, permanent activation is disabled. The carrier slot requires a selected RADAR entry. After launch, the separate projectile datalink lookup uses the saved identifier or illumination condition, checks source, range and trigger compatibility, and does not require v13. Changing the selection alone cannot establish link loss for an earlier launch.
