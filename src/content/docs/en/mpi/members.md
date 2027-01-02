@@ -100,6 +100,21 @@ Write both bytes if either quantized value is nonzero. Truncation is toward zero
 
 When the same FM state drives aircraft manual control, its input is (−u, v). Applying decoded state gives (−decode(qᵤ), decode(qᵥ)) for that receiver step. For X-4, v values 0.038 and 0.0392 both encode as 4 and decode to about 0.0314961. Direct B0DC quantization of the original values yields 0 and 1 respectively. Neither original amplitude nor physical keys can be uniquely recovered.
 
+#### History count and receiver interpolation
+
+The 2.63.0.54 FM writer puts the current record in the B065 inner stream and appends a u8 history count. For queue length n the writer emits 0 if empty and (n − 1) − max(n − 1, 0) otherwise, also zero. Reserve all eight bits. A version mismatch or failed state check can select a scratch decode that consumes only the current record. The normal queue path has a separate history reader.
+
+B065 and B0DC each compare the last item of their own queue with the incoming record. Once the interpolation path is reached, a previous item, equal inner marker bytes and a sequence gap Δ from 2 through 31 produce Δ − 1 intermediate states. Otherwise this interpolation is skipped. Queue limits and look-ahead checks can bypass this path earlier. Let f round to float32 and let a and b be the earlier and later values of one axis.
+
+```text
+Δ = sequenceNew − sequenceOld
+i = 1 … Δ − 1
+t = f(i × f(1 / Δ))
+axis[i] = f(a + f(f(b − a) × t))
+```
+
+B065 interpolates decoded FM components and assigns the previous sequence number plus i. The synthetic marker is internal. A zero history count still allows interpolation. Label generated states separately from transmitted inputs.
+
 ### B066 · Flight model authority-approved state
 
 2.63.0.54 · Unit version u8, buffer version u8, ordering timestamp f32 and nested delta stream, in order. The envelope algorithm is shared with B08C. Time must increase strictly. The top version bit marks a full baseline. B0E5 acknowledges the updated buffer version before further application checks including the unit version. Inner physics data varies by vehicle.
@@ -263,6 +278,14 @@ F = f(f(Dnew − Dold) × k)
 ```
 
 Here f rounds to float32 and h is the supplied update step in seconds. B is the world control point rate in m/s. F is the direction component rate per second, distinct from Euler angle rates. Both are zero through age 0.5 s inclusive. Their squared-length gates still apply before transmission. The direct manual path with automatic leveling off can change both axes while leaving W and D unchanged. Different commands can therefore yield identical vectors.
+
+#### Projectile control queue and message identity
+
+The 2.63.0.54 sender wraps the current control record and a u8 history count in B0DC. The count is zero by the B065 formula. The receiver resolves projectile handles associated with the carrier and matches the projectile index. It passes the inner stream to the matching controller when available. The history reader retains a nonzero-count branch.
+
+The inner prefix contains a u32 step, a u32 incrementing sequence number and a u8 marker. See B065 for interpolation conditions and weights. The manual path interpolates the float-stored quantized axes without another floor operation. Each boolean is the logical OR of its two endpoints. With a sequence gap of 2 and endpoint values −26 and 25, the intermediate value is −0.5. This does not establish transmission of a fractional command.
+
+The two identified direct writer paths submit B065 and B0DC respectively. B08B, B0CE and B145 use the same virtual slot, but the receiver type determines the reader. Neither the slot nor a coincidental message number inside a payload establishes the layout.
 
 ### B0E5 · Authority state buffer version acknowledgment
 
