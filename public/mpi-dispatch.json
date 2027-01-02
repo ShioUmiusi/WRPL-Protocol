@@ -1,0 +1,1556 @@
+{
+ "build": "2.63.0.54",
+ "scope": "Existence of a matching stack object, message ID and virtual table at direct local dispatch. False means no witness in this analysis. Loop membership does not imply a queue or a recording.",
+ "entries": {
+  "B001": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B00C": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B00D": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B00E": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B013": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B01D": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B01E": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B02C": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B03D": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B040": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B042": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B060": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B062": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B063": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B065": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B066": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B067": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B068": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "B069": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B06E": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B072": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B07B": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B07D": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B083": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B085": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B088": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B08B": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B08C": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B08D": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B090": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B091": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B092": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B095": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B097": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B098": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B0A2": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B0A3": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B0A8": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B0B4": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B0B7": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B0BA": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B0C5": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B0C6": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B0CE": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B0D0": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B0D1": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B0D3": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B0D4": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B0DC": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B0E5": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B0F5": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B106": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B107": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B10B": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B11D": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B12E": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B13F": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B145": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "B16B": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D002": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "D005": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "D006": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D007": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": true
+  },
+  "D008": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "D009": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D00A": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "D00B": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "D00F": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D01F": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D020": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "D039": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D03E": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D03F": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D041": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D043": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D044": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D045": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D046": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D047": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D048": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "D04A": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D079": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D089": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D08E": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "D0AD": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D0FE": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D11B": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D136": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D137": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D146": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D171": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "D178": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F010": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F015": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F016": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F017": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F018": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F01A": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F01B": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F01C": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F026": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F027": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F028": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F02D": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F02F": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": true
+  },
+  "F030": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F031": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F032": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F033": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F037": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F038": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F03B": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F04B": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F04D": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F04E": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F04F": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F050": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F052": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F053": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F054": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F055": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F056": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F058": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F05B": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F05D": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F05E": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F061": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F06A": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F06B": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F06F": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F070": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F071": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F073": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F074": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F075": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F076": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F077": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F078": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F07A": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F07C": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": true
+  },
+  "F07E": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F07F": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F082": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F08F": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F091": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F092": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": true
+  },
+  "F093": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F094": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F095": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F096": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F097": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F099": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F09A": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F09B": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F09C": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F09D": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F09E": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F09F": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0A0": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0A1": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0A5": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0A6": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0A7": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0AA": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0AB": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0AC": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0B1": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0B2": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0B3": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0B6": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0B8": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0BB": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0BC": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0BD": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0BF": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0C0": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0C1": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0C2": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0C3": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0C4": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0C7": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0C8": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0C9": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0CA": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0CB": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0CC": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0CF": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": true
+  },
+  "F0D2": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0D5": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0D6": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0D7": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0D8": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": true
+  },
+  "F0DB": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0DD": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0DF": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0E0": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0E1": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0E2": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0E3": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0E6": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0E7": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0E8": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0E9": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0EC": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0ED": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0EF": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0F0": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0F6": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0F7": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0F8": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0F9": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0FA": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0FB": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0FD": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F0FF": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F100": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F101": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F102": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F103": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F104": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F108": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F10A": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F10C": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F10F": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F111": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": true
+  },
+  "F112": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F113": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F114": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F115": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F116": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F117": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F118": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F119": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F11A": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F11E": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F11F": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F120": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F121": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F122": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F123": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F124": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F125": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F126": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F127": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F128": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F129": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F12A": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F12F": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F130": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F131": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F132": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F133": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F134": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F139": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F13A": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F13B": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F13C": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F13D": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F13E": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F140": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F141": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F142": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F143": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F144": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F148": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F14B": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F14C": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F14D": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F14F": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F150": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F151": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F152": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F153": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F154": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F155": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F156": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F157": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F158": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F159": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F15B": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F15D": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F15E": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F15F": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F160": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F161": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F162": {
+   "directStackDispatch": false,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F163": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F164": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F165": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F166": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F167": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F168": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F169": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F16A": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F16C": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F16D": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F16E": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F16F": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F170": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F172": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F173": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F174": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F175": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F176": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F177": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F179": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  },
+  "F17A": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F17B": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F17C": {
+   "directStackDispatch": true,
+   "inLoop": false,
+   "tableLoadedOutsideLoop": false
+  },
+  "F17D": {
+   "directStackDispatch": true,
+   "inLoop": true,
+   "tableLoadedOutsideLoop": false
+  }
+ }
+}

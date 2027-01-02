@@ -14,6 +14,14 @@ The [bilingual JSON](/WRPL-Protocol/mpi-triggers.json) includes meanings, [recor
 - **F0E7 and F0E8** share a path requiring both comparison values to reach the same threshold. A clear selector chooses F0E7 and a set selector F0E8. Physical units remain unresolved.
 - **F143** is associated with the registered editor action missionSetBenchmarkMode. Setting false can itself be an action. A registered setting, a disabled feature and an absent notification are distinct observations.
 
+## Batch dispatch and stack objects
+
+The [direct dispatch index](/WRPL-Protocol/mpi-dispatch.json) covers the MPI catalog. Its three flags indicate a matching ID and virtual table on the stack object passed to local dispatch, dispatch inside a loop, and a table address loaded outside that loop. Each flag needs only one matching path. False means no witness was found. Delegated calls, heap objects and playback forwarding may fall outside the test. A loop can also process a single item.
+
+- **F02F unit respawn requests** have two batch paths. The first dispatches once per list item. The second requires the low enable bit. For each reference r and identifier i, clear the low tag bit of r to obtain p. Dispatch only when i is nonzero, p is non-null and the referenced object's identifier equals i. For stable lists the dispatch count equals the number of qualifying entries. The lists are independent. Equivalence to a wire entity ID remains unverified.
+- **F111 mission result notification** dispatches once per queued item and clears the count afterwards. Stack storage is reused. The ID and virtual table written for that iteration identify the message.
+- **D007, F07C, F092, F0CF and F0D8** also have paths that load a table address outside a dispatch loop. **F04F and F17D** load it inside the loop. These observations do not establish the F111 reset rule for other IDs.
+
 ## By ID
 
 Receive factories test object state. Let n, k and f denote an unnamed 32-bit value, a 16-bit discriminator and 32-bit flags. A requires `(f & 0x10) == 0`. B requires `(n != 0 or k == 13) and (f & 0x01000014) == 0`. These values occupy no payload bits. A failed test prevents construction on this path. Receiver behavior alone cannot establish sender identity or retirement.
