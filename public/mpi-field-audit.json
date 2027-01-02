@@ -2261,8 +2261,8 @@
   "mask": null,
   "zh": "飞行模型控制输入",
   "en": "Flight model control input",
-  "detailZh": "2.63.0.54 · 单位版本 u8 后接嵌套流。流首为 u32 标志、两个同宽无符号控制字和一个字节。短格式读取后零扩展。后续分支另计。版本检查未通过时也可能解到临时对象，解码成功不能证明已应用。",
-  "detailEn": "2.63.0.54 · Unit version u8 precedes a nested stream. It begins with u32 flags, two equally wide unsigned control words and one byte. Short words are zero-extended. Further branches follow. A version mismatch can still decode into scratch storage, so decoding alone does not imply application.",
+  "detailZh": "2.63.0.54 · 单位版本 u8 后接嵌套流。流首为 u32 标志、两个同宽无符号计数值（循环计数、递增序号）和一个字节。短格式读取后零扩展。后续 flags & 0x1000 控制两个有符号 8 位 FM 轴，按 127 缩放，缺省清零。版本检查未通过时也可能解到临时对象，解码成功不能证明已应用。",
+  "detailEn": "2.63.0.54 · Unit version u8 precedes a nested stream. It begins with u32 flags, two equally wide unsigned counters (loop count and incrementing sequence number) and one byte. Short words are zero-extended. Later, flags & 0x1000 gates two signed 8-bit FM axes scaled by 127. Omission clears both. A version mismatch can still decode into scratch storage, so decoding alone does not imply application.",
   "scope": "unsegmented",
   "fields": []
  },

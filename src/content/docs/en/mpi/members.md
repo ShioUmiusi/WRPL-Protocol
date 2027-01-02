@@ -82,7 +82,23 @@ This layout alone does not identify the event represented by F14B.
 
 ### B065 · Flight model control input
 
-2.63.0.54 · Unit version u8 precedes a nested stream. It begins with u32 flags, two equally wide unsigned control words and one byte. Short words are zero-extended. Further branches follow. A version mismatch can still decode into scratch storage, so decoding alone does not imply application.
+2.63.0.54 · Unit version u8 precedes a nested stream. It begins with u32 flags, two equally wide unsigned counters (loop count and incrementing sequence number) and one byte. Short words are zero-extended. Later, flags & 0x1000 gates two signed 8-bit FM axes scaled by 127. Omission clears both. A version mismatch can still decode into scratch storage, so decoding alone does not imply application.
+
+#### FM axes and designation array
+
+In 2.63.0.54, The writer sets 0x100 and uses 16 bits each if both the loop count and the incrementing sequence number are below 65536. Otherwise each takes 32 bits. The axis pair follows intervening optional fields and precedes the designation array. Its offset varies. Let f round to float32. Encode each normal finite FM component u and v as follows.
+
+```text
+q(a) = clamp(trunc(f(a × 127)), −127, 127)
+present = (flags & 0x1000) != 0
+present = true   → read i8(u), i8(v)
+decode(q) = f(max(−127, q) × f(1 / 127))
+count = (flags >> 13) & 15
+```
+
+Write both bytes if either quantized value is nonzero. Truncation is toward zero. The reader maps −128 to −127. A clear presence bit resets both axes. A failed read does not imply this default. Designation counts above 8 are rejected. A missing message leaves the operation unknown.
+
+When the same FM state drives aircraft manual control, its input is (−u, v). Applying decoded state gives (−decode(qᵤ), decode(qᵥ)) for that receiver step. For X-4, v values 0.038 and 0.0392 both encode as 4 and decode to about 0.0314961. Direct B0DC quantization of the original values yields 0 and 1 respectively. Neither original amplitude nor physical keys can be uniquely recovered.
 
 ### B066 · Flight model authority-approved state
 
@@ -234,6 +250,19 @@ An optional F0DB tail carries controller vectors. Only read the presence bit bel
 For carrier linear transform R and translation t, the writer uses P = R⁻¹(world − t). With a carrier transform available the reader writes world′ = R × decode(P) + t. B and F are local labels. The section takes 1 + H × (50 + 24 × (presentB + presentF)) bits. None of the four vectors writes the manual axis pair.
 
 Decode an explicitly omitted pair in a present B0DC control record as zero. Mark the axes unknown if the whole message is missing. With F0DB alone retain the available vectors and motion state. They cannot establish release, physical keys or original amplitude. Even a known quantized command can correspond to multiple inputs because of flooring and clipping.
+
+#### Controller vector production and differences
+
+In the traced automatic update, P comes from a world-space control point W. One branch normalizes a nonzero candidate point minus W to obtain D. Another copies a direction. Some paths add a transformed offset to W. Use internal values before and after a single update, not consecutive network snapshots.
+
+```text
+age = f(f(now) − start)
+k = f(1 / h) if age > 0.5 s and abs(h) > f(4e−19) else 0
+B = f(f(Wnew − Wold) × k)
+F = f(f(Dnew − Dold) × k)
+```
+
+Here f rounds to float32 and h is the supplied update step in seconds. B is the world control point rate in m/s. F is the direction component rate per second, distinct from Euler angle rates. Both are zero through age 0.5 s inclusive. Their squared-length gates still apply before transmission. The direct manual path with automatic leveling off can change both axes while leaving W and D unchanged. Different commands can therefore yield identical vectors.
 
 ### B0E5 · Authority state buffer version acknowledgment
 
