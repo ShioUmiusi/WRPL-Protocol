@@ -210,3 +210,18 @@ The last line applies only to substeps that retain B without resetting A. Advanc
 In the 607-bit layout above, when bit 307 is set, skip eight i16 values and one 16-bit scalar. Bits 452 and 453 are booleans. The second selects a calculation path once tracking input is present. A separate switch for directly replacing A and B is fixed to zero at this radar call site. Neither flag reports a datalink hit.
 
 B can change between two 00 snapshots even while valid aircraft frames carry empty designation tables. This rules out constant-B propagation across the entire interval. A designation refresh and brief tracking between snapshots may yield identical endpoints. Leave the last reception and link loss times unresolved.
+
+## Bounding drift between tracking samples
+
+For adjacent gradients g and h in the table above, the degree-four Bernstein coefficients of the noise polynomial on [0,1] are `[0, g/4, (g-h)/2, -h/4, 0]`. Subdivide each of the 256 pairs, including wraparound, at the midpoint recursively six times. The largest absolute control coefficient is 0.45914697647094727. The convex hull property gives a per-axis bound of 0.46 with rounding margin.
+
+Start with R = 0 at the left endpoint. For each recovered physics step, f rounds to float32 and up advances to the next larger float32.
+
+```text
+scale = abs(f(f(f(20.293798446655273) * dt) * driftSpeed))
+R = up(f(R + f(scale * f(0.46))))
+```
+
+If `max(abs(C)) > R` at the right endpoint, even the entire interval cannot regenerate that much drift from zero. This excludes a tracking takeover that cleared C. The converse does not hold. If both states are 00 and B changes, a designation refresh remains the explanation in a model limited to retention, designation refresh and tracking with reset. This cannot identify packet reception time or target identity.
+
+Require the applicable clock, gradient table and drift speed, continuous updates of the same entity and no external state replacement. Use speed 2 only for matching configurations. Tracking clears C, exit permits renewed accumulation, and another clear on entry to 11 suggests reacquisition. Interpolating missing positions is a diagnostic only. The exclusion test needs no interpolation.
