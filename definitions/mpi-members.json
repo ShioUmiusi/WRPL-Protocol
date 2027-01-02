@@ -1485,8 +1485,8 @@
     "nativeMembers": [],
     "zh": "按投射物索引分派的火箭控制",
     "en": "Rocket controls by projectile index",
-    "detailZh": "2.63.0.54 · 外层单位版本 u8、投射物索引 u32、嵌套流。接收端按索引匹配关联的投射物并交给物理控制器。内层先读 32、32、8 和四个 96 位块。第一存在位控制额外 96 位，第二存在位控制两个 f32 和两个布尔位。缺失块分别清零。按线上存在位解码，阈值只用于发送。随后为历史计数 u8。x、y、p、q 为描述性符号，未确定控制轴。",
-    "detailEn": "2.63.0.54 · Outer unit version u8, projectile index u32 and nested stream. The receiver matches an associated projectile by index and forwards controls to its physics controller. Read 32, 32, 8 and four 96-bit blocks. The first presence bit adds 96 bits. The second adds two f32 values and two flags. Absent blocks reset to zero. Decode using transmitted bits. Only the sender tests the threshold. A history count u8 follows. Symbols x, y, p and q do not identify axes."
+    "detailZh": "2.63.0.54 · 外层单位版本 u8、投射物索引 u32、嵌套流。接收端按索引匹配关联的投射物并交给物理控制器。内层先读 32、32、8 和四个 96 位块。第一存在位控制额外 96 位，第二存在位控制两个 f32 和两个布尔位。缺失块分别清零。按线上存在位解码，阈值只用于发送。随后为历史计数 u8。在 operated 手动分支，x、y 为两个量化控制分量，以 f32 存储。p、q 是独立标志。不能仅凭这一对数值确定物理按键。",
+    "detailEn": "2.63.0.54 · Outer unit version u8, projectile index u32 and nested stream. The receiver matches an associated projectile by index and forwards controls to its physics controller. Read 32, 32, 8 and four 96-bit blocks. The first presence bit adds 96 bits. The second adds two f32 values and two flags. Absent blocks reset to zero. Decode using transmitted bits. Only the sender tests the threshold. A history count u8 follows. On the manual operated branch, x and y are quantized control components stored as f32. The separate flags p and q accompany them. The pair alone cannot identify physical keys."
   },
   "B01E": {
     "group": "session",

@@ -194,7 +194,28 @@ No additional payload. The sender logs a request for respawn base resynchronizat
 
 ### B0DC · Rocket controls by projectile index
 
-2.63.0.54 · Outer unit version u8, projectile index u32 and nested stream. The receiver matches an associated projectile by index and forwards controls to its physics controller. Read 32, 32, 8 and four 96-bit blocks. The first presence bit adds 96 bits. The second adds two f32 values and two flags. Absent blocks reset to zero. Decode using transmitted bits. Only the sender tests the threshold. A history count u8 follows. Symbols x, y, p and q do not identify axes.
+2.63.0.54 · Outer unit version u8, projectile index u32 and nested stream. The receiver matches an associated projectile by index and forwards controls to its physics controller. Read 32, 32, 8 and four 96-bit blocks. The first presence bit adds 96 bits. The second adds two f32 values and two flags. Absent blocks reset to zero. Decode using transmitted bits. Only the sender tests the threshold. A history count u8 follows. On the manual operated branch, x and y are quantized control components stored as f32. The separate flags p and q accompany them. The pair alone cannot identify physical keys.
+
+#### Manual operated controls
+
+The rocket configuration flag `operated` defaults to false. It does not set guidanceType. MCLOS and SACLOS are separate guidance categories. Their remote guidance list membership and this message's control association use different checks.
+
+The 2.63.0.54 sender checks the projectile handle against the carrier's associated list. Input calculation requires a configuration, projectile flag 0x02 and time strictly beyond start time plus operationTimer. This send branch also requires the projectile flag byte to equal 3 and a new control step. Active automatic aiming or an unexpired forceAutoAimingTimer selects other calculations. Both timers default to zero seconds.
+
+For manual input with autoLeveling off, let f round to float32, a be one input component, g be controlSensitivity (default 1) and M be maxAxisValues (default π). For ordinary positive M and finite inputs, compute each component separately.
+
+```text
+s = clamp(f(a * g), -M, M)
+scale = f(f(1 / M) * 128)
+qAxis = f(floor(f(s * scale)))
+command = clamp(f(qAxis * f(M / 128)), -g, g)
+```
+
+An M at or below approximately 4 × 10⁻¹⁹ produces zero. Each of x and y carries one qAxis as f32. Read the pair and both flags using the second presence bit, resetting all four to zero when absent. The manual fallback uses command as an internal control value. Its physical angular unit is unconfirmed.
+
+X-4 and AGM-12B both configure g = 0.2, M = 1 and operationTimer = 0.01 seconds. Inputs −1 and +1 encode as −26 and 25, reconstructing approximately −0.2 and +0.1953125. Flooring accounts for the asymmetry.
+
+With operated enabled, active control, a carrier and a controller, the projectile update checks carrier-to-projectile separation using `dot(delta, delta) < operatedDist²`. The default is 500 metres, X-4 uses 4000 metres and AGM-12B uses 8000 metres. Equality clears the active control flag. This check does not restore it automatically. When a guidance runtime exists, its handler runs first. The manual fallback applies when it does not take over. Control validity is separate from both B0DC presence bits.
 
 ### B0E5 · Authority state buffer version acknowledgment
 
