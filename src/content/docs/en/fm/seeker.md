@@ -242,3 +242,19 @@ v9_implied[i] = f(B[i] - U[i])
 The native update uses the in-memory v9. Replay decoding loses precision through quantization, and reverse subtraction also incurs rounding. Use U from the same update for the inverse check. A miss without tracking takeover retains B. Tracking takeover instead uses the tracking solution and clears C.
 
 Select the first entry passing the source mask, trigger, range and identifier or illumination checks. Read its v1 to identify the source. CAMERA and RADAR can share v14, v15 and compressed v9 while differing in v5. Compare B with entity velocity by explicit reference and lifetime, preserving sampling offsets. Without the matched record, similar velocities cannot identify the producer.
+
+## Radar seeker datalink source mask
+
+On the 2.63.0.54 radar seeker path, `guidance.radarSeeker` determines which designation sources qualify for datalink lookup. The separate `inertialGuidance.datalink` flag enables lookup. The configured u16 source mask is independent of the v2 weapon trigger group mask.
+
+1. Read `visibilityType` as the fallback for `targetSignatureType`. If both are absent, use radar. The initial masks for radar, radarIntercept and other recognized types are respectively `0x0040` (RADAR), `0x0100` (ESM) and `0x0020` (SENSOR).
+2. An integer `designationSourceTypeMask` overrides that initial value.
+3. Read each `designationSourceType` entry. If any name is valid, replace the integer mask with the bitwise OR of the valid source bits. A missing key or only unknown names preserves the previous value. An explicit empty string activates the list without contributing a bit, so an empty string alone yields zero. Keep the low 16 bits.
+
+```text
+sourceAllowed = (sourceMask & (1 << v1)) != 0
+```
+
+The AIM-54C+ in Datamine 2.63.0.47 enables datalink and leaves these defaults intact. Only RADAR (v1 = 6) passes the source test. CAMERA (2) and RADAR_SS (7) fail. Even a selected CAMERA entry appearing first with the same identifier cannot substitute for RADAR. Without a qualifying RADAR entry, lookup misses.
+
+Take the first array entry passing the source, trigger, range and identifier or illumination checks. With all other checks satisfied, a hypothetical mask of `0x0044` takes whichever of CAMERA and RADAR occurs first. There is no fixed source priority or sorting by v5 or v13. When a snapshot is missing, eligibility alone cannot establish a refresh.
